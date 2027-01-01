@@ -18,8 +18,18 @@ from tools import study_blindfold as blind
 from tools.study_induction import _digest, _read, _require
 from tools.study_synthesis import ROOT
 
-PROGRAMS = "FROZEN_COMMIT"
-PINS = "FROZEN_FILES"
+PROGRAMS = "7bfc3d9362188997b26252830bc81a0e97dfa443"
+PINS = {
+    "nodera/remaining.py": "aaeb9d5cf04ff004f46780fc5d4d2d558f7b4ea07c00f503c1124024f6aba946",
+    "nodera/remaining_a.py": "d38add8fcceaeafd997f0fe849189981cc1adb3b2a5a453fd280847371559d9c",
+    "nodera/remaining_b.py": "5157238d49b6fb1a52ad25a52ee6eb86d414630f5072a1ba050639fe52fc5f12",
+    "nodera/remaining_c.py": "d3285a135dd24de68b3cb9e138782f38f73c4501b25dfa5747281f219e9d4e83",
+    "tools/remaining_packets.py": "478c603fcd4ad3472c13515af0f752f2617060b0323696a05766af464d47234e",
+    "tools/study_blindfold.py": "739ebce460a49579648911c31ad839499578571983ea62f93183817021fadd1f",
+    "nodera/learning_audit.py": "b41d4104c765d570ca2046d6d495bea0c694bb5e033e09f348d4eeb6ad801636",
+    "nodera/attempt_bounds.py": "13fd80450e64feb45b5edd23b95ee642dad3e742fe2bb1bda179a6fb117a2673",
+    "nodera/blindfold.py": "14bdf68cb94f6576161a8865bec1d60ded9dfb3f510e5cf99675e813c989090d",
+}
 PACKETS = {
     "a": "a64126718d39c014669f420f5fa41223effafa49f9c98f5d8631d8b96c7413f1",
     "b": "a9b6976e1ee19322adee0156f63bd978418c3b0a16b93e935a0be21f73c6820b",

@@ -1,0 +1,11 @@
+# Can independent authors correct the four misses without the answers?
+
+The first [complete remainder](remaining-protocol.md) scored 50 of 54. Keep that result. This is a targeted revision with feedback that tasks 30, 32, 37 and 52 failed. The [earlier table](../reports/remaining/trials.csv) has LF SHA-256 `60631504065e5544fdd7181319689137fc0a40d081f6ada387830bc9f1e68ec0`. The public tasks and training history are familiar risks. There is no random sample or claim of generalization.
+
+## Last pass on this cohort
+
+Keep the earlier programs for the 50 successes. Give fresh AI contexts only the failed tasks' examples, unlabeled queries, previous predictions and per-query success flags. Withhold file names, original code, other agents' work, human data and official test output grids. For 32 there are two queries and the second previous answer is known correct. State this feedback explicitly. No author may use the old output as a stored answer, case identifier or example lookup. Each writes one pure bounded function from a grid to its predicted grid. Use separate conversations, instruction-based separation, no retrieval or communication among authors. Assign 30 and 32 separately, and 37 and 52 together.
+
+Freeze all four revised programs publicly before scoring. Run all 54 cases again from their demonstration and input packets, verify the earlier prediction digests, and apply each replacement on the full assigned problem, including previously correct inputs. Require every demonstration to match and one first answer per query. Count missing, invalid or wrong grids as failures. Publish a row for each of the 54, all gains, losses and the full outcome. No further edits to the rules after scoring.
+
+The adoption decision requires at least **three of the four** previously missed tasks to become completely correct, no regression on any earlier correct input, and retention of all 50 previously solved tasks. Report whether **all four** were repaired separately. The endpoint is the ability to repair a known failure in a second pass. Any revised total uses feedback and must stay separate from both the [first-pass comparison](remaining-protocol.md) and the [fixed library](inheritance-protocol.md).

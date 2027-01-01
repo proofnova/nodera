@@ -1,0 +1,65 @@
+{
+  "protocol_commit": "9fa096f5184b39b18f0304260f87b0050a705e8a",
+  "programs_commit": "7bfc3d9362188997b26252830bc81a0e97dfa443",
+  "sources_sha256": {
+    "nodera/remaining.py": "aaeb9d5cf04ff004f46780fc5d4d2d558f7b4ea07c00f503c1124024f6aba946",
+    "nodera/remaining_a.py": "d38add8fcceaeafd997f0fe849189981cc1adb3b2a5a453fd280847371559d9c",
+    "nodera/remaining_b.py": "5157238d49b6fb1a52ad25a52ee6eb86d414630f5072a1ba050639fe52fc5f12",
+    "nodera/remaining_c.py": "d3285a135dd24de68b3cb9e138782f38f73c4501b25dfa5747281f219e9d4e83",
+    "tools/remaining_packets.py": "478c603fcd4ad3472c13515af0f752f2617060b0323696a05766af464d47234e",
+    "tools/study_blindfold.py": "739ebce460a49579648911c31ad839499578571983ea62f93183817021fadd1f",
+    "nodera/learning_audit.py": "b41d4104c765d570ca2046d6d495bea0c694bb5e033e09f348d4eeb6ad801636",
+    "nodera/attempt_bounds.py": "13fd80450e64feb45b5edd23b95ee642dad3e742fe2bb1bda179a6fb117a2673",
+    "nodera/blindfold.py": "14bdf68cb94f6576161a8865bec1d60ded9dfb3f510e5cf99675e813c989090d"
+  },
+  "packets_sha256": {
+    "a": "a64126718d39c014669f420f5fa41223effafa49f9c98f5d8631d8b96c7413f1",
+    "b": "a9b6976e1ee19322adee0156f63bd978418c3b0a16b93e935a0be21f73c6820b",
+    "c": "6d44382950130d366374116c490981d121348f5db4412e0e0949e47a3e463d38"
+  },
+  "prior_trials_sha256": "55641becc68a52ec2dca2d4c9b254efb8a680c32e2380b80c1ef9bf116dc4857",
+  "bounds_sha256": "acf3b380cc09e7e9c9665f9bc24c251c3b8232899d62504702cc12b301b5dfeb",
+  "criterion_met": true,
+  "tasks": 54,
+  "inputs": 73,
+  "solved": 50,
+  "hits": 69,
+  "statuses": {
+    "query_wrong": 4,
+    "solved": 50
+  },
+  "all_visits": {
+    "eligible": 54,
+    "matched": 50,
+    "missing": 4,
+    "partial": 0,
+    "queries": 68,
+    "attempts": 526,
+    "lower": "713483/1716000",
+    "upper": "3379709/5148000",
+    "first": "19/20",
+    "comparison": "above",
+    "gap": "1510891/5148000",
+    "above": 38,
+    "tied": 9,
+    "below": 3
+  },
+  "submitted": {
+    "eligible": 54,
+    "matched": 50,
+    "missing": 4,
+    "partial": 0,
+    "queries": 68,
+    "attempts": 426,
+    "lower": "663049/1386000",
+    "upper": "707057/924000",
+    "first": "19/20",
+    "comparison": "above",
+    "gap": "170743/924000",
+    "above": 33,
+    "tied": 14,
+    "below": 3
+  },
+  "scope": "Per-task AI programs on the 54 remaining public tasks. Different resources and unknown prior exposure. No general intelligence claim.",
+  "trials_sha256": "60631504065e5544fdd7181319689137fc0a40d081f6ada387830bc9f1e68ec0"
+}
