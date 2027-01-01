@@ -6,6 +6,13 @@
 
 파일을 내려받아 브라우저에서 여세요. 코드가 보이면 파일 이름을 `index.html`로 저장한 뒤 다시 열어 보세요. 예제에는 실험 여덟 가지가 한국어와 영어로 들어 있습니다. 파일 하나만 있으면 설치나 로그인 없이 읽을 수 있습니다.
 
+**결과가 엇갈릴 때** [기존 답을 유지한 시험](concepts.md)과 [바꿀 수 있도록 한 시험](deliberate.md)을 함께 읽어 보세요. 아래 명령은 개인 응답이나 가린 값 없이 한글 해설 네 건만 로컬에 저장합니다.
+
+```bash
+python3 -m nodera share reports/advice reports/strings reports/concepts reports/deliberate --lang ko --inbox runs/review
+python3 -m nodera inbox --inbox runs/review
+```
+
 **후속 연구를 공유할 때** 첫 시도와 피드백을 받은 결과를 함께 보내면 사람들이 두 점수의 차이를 이해할 수 있습니다. 다음 명령은 여섯 건의 연구를 지정한 로컬 받은편지함에 저장합니다. `--lang en`으로 바꾸면 영문 해설이 생성됩니다. 경로 해설은 등록한 계산 결과를 설명하고, 나중에 확인한 [기하학적 증명](tours.md)은 별도로 제공합니다.
 
 ```bash

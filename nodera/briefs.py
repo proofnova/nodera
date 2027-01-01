@@ -254,6 +254,10 @@ def _published(b, raw, data):
             "tours",
             "remaining",
             "reconsider",
+            "advice",
+            "strings",
+            "concepts",
+            "deliberate",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -261,7 +265,18 @@ def _published(b, raw, data):
         "공개 요약 파일의 일치 여부만 확인했습니다. 원자료와 개별 기록은 확인하지 않았습니다.",
         "Only the published summary was matched. Raw data and individual records were not checked.",
     )
-    if study in {"inheritance", "skills", "ensemble", "tours", "remaining", "reconsider"}:
+    if study in {
+        "inheritance",
+        "skills",
+        "ensemble",
+        "tours",
+        "remaining",
+        "reconsider",
+        "advice",
+        "strings",
+        "concepts",
+        "deliberate",
+    }:
         return _progress(b, study, data, scope)
     if study in {"generalization", "workshop", "bounds", "blindfold", "paired"}:
         return _learning(b, study, data, scope)
@@ -340,7 +355,88 @@ def _published(b, raw, data):
 def _progress(b, study, data, scope):
     from fractions import Fraction
 
-    if study == "inheritance":
+    if study == "advice":
+        title = b("오목에서 추천을 본 뒤 바뀐 답", "What changed after reviewing a suggested Gomoku move?")
+        summary = b(
+            "외부 실험에서 같은 40명의 정답 수가 두 조건 모두 늘었습니다.",
+            "All 40 external participants improved on balance in both time conditions.",
+        )
+        evidence = []
+        for key, label in (
+            ("unlimited", b("제한 없음", "No limit")),
+            ("seven_seconds", b("7초", "Seven seconds")),
+        ):
+            v = data["conditions"][key]
+            initial, recoveries, losses = v["initial"], v["recoveries"], v["losses"]
+            evidence.append(
+                b(
+                    f"{label} · {initial:,} → {v['final']:,} / 2,400. 고친 답 {recoveries}건, 잃은 정답 {losses}건.",
+                    f"{label} · {initial:,} → {v['final']:,} / 2,400. {recoveries} corrections and {losses} losses.",
+                )
+            )
+        decision = b(
+            "두 시간 조건 모두 사전 기준을 통과했습니다.", "Both time conditions passed the criteria."
+        )
+        limit = b(
+            "조언 없이 재검토한 대조군이 없고 노데라 참여자가 아닙니다. ",
+            "No unaided second review was observed. These participants did not use NODERA. ",
+        )
+    elif study == "strings":
+        title = b("표의 예시에서 변환 규칙 찾기", "Learning spreadsheet transformations")
+        summary = b(
+            "주 평가 79과제 중 완전 해결이 36개에서 42개로 늘었습니다.",
+            "Complete solutions rose from 36 to 42 on the 79 primary tasks.",
+        )
+        evidence = [
+            b(
+                "전체 100과제 중 49개를 풀었습니다. 가린 값 361개 중 209개가 맞았습니다.",
+                "Across all 100 tasks, 49 were solved and 209/361 held-out values were correct.",
+            )
+        ]
+        decision = b(
+            "기존 정답을 잃지 않고 여러 연산을 조합하는 기준을 통과했습니다.",
+            "Composition passed the criteria and retained every prior hit.",
+        )
+        limit = b(
+            "같은 과제에서 가리는 예시를 바꿔 가며 평가했습니다. ",
+            "Held-out folds within each task overlap. ",
+        )
+    elif study == "concepts":
+        title = b("처음 평가한 그림 160문제", "First evaluation of 160 ConceptARC tasks")
+        summary = b(
+            "기존 답을 유지하면 확장 전후 모두 32개를 완전히 풀었습니다.",
+            "Keeping prior answers yielded 32 complete solutions in both versions.",
+        )
+        evidence = [
+            b(
+                "시험 그림 480개 중 정답은 184개에서 185개로 늘었습니다.",
+                "Individual hits rose from 184 to 185 out of 480.",
+            )
+        ]
+        decision = b(
+            "완전히 푼 문제가 늘어야 하는 조건에 미달했습니다.",
+            "The required increase in whole solutions was missed.",
+        )
+        limit = b("기존에 낸 오답은 그대로 유지됐습니다. ", "Existing mistakes could not be revised. ")
+    elif study == "deliberate":
+        title = b("다른 풀이와 비교해 다시 고른 답", "Reviewing a proposed answer")
+        summary = b(
+            "기권할 때만 다른 풀이를 쓰는 방식보다 두 자료 모두 정답이 늘었습니다.",
+            "Review beat fallback on both external sets.",
+        )
+        evidence = []
+        for name, label in (("linear", b("한 줄", "Short rows")), ("mini", b("작은 격자", "Mini grids"))):
+            block = data[name]
+            change = block["vs_fallback"]
+            n, m = change["gained"], change["lost"]
+            line = f"{label} · {block['fallback']['solved']} → {block['review']['solved']} / {block['tasks']}"
+            evidence.append(line + b(f" (회복 {n}, 손실 {m})", f" ({n} gained, {m} lost)"))
+        decision = b(
+            "주 평가는 통과했지만 이전 160문제 재평가는 미달했습니다.",
+            "The primary comparison passed. The 160-task repeat missed its target.",
+        )
+        limit = b("286개 긴 입력에는 비교 대상이 없습니다. ", "No baseline covered the 286 longer rows. ")
+    elif study == "inheritance":
         title = b("AI가 물려받은 풀이", "Inheriting earlier AI programs")
         summary = b(
             "314문제 중 79개를 풀었습니다. 41개가 늘고 잃은 정답은 없었습니다.",

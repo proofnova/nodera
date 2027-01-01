@@ -12,7 +12,18 @@ from nodera import academy, briefs, inheritance_audit, reconsider, remaining, st
 from tools import build_tour_view, remaining_packets
 
 REPORTS = Path(__file__).resolve().parents[1] / "reports"
-FOLLOWUPS = ("inheritance", "skills", "ensemble", "tours", "remaining", "reconsider")
+FOLLOWUPS = (
+    "inheritance",
+    "skills",
+    "ensemble",
+    "tours",
+    "remaining",
+    "reconsider",
+    "advice",
+    "strings",
+    "concepts",
+    "deliberate",
+)
 
 
 def table(name):
@@ -23,7 +34,7 @@ def table(name):
 class ProgressTests(unittest.TestCase):
     def test_verified_files_and_separate_decisions(self):
         results = study_progress.verify(REPORTS)
-        self.assertEqual(results["index"]["studies"], 31)
+        self.assertEqual(results["index"]["studies"], 35)
         self.assertTrue(results["inheritance"]["criterion_met"])
         self.assertFalse(results["inheritance"]["transfer_met"])
         self.assertEqual(results["inheritance"]["total"]["solved"], 79)

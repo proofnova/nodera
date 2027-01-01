@@ -2,6 +2,22 @@
 
 # NODERA 검증 기록
 
+## 0.17.0에서 새로 확인한 것
+
+[35개 연구](../nodera/findings.json)의 계획서와 결과 요약을 검증합니다. 주 기준은 20개가 충족했고 [15개가 미달](claims.md)했습니다. 아래 첫 명령은 각 연구의 해시와 선행 관계를 확인하고 최근 10개의 공개 자료를 검산합니다. 원본으로 계산을 반복하려면 표의 문서를 참고하세요.
+
+```bash
+python3 -m nodera research audit --progress --check reports
+python3 -m unittest tests.test_advice tests.test_advice_view tests.test_text_rules tests.test_strings_audit tests.test_explore tests.test_structural tests.test_concepts_audit tests.test_strips tests.test_deliberate tests.test_deliberate_audit
+```
+
+| 연구 | 확인한 범위 |
+| --- | --- |
+| [오목 판단](advice.md) | 40명 4,800건의 첫 답, 추천, 최종 선택을 PostgreSQL에서 별도 집계했습니다. 오프라인 화면의 6가지 조합에서 값 48개를 CSV와 대조했습니다. 화면 너비 320~1,280px 여덟 종류에서 가로 넘침과 외부 요청이 없었습니다. |
+| [문자열 정리](strings.md) | 파일 100개의 제약 362개에서 중복 한 쌍을 제거했습니다. 361회 모두 같은 입력이 시범 예시에 남지 않도록 하고 예측을 모은 뒤 채점했습니다. |
+| [새 격자](concepts.md) | 기존 1,920개 파일과 새로 평가한 160개 사이에서 같은 문제를 제외하도록 확인했습니다. 원래 314개의 모든 순위와 예측 해시를 재검사했습니다. |
+| [기존 답 재검토](deliberate.md) | 한 줄 901개와 작은 격자 149개를 모두 평가했습니다. 이 중 긴 입력 286개는 비교에서 분리했습니다. 앞선 160개 문제의 후보 순서와 정오를 재현했습니다. |
+
 ## 0.16.0에서 새로 확인한 것
 
 [연구 31건](../nodera/findings.json)의 계획서와 결과 요약을 해시, 선행 연구, 사전 판정과 대조했습니다. 17건은 통과했고 [14건은 미달](claims.md)했습니다. 아래 명령은 여섯 건의 후속 결과를 검산합니다. 사람 기록을 처음부터 다시 읽는 절차와 문제별 프로그램 재실행은 각 문서에 있습니다.

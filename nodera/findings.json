@@ -480,6 +480,66 @@
       "protocol_sha256": "fc82808a4608da15c8f86ec6548929489d15f40a162d5c2acb157c8cd4943b32",
       "evidence": "https://github.com/proofnova/nodera/blob/main/reports/reconsider/summary.json",
       "evidence_sha256": "efb7d4be3fb452efff5da82e9941a768f9086be77467204d0beb61a4ee5608e1"
+    },
+    {
+      "id": "advice",
+      "kind": "archive_comparison",
+      "question": "같은 사람이 추천 수를 검토한 후 처음보다 더 자주 맞혔을까?",
+      "criterion_met": true,
+      "observation": "외부 오목 실험 40명이 두 조건에서 모두 개선됐습니다. 시간 제한이 없을 때 764건을 고치고 정답 10건을 잃었습니다. 7초 조건에서는 659건을 고치고 28건을 잃었습니다.",
+      "limits": "미리 정한 조언을 검토했습니다. 혼자 다시 생각한 대조군이 없고 노데라 참여자가 아닙니다.",
+      "next_question": "노데라 제안을 본 사람은 혼자 재검토할 때보다 더 많이 고치고 정답 손실도 줄일 수 있을까요?",
+      "source_ids": [],
+      "follows": "teaming",
+      "protocol": "https://github.com/proofnova/nodera/blob/228dd0960f031e7a3dc6fc760d05cdab7e96e0cc/docs/advice-protocol.md",
+      "protocol_sha256": "0394c2a36153821cfb537c3ef77fad3ea410cdd1efc8715004a8cc2ef2544731",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/advice/summary.json",
+      "evidence_sha256": "d16e99ce2fac4c245b0bad9232dc4f56c91703008513c364b26fa8cea61d39b0"
+    },
+    {
+      "id": "strings",
+      "kind": "archive_comparison",
+      "question": "표의 문자열 예시를 보고 여러 연산을 조합하면 가린 값을 더 잘 채울까?",
+      "criterion_met": true,
+      "observation": "주 평가 79과제에서 단일 연산은 36개, 조합을 추가한 방식은 42개를 완전히 해결했습니다. 전체 100과제에서 41개가 49개로 늘었습니다.",
+      "limits": "문자열 전용 연산을 추가했습니다. 같은 과제의 예시를 하나씩 번갈아 가렸습니다.",
+      "next_question": "다른 작성자가 새로 만든 표에서도 정답을 지키면서 같은 개선을 얻을 수 있을까요?",
+      "source_ids": [],
+      "follows": "skills",
+      "protocol": "https://github.com/proofnova/nodera/blob/228dd0960f031e7a3dc6fc760d05cdab7e96e0cc/docs/strings-protocol.md",
+      "protocol_sha256": "527f31211be27163647420cb31e0335dc10ce623f6dfa0478fe7b2a79fdb60e9",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/strings/summary.json",
+      "evidence_sha256": "24e8b4cb99ddba14a33fd3a9543640a88f317498d28b891dfc23393a1899aa6d"
+    },
+    {
+      "id": "concepts",
+      "kind": "archive_comparison",
+      "question": "기존 답이 없을 때 구조와 이동을 살피면 새로운 격자 문제를 더 많이 풀까?",
+      "criterion_met": false,
+      "observation": "ConceptARC 160문제에서 32개로 같았습니다. 이전 314문제에서는 79개에서 80개로 늘었으나 별도 평가 54문제는 여전히 0개였습니다.",
+      "limits": "이미 낸 답을 변경하지 못하는 방법입니다. 공개 자료이며 앞서 채점한 문제도 따로 재사용했습니다.",
+      "next_question": "여러 풀이가 기존 답을 바꿀 수 있게 하면 새 문제에서도 정답이 늘어날까요?",
+      "source_ids": [],
+      "follows": "inheritance",
+      "protocol": "https://github.com/proofnova/nodera/blob/228dd0960f031e7a3dc6fc760d05cdab7e96e0cc/docs/concepts-protocol.md",
+      "protocol_sha256": "54a6c262f8a12a757777b11f0d1538f3e52d3591db2a17cc4d968660d6717d68",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/concepts/summary.json",
+      "evidence_sha256": "abbb26e364b5acc065ad8172c7def2b2e038c6ba15813bbde87145db2970422e"
+    },
+    {
+      "id": "deliberate",
+      "kind": "archive_comparison",
+      "question": "답이 있어도 다른 풀이가 검토하면 두 외부 자료에서 모두 더 많이 맞힐까?",
+      "criterion_met": true,
+      "observation": "같은 풀이를 기권할 때만 추가한 방식과 비교해 짧은 한 줄 문제는 432/615에서 590/615로, 작은 격자는 69/149에서 71/149로 늘었습니다.",
+      "limits": "각각 정답 1개와 2개도 잃었습니다. 이전 160문제에서는 32개에서 33개로 늘었지만 재평가 기준에 미달했습니다.",
+      "next_question": "판단이 엇갈릴 때 사람에게 확인을 요청하면 오답을 줄이면서 유용한 수정은 유지할 수 있을까요?",
+      "source_ids": [],
+      "follows": "concepts",
+      "protocol": "https://github.com/proofnova/nodera/blob/d32254fd13a8fe8ecab65cb16d149655584f69cd/docs/deliberate-protocol.md",
+      "protocol_sha256": "5b2b3b123649bb35bac4e38109d34727b7cadb77b382a115415dd008ee9f64de",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/deliberate/summary.json",
+      "evidence_sha256": "7cca3d525c801efc2e0cb7b32da9fc5650837d4784475ef790d215c42c49db67"
     }
   ]
 }

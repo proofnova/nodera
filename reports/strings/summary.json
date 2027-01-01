@@ -1,0 +1,60 @@
+{
+  "protocol_commit": "228dd0960f031e7a3dc6fc760d05cdab7e96e0cc",
+  "programs_commit": "de3b7ef6db6d938a8f1e157288f0e61ef0fad1b6",
+  "program_sha256": "9bc440ef5fa0f4809831929be34ade086de64cc6f4526a9a58452cb4b7e03c4e",
+  "source_commit": "13c8deb68a873635879c9a69bc78caebd340f646",
+  "source_manifest_sha256": "b24c971e68da2dbee603076b9752caf4381b4a6f2fffaf1523e193c0757af848",
+  "raw_examples": 362,
+  "duplicate_examples": 1,
+  "scope": "Leave one distinct input out within each public text task. Folds overlap. This measures finite example reconstruction, not author intent or general intelligence.",
+  "criterion_met": true,
+  "total": {
+    "tasks": 100,
+    "inputs": 361,
+    "elementary": {
+      "solved": 41,
+      "hits": 173,
+      "abstentions": 157
+    },
+    "full": {
+      "solved": 49,
+      "hits": 209,
+      "abstentions": 106
+    },
+    "gained": 8,
+    "lost_inputs": 0
+  },
+  "primary": {
+    "tasks": 79,
+    "inputs": 319,
+    "elementary": {
+      "solved": 36,
+      "hits": 158,
+      "abstentions": 147
+    },
+    "full": {
+      "solved": 42,
+      "hits": 189,
+      "abstentions": 105
+    },
+    "gained": 6,
+    "lost_inputs": 0
+  },
+  "one_demo": {
+    "tasks": 21,
+    "inputs": 42,
+    "elementary": {
+      "solved": 5,
+      "hits": 15,
+      "abstentions": 10
+    },
+    "full": {
+      "solved": 7,
+      "hits": 20,
+      "abstentions": 1
+    },
+    "gained": 2,
+    "lost_inputs": 0
+  },
+  "trials_sha256": "a5c3a3ca2f997cf39713e0d56d9a3eb8c10622e18035e83c3bd798a5f879960e"
+}

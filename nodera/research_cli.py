@@ -18,6 +18,7 @@ def arguments(commands):
         ("live", "export the offline review pilot, check the page or summarize local sessions"),
         ("council", "protect a strict human majority on an unlabeled grid"),
         ("lessons", "read the 30 plain-language AI lessons offline"),
+        ("fields", "infer a text or typed field transformation from examples"),
         ("induce", "propose transformations for an unlabeled grid from example pairs"),
         ("audit", "recount the registered first-answer partnership and transfer tests"),
         ("compare", "verify the three published comparisons with archived human answers"),
@@ -74,12 +75,18 @@ def arguments(commands):
             mode.add_argument("--out", type=Path, help="write a new standalone pilot page")
             mode.add_argument("--check", type=Path, help="check an exported pilot page")
             mode.add_argument("--sessions", type=Path, help="directory of local anonymous session files")
-        if key in ("induce", "council"):
-            cmd.add_argument("puzzle", type=Path, help="JSON containing train pairs and a query grid")
+        if key in ("induce", "council", "fields"):
+            cmd.add_argument("puzzle", type=Path, help="JSON containing train pairs and a query")
         if key == "council":
             cmd.add_argument("--answers", type=Path, required=True, help="JSON array of human first grids")
         if key == "induce":
             mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument(
+                "--structure", action="store_true", help="try structural rules after abstention"
+            )
+            mode.add_argument(
+                "--review", action="store_true", help="compare alternative methods and show their votes"
+            )
             mode.add_argument(
                 "--inherit",
                 action="store_true",
@@ -104,7 +111,7 @@ def arguments(commands):
             audit.add_argument(
                 "--progress",
                 action="store_true",
-                help="verify the study index, then recheck six follow-up decisions",
+                help="verify the study index and recount the latest follow-up decisions",
             )
             audit.add_argument(
                 "--learning",
@@ -139,7 +146,7 @@ def execute(args):
         from . import live
 
         return live.run(args)
-    if key in ("induce", "council"):
+    if key in ("induce", "council", "fields"):
         from . import induction
 
         task = academy.read(args.puzzle)
@@ -147,13 +154,24 @@ def execute(args):
             type(task) is dict and task.keys() == {"train", "query"}, "expected train and query only"
         )
         train = task["train"]
+        limit = 20 if key == "fields" else 10
         academy.require(
             type(train) is list
-            and 1 <= len(train) <= 10
+            and 1 <= len(train) <= limit
             and all(type(p) is dict and p.keys() == {"input", "output"} for p in train),
-            "expected 1..10 demonstration pairs",
+            f"expected 1..{limit} demonstration pairs",
         )
         demos = [(p["input"], p["output"]) for p in train]
+        if key == "fields":
+            from . import text_rules
+
+            elementary, result = text_rules.compare(demos, task["query"])
+            return dict(
+                status="proposed" if result else "abstained",
+                elementary=elementary,
+                proposal=result,
+                graded=False,
+            )
         if key == "council":
             from . import council, synthesis
 
@@ -170,7 +188,15 @@ def execute(args):
                 keep_individual_answers=selection.action != "override",
                 graded=False,
             )
-        if args.inherit:
+        if args.review:
+            from . import deliberate
+
+            return deliberate.review(demos, task["query"])
+        if args.structure:
+            from . import explore
+
+            items = explore.proposals(demos, task["query"])
+        elif args.inherit:
             from . import inheritance
 
             items = inheritance.proposals(demos, task["query"])

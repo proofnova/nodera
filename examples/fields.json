@@ -1,0 +1,8 @@
+{
+  "train": [
+    {"input": ["blue river", "780"], "output": "RIVER-780"},
+    {"input": ["red lake", "812"], "output": "LAKE-812"},
+    {"input": ["clear sea", "106"], "output": "SEA-106"}
+  ],
+  "query": ["gray garden", "137"]
+}

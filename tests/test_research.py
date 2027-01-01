@@ -167,10 +167,30 @@ class ResearchTests(unittest.TestCase):
 
     def test_complete_progress_audit_and_inherited_example(self):
         data = self.call("audit", "--progress", "--check", ROOT / "reports")
-        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (31, 17))
+        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (35, 20))
         self.assertTrue(data["reconsider"]["all_repaired"])
         proposal = self.call("induce", ROOT / "examples/hinge.json", "--inherit")
         self.assertEqual(proposal["proposals"][0]["rule"], "repair/hinge")
+
+    def test_transfer_studies_are_separate_and_runnable(self):
+        data = self.call("audit", "--progress", "--check", ROOT / "reports")
+        self.assertEqual(data["advice"]["conditions"]["unlimited"]["losses"], 10)
+        self.assertEqual(data["strings"]["primary"]["gained"], 6)
+        self.assertFalse(data["concepts"]["criterion_met"])
+        self.assertTrue(data["deliberate"]["criterion_met"])
+        self.assertFalse(data["deliberate"]["repeat_met"])
+        self.assertEqual(data["deliberate"]["mini"]["vs_fallback"]["lost"], 2)
+        fields = self.call("fields", ROOT / "examples/fields.json")
+        self.assertEqual(fields["proposal"]["output"], "GARDEN-137")
+        self.assertFalse(fields["graded"])
+        query = ROOT / "examples/review.json"
+        ballot = self.call("induce", query, "--review")
+        self.assertEqual(ballot["review"], [[0, 0, 3, 3, 3, 0, 0]])
+        self.assertEqual(
+            ballot["previous"], self.call("induce", query, "--structure")["proposals"][0]["output"]
+        )
+        self.call("induce", query, "--structure", "--review", code=2)
+        self.call("fields", query, code=2)
 
     def test_bundled_study_index_preserves_protocols_evidence_and_failures(self):
         result = self.call("findings")
@@ -185,7 +205,7 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rpc.request("tools/call", dict(name="list_studies", arguments={"path": "file"}))
         data = {r["id"]: r for r in result["items"]}
-        self.assertEqual(len(result["items"]), 31)
+        self.assertEqual(len(result["items"]), 35)
         self.assertEqual(
             set(data),
             {
@@ -220,6 +240,10 @@ class ResearchTests(unittest.TestCase):
                 "tours",
                 "remaining",
                 "reconsider",
+                "advice",
+                "strings",
+                "concepts",
+                "deliberate",
             },
         )
         self.assertEqual(data["ledger"]["follows"], "learning")
@@ -243,6 +267,9 @@ class ResearchTests(unittest.TestCase):
                 "skills",
                 "remaining",
                 "reconsider",
+                "advice",
+                "strings",
+                "deliberate",
             ],
         )
         self.assertEqual(data["relay"]["follows"], "ledger")

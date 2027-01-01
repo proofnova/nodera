@@ -1,0 +1,726 @@
+{
+  "protocol_commit": "d32254fd13a8fe8ecab65cb16d149655584f69cd",
+  "programs_commit": "b402f1e2be60a8f8c2de0e877357c8876c113996",
+  "sources_sha256": {
+    "nodera/deliberate.py": "a0d67c0b1a6cfe014cfd896112ca3e71f74e9a7b78497189c6b993941e6bd00a",
+    "nodera/strips.py": "4ee53066ca9ef14946ddd589677e1c7d324bf1926d55a47418e9975c1a33f691"
+  },
+  "source_commits": {
+    "linear": "1e74dc4cb4c58d8160e1fbd0ba638eb745f37147",
+    "mini": "792d082c40d496f2f106f63fa7125bb115c8230b",
+    "concepts": "0e67da6af879e4bad3d7cd3c196e8d551b445725",
+    "arc1": "399030444e0ab0cc8b4e199870fb20b863846f34",
+    "arc2": "f3283f727488ad98fe575ea6a5ac981e4a188e49"
+  },
+  "manifests_sha256": {
+    "linear": "b641e1c47ffeb93775a0eb895b7040b7be0f8238f2e7ca4bdc6bb48b851c8c67",
+    "mini": "7a79c840fa6953e259a4206057d64120caf69cb5c2230be99ca7f853c1e1f93f"
+  },
+  "prior_trials_sha256": "b67aa388d0a64994d2f5a1d70354bf199136bd6707c58c7f707de1d9ef7412cd",
+  "scope": "Complete compatible linear and miniature tasks, each compared separately. Long rows have no comparator. ConceptARC is a repeat. No human comparison.",
+  "criterion_met": true,
+  "repeat_met": false,
+  "linear": {
+    "tasks": 615,
+    "inputs": 615,
+    "review": {
+      "solved": 590,
+      "hits": 590,
+      "abstentions": 0,
+      "invalid": 0
+    },
+    "previous": {
+      "solved": 431,
+      "hits": 431,
+      "abstentions": 1,
+      "invalid": 0
+    },
+    "fallback": {
+      "solved": 432,
+      "hits": 432,
+      "abstentions": 0,
+      "invalid": 0
+    },
+    "vs_previous": {
+      "changed": 161,
+      "gained": 160,
+      "lost": 1,
+      "gained_inputs": 160,
+      "lost_inputs": 1
+    },
+    "vs_fallback": {
+      "changed": 160,
+      "gained": 159,
+      "lost": 1,
+      "gained_inputs": 159,
+      "lost_inputs": 1
+    }
+  },
+  "long": {
+    "tasks": 286,
+    "inputs": 286,
+    "review": {
+      "solved": 232,
+      "hits": 232,
+      "abstentions": 53,
+      "invalid": 0
+    }
+  },
+  "mini": {
+    "tasks": 149,
+    "inputs": 149,
+    "review": {
+      "solved": 71,
+      "hits": 71,
+      "abstentions": 7,
+      "invalid": 0
+    },
+    "previous": {
+      "solved": 69,
+      "hits": 69,
+      "abstentions": 7,
+      "invalid": 0
+    },
+    "fallback": {
+      "solved": 69,
+      "hits": 69,
+      "abstentions": 7,
+      "invalid": 0
+    },
+    "vs_previous": {
+      "changed": 6,
+      "gained": 4,
+      "lost": 2,
+      "gained_inputs": 4,
+      "lost_inputs": 2
+    },
+    "vs_fallback": {
+      "changed": 6,
+      "gained": 4,
+      "lost": 2,
+      "gained_inputs": 4,
+      "lost_inputs": 2
+    }
+  },
+  "concepts": {
+    "tasks": 160,
+    "inputs": 480,
+    "review": {
+      "solved": 33,
+      "hits": 188,
+      "abstentions": 72,
+      "invalid": 0
+    },
+    "previous": {
+      "solved": 32,
+      "hits": 185,
+      "abstentions": 72,
+      "invalid": 0
+    },
+    "fallback": {
+      "solved": 32,
+      "hits": 185,
+      "abstentions": 72,
+      "invalid": 0
+    },
+    "vs_previous": {
+      "changed": 35,
+      "gained": 6,
+      "lost": 5,
+      "gained_inputs": 14,
+      "lost_inputs": 11
+    },
+    "vs_fallback": {
+      "changed": 35,
+      "gained": 6,
+      "lost": 5,
+      "gained_inputs": 14,
+      "lost_inputs": 11
+    }
+  },
+  "gained_groups": [
+    "AboveBelow",
+    "Center",
+    "SameDifferent",
+    "TopBottom3D"
+  ],
+  "groups": {
+    "AboveBelow": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 1,
+        "hits": 15,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 0,
+        "hits": 12,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 0,
+        "hits": 12,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 3,
+        "gained": 1,
+        "lost": 0,
+        "gained_inputs": 3,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 3,
+        "gained": 1,
+        "lost": 0,
+        "gained_inputs": 3,
+        "lost_inputs": 0
+      }
+    },
+    "Center": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 2,
+        "hits": 11,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 2,
+        "hits": 9,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 2,
+        "hits": 9,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 4,
+        "gained": 1,
+        "lost": 1,
+        "gained_inputs": 3,
+        "lost_inputs": 1
+      },
+      "vs_fallback": {
+        "changed": 4,
+        "gained": 1,
+        "lost": 1,
+        "gained_inputs": 3,
+        "lost_inputs": 1
+      }
+    },
+    "CleanUp": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 0,
+        "hits": 6,
+        "abstentions": 1,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 0,
+        "hits": 6,
+        "abstentions": 1,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 0,
+        "hits": 6,
+        "abstentions": 1,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      }
+    },
+    "CompleteShape": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 3,
+        "hits": 13,
+        "abstentions": 1,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 4,
+        "hits": 15,
+        "abstentions": 1,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 4,
+        "hits": 15,
+        "abstentions": 1,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 2,
+        "gained": 0,
+        "lost": 1,
+        "gained_inputs": 0,
+        "lost_inputs": 2
+      },
+      "vs_fallback": {
+        "changed": 2,
+        "gained": 0,
+        "lost": 1,
+        "gained_inputs": 0,
+        "lost_inputs": 2
+      }
+    },
+    "Copy": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 1,
+        "hits": 6,
+        "abstentions": 9,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 1,
+        "hits": 5,
+        "abstentions": 9,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 1,
+        "hits": 5,
+        "abstentions": 9,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 4,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 1,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 4,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 1,
+        "lost_inputs": 0
+      }
+    },
+    "Count": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 1,
+        "hits": 12,
+        "abstentions": 10,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 1,
+        "hits": 12,
+        "abstentions": 10,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 1,
+        "hits": 12,
+        "abstentions": 10,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      }
+    },
+    "ExtendToBoundary": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 3,
+        "hits": 13,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 3,
+        "hits": 13,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 3,
+        "hits": 13,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      }
+    },
+    "ExtractObjects": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 3,
+        "hits": 11,
+        "abstentions": 15,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 3,
+        "hits": 13,
+        "abstentions": 15,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 3,
+        "hits": 13,
+        "abstentions": 15,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 3,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 2
+      },
+      "vs_fallback": {
+        "changed": 3,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 2
+      }
+    },
+    "FilledNotFilled": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 3,
+        "hits": 15,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 3,
+        "hits": 14,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 3,
+        "hits": 14,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 1,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 1,
+        "lost_inputs": 0
+      }
+    },
+    "HorizontalVertical": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 1,
+        "hits": 14,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 2,
+        "hits": 15,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 2,
+        "hits": 15,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 5,
+        "gained": 0,
+        "lost": 1,
+        "gained_inputs": 1,
+        "lost_inputs": 2
+      },
+      "vs_fallback": {
+        "changed": 5,
+        "gained": 0,
+        "lost": 1,
+        "gained_inputs": 1,
+        "lost_inputs": 2
+      }
+    },
+    "InsideOutside": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 0,
+        "hits": 9,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 0,
+        "hits": 10,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 0,
+        "hits": 10,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 1
+      },
+      "vs_fallback": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 1
+      }
+    },
+    "MoveToBoundary": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 1,
+        "hits": 6,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 1,
+        "hits": 6,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 1,
+        "hits": 6,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      }
+    },
+    "Order": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 2,
+        "hits": 6,
+        "abstentions": 15,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 2,
+        "hits": 6,
+        "abstentions": 15,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 2,
+        "hits": 6,
+        "abstentions": 15,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "gained_inputs": 0,
+        "lost_inputs": 0
+      }
+    },
+    "SameDifferent": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 6,
+        "hits": 22,
+        "abstentions": 3,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 4,
+        "hits": 20,
+        "abstentions": 3,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 4,
+        "hits": 20,
+        "abstentions": 3,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 2,
+        "gained": 2,
+        "lost": 0,
+        "gained_inputs": 2,
+        "lost_inputs": 0
+      },
+      "vs_fallback": {
+        "changed": 2,
+        "gained": 2,
+        "lost": 0,
+        "gained_inputs": 2,
+        "lost_inputs": 0
+      }
+    },
+    "TopBottom2D": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 4,
+        "hits": 18,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 5,
+        "hits": 18,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 5,
+        "hits": 18,
+        "abstentions": 0,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 5,
+        "gained": 0,
+        "lost": 1,
+        "gained_inputs": 1,
+        "lost_inputs": 1
+      },
+      "vs_fallback": {
+        "changed": 5,
+        "gained": 0,
+        "lost": 1,
+        "gained_inputs": 1,
+        "lost_inputs": 1
+      }
+    },
+    "TopBottom3D": {
+      "tasks": 10,
+      "inputs": 30,
+      "review": {
+        "solved": 2,
+        "hits": 11,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "previous": {
+        "solved": 1,
+        "hits": 11,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "fallback": {
+        "solved": 1,
+        "hits": 11,
+        "abstentions": 6,
+        "invalid": 0
+      },
+      "vs_previous": {
+        "changed": 4,
+        "gained": 2,
+        "lost": 1,
+        "gained_inputs": 2,
+        "lost_inputs": 2
+      },
+      "vs_fallback": {
+        "changed": 4,
+        "gained": 2,
+        "lost": 1,
+        "gained_inputs": 2,
+        "lost_inputs": 2
+      }
+    }
+  },
+  "trials_sha256": "36a3be23e34bb9888737cf0f4adbeaed3420db9f20ce988bbfbdad46d3898ecc"
+}

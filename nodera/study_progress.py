@@ -3,7 +3,19 @@
 import re
 from pathlib import Path
 
-from . import academy, ensemble, inheritance_audit, optimality, reconsider, remaining, tours
+from . import (
+    academy,
+    advice,
+    concepts_audit,
+    deliberate_audit,
+    ensemble,
+    inheritance_audit,
+    optimality,
+    reconsider,
+    remaining,
+    strings_audit,
+    tours,
+)
 from .academy import require
 from .comparison import _read
 
@@ -53,4 +65,8 @@ def verify(root):
     result["geometry"] = optimality.verify(root)
     result["remaining"] = remaining.verify(root)
     result["reconsider"] = reconsider.verify(root)
+    result["advice"] = advice.verify(root)
+    result["strings"] = strings_audit.verify(root)
+    result["concepts"] = concepts_audit.verify(root)
+    result["deliberate"] = deliberate_audit.verify(root)
     return result

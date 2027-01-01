@@ -7,6 +7,9 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/advice.md">사람이 조언을 보고 바꾼 답</a> ·
+  <a href="docs/deliberate.md">여러 풀이의 검토 효과</a> ·
+  <a href="docs/strings.md">표의 문자열 정리</a> ·
   <a href="docs/tours.md">최단 거리 증명</a> ·
   <a href="docs/remaining.md">남은 54문제와 재검토</a> ·
   <a href="docs/claims.md">기준에 미달한 연구</a> ·
@@ -37,6 +40,33 @@
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
 
+## When does a second opinion help?
+
+**A better average can hide a lost answer.** In an [external Gomoku experiment](https://doi.org/10.5281/zenodo.23526490), 40 people chose a move, saw a prepared suggestion and chose again. All 40 improved on balance under each time limit. With seven seconds, people recovered 659 correct answers and lost 28. Without a deadline, they recovered 764 and lost 10. The same people took part in both conditions. There was no unaided second review, so we cannot isolate the effect of the advice. These people did not use NODERA.
+
+[Download the offline Korean explorer](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/advice/explorer.html) and open it in a browser. Choose **7초** and **같았음**. The average stays flat, yet 15 answers improved and 15 deteriorated. The [study guide](docs/advice.md) explains the checks and links to the source.
+
+[![Offline explorer showing initial and final choices, corrections, and lost answers in the external Gomoku study](assets/advice.jpg)](docs/advice.md)
+
+### Try the same question with programs
+
+When the old program could answer, our [first extension](docs/concepts.md) always deferred to it. Both versions solved 32 of 160 ConceptARC tasks. We then compared two ways to use the same additional rules on two previously unscored datasets. One calls them only when the old program abstains. The other lets different methods propose answers and vote.
+
+| External tasks | Fallback only | Review | Corrected | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Short rows in 1D-ARC | 432/615 | **590/615** | 159 | 1 |
+| Mini-ARC grids | 69/149 | **71/149** | 4 | 2 |
+
+[Review improved both totals](docs/deliberate.md). On another 286 longer rows only the new method could run, solving 232. On the earlier 160 tasks, review gained six solutions and lost five. That repeat missed its separate target. Review remains optional. You can inspect the original answer, the proposed revision and the methods that support it.
+
+From a checkout, try a vote, [learn a spreadsheet transformation](docs/strings.md) and read a human-readable summary. The second command infers how to turn two fields, `gray garden` and `137`, into `GARDEN-137`. Across 100 external text tasks, one operation solved 41 completely. Combining operations raised that to 49. Test a few more rows before using a proposed rule in your work.
+
+```bash
+python3 -m nodera research induce examples/review.json --review
+python3 -m nodera research fields examples/fields.json
+python3 -m nodera brief reports/advice --lang en
+```
+
 ## What can we prove together?
 
 **People had already found the shortest possible route on four of six maps.** NODERA found shorter trips on the other two and matched those four records. Our original goal of beating people on a majority of these maps is mathematically impossible under the specified distance metric. The useful result is knowing when to stop searching and keep a person's route.
@@ -55,9 +85,9 @@ The name means **지능들이 만드는 새로운 시대**, a new era shaped by 
 | Can another AI fix a known failure? | [New authors reviewed the four misses](docs/reconsider.md) with the old predictions and correctness flags. The second pass reached **54/54**, retaining every correct input. | This was a targeted repair with feedback. The first-pass score remains 50/54. |
 | Can we use past observations to improve forecasts? | A [fixed blend of recent observations and trend](docs/ensemble.md) beat both reference methods in 7/8 primary periods. | The last hurricane period failed. The adoption rule required all eight. Future skill is unknown. |
 
-The [study register](nodera/findings.json) preserves **17 studies meeting their criteria and 14 missing them**. The studies overlap and answer different questions. The [evidence guide](docs/claims.md) explains why some decisions remain negative. The [64-person pilot](docs/live.md) still needs real volunteer observations. None of these studies establishes general superiority over people.
+The [study register](nodera/findings.json) preserves **20 studies meeting their criteria and 15 missing them**. The studies overlap and answer different questions. The [evidence guide](docs/claims.md) explains why some decisions remain negative. The [64-person pilot](docs/live.md) still needs real volunteer observations. None of these studies establishes general superiority over people.
 
-From a source checkout, try an inherited rule, check all 31 protocol and report pairs and recount the six latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
+From a source checkout, try an inherited rule, check all 35 protocol and report pairs and recount the ten latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
 
 ```bash
 python3 -m nodera research induce examples/hinge.json --inherit
@@ -239,7 +269,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [31 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [35 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

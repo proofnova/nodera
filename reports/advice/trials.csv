@@ -1,0 +1,17 @@
+condition,initial,advice,final,same,different
+unlimited,0,0,0,138,218
+unlimited,0,0,1,37,38
+unlimited,0,1,0,0,47
+unlimited,0,1,1,0,689
+unlimited,1,0,0,0,5
+unlimited,1,0,1,0,364
+unlimited,1,1,0,5,0
+unlimited,1,1,1,859,0
+seven_seconds,0,0,0,146,243
+seven_seconds,0,0,1,15,9
+seven_seconds,0,1,0,0,66
+seven_seconds,0,1,1,0,635
+seven_seconds,1,0,0,0,13
+seven_seconds,1,0,1,0,374
+seven_seconds,1,1,0,15,0
+seven_seconds,1,1,1,884,0

@@ -1,0 +1,109 @@
+{
+  "conditions": {
+    "seven_seconds": {
+      "advice": 1600,
+      "beat_advice": true,
+      "by_initial_match": {
+        "different": {
+          "losses": 13,
+          "recoveries": 644,
+          "rows": 1340
+        },
+        "same": {
+          "losses": 15,
+          "recoveries": 15,
+          "rows": 1060
+        }
+      },
+      "changes": {
+        "10": 1,
+        "11": 1,
+        "12": 2,
+        "13": 4,
+        "14": 2,
+        "15": 6,
+        "16": 3,
+        "17": 4,
+        "18": 6,
+        "19": 2,
+        "20": 4,
+        "24": 1,
+        "26": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+      },
+      "criterion_met": true,
+      "final": 1917,
+      "gain": 0.2629166666666667,
+      "gain_exact": "631/2400",
+      "initial": 1286,
+      "losses": 28,
+      "negative": 0,
+      "p": 9.094947017729282e-13,
+      "p_exact": "1/1099511627776",
+      "positive": 40,
+      "recoveries": 659,
+      "rows": 2400,
+      "tied": 0
+    },
+    "unlimited": {
+      "advice": 1600,
+      "beat_advice": true,
+      "by_initial_match": {
+        "different": {
+          "losses": 5,
+          "recoveries": 727,
+          "rows": 1361
+        },
+        "same": {
+          "losses": 5,
+          "recoveries": 37,
+          "rows": 1039
+        }
+      },
+      "changes": {
+        "10": 1,
+        "12": 1,
+        "13": 1,
+        "14": 3,
+        "15": 2,
+        "16": 5,
+        "17": 3,
+        "18": 4,
+        "19": 2,
+        "20": 4,
+        "21": 4,
+        "22": 2,
+        "23": 3,
+        "25": 3,
+        "26": 1,
+        "28": 1
+      },
+      "criterion_met": true,
+      "final": 1987,
+      "gain": 0.31416666666666665,
+      "gain_exact": "377/1200",
+      "initial": 1233,
+      "losses": 10,
+      "negative": 0,
+      "p": 9.094947017729282e-13,
+      "p_exact": "1/1099511627776",
+      "positive": 40,
+      "recoveries": 764,
+      "rows": 2400,
+      "tied": 0
+    }
+  },
+  "credit": "Kyung Min Kim, In-Seok Heo and Young Woo Kim (2026). Behavioral and Eye-Tracking Data on AI-Assisted Gomoku Decision-Making. CC BY 4.0. Reaggregated by NODERA.",
+  "criterion_met": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "participants": 40,
+  "protocol_commit": "228dd0960f031e7a3dc6fc760d05cdab7e96e0cc",
+  "rows": 4800,
+  "schema_version": 1,
+  "scope": "External retrospective analysis of predefined advice. No unaided review arm or NODERA participants. The same 40 people appear in both conditions.",
+  "source": "https://doi.org/10.5281/zenodo.23526490",
+  "source_sha256": "c8bd988705389ca4c469d2ddaed101ce9316ec36f479a6202749b87802dcc305",
+  "trials_sha256": "682d49be2ac6fc9e076aca86200b34e2b86ada99d5e81492060ee2c5354232e4"
+}
