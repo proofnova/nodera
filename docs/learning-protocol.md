@@ -1,0 +1,11 @@
+# Does inheriting discoveries accelerate the next generation?
+
+This plan is fixed before running the two new cohorts. The earlier 32-seed invention study is exploratory. It already showed a difference in final task counts. Here the endpoint is **generations spent waiting for the first 32 of 64 verified solutions**. This is a controlled simulation of discovery under a fixed trial budget. No claim about the pace of scientific discovery in the real world follows from this endpoint alone.
+
+Use the unchanged [invention engine](https://github.com/proofnova/nodera/blob/d12360c0442df0c68639730723cbe05489f52f30/nodera/loom.py) with four societies, 96 trials per society per generation, 12 generations, the default primitive set and no external tapestry. Run seeds 20,001–20,032 once, then repeat with 30,001–30,032. Publish both cohorts regardless of outcome. No seed is dropped or replaced.
+
+The intervention is access to other societies’ verified tools from previous generations. The control inherits only its own tools. Both groups face identical tasks, rules and proposal budgets. Both report the union of solutions available across societies. Match by seed and check equal first-generation scores and equal proposal counts throughout.
+
+For each arm record the first generation that reaches at least 32 solutions. If the target is never reached by generation 12, record a miss. The paired endpoint counts completed generations **before** the first hit, capped at 12 for misses. Thus a first-generation hit has zero waiting generations. Report misses separately. Compare paired differences, giving every seed the same weight. Positive savings mean that shared knowledge reached the milestone sooner on this bounded scale.
+
+A cohort supports the predicted direction only when average savings are positive, more paired seeds improve than worsen and a two-sided exact sign test excluding ties gives p ≤ 0.05. Report replication only if both cohorts satisfy these criteria independently. The test assumes independent fair signs under the null. Pseudorandom seeds help test this particular task generator. Neither the test nor a second cohort establishes external validity. Do not claim that the two groups would have reached the target at any specific time after the observation window.
