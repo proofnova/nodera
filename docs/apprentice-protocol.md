@@ -1,0 +1,25 @@
+# Can an AI teach another AI how to solve a previously missed puzzle?
+
+The [prior external test](repertoire.md) left 314 tasks without a complete solution. Test a specific form of cooperation. A teacher sees example input/output pairs and writes a rule in words. A reader in a separate model context sees the rule alone and implements it. A program tests the implementation. No one in either role receives a test input, its answer or a task filename. We know the earlier aggregate outcomes and the public corpus may be present in model training. This is an information restriction by role on a shared workspace, not a hardware isolation guarantee.
+
+## Select once before showing examples
+
+Use the [previous table](../reports/repertoire/trials.csv) at SHA-256 `f26cc04a3f261384a9e43a0c2cbf28ef903d064ce7dd35cbdd9a34c5444ddf66`, LF line endings, and the [same source manifests and overlap filters](unseen-protocol.md). Keep exactly the 212 training and 102 evaluation rows marked `remaining`. No exclusions for abstentions or implementation difficulty.
+
+Order each split by the sum of the numbers of cells in all demonstration inputs **and** outputs, then ASCII filename. Take the first 15 from each split, alternating training then evaluation to give anonymous labels 01 to 30. This deliberately favors small examples. Assign labels 01, 04, … to one teacher, 02, 05, … to another and 03, 06, … to a third. Each receives ten independent problems, five per split. Freeze this design and the deterministic packet builder before beginning. The other 284 tasks supply no examples to either role during development.
+
+## One-way handoff
+
+Use fresh contexts without conversation history for all three teachers and three readers. Each teacher receives only its own demonstration packet. Write one short English description per label using the examples alone. Include a title and the rule or an explicit abstention. No code, grids, links, literal output templates or example-by-example lookup tables. No outside sources or communication between authors. Freeze the descriptions publicly before the readers start.
+
+Each reader gets only the corresponding ten descriptions and the same generic implementation contract. Implement one pure, deterministic Python function per rule on a single grid, with `None` for an unsupported case. No source task data, examples, test inputs, identifiers, target lookup, network access, data files or dynamic code execution. Readers may test on invented grids. Review for safety, bounded execution on grids up to 30 × 30, format, and contract issues only. No feedback about any match, score or failure on real inputs before freezing the entire implementation publicly. No edits to improve the frozen readers after grading. A declined or failed rule stays a miss.
+
+## Measure separately
+
+1. **Primary handoff.** On the 30 selected tasks, the corresponding reader's rule alone must reproduce every demonstration and then exactly solve every test input on the first answer. Require at least three whole tasks out of 15 **in each split**. A missing, invalid or incorrect grid fails the task. Count failures to reproduce demonstrations separately from failures on the queries. Report per-teacher counts. This measures the observed chain, not an advantage over an unaided model.
+2. **Automatic selection.** On all 314 tasks use a library with no filename, group, label or source mapping supplied to the selector. Try the frozen rules in numerical order. Keep only those that reproduce every demonstration. On each query choose the first applicable candidate, without looking at test answers. Also report a secondary top-three count for distinct predictions. Report separately for the 30 and 284. The **other-task transfer** criterion requires at least one complete first-answer solution on the 197 other training tasks and one on the 87 other evaluation tasks. Never pool development and other tasks to claim transfer.
+3. **Control.** Rotate the assigned rules by one label within each split, wrapping to the first. Apply the same demonstration gate. A comparison with a mismatched rule is a descriptive control for the association between a description and a puzzle. It cannot isolate a causal effect of AI interaction.
+
+For each analysis require exact height, width and every cell for all inputs in a task. Collect every prediction for all tasks before comparing any against a test target. Preserve incorrect answers, exceptions, abstentions and counts without cherry picking. Verify the original 314-task baseline from the pinned table, check all source and rule digests and publish prediction digests, task rows and summaries. No participant submissions enter this study.
+
+The generated programs and chosen descriptions can be replayed. Fresh model generations need not produce the same text or code. Success is evidence for this execution and these samples. It cannot establish universal reasoning, learning without human-designed scaffolding, live human benefit or intellectual superiority.
