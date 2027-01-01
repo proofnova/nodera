@@ -1,0 +1,11 @@
+# Can a later agent repair the five failed lessons?
+
+The earlier [teaching test](apprentice-protocol.md) succeeded on 25 of 30 selected tasks and on none of the other 284. We know those results. This is a **targeted second pass**, with access to test inputs for five tasks. It is a test of repair after feedback. It cannot improve the original first-attempt score or establish transfer to new tasks.
+
+## One chance to revise
+
+Take all assigned misses in the [first table](../reports/apprentice/trials.csv), labels 06, 07, 18, 21 and 30. For each, expose only the English lesson, the failure category, the demonstration pairs and the test **inputs**. Do not expose filenames, test outputs, the other 25 tasks or any of the 284 remaining tasks. Use a new agent context without chat history. It can test candidate functions on the demonstrations and examine their behavior on the exposed inputs. It may not load any external task, original reader or answer, or use stored grids, identifiers, case-by-case output tables or external calls in a rule. The workspace is shared and the source data public. No technical secrecy or freedom from prior knowledge is assumed.
+
+Freeze the five new functions publicly before scoring. Retain the earlier 30 functions unchanged. For every one of the original 314 tasks, try the five revisions in ascending lesson number, then all original functions in number order. The selector gets no lesson label, filename, answer, cohort or failure flag. Keep only programs matching every demonstration. Use the first valid prediction per test input, count all abstentions and errors as misses when no answer is available, and score only after all predictions are complete. No second revision after grading.
+
+**Decision** Require at least three of five failed tasks fully solved on the first proposal of this second pass and no loss among the 25 formerly successful tasks. Every test grid of a task must match exactly. Report each lost and gained task, the coverage and the count of complete solutions on all 284 other tasks separately. Keep the same exploratory transfer threshold of one whole task in each of the two other groups. No task may be removed. Pin the input packet digest and the frozen sources, verify the prior table and compare predictions between replays.

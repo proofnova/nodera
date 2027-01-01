@@ -1,0 +1,138 @@
+{
+  "protocol_commit": "1f33555edca5a6d16373da2d01a0ace0dd4a97f3",
+  "lessons_commit": "87b1afe5e49eca113b515a68a84648eb33520460",
+  "programs_commit": "db275b9e466dc21b52b451acb902edbf80c0b4b6",
+  "prior_trials_sha256": "f26cc04a3f261384a9e43a0c2cbf28ef903d064ce7dd35cbdd9a34c5444ddf66",
+  "arc2_commit": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+  "sources_sha256": {
+    "tools/apprentice_packets.py": "a98d13872ebc5c34b7e531492b9140be00a4290f7aa050031cb6f1e7521b7246",
+    "nodera/apprentice.py": "b060ae2d31b3d7a9d6935a2a8c665b62d41ca8a75f6cd258e75d942a68e65eea",
+    "nodera/reader_a.py": "ad46e4b92081bbe715156261258fe8a597e9b4db6decfdeae99ffe23edc6b84d",
+    "nodera/reader_b.py": "bfbdfd658944fb11ace032ad8cb396635803fa1f8f79ebb5c849f3e94877e2b2",
+    "nodera/reader_c.py": "fdf52ae0e9d1ca1f5eea8aa683aad3cdc74242224f27af0cfb58d402a71d6942",
+    "nodera/lessons/a.json": "0ea737a89a7a6b37b3657e5c66676aadf57ed834b1fac8614b7ba7378ce7d288",
+    "nodera/lessons/b.json": "cf4dde2415c8568056d23e840078d64b90d97550a2ba2345066442bc46b101dd",
+    "nodera/lessons/c.json": "a2555940f1d15897fef079d6ac9178d80f8e244797fd9f1945198c8e9b082aa8"
+  },
+  "packets_sha256": {
+    "a": "7317443d6d9730e2675c88a4d20ad61d8529c129e0c46d974d6bf00e2c0d37d2",
+    "b": "1d47e5be8386b88dd54360bd9bc81552de27c59ab5f3d22e7e793c11ea99d1a4",
+    "c": "8683ab8fa281482579d36983d872cecfa7c67eb85aa7c5b62f7bb7b645a8ec31"
+  },
+  "trials_sha256": "391c78ec2f6a37e5783ed2fbbdd80a8cf1628618e9ac09b3fe2f5b4609782f05",
+  "baseline_first": 0,
+  "baseline_three": 0,
+  "criterion_met": true,
+  "transfer_met": false,
+  "training": {
+    "selected": {
+      "tasks": 15,
+      "inputs": 16,
+      "demo_fit": 15,
+      "taught": 13,
+      "control": 0,
+      "matches": 15,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 335,
+      "covered": 14,
+      "first": 13,
+      "three": 13
+    },
+    "other": {
+      "tasks": 197,
+      "inputs": 230,
+      "demo_fit": 0,
+      "taught": 0,
+      "control": 0,
+      "matches": 0,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 4594,
+      "covered": 0,
+      "first": 0,
+      "three": 0
+    }
+  },
+  "evaluation": {
+    "selected": {
+      "tasks": 15,
+      "inputs": 21,
+      "demo_fit": 14,
+      "taught": 12,
+      "control": 0,
+      "matches": 14,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 337,
+      "covered": 12,
+      "first": 12,
+      "three": 12
+    },
+    "other": {
+      "tasks": 87,
+      "inputs": 120,
+      "demo_fit": 0,
+      "taught": 0,
+      "control": 0,
+      "matches": 0,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 2006,
+      "covered": 0,
+      "first": 0,
+      "three": 0
+    }
+  },
+  "teachers": {
+    "a": {
+      "tasks": 10,
+      "inputs": 13,
+      "demo_fit": 10,
+      "taught": 9,
+      "control": 0,
+      "matches": 10,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 225,
+      "covered": 9,
+      "first": 9,
+      "three": 9
+    },
+    "b": {
+      "tasks": 10,
+      "inputs": 12,
+      "demo_fit": 10,
+      "taught": 10,
+      "control": 0,
+      "matches": 10,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 227,
+      "covered": 10,
+      "first": 10,
+      "three": 10
+    },
+    "c": {
+      "tasks": 10,
+      "inputs": 12,
+      "demo_fit": 9,
+      "taught": 6,
+      "control": 0,
+      "matches": 9,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 220,
+      "covered": 7,
+      "first": 6,
+      "three": 6
+    }
+  },
+  "assigned_outcomes": {
+    "demo_wrong": 1,
+    "query_abstain": 3,
+    "query_wrong": 1,
+    "solved": 25
+  },
+  "scope": "Three teachers saw only demonstrations for 30 small public tasks. Three readers saw their words. Other tasks had known prior outcomes. No human comparison or causal treatment estimate."
+}
