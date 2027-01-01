@@ -210,6 +210,66 @@
       "protocol_sha256": "2140fe42ff0605bf8e38ff5d47bff85d42274d8e7ef99b4308749df1f3a7c555",
       "evidence": "https://github.com/proofnova/nodera/blob/main/reports/synthesis/summary.json",
       "evidence_sha256": "6c4b1f21ba06f1913fcfd4ca485681a0035e0994f1308269a376199d8b306a51"
+    },
+    {
+      "id": "council",
+      "kind": "archive_comparison",
+      "question": "사람 절반을 넘는 수가 같은 답을 고르면 자동 교체를 멈춰도 도움이 될까?",
+      "criterion_met": true,
+      "observation": "개인 정답 손실은 두 묶음에서 각각 28건에서 9건, 13건에서 3건으로 줄었다. 사람 최빈 답과 비교해 집단 정답은 2개와 10개 늘었다.",
+      "limits": "이전 결과를 본 후 설계한 기록 재생이다. 개인 평균은 확장판이 항상 우선할 때보다 낮았다. 훈련 뒤 200개에서는 집단 정답이 2개 줄었다.",
+      "next_question": "사람이 직접 제안을 보고 채택하거나 거절해도 정답을 덜 잃을까?",
+      "source_ids": [],
+      "follows": "partnership",
+      "protocol": "https://github.com/proofnova/nodera/blob/f9a10c018f39e4ca9e991860a9c75e5bf76cb798/docs/council-protocol.md",
+      "protocol_sha256": "e3bc06d9a9641c5b5a45dbd0c02b3dea5df10cc4ea1bd61db50bb3d0366d0edf",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/council/summary.json",
+      "evidence_sha256": "b29f7ad01cb097502dbb9800d85b0e46c55dcfb2e84de5bed1c98e104485a47b"
+    },
+    {
+      "id": "novel",
+      "kind": "simulation",
+      "question": "네 가지 규칙은 같은 원리로 새로 만든 문제에도 적용될까?",
+      "criterion_met": true,
+      "observation": "네 계열마다 새 과제 100개에서 시험 입력 두 개씩 모두 첫 답에 맞혔다. 기존 풀이기는 이 기준에서 0개를 맞혔다.",
+      "limits": "검사 문제와 프로그램이 같은 규칙 설명을 공유했다. 낯선 원리를 스스로 발견하는 능력은 이 결과로 알 수 없다.",
+      "next_question": "다른 사람이 만든 공개 문제에서도 같은 규칙이 정답을 더 만들까?",
+      "source_ids": [],
+      "follows": "synthesis",
+      "protocol": "https://github.com/proofnova/nodera/blob/f9a10c018f39e4ca9e991860a9c75e5bf76cb798/docs/novel-protocol.md",
+      "protocol_sha256": "16c73b2871c8e83d3316542997f6dc93d4ce637dd699b0ddfcf673d1d2a1b4e7",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/novel/summary.json",
+      "evidence_sha256": "0e4f4f9cf2694ffa2038aa63bbc7b26d4d213bb9df08b03a1d0bf6a966c35884"
+    },
+    {
+      "id": "unseen",
+      "kind": "archive_comparison",
+      "question": "네 규칙이 이전과 겹치지 않는 ARC-AGI-2 과제의 해결 수를 늘릴까?",
+      "criterion_met": false,
+      "observation": "기존 풀이기와 확장판 모두 훈련 233개와 평가 114개에서 모든 시험 입력을 맞힌 과제가 없었다.",
+      "limits": "제작자가 정한 공개 문제 중 중복을 거른 표본이다. 시험 입력 435개에 대해 정해진 풀이기를 비교했다. 사람의 점수나 비공개 성적을 측정하지 않았다.",
+      "next_question": "일부 과제의 시범 예시로 규칙을 보완한 뒤 다른 과제에도 적용할 수 있을까?",
+      "source_ids": [],
+      "follows": "synthesis",
+      "protocol": "https://github.com/proofnova/nodera/blob/f9a10c018f39e4ca9e991860a9c75e5bf76cb798/docs/unseen-protocol.md",
+      "protocol_sha256": "fd06a7fbc8635e879b42b8f85f003203392d8660620e0699725ba2d7f98ce6c2",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/unseen/summary.json",
+      "evidence_sha256": "0ed82e0f9ad0f42df69e4a7cc86e683c6f30caf782cdcee22bb0d5576482a825"
+    },
+    {
+      "id": "repertoire",
+      "kind": "archive_comparison",
+      "question": "외부 문제 일부의 예시에서 새 규칙을 설계하면 이전 실패를 고치고 다른 과제로도 이어질까?",
+      "criterion_met": true,
+      "observation": "개발에 참고한 훈련 21개 중 18개와 평가 12개 중 5개를 첫 답으로 풀었다. 나머지 314개에서는 모든 입력을 맞힌 문제가 없었다.",
+      "limits": "교정 기준은 충족했지만 다른 문제로의 전이 기준은 미달이다. 이전 실패와 공개된 예시를 보고 만든 규칙이다.",
+      "next_question": "새 문제를 열어보기 전에 고정한 조합 탐색이 낯선 규칙에서도 통할까?",
+      "source_ids": [],
+      "follows": "unseen",
+      "protocol": "https://github.com/proofnova/nodera/blob/fcb3cc31c59f06b1def660f4fe9b0f83ef65a153/docs/repertoire-protocol.md",
+      "protocol_sha256": "46bcc6d371980b587914ff20dbc692517ad9f9dae4da927326faf0da7ee75f87",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/repertoire/summary.json",
+      "evidence_sha256": "224a543337f3bd50d68315a8d51d37241c147d839fcbeaa6021d82ea9fbe672c"
     }
   ]
 }

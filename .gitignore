@@ -15,3 +15,6 @@ dist/
 # Local delivery destinations and automation settings
 my-channels.toml
 *.local.toml
+
+# Anonymous pilot responses belong only in local analysis folders
+nodera-session-*.json

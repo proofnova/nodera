@@ -236,6 +236,10 @@ def _published(b, raw, data):
             "refinement",
             "partnership",
             "synthesis",
+            "council",
+            "novel",
+            "unseen",
+            "repertoire",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -243,6 +247,8 @@ def _published(b, raw, data):
         "공개 요약 파일의 일치 여부만 확인했습니다. 원자료와 개별 기록은 확인하지 않았습니다.",
         "Only the published summary was matched. Raw data and individual records were not checked.",
     )
+    if study in {"council", "novel", "unseen", "repertoire"}:
+        return _followup(b, study, data, scope)
     if study in {"synthesis", "partnership"}:
         return _joint_study(b, study, data, scope)
     if study in {"induction", "panel", "alphabet", "refinement"}:
@@ -308,6 +314,87 @@ def _published(b, raw, data):
         )
         + scope,
         b("집단별 동점과 패배도 살펴보세요.", "Check the ties and losses in each group."),
+    )
+
+
+def _followup(b, study, data, scope):
+    if study == "council":
+        lines = []
+        for key, label in (("training", b("훈련", "Training")), ("evaluation", b("평가", "Evaluation"))):
+            block = data[key]["overall"]
+            before, after = block["original"]["losses"], block["council"]["losses"]
+            old, new = block["plurality_solved"], block["council"]["plurality_solved"]
+            lines.append(
+                b(
+                    f"{label}에서 개인 정답 손실 {before}→{after}건, 집단 정답 {old}→{new}개.",
+                    f"{label} lost {after} correct responses, down from {before}. Group hits rose from {old} to {new}.",
+                )
+            )
+        return b.finish(
+            "research",
+            b("과반수의 답을 보호한 결과", "Protecting a strict majority"),
+            b(
+                "기존 자동 교체보다 개인 정답을 덜 잃고 사람 최빈 답보다 집단 정답이 늘었습니다.",
+                "The rule lost fewer correct responses than the original override and beat human plurality in both splits.",
+            ),
+            lines,
+            b(
+                "항상 확장판을 쓰면 개인 정답률은 더 높았습니다.",
+                "Always taking the extended proposal gave higher individual accuracy.",
+            ),
+            b("보관된 답을 다시 채점했습니다. ", "Previously scored archive. ") + scope,
+            b("실제 참여자에게도 도움이 되는지 살펴보세요.", "Check whether live advice helps."),
+        )
+    if study == "novel":
+        return b.finish(
+            "research",
+            b("네 규칙을 새 그림으로 확인하기", "Four rules on freshly generated puzzles"),
+            b(
+                "네 계열 모두 100문제씩 첫 답에 맞혔습니다.",
+                "All four families scored 100 of 100 tasks on the first attempt.",
+            ),
+            [b("시험 입력 800개를 모두 맞혔습니다.", "All 800 query grids matched.")],
+            b(
+                "크기와 배치를 바꾸어도 같은 원리 안에서는 규칙이 통했습니다.",
+                "The rules handled new layouts within the specified families.",
+            ),
+            b(
+                "생성기와 풀이기가 같은 규칙 설명을 공유했습니다. ",
+                "The generator and solver shared rule descriptions. ",
+            )
+            + scope,
+            b("다른 출처의 문제 결과도 확인하세요.", "Read the external comparison as well."),
+        )
+    repair = study == "repertoire"
+    return b.finish(
+        "research",
+        b("외부 문제를 다시 풀기", "Revisiting external misses")
+        if repair
+        else b("다른 출처의 그림 347문제", "347 tasks from another benchmark"),
+        (
+            b(
+                "규칙 개발에 참고한 33개 중 23개를 풀었습니다.",
+                "The new rules solved 23 of the 33 tasks examined during development.",
+            )
+            if repair
+            else b(
+                "기존 네 규칙을 추가해도 두 묶음에서 모든 입력을 맞힌 과제는 없었습니다.",
+                "Neither solver completed a task on either split after overlap filtering.",
+            )
+        ),
+        [
+            b(
+                "나머지 314개에서 모든 입력을 맞힌 과제는 0개입니다.",
+                "Zero of the other 314 tasks were solved on all inputs.",
+            )
+            if repair
+            else b(
+                "훈련 233개와 평가 114개를 비교했습니다.", "We checked 233 training and 114 evaluation tasks."
+            )
+        ],
+        b("다른 과제로의 전이 기준을 통과하지 못했습니다.", "The transfer test failed."),
+        b("공개 문제에 대한 시험입니다. ", "Public benchmark. ") + scope,
+        b("미공개 문제에서 재검증하세요.", "Test on fresh problems with unseen answers."),
     )
 
 

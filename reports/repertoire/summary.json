@@ -1,0 +1,91 @@
+{
+  "protocol_commit": "fcb3cc31c59f06b1def660f4fe9b0f83ef65a153",
+  "prior_trials_sha256": "5db1464654e2bf75f6d2fc307ecf346f8c649c9a4156acb9bd4a71b9f5965e42",
+  "arc2_commit": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+  "sources_sha256": {
+    "nodera.scene_rules": "aa43747c12f00d70ba41e7dd896f5212ef5480456dbead9195f722d56c9b23f0",
+    "nodera.reduction_rules": "9065f88d8ae8a50da022b13a049fd0d3e84de18bbe933fa0371f70dd3db2f718",
+    "nodera.expansion_rules": "e25ecc46dbef158ff08a5330916e9e34cf844080c0b3466030cc53d56f6967bb",
+    "nodera.repertoire": "5ed6927ba3d9c131a90acc5c1a476f4a8d25b11eed5495d2af27691c82599a72"
+  },
+  "trials_sha256": "f26cc04a3f261384a9e43a0c2cbf28ef903d064ce7dd35cbdd9a34c5444ddf66",
+  "criterion_met": true,
+  "transfer_met": false,
+  "training": {
+    "overall": {
+      "tasks": 233,
+      "inputs": 274,
+      "base_coverage": 0,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_coverage": 19,
+      "extended_first": 18,
+      "extended_three": 18,
+      "losses": 0,
+      "improved": true
+    },
+    "inspected": {
+      "tasks": 21,
+      "inputs": 28,
+      "base_coverage": 0,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_coverage": 19,
+      "extended_first": 18,
+      "extended_three": 18,
+      "losses": 0,
+      "improved": true
+    },
+    "remaining": {
+      "tasks": 212,
+      "inputs": 246,
+      "base_coverage": 0,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_coverage": 0,
+      "extended_first": 0,
+      "extended_three": 0,
+      "losses": 0,
+      "improved": false
+    }
+  },
+  "evaluation": {
+    "overall": {
+      "tasks": 114,
+      "inputs": 161,
+      "base_coverage": 0,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_coverage": 6,
+      "extended_first": 5,
+      "extended_three": 5,
+      "losses": 0,
+      "improved": true
+    },
+    "inspected": {
+      "tasks": 12,
+      "inputs": 20,
+      "base_coverage": 0,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_coverage": 6,
+      "extended_first": 5,
+      "extended_three": 5,
+      "losses": 0,
+      "improved": true
+    },
+    "remaining": {
+      "tasks": 102,
+      "inputs": 141,
+      "base_coverage": 0,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_coverage": 0,
+      "extended_first": 0,
+      "extended_three": 0,
+      "losses": 0,
+      "improved": false
+    }
+  },
+  "scope": "Inspected tasks informed new rules. The remaining tasks also had known prior outcomes. Separate all-input comparisons on public data."
+}

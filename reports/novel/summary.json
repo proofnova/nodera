@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "protocol_commit": "f9a10c018f39e4ca9e991860a9c75e5bf76cb798",
+  "protocol_url": "https://github.com/proofnova/nodera/blob/f9a10c018f39e4ca9e991860a9c75e5bf76cb798/docs/novel-protocol.md",
+  "seed_hex": "f9a10c018f39e4ca",
+  "generator_sha256": "37370d05d58084bbc35753ab02395e7adb8ea0639d5c255498e380cfdb261daf",
+  "solver_commit": "26e352f729fde974e7c7ea9fd1a66bfd13f1d0b8",
+  "sources_sha256": {
+    "nodera.induction": "dce418726f01ecde88b663c97240bbf3c10cad013d1b1df1c00feefa507e06a6",
+    "nodera.tile_rules": "deba0530c794e9760df869c2e7ba61b18b2d56c578e66583abf422c7dbabf280",
+    "nodera.pattern_rules": "0e1a696b770081ed7028454ce5b6d62e2ac3fb7c48241245c4d3f08e20b559c8",
+    "nodera.synthesis": "ef668f99220dc88ab0e52b84f7188ed43ea39de34be52e1417f35a91a67b753c"
+  },
+  "trials_sha256": "365e1151b4f030947f07095ebe2dd451f7dbdaa4ad773f021dc0eadb46f3afcb",
+  "timeout_seconds_per_query": 30,
+  "tasks": 400,
+  "inputs": 800,
+  "distinct_task_digests": 400,
+  "criterion": "Both queries correct on the first prediction in at least 90 of 100 tasks in each family.",
+  "criterion_met": true,
+  "families": {
+    "shadow": {
+      "tasks": 100,
+      "inputs": 200,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_first": 100,
+      "extended_three": 100,
+      "rule_gain": 100,
+      "both_target": 100,
+      "first_misses": 0,
+      "query_outcomes": {
+        "first": 200,
+        "later": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "criterion_met": true
+    },
+    "border": {
+      "tasks": 100,
+      "inputs": 200,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_first": 100,
+      "extended_three": 100,
+      "rule_gain": 100,
+      "both_target": 100,
+      "first_misses": 0,
+      "query_outcomes": {
+        "first": 200,
+        "later": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "criterion_met": true
+    },
+    "overlap": {
+      "tasks": 100,
+      "inputs": 200,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_first": 100,
+      "extended_three": 100,
+      "rule_gain": 100,
+      "both_target": 100,
+      "first_misses": 0,
+      "query_outcomes": {
+        "first": 200,
+        "later": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "criterion_met": true
+    },
+    "detour": {
+      "tasks": 100,
+      "inputs": 200,
+      "base_first": 0,
+      "base_three": 0,
+      "extended_first": 100,
+      "extended_three": 100,
+      "rule_gain": 100,
+      "both_target": 100,
+      "first_misses": 0,
+      "query_outcomes": {
+        "first": 200,
+        "later": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "criterion_met": true
+    }
+  },
+  "scope": "Synthetic transfer within specified constructions. No human or open-ended intelligence comparison."
+}

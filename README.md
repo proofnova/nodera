@@ -7,6 +7,8 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/live.md">직접 참여하기</a> ·
+  <a href="docs/council.md">과반수 보호 실험</a> ·
   <a href="docs/partnership.md">사람과 프로그램이 함께 풀기</a> ·
   <a href="docs/human.md">사람의 기록과 비교</a> ·
   <a href="docs/relay.md">발명 속도 검증</a> ·
@@ -28,6 +30,42 @@
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
 
+## What changes when people can keep their answers?
+
+**How often does a program talk someone out of a correct answer?** Our earlier replay replaced a person's first answer whenever the program offered one. We now protect each person's own answer when more than half of the group submitted the same grid. Everyone keeps their choice in that case, including people who disagreed. If there is no strict majority, the program can offer a replacement. If it abstains, the original answers stand.
+
+| [Archive replay](docs/council.md) | Correct individual responses lost, original override → new rule | Group tasks solved, human plurality → new rule |
+| --- | ---: | ---: |
+| 400 training tasks | **28 → 9** | **354 → 356** |
+| 400 evaluation tasks | **13 → 3** | **343 → 353** |
+
+The rule reduced losses but also gave up useful corrections. On training, always taking the extended solver's answer when available corrected 352 responses. Protecting a majority corrected 182. The group lost two net tasks in the second half of training. We designed this comparison after seeing earlier results. Removing a repeated puzzle found under different filenames in the two splits left both overall decisions unchanged.
+
+### Try a voluntary, offline study
+
+[Download the Korean pilot](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/live/pilot.html) and open the saved file. You lock a first answer, then either see a suggestion or reconsider on your own. You can keep or change your answer. All 12 decisions stay on your device unless you export and share them.
+
+[![Offline pilot with voluntary consent and a sample grid](assets/live.jpg)](docs/live.md)
+
+**No live participant results have been collected.** The [pilot plan](docs/live-protocol.md) requires 64 distinct volunteers, six suggestions and six independent reviews per person, and records correct answers lost as well as errors fixed. The [organizer guide](docs/live.md) explains why session files alone cannot establish valid participation.
+
+### Which lessons carry over?
+
+| Test | What happened | Scope |
+| --- | --- | --- |
+| [Fresh instances of four known rules](docs/novel.md) | **400/400** tasks, with both inputs right on the first try | The generator and solver share the rule definitions. |
+| [New public benchmark](docs/unseen.md) | **0/347** fully solved after filtering earlier names and prompts | The same solver failed the external test. |
+| [Follow-up using new rules](docs/repertoire.md) | **23/33** solved among the tasks examined during development, **0/314** among the rest | Specific repairs worked. Transfer to the remaining problems failed. |
+
+These tests leave general superiority over humans unproven. The [research register](nodera/findings.json) includes the failures so the next team can build on them without confusing a repair with an independent result.
+
+```bash
+python3 -m nodera research council examples/grid-panels.json --answers examples/grid-votes.json
+python3 -m nodera research audit --followups --check reports
+python3 -m nodera research live --check reports/live/pilot.html
+python3 -m nodera brief reports/council --lang en
+```
+
 ## When does a program help a person?
 
 Imagine designing a review process for your team. If a program recognizes a pattern, should its answer replace a person's? We [published a simple rule before scoring](https://github.com/proofnova/nodera/blob/8dfc61408e07eea3e369ff9ee0b94877c034304d/docs/partnership-protocol.md). Use the program's first answer when available. Otherwise keep the person's. Neither answer is graded at decision time.
@@ -42,7 +80,7 @@ Imagine designing a review process for your team. If a program recognizes a patt
 
 ### Can we learn from the misses?
 
-A separate [extension to the solver](docs/synthesis.md) solved **all four** previously missed puzzles on its first try after developers studied their examples. The same four puzzles passed [320 rotation, reflection and color checks](docs/variants.md), including their originals. On the separate 400 training tasks, the extension raised fully solved tasks from **63 to 68**. All five additions came from other spatial rules. We have no evidence yet that the four targeted rules transfer to that split.
+A separate [extension to the solver](docs/synthesis.md) solved **all four** previously missed puzzles on its first try after developers studied their examples. The same four puzzles passed [320 rotation, reflection and color checks](docs/variants.md), including their originals. On the separate 400 training tasks, the extension raised fully solved tasks from **63 to 68**. All five additions came from other spatial rules. The four targeted rules added no correct tasks on that split. The [later synthetic test](docs/novel.md) measured a different question.
 
 Try the original decision rule and the extended solver separately. The example uses two colored panels. A cell takes the value 7 if exactly one panel has color at that position. The audit checks 2,000 public rows without reading anyone's individual response.
 
@@ -111,7 +149,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [thirteen published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [seventeen published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

@@ -81,6 +81,13 @@ python3 -m nodera brief reports/partnership --lang en
 python3 -m nodera share reports/partnership reports/synthesis --lang ko --inbox runs/inbox
 ```
 
+후속 연구의 요약도 읽을 수 있습니다. 아래 두 번째 명령은 [새 그림 400문제](novel.md)와 [외부 문제](unseen.md), [후속 규칙](repertoire.md)의 성과와 한계를 함께 저장합니다. 실제 참여 실험의 개인별 JSON은 공유용 보고서가 아닙니다.
+
+```bash
+python3 -m nodera brief reports/council --lang ko
+python3 -m nodera share reports/novel reports/unseen reports/repertoire --lang en --inbox runs/inbox
+```
+
 [전송 조건 모의 시험](consent-study.md)에서는 승인된 요청과 미리보기, 잘못된 설정, 동의 정보가 빠진 경우 등을 비교했습니다. 실제 계정이나 외부 수신처를 쓰지 않고 직접 재현할 수 있습니다.
 
 ### 예제 받은편지함에 들어 있는 보고서 여덟 가지
