@@ -27,6 +27,7 @@ def arguments(commands):
         ("verify", "recompute the plan ID, comparisons and replication status offline"),
         ("invent", "build a reusable invention library with the set of tried pairs"),
         ("ledger", "evaluate the two registered coordination cohorts"),
+        ("relay", "test rapid knowledge sharing against the original and ledger on two task families"),
         ("speed", "run or reproduce both registered invention cohorts"),
     ]:
         cmd = actions.add_parser(key, help=help_text)
@@ -64,7 +65,7 @@ def arguments(commands):
         if key == "invent":
             cmd.add_argument("--seed", type=int, default=42)
             cmd.add_argument("--out", type=Path, required=True)
-        if key in ("speed", "ledger"):
+        if key in ("speed", "ledger", "relay"):
             cmd.add_argument("--jobs", type=int, default=4)
             outputs = cmd.add_mutually_exclusive_group(required=True)
             outputs.add_argument("--out", type=Path)
@@ -73,6 +74,10 @@ def arguments(commands):
 
 def execute(args):
     key = args.action
+    if key == "relay":
+        from . import relay
+
+        return relay.run(args.jobs, args.out, args.check)
     if key == "findings":
         return academy.findings()
     if key == "invent":

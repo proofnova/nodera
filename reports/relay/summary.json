@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "protocol_commit": "f495b636226b1e8517f739084401d5fb988d54ee",
+  "criterion_met": false,
+  "threshold": 0.00625,
+  "cohorts": [
+    {
+      "family": "layered",
+      "first_seed": 60001,
+      "criterion_met": true,
+      "comparisons": {
+        "original": {
+          "pairs": 64,
+          "improved": 61,
+          "tied": 3,
+          "worse": 0,
+          "mean_gain": 3.34375,
+          "sign_p": 8.673617379884035e-19,
+          "result": "supports"
+        },
+        "ledger": {
+          "pairs": 64,
+          "improved": 51,
+          "tied": 13,
+          "worse": 0,
+          "mean_gain": 1.328125,
+          "sign_p": 8.881784197001252e-16,
+          "result": "supports"
+        }
+      },
+      "arms": {
+        "relay": {
+          "mean_wait": 1.421875,
+          "misses": 0,
+          "mean_final_solved": 63.34375,
+          "mean_repeats": 180.765625
+        },
+        "shared": {
+          "mean_wait": 1.796875,
+          "misses": 0,
+          "mean_final_solved": 62.109375,
+          "mean_repeats": 599.046875
+        },
+        "reserved": {
+          "mean_wait": 3.109375,
+          "misses": 0,
+          "mean_final_solved": 54.9375,
+          "mean_repeats": 2268.359375
+        },
+        "private": {
+          "mean_wait": 3.0625,
+          "misses": 0,
+          "mean_final_solved": 55.65625,
+          "mean_repeats": 2266.453125
+        },
+        "original": {
+          "mean_wait": 4.765625,
+          "misses": 11,
+          "mean_final_solved": 49.046875,
+          "mean_repeats": 3431.4375
+        },
+        "ledger": {
+          "mean_wait": 2.75,
+          "misses": 0,
+          "mean_final_solved": 63.671875,
+          "mean_repeats": 319.34375
+        }
+      },
+      "effects": {
+        "share_without_reservations": {
+          "mean_wait_saved": 1.265625,
+          "mean_repeats_avoided": 1667.40625
+        },
+        "share_with_reservations": {
+          "mean_wait_saved": 1.6875,
+          "mean_repeats_avoided": 2087.59375
+        },
+        "reserve_with_private_memory": {
+          "mean_wait_saved": -0.046875,
+          "mean_repeats_avoided": -1.90625
+        },
+        "reserve_with_shared_memory": {
+          "mean_wait_saved": 0.375,
+          "mean_repeats_avoided": 418.28125
+        }
+      }
+    },
+    {
+      "family": "layered",
+      "first_seed": 70001,
+      "criterion_met": true,
+      "comparisons": {
+        "original": {
+          "pairs": 64,
+          "improved": 62,
+          "tied": 2,
+          "worse": 0,
+          "mean_gain": 2.515625,
+          "sign_p": 4.336808689942018e-19,
+          "result": "supports"
+        },
+        "ledger": {
+          "pairs": 64,
+          "improved": 62,
+          "tied": 2,
+          "worse": 0,
+          "mean_gain": 1.4375,
+          "sign_p": 4.336808689942018e-19,
+          "result": "supports"
+        }
+      },
+      "arms": {
+        "relay": {
+          "mean_wait": 1.234375,
+          "misses": 0,
+          "mean_final_solved": 63.390625,
+          "mean_repeats": 181.328125
+        },
+        "shared": {
+          "mean_wait": 1.65625,
+          "misses": 0,
+          "mean_final_solved": 62.609375,
+          "mean_repeats": 555.96875
+        },
+        "reserved": {
+          "mean_wait": 2.65625,
+          "misses": 0,
+          "mean_final_solved": 58.15625,
+          "mean_repeats": 2190.703125
+        },
+        "private": {
+          "mean_wait": 2.71875,
+          "misses": 0,
+          "mean_final_solved": 58.109375,
+          "mean_repeats": 2212.78125
+        },
+        "original": {
+          "mean_wait": 3.75,
+          "misses": 4,
+          "mean_final_solved": 53.671875,
+          "mean_repeats": 3366.4375
+        },
+        "ledger": {
+          "mean_wait": 2.671875,
+          "misses": 0,
+          "mean_final_solved": 63.671875,
+          "mean_repeats": 289.34375
+        }
+      },
+      "effects": {
+        "share_without_reservations": {
+          "mean_wait_saved": 1.0625,
+          "mean_repeats_avoided": 1656.8125
+        },
+        "share_with_reservations": {
+          "mean_wait_saved": 1.421875,
+          "mean_repeats_avoided": 2009.375
+        },
+        "reserve_with_private_memory": {
+          "mean_wait_saved": 0.0625,
+          "mean_repeats_avoided": 22.078125
+        },
+        "reserve_with_shared_memory": {
+          "mean_wait_saved": 0.421875,
+          "mean_repeats_avoided": 374.640625
+        }
+      }
+    },
+    {
+      "family": "mixed",
+      "first_seed": 80001,
+      "criterion_met": true,
+      "comparisons": {
+        "original": {
+          "pairs": 64,
+          "improved": 64,
+          "tied": 0,
+          "worse": 0,
+          "mean_gain": 9.125,
+          "sign_p": 1.0842021724855044e-19,
+          "result": "supports"
+        },
+        "ledger": {
+          "pairs": 64,
+          "improved": 21,
+          "tied": 39,
+          "worse": 4,
+          "mean_gain": 0.296875,
+          "sign_p": 0.0009105205535888672,
+          "result": "supports"
+        }
+      },
+      "arms": {
+        "relay": {
+          "mean_wait": 2.671875,
+          "misses": 0,
+          "mean_final_solved": 61.875,
+          "mean_repeats": 188.0625
+        },
+        "shared": {
+          "mean_wait": 3.515625,
+          "misses": 0,
+          "mean_final_solved": 58.078125,
+          "mean_repeats": 881.578125
+        },
+        "reserved": {
+          "mean_wait": 5.28125,
+          "misses": 0,
+          "mean_final_solved": 44.578125,
+          "mean_repeats": 2517.890625
+        },
+        "private": {
+          "mean_wait": 5.796875,
+          "misses": 0,
+          "mean_final_solved": 43.765625,
+          "mean_repeats": 2569.28125
+        },
+        "original": {
+          "mean_wait": 11.796875,
+          "misses": 58,
+          "mean_final_solved": 26.734375,
+          "mean_repeats": 3790.1875
+        },
+        "ledger": {
+          "mean_wait": 2.96875,
+          "misses": 0,
+          "mean_final_solved": 61.453125,
+          "mean_repeats": 351.984375
+        }
+      },
+      "effects": {
+        "share_without_reservations": {
+          "mean_wait_saved": 2.28125,
+          "mean_repeats_avoided": 1687.703125
+        },
+        "share_with_reservations": {
+          "mean_wait_saved": 2.609375,
+          "mean_repeats_avoided": 2329.828125
+        },
+        "reserve_with_private_memory": {
+          "mean_wait_saved": 0.515625,
+          "mean_repeats_avoided": 51.390625
+        },
+        "reserve_with_shared_memory": {
+          "mean_wait_saved": 0.84375,
+          "mean_repeats_avoided": 693.515625
+        }
+      }
+    },
+    {
+      "family": "mixed",
+      "first_seed": 90001,
+      "criterion_met": false,
+      "comparisons": {
+        "original": {
+          "pairs": 64,
+          "improved": 64,
+          "tied": 0,
+          "worse": 0,
+          "mean_gain": 9.046875,
+          "sign_p": 1.0842021724855044e-19,
+          "result": "supports"
+        },
+        "ledger": {
+          "pairs": 64,
+          "improved": 19,
+          "tied": 39,
+          "worse": 6,
+          "mean_gain": 0.21875,
+          "sign_p": 0.01463329792022705,
+          "result": "inconclusive"
+        }
+      },
+      "arms": {
+        "relay": {
+          "mean_wait": 2.71875,
+          "misses": 0,
+          "mean_final_solved": 61.921875,
+          "mean_repeats": 184.671875
+        },
+        "shared": {
+          "mean_wait": 3.46875,
+          "misses": 0,
+          "mean_final_solved": 58.109375,
+          "mean_repeats": 867.890625
+        },
+        "reserved": {
+          "mean_wait": 5.359375,
+          "misses": 0,
+          "mean_final_solved": 44.796875,
+          "mean_repeats": 2510.21875
+        },
+        "private": {
+          "mean_wait": 5.625,
+          "misses": 0,
+          "mean_final_solved": 44.03125,
+          "mean_repeats": 2561.78125
+        },
+        "original": {
+          "mean_wait": 11.765625,
+          "misses": 59,
+          "mean_final_solved": 27.1875,
+          "mean_repeats": 3782.09375
+        },
+        "ledger": {
+          "mean_wait": 2.9375,
+          "misses": 0,
+          "mean_final_solved": 61.59375,
+          "mean_repeats": 353.265625
+        }
+      },
+      "effects": {
+        "share_without_reservations": {
+          "mean_wait_saved": 2.15625,
+          "mean_repeats_avoided": 1693.890625
+        },
+        "share_with_reservations": {
+          "mean_wait_saved": 2.640625,
+          "mean_repeats_avoided": 2325.546875
+        },
+        "reserve_with_private_memory": {
+          "mean_wait_saved": 0.265625,
+          "mean_repeats_avoided": 51.5625
+        },
+        "reserve_with_shared_memory": {
+          "mean_wait_saved": 0.75,
+          "mean_repeats_avoided": 683.21875
+        }
+      }
+    }
+  ],
+  "trials_sha256": "744c4f76854a64832fb8d192069d3e5a3fc9c60c0d54ba767acca3c8f14d5fa5"
+}
