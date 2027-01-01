@@ -1,12 +1,14 @@
 """Exercise the real lineage coordinator, recovery and paired control worlds."""
 
 import json
+import os
 import subprocess
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
+from unittest.mock import patch
 
 from nodera import civilization as civ
 from nodera import inquiry, runner
@@ -25,6 +27,7 @@ def world(path):
 
 class CivilizationTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, NODERA_SHARE_CONFIG=""))
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.path = Path(temp.name) / "lineage"

@@ -46,3 +46,27 @@ CREATE TABLE IF NOT EXISTS nodera.reminders (
     schedule_id text NOT NULL,
     PRIMARY KEY(run_id, actor, schedule_id)
 );
+
+-- Public digests are independent of the private simulation ledger.
+CREATE TABLE IF NOT EXISTS nodera.briefs (
+    namespace text NOT NULL,
+    id text NOT NULL,
+    seq bigserial NOT NULL,
+    body text NOT NULL,
+    PRIMARY KEY (namespace,id),
+    UNIQUE (namespace,seq)
+);
+CREATE TABLE IF NOT EXISTS nodera.deliveries (
+    namespace text NOT NULL,
+    id text NOT NULL,
+    channel text NOT NULL,
+    binding text NOT NULL,
+    status text NOT NULL CHECK (status IN ('queued','sending','retry','sent','failed','unknown')),
+    attempts integer NOT NULL DEFAULT 0,
+    code text NOT NULL DEFAULT 'queued',
+    due bigint NOT NULL DEFAULT 0,
+    lease text NOT NULL DEFAULT '',
+    PRIMARY KEY (namespace,id,channel),
+    FOREIGN KEY (namespace,id) REFERENCES nodera.briefs(namespace,id)
+);
+CREATE INDEX IF NOT EXISTS delivery_queue ON nodera.deliveries(namespace,status,due,channel);

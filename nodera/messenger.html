@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'sha256-__STYLE_HASH__'">
+<title>NODERA · 함께 읽는 AI 소식</title>
+<style>
+:root{font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#18273a;--ink:#0c1c2b;--green:#087366;--muted:#526576;--line:#dbe5ea;--paper:#f4f7f9;--mint:#99f2d6}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+button{border:0;background:none;padding:0}
+button:hover{color:var(--green)}
+:focus-visible{outline:3px solid #30a594;outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+small,time{color:var(--muted);font-size:12px}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#c9d4da;border-radius:6px}
+nav,nav div,.row,.brand,.actions,.search,.heading,.meta,.tools,form,.author,.source,.notice{display:flex;align-items:center;gap:10px}
+nav{background:var(--ink);color:white;justify-content:space-between;padding:0 clamp(18px,3vw,54px);height:68px}
+.brand{font-size:18px;font-weight:750;letter-spacing:.19em}
+.brand svg{color:var(--mint);width:33px;height:37px}
+.brand span{font-size:13px;border-left:1px solid #425565;margin-left:7px;padding-left:16px;font-weight:500;color:#d5e7ee;letter-spacing:.02em}
+nav .row{font-size:12px;gap:20px}
+nav .notice{color:#c2e1df}
+nav select{font-size:13px;color:#e1ecf5;background:#203448;border:1px solid #40576a;border-radius:9px;padding:6px 10px}
+main{display:grid;grid-template-columns:clamp(275px,25%,350px) minmax(0,1fr) clamp(260px,23%,325px);height:calc(100dvh - 68px);max-width:1740px;margin:auto}
+aside,article,section{min-width:0;min-height:0}
+aside,article{display:flex;flex-direction:column;background:#fff}
+.side{border-right:1px solid var(--line)}
+.pad{padding:25px 22px 17px}
+h2{font-size:19px;letter-spacing:-.025em}
+.heading{justify-content:space-between}
+.badge{color:#056257;background:#e1f6f0;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700}
+.search{margin:18px 0 13px;background:#f2f5f7;border:1px solid transparent;border-radius:10px;color:#617485;padding:9px 12px;font-size:14px}
+.search:focus-within{border-color:var(--green);background:white}
+.search input,form input{width:100%;background:none;border:0;outline:none;font-size:14px}
+.tabs{display:flex;gap:8px;font-size:13px}
+.tabs button{background:#f4f6f9;padding:5px 11px;color:var(--muted);border-radius:9px}
+.tabs [aria-pressed=true]{background:#112c3f;color:white}
+#list,#records,.thread{overflow:auto;overscroll-behavior:contain}
+#list{padding:0 12px 18px}
+.item{border-radius:12px;display:block;text-align:left;padding:16px 14px;width:100%;margin-bottom:5px;border:1px solid transparent}
+.item:hover,.record:hover{background:#f3f6f7}
+.item[aria-current=true]{background:#e7f7f2;border:1px solid #ace5d5;color:var(--ink)}
+.item strong{display:block;margin:6px 0 5px;font-size:15px;line-height:1.45;letter-spacing:-.025em}
+.item p{font-size:13px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.item .meta{line-height:1.5;color:var(--green);justify-content:space-between;font-size:12px;font-weight:650}
+.item .meta time{font-weight:400;font-size:11px}
+.star{margin-left:auto;color:#b37c0e}
+.side footer{font-size:12px;padding:15px 22px;color:var(--muted);border-top:1px solid var(--line);margin-top:auto}
+article{background:#f6f9fa}
+header{background:white;padding:22px clamp(18px,2.25vw,35px);border-bottom:1px solid var(--line)}
+header .meta{font-size:12px;color:var(--green);font-weight:650;letter-spacing:.025em}
+h1{font-size:clamp(19px,1.52vw,25px);letter-spacing:-.036em;line-height:1.42;margin-top:3px}
+.actions{gap:7px;flex:none}
+.actions button,.square{height:36px;width:36px;border:1px solid var(--line);border-radius:10px;color:#45576a;background:#fff;display:grid;place-items:center}
+.actions button:hover{color:var(--green);border-color:#8dc9bd}
+#save[aria-pressed=true]{color:#ac7300;background:#fff6e3}
+#save[aria-pressed=true] svg{fill:currentColor}
+.thread{padding:24px clamp(18px,2.35vw,38px);flex:1;scroll-behavior:smooth}
+.author{font-weight:700;font-size:14px;gap:9px}
+.author svg{height:32px;width:32px;border-radius:10px;padding:5px;background:#133043;color:var(--mint)}
+.author time{font-weight:400}
+.bubble{background:#fff;padding:18px 20px;border:1px solid #dbe6eb;border-radius:5px 17px 17px 17px;max-width:730px;margin:10px 32px 13px 0;box-shadow:0 2px 3px #163a4b04;font-size:15px}
+.answer{margin-top:9px}
+.headline{font-weight:650;font-size:16px;line-height:1.63;letter-spacing:-.02em}
+.kicker{color:var(--green);margin:16px 0 5px;font-size:13px;font-weight:700;letter-spacing:.015em}
+ul{padding-left:20px;margin:0}
+li{padding:2px 0;font-size:14px;color:#3f5263}
+li::marker{color:#31a590}
+.impact{margin-top:15px;border-radius:10px;background:#eff8f5;padding:12px 14px;color:#204c45;font-size:14px}
+.impact strong{display:block;margin-bottom:3px;color:#0c6a5b;font-size:13px}
+.warn{font-size:13px;color:#596a76;margin-top:14px;line-height:1.6}
+.warn b{margin-right:6px;color:#86591a}
+.ask{padding:9px 13px;background:#14384a;color:#fff;border-radius:15px 5px 15px 15px;margin:17px 0 12px auto;max-width:85%;width:fit-content}
+.reply{white-space:pre-line}
+.composer{background:#fff;border-top:1px solid var(--line);padding:15px clamp(18px,2.35vw,38px) 17px}
+.tools{flex-wrap:wrap;gap:7px}
+.tools button,.source{border:1px solid #bfd8d6;border-radius:16px;font-size:13px;color:#12695f;background:#f8fffd;padding:5px 12px;text-decoration:none}
+.tools button:hover,.source:hover{background:#e1f5ef}
+form{margin-top:12px;padding:7px 8px 7px 15px;border:1px solid #cddce1;border-radius:13px}
+form:focus-within{border-color:var(--green)}
+form button{background:#096e61;color:white;min-width:36px;height:36px;border-radius:9px}
+form button:hover{color:white;background:#0c564e}
+.composer small{display:block;margin-top:7px}
+.evidence{border-left:1px solid var(--line)}
+.evidence p{font-size:13px;color:var(--muted);margin-top:5px}
+.evidence .search{margin:16px 0 0}
+#records{padding:0 19px 15px}
+.record{text-align:left;display:block;border-radius:10px;width:100%;padding:12px 8px}
+.record strong{display:flex;justify-content:space-between;align-items:center;color:#224055;font-size:14px}
+.record strong svg{width:15px;height:15px;color:#8597a5}
+.record p{color:var(--muted);font-size:13px}
+.record+.record{border-top:1px solid #edf1f3}
+#status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123546;color:white;border-radius:12px;font-size:14px;padding:9px 17px;z-index:3}
+#status:empty,[hidden]{display:none!important}
+.empty{color:var(--muted);font-size:14px;padding:20px}
+.source{width:fit-content;margin-top:12px}
+#back,#peek,#close{display:none}
+@media(max-width:1030px){main{grid-template-columns:290px minmax(0,1fr)}.evidence{display:none}.evidence.open{display:flex;position:fixed;right:0;top:68px;bottom:0;width:min(363px,95vw);box-shadow:-12px 0 72px #132c4140;z-index:2}#close,#peek{display:grid}.bubble{margin-right:4px}}
+@media(max-width:720px){nav{height:57px;padding:0 14px}.brand{font-size:15px;gap:6px}.brand svg{width:27px}.brand span{font-size:12px;margin-left:4px;padding-left:10px}nav .notice{display:none}main{display:flex;height:calc(100dvh - 57px)}.side,article{width:100%}.side{display:none}main.listing .side{display:flex}main.listing article{display:none}.evidence.open{top:57px}#back{display:grid}header{padding:14px}header .heading{align-items:flex-start;gap:6px}h1{font-size:17px}.actions{gap:4px}.actions button,.square{width:31px;height:32px}.actions svg{width:17px}.thread{padding:16px}.bubble{padding:14px 15px;margin-right:0}.headline{font-size:15px}.composer{padding:11px 14px}.composer small{font-size:11px;line-height:1.4}.tools{gap:4px}.tools button{font-size:12px;padding:4px 8px}form{margin-top:9px}form input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.thread{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" hidden><defs>
+<symbol id="logo" viewBox="0 0 32 36"><path d="M16 2 30 10V26L16 34 2 26V10ZM2 10 30 26M2 26 30 10M16 2V34"/><g fill="currentColor" stroke="none"><circle cx="2" cy="10" r="2"/><circle cx="30" cy="10" r="2"/><circle cx="2" cy="26" r="2"/><circle cx="30" cy="26" r="2"/><circle cx="16" cy="2" r="2"/><circle cx="16" cy="34" r="2"/><circle cx="16" cy="18" r="3"/></g></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></symbol>
+</defs></svg>
+<nav><div class="brand"><svg><use href="#logo"/></svg>NODERA<span id="brand"></span></div>
+<div class="row"><span class="notice"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="privacy"></span></span><select id="lang" aria-label="언어 / Language"></select></div></nav>
+<main id="layout">
+<aside class="side"><div class="pad"><div class="heading"><h2 id="inbox"></h2><span class="badge" id="count"></span></div>
+<label class="search"><svg><use href="#search"/></svg><input type="search" id="filter" maxlength="80"></label>
+<div class="tabs"><button id="all" aria-pressed="true"></button><button id="saved" aria-pressed="false"></button></div></div>
+<div id="list"></div><footer id="snapshot"></footer></aside>
+<article id="article">
+<header><div class="heading">
+<button id="back" class="square"><svg viewBox="0 0 24 24"><path d="M5 6H19M5 12H19M5 18H19"/></svg></button>
+<div><div class="meta" id="kind"></div><h1 id="title"></h1></div>
+<div class="actions"><button id="save"><svg><use href="#book"/></svg></button><button id="copyBrief"><svg><use href="#copy"/></svg></button><button id="peek"><svg viewBox="0 0 24 24"><path d="M5 5H19V19H5ZM8 9H16M8 12H16M8 15H13"/></svg></button></div>
+</div></header>
+<section class="thread" id="thread" role="log" aria-live="polite"></section>
+<div class="composer" id="composer">
+<div class="tools" id="questions"></div>
+<form id="form"><input id="query" maxlength="128" autocomplete="off"><button type="submit" id="submit"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+<small id="footnote"></small>
+</div>
+</article>
+<aside class="evidence" id="evidence"><div class="pad">
+<div class="heading"><h2 id="recordTitle"></h2><span class="badge" id="amount"></span><button id="close" class="square"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<p id="guide"></p>
+<label class="search"><svg><use href="#search"/></svg><input id="find" type="search" maxlength="70"></label>
+</div><div id="records"></div></aside>
+</main>
+<div id="status" role="status"></div>
+<script id="events" type="application/json">__EVENTS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), events=JSON.parse($("events").textContent),list=$("list"), thread=$("thread");
+const languages=[...new Set(events.map(e=>e.data.language))].sort().reverse();
+if(!languages.length)languages.push("ko");
+let lang=languages[0], current=null, onlySaved=false, timer;
+const memory=new Map(),shortDate=e=> e.time.slice(0,10).replaceAll("-","."), tr=(a,b)=>lang==="ko"?a:b;
+const names={world:["단일 세계","Single world"],civilization:["문명 계승","Civilization"],frontier:["도구 발명","Inventions"],experiment:["교류 비교","Communication"],frontier_study:["발명 연구","Invention study"],civilization_study:["계승 연구","Inheritance study"]};
+const saved=new Set();
+try{const stored=JSON.parse(localStorage.getItem("nodera.readLater")||"[]"); for(const id of stored)if(events.some(e=>e.id===id))saved.add(id)}catch{}
+function node(type,cls,text){const n=document.createElement(type);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function icon(name){const s=document.createElementNS("http://www.w3.org/2000/svg","svg"), u=document.createElementNS(s.namespaceURI,"use");u.setAttribute("href","#"+name);s.append(u);return s}
+function label(e){const pair=names[e.data.kind]||["소식","Brief"];return tr(...pair)}
+function title(id,t){$(id).title=t;$(id).setAttribute("aria-label",t)}
+function hint(id,t){$(id).placeholder=t;$(id).setAttribute("aria-label",t)}
+function notify(text){$("status").textContent=text;clearTimeout(timer);timer=setTimeout(()=>$("status").textContent="",2500)}
+function labels(){
+ document.documentElement.lang=lang;document.title="NODERA · "+tr("함께 읽는 AI 소식","AI inbox");
+ for(const [id,ko,en] of [["brand","발견 소식","Discoveries"],["privacy","오프라인 사본","Offline snapshot"],["inbox","받은 소식","Inbox"],["all","전체","All"],["saved","저장한 소식","Saved"],["snapshot","최근 소식 최대 50개를 담은 사본입니다.","This snapshot holds up to 50 recent briefs."],["recordTitle","세부 기록","Details"],["guide","항목을 누르면 대화에서 설명합니다.","Choose an entry to read it in the thread."],["footnote","선택한 기록에서 답을 찾습니다. 질문은 이 기기의 현재 탭에만 남습니다.","Answers come from this brief. Questions stay in this tab." ]])$(id).textContent=tr(ko,en);
+ for(const [id,ko,en] of [["save","나중에 읽기","Save for later"],["copyBrief","요약 복사","Copy summary"],["back","소식 목록","Inbox"],["peek","세부 기록","Details"],["close","닫기","Close"],["submit","질문하기","Ask"]])title(id,tr(ko,en));
+ hint("filter",tr("소식 검색","Search briefs"));hint("find",tr("세대, 도구, 항목 찾기","Search details"));hint("query",tr("근거, 한계 또는 세부 항목을 물어보세요","Ask about evidence, limits or a detail"));
+}
+function showList(){
+ const q=$("filter").value.trim().toLowerCase();
+ const visible=events.filter(e=>e.data.language===lang&&(!onlySaved||saved.has(e.id))&&(e.data.text+" "+label(e)).toLowerCase().includes(q));
+ list.replaceChildren();$("count").textContent=visible.length;
+ $("all").setAttribute("aria-pressed",!onlySaved);$("saved").setAttribute("aria-pressed",onlySaved);
+ for(const e of visible){
+  const b=node("button","item"),top=node("div","meta",label(e));
+  b.setAttribute("aria-current",String(e===current));
+  if(saved.has(e.id))top.append(node("span","star","★"));
+  top.append(node("time","",shortDate(e)));b.append(top,node("strong","",e.data.title),node("p","",e.data.summary));
+  b.onclick=()=>openBrief(e);list.append(b);
+ }
+ if(!visible.length)list.append(node("p","empty",tr("해당하는 소식이 없습니다.","No matching briefs.")));
+}
+function author(){
+ const a=node("div","author","NODERA");a.prepend(icon("logo"));return a
+}
+function answer(q,a){
+ thread.append(node("div","ask",q),node("div","bubble reply",a));
+}
+function ask(q,a){
+ if(!current||!q)return;
+ const savedThread=memory.get(current.id)||[];savedThread.push([q,a]);memory.set(current.id,savedThread.slice(-50));
+ answer(q,a);thread.scrollTop=thread.scrollHeight;$("evidence").classList.remove("open");
+}
+function query(q){
+ const d=current.data;
+ const key=q.toLowerCase().replaceAll(/\s|[?？.!]/g,"");
+ const found=d.details.find(x=>x.title.toLowerCase().replaceAll(/\s|[?？.!]/g,"")===key);
+ if(found)return found.text;
+ const token=key.match(/t\d+|\d+세대|generation\d+/);
+ if(token){
+  const hit=d.details.find(x=>x.title.toLowerCase().replaceAll(" ","").match(/t\d+|\d+세대|generation\d+/g)?.includes(token[0]));
+  return hit?hit.title+" · "+hit.text:tr("이 기록에는 해당 항목이 없습니다.","This entry is absent from the brief.");
+ }
+ if(/한계|주의|위험|단점|limit|risk|caution/.test(key))return d.caution;
+ if(/다음|후속|next|try/.test(key))return d.next_step;
+ if(/의미|활용|도움|사람|impact|benefit|useful|usefor/.test(key))return d.impact;
+ if(/근거|증거|수치|왜|데이터|evidence|number|why/.test(key))return d.evidence.join("\n");
+ if(/요약|결과|summary|result/.test(key))return d.summary;
+ const matches=d.details.filter(x=>(x.title+x.text).toLowerCase().replaceAll(" ","").includes(key)).slice(0,3);
+ return matches.length&&key?matches.map(x=>x.title+" · "+x.text).join("\n"):tr("기록에서 답을 찾지 못했습니다. 근거, 활용, 한계, 다음 실험 또는 세부 기록의 항목을 입력해 보세요.","No match in this brief. Ask for evidence, benefits, limits, next steps or a detail.");
+}
+function details(){
+ const q=$("find").value.toLowerCase().trim();
+ const data=current?current.data.details.filter(x=>(x.title+" "+x.text).toLowerCase().includes(q)):[];
+ $("amount").textContent=data.length;$("records").replaceChildren();
+ for(const entry of data){
+  const b=node("button","record"),head=node("strong","",entry.title);head.append(icon("arrow"));b.append(head,node("p","",entry.text));
+  b.onclick=()=>ask(entry.title,entry.text);$("records").append(b);
+ }
+ if(!data.length)$("records").append(node("p","empty",tr("표시할 기록이 없습니다.","No matching details.")));
+}
+function openBrief(e){
+ current=e;$("layout").classList.remove("listing");$("evidence").classList.remove("open");$("find").value="";$("query").value="";
+ showList();details();thread.replaceChildren();$("composer").hidden=!e;
+ if(!e){$("title").textContent=tr("아직 도착한 소식이 없습니다.","No briefs yet.");$("kind").textContent="";return}
+ const d=e.data;$("title").textContent=d.title;$("kind").textContent=label(e);$("save").setAttribute("aria-pressed",saved.has(e.id));
+ const sender=author();sender.append(node("time","",shortDate(e)+" · "+e.time.slice(11,16)+" UTC"));
+ const msg=node("div","bubble"),facts=node("ul");
+ for(const item of d.evidence)facts.append(node("li","",item));
+ const use=node("div","impact");use.append(node("strong","",tr("사람에게 어떤 도움이 될까요?","How can this help?")),document.createTextNode(d.impact));
+ const warning=node("p","warn",d.caution);warning.prepend(node("b","",tr("주의할 점","Limits")));
+ msg.append(node("p","headline",d.summary),node("p","kicker",tr("관찰한 근거","Evidence")),facts,use,warning);
+ if(d.url&&/^https:\/\//.test(d.url)){const link=node("a","source",tr("공개 자료 열기 ↗","Open source ↗"));link.href=d.url;link.rel="noopener noreferrer";link.target="_blank";msg.append(link)}
+ thread.append(sender,msg);$("questions").replaceChildren();
+ for(const [q,a] of [[tr("다음 실험은?","What next?"),d.next_step],[tr("근거 보기","Evidence"),d.evidence.join("\n")],[tr("어디에 쓸까요?","How to apply it"),d.impact],[tr("한계는?","Limits"),d.caution]]){
+  const b=node("button","",q);b.onclick=()=>ask(q,a);$("questions").append(b);
+ }
+ for(const [q,a] of memory.get(e.id)||[])answer(q,a);
+ thread.scrollTop=0;$("records").scrollTop=0;
+}
+for(const l of languages)$("lang").append(new Option(l==="ko"?"한국어":"English",l));
+$("lang").onchange=()=>{lang=$("lang").value;$("filter").value="";onlySaved=false;labels();openBrief(events.find(e=>e.data.language===lang))};
+$("filter").oninput=showList;$("find").oninput=details;
+$("all").onclick=()=>{onlySaved=false;showList()};$("saved").onclick=()=>{onlySaved=true;showList()};
+$("back").onclick=()=>$("layout").classList.add("listing");
+$("peek").onclick=()=>{$("evidence").classList.add("open");$("close").focus()};
+$("close").onclick=()=>{$("evidence").classList.remove("open");$("peek").focus()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("evidence").classList.remove("open")});
+$("save").onclick=()=>{if(!current)return;const id=current.id;saved.has(id)?saved.delete(id):saved.add(id);$("save").setAttribute("aria-pressed",saved.has(id));showList();
+ try{localStorage.setItem("nodera.readLater",JSON.stringify([...saved]))}catch{notify(tr("이 탭에만 저장했습니다.","Saved in this tab only."))}};
+$("copyBrief").onclick=async()=>{if(!current)return;const value=current.data.text+(current.data.url?"\n"+current.data.url:"");
+ try{await navigator.clipboard.writeText(value);notify(tr("요약을 복사했습니다.","Summary copied."))}catch{window.prompt(tr("요약을 복사하세요.","Copy this summary."),value)}};
+$("form").onsubmit=e=>{e.preventDefault();const q=$("query").value.trim();if(q&&current)ask(q,query(q));$("query").value=""};
+labels();openBrief(events.find(e=>e.data.language===lang));
+</script>
+</body>
+</html>

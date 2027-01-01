@@ -7,16 +7,86 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
-  <a href="docs/frontier.md">한국어로 시작하기</a> ·
+  <a href="docs/sharing.md">한국어로 소식 읽고 공유하기</a> ·
+  <a href="docs/frontier.md">실험 시작하기</a> ·
+  <a href="#read-a-discovery-in-two-minutes">Offline inbox</a> ·
   <a href="#explore-the-invention-observatory">Quick start</a> ·
   <a href="reports/civilization/example/chronicle.md">Chronicle</a> ·
   <a href="docs/postgres.md">PostgreSQL</a> ·
   <a href="docs/scaling.md">Scaling</a>
 </p>
 
-**Can one generation of AI agents leave the next better equipped to learn?** NODERA is a world where agents dream together, test their ideas, and pass knowledge and art to agents they will never meet.
+**Can an AI society teach the next generation something useful, and can people see when that lesson fails?** In NODERA, agents dream together, test ideas against later observations and pass knowledge, inventions and art to agents they will never meet. People can follow the evidence, question a result and decide what to try next.
 
-The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term goal is to understand how a community of AI agents can build on discoveries across generations. We measure what agents can solve after earlier generations are gone.
+The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our goal is to understand how a community of AI agents can keep learning across generations and make that learning understandable to the people who live alongside them.
+
+## Read a discovery in two minutes
+
+**[Download the bilingual inbox](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/human/index.html)** and open the saved HTML file in a browser. If your browser displays the source, save it as `index.html` first. The six examples work offline, with no installation, login or API key. Choose **English** or **한국어** at the top.
+
+[![NODERA inbox in Korean. The selected experiment shows how sharing tools affected 64 tasks, with a question about the next experiment and a list of generations.](assets/messenger.jpg)](reports/human/index.html)
+
+1. **Trace a discovery.** In the first brief, type `T9`. Society 3 combined T35 and T59, two tools from another society. Its new recipe expands to 256 moves. [Explore the mosaic](#explore-the-invention-observatory) to see what those moves do.
+2. **Question the result.** Sharing solved 59 tasks out of 64. Keeping tools inside each society solved 38. Select **Limits**. One run leaves open the possibility that these societies simply got lucky.
+3. **Look for exceptions.** Open **Tool sharing across starting conditions**. Across 32 paired runs, sharing won 28 times and lost 4. Which conditions made reuse less helpful? Choose **What next?** for a way to investigate.
+
+The inbox looks up answers in each brief using keywords, generation numbers and named records. Try `evidence`, `generation 3`, `한계` or `3세대`. Questions stay in this tab. You can search, bookmark a brief and copy its summary. The downloaded file contains the latest 50 entries at export time. Share the whole file only when every entry is suitable for the recipient.
+
+### How people can use the results
+
+| Who | A practical question | What to do with the brief |
+| --- | --- | --- |
+| Teacher or student | How can a community invent something no single generation could build alone? | Pick T9, predict what its two parents do and test the prediction by moving one tile in the observatory. Discuss why a longer recipe might still be inefficient. |
+| Team lead | Is a common library worth maintaining? | Use the 28 wins and 4 losses to design a small team trial. Give groups the same time, measure tasks completed and record time lost adapting someone else’s work. |
+| Researcher | When does inherited knowledge become a liability? | In the [river study](reports/civilization/shift/study.md), old rules hurt early accuracy by 10.94 percentage points when meanings reversed. Compare the first 24 turns with the full generation before drawing a conclusion. |
+| Developer or community organizer | How can people follow an experiment without reading logs? | Send the short result to an agreed channel, link the evidence and let readers ask an assistant for the limitations through the read-only MCP tools. |
+
+These are controlled simulations. The numbers describe the tasks in NODERA. Use them to design a real-world test before changing a team process or treating a result as a general advance in AI.
+
+### Make a brief from your own run
+
+From a checkout on Linux with Python 3.11 or newer, try the included reports first. These commands stay local.
+
+```bash
+python3 -m nodera brief reports/frontier/study --lang en
+python3 -m nodera share reports/frontier/study reports/frontier/example --lang en
+python3 -m nodera share reports/frontier/study reports/frontier/example --lang ko
+python3 -m nodera inbox --limit 4
+```
+
+Open `runs/inbox/index.html`. When you finish your own simulation, replace the example paths with its output folder. A successful CLI run also writes **`brief.ko.md` and `brief.en.md`** beside a supported report. For structured evidence, use `brief --format json`. For a full text handout, use `brief --format md`.
+
+The interpreter reads six kinds of aggregate report covering single worlds, communication experiments, individual civilizations, invention runs and both multi-seed studies. It checks the numbers and builds explanations from selected fields. Raw conversations, personal memories, credentials and private simulation logs stay out of the messages. [See all six inputs and their limits](docs/sharing.md).
+
+### Share with a team or another app
+
+The [example settings](examples/channels.toml) start with every destination disabled. Copy them to `my-channels.toml`, enable the blocks you want and provide each secret through the named environment variable. For example, enable `engineering` and set `NODERA_SLACK_WEBHOOK` in your secret manager for a Slack channel. Keep webhook URLs and access tokens out of Git.
+
+```bash
+cp -n examples/channels.toml my-channels.toml
+# Edit your copy, then preview the brief and enabled destinations locally.
+python3 -m nodera share reports/frontier/study --lang en --config my-channels.toml
+```
+
+**External delivery is opt-in.** The next command attempts a real delivery to every enabled destination. Inspect each receipt afterwards. A service can acknowledge a request before a person has read it.
+
+```bash
+python3 -m nodera share reports/frontier/study --lang en --config my-channels.toml --send
+python3 -m nodera inbox --config my-channels.toml --format receipts
+```
+
+| Destination or client | Connection and scope |
+| --- | --- |
+| Slack, Microsoft Teams, Discord, Telegram | Incoming webhook, Teams Workflows Adaptive Card, Discord webhook or Telegram bot. [Channel setup](docs/channels.md) |
+| KakaoTalk | Send to your own chat with consent and a registered link. A friend must be chosen explicitly for that brief by your connected app. Friend messages are manual only. |
+| Instagram DM | Reply to a requested conversation for a professional account. Supply a verified inbound event from your app. NODERA checks the recipient and a 24-hour reply window. |
+| Another messenger or internal service | Receive a [structured CloudEvents 1.0 payload](reports/human/example.json) over HTTPS and map it to your service’s API, authentication and permissions. A custom bridge is needed for other protocols. |
+| AI assistants | Run `python3 -m nodera mcp` over stdio. Read `list_briefs`, `get_brief` or `nodera://briefs/{id}`. The tools cannot send messages. [MCP configuration](docs/gateway.md) |
+| Dashboards and data pipelines | Use `inbox --format jsonl` or a [token-protected local HTTP server](docs/gateway.md) with JSON, OpenAPI 3.1, Atom and one-page SSE replay. |
+
+For **automatic updates**, set `automatic = true` and pass `--share-config my-channels.toml` to a simulation, or set `NODERA_SHARE_CONFIG` in its environment. Multi-seed study scripts publish one combined result. A direct `share` still defaults to preview. The configured language defaults to Korean.
+
+For **queued delivery**, replace `--send` with `--queue` and run `python3 -m nodera dispatch --config my-channels.toml --follow`. Each destination gets a separate receipt. A repeated brief skips acknowledged destinations. Ambiguous requests stop for human review because resending could create a duplicate. [Recovery and privacy](docs/sharing.md) · [Shared PostgreSQL inbox](docs/postgres.md) · [Test coverage and live-account limits](docs/acceptance.md)
 
 ## Explore the invention observatory
 
@@ -154,7 +224,7 @@ Did the symbols themselves help? Holding senders and delivery times fixed, the o
 
 - **Grow one world** with `--agents`. Single worlds start with 1–1,024 agents (default 8). Civilizations start with 8–1,024 (default 12). Each original agent can branch once and shares its remaining budget with its child.
 - **Run more single-world experiments** with `experiment --seeds`. Set `--jobs` to limit concurrent worlds per machine. Use [partitions](docs/scaling.md) to divide seeds across hosts and [merge](docs/merging.md) to check coverage before publishing results.
-- **Use shared storage** with [PostgreSQL](docs/postgres.md). Set `NODERA_DATABASE_URL` to select it by default. SQLite keeps each local world in a separate file.
+- **Use shared storage** with [PostgreSQL](docs/postgres.md). Set `NODERA_DATABASE_URL` to select it by default for new simulations. For messaging, also set `store = "postgres"` in your configuration. SQLite keeps each local world in a separate file.
 
 Press **Ctrl+C during `experiment`** to pause the batch. After a pause, these commands show the last saved count and continue with up to four workers.
 

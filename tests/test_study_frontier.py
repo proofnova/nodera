@@ -3,6 +3,7 @@
 import csv
 import io
 import json
+import os
 import subprocess
 import unittest
 from argparse import Namespace
@@ -57,6 +58,7 @@ def simulate(command, **kwargs):
 
 class FrontierStudyTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, NODERA_SHARE_CONFIG=""))
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)

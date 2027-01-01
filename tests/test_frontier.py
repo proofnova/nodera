@@ -24,6 +24,7 @@ URL = os.getenv("NODERA_TEST_DATABASE_URL")
 
 class FrontierTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, NODERA_SHARE_CONFIG=""))
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.enterContext(redirect_stdout(io.StringIO()))
         self.path = self.root / "experiment"

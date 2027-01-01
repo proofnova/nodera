@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -42,7 +43,11 @@ def _run(args, seed):
         "--out",
         str(args.out / "founders" / str(seed)),
     ]
-    subprocess.run(command, cwd=ROOT, check=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+    env = os.environ.copy()
+    env.pop("NODERA_SHARE_CONFIG", None)
+    subprocess.run(
+        command, cwd=ROOT, check=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, env=env
+    )
 
 
 def _run_all(args):
@@ -313,6 +318,7 @@ def main(argv=None):
     parser.add_argument("--budget", type=int, default=96)
     parser.add_argument("--store", choices=("sqlite", "postgres"), default="sqlite")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--share-config", type=Path, help="send only the completed combined study")
     args = parser.parse_args(argv)
     try:
         study(args)
@@ -320,7 +326,11 @@ def main(argv=None):
         print(f"Study failed: {error}", file=sys.stderr)
         return 1
     print(args.out / "study.md")
-    return 0
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from nodera.sharing import completed
+
+    return completed(args.out, args.share_config)
 
 
 if __name__ == "__main__":

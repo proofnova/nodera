@@ -19,6 +19,7 @@ from nodera.experiments import experiment, resume_batch, status
 
 class SchedulingTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, NODERA_SHARE_CONFIG=""))
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)

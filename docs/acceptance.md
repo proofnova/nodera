@@ -2,6 +2,30 @@
 
 # NODERA 검증 기록
 
+## 0.6.0에서 새로 확인한 것
+
+[예제 받은편지함](sharing.md)에서 도구 발명 소식을 열고 `T9`을 입력하면 10세대 문명 3이 T35와 T59를 조합해 기본 동작 256단계의 설계도를 만들었다는 답을 볼 수 있습니다. 이 설명은 [공개된 실험 기록](../reports/frontier/example/frontier.json)에서 만들어집니다.
+
+| 검증 항목 | 확인한 내용 |
+| --- | --- |
+| 해설의 근거 | 여섯 종류의 공개 보고서를 한국어와 영어로 다시 읽었습니다. 배포한 HTML의 12개 본문과 ID, [CloudEvents 예제](../reports/human/example.json)가 다시 만든 결과와 일치했습니다. |
+| 오프라인 사용 | Chrome에서 320, 390, 768, 1,380px 너비로 목록·세부 검색, 저장, 한영 전환, 근거와 한계, 도구 번호 질문을 확인했습니다. HTML 외에 네트워크 요청은 없었습니다. |
+| 실험 알림 | 별도 PostgreSQL의 실행 역할로 시작 조건 3개를 두 작업자에게 나눠 3세대를 실행했습니다. 합친 연구 브리핑만 한 건 저장됐고, SQLite에서도 본문과 ID가 같았습니다. |
+| 동시 발송 | 로컬 시험용 HTTPS 수신 서버에서 인증 헤더와 CloudEvents ID를 대조했습니다. 한 건을 전송한 뒤 같은 내용을 다시 요청하고, 추가 1,000건을 PostgreSQL에서 네 프로세스로 처리했습니다. 수신 요청 1,001건과 서로 다른 ID 1,001개가 일치했습니다. |
+| 전송 중 장애 | 두 저장소 모두에서 같은 작업을 동시에 요청하거나 오래된 작업자가 뒤늦게 응답하는 경우를 검사했습니다. 전송이 불확실하면 자동 재전송을 중단했습니다. 대상을 바꾼 작업 100건 뒤의 유효한 작업도 처리했습니다. |
+| 메신저 규격 | Slack, Teams, 카카오톡 두 방식, Instagram, Telegram, Discord, 자체 웹훅의 요청 형식과 성공·거부·호출 제한 응답을 모의 시험했습니다. 실제 외부 계정으로 발송하지 않았습니다. 서비스별 권한, 연결된 앱 설정과 최종 수신은 별도 확인이 필요합니다. |
+| 다른 앱에서 읽기 | 공식 MCP Python SDK 1.30.0으로 명령을 실행해 초기화와 목록·상세·리소스 읽기를 확인했습니다. OpenAPI 3.1 문서를 검증했고, 각 320개 세부 기록이 담긴 51건에서 50건을 한 번에 읽었습니다. 인증 실패, 페이지 이동, 이벤트 재생 경계도 검사했습니다. |
+
+Linux 한 대에서 Python 3.14.4와 시험용 PostgreSQL 18.7로 **자동 테스트 250개**를 통과했습니다. 로컬 수신 시험은 실제 서비스의 속도나 모든 장애 상황에서의 단 한 번 전송을 보장하지 않습니다. 수신 서비스에서도 `source`와 `id`로 중복을 확인하세요.
+
+```bash
+NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest discover -v
+python3 -m nodera brief reports/frontier/study
+python3 -m nodera share reports/frontier/study reports/frontier/example
+```
+
+[해설](../tests/test_briefs.py) · [메신저별 규격](../tests/test_channels.py) · [동시 처리와 복구](../tests/test_inbox.py) · [공유와 자동 발송](../tests/test_sharing.py) · [MCP와 HTTP](../tests/test_gateway.py)
+
 ## 0.5.0에서 새로 확인한 것
 
 [발명 관측소](frontier.md)는 다른 문명의 도구를 가져오는 조건, 자기 문명의 도구만 계승하는 조건, 기본 동작만 남기는 조건을 같은 탐색 예산에서 비교합니다. 기존 강가의 세계는 저장 형식과 동작이 같아 엔진 버전을 0.4.0으로 유지했습니다.

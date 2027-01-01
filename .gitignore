@@ -11,3 +11,7 @@ events.jsonl
 .env*
 build/
 dist/
+
+# Local delivery destinations and automation settings
+my-channels.toml
+*.local.toml

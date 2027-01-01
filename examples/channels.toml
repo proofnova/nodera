@@ -1,0 +1,67 @@
+# Copy to my-channels.toml. Enable only destinations you intend to reach.
+# Values ending in _env are names of environment variables. Keep secrets outside Git.
+language = "ko"                  # ko or en
+automatic = false                # true opts finished simulations into delivery
+inbox = "runs/inbox"             # relative to this settings file
+store = "sqlite"                 # postgres for a shared inbox
+namespace = "default"
+# url = "https://example.org/published-report"  # optional public link
+
+[[channels]]
+name = "engineering"
+kind = "slack"
+enabled = false
+url_env = "NODERA_SLACK_WEBHOOK"
+
+[[channels]]
+name = "research"
+kind = "teams"
+enabled = false
+url_env = "NODERA_TEAMS_WORKFLOW"
+# token_env = "NODERA_TEAMS_ACCESS_TOKEN"
+
+[[channels]]
+name = "my-memo"
+kind = "kakao_memo"
+enabled = false
+token_env = "NODERA_KAKAO_USER_TOKEN"
+link_env = "NODERA_KAKAO_PUBLIC_LINK"
+
+# Manual selection for this specific brief only. See docs/channels.md.
+[[channels]]
+name = "selected-friend"
+kind = "kakao_friend"
+enabled = false
+token_env = "NODERA_KAKAO_USER_TOKEN"
+selection_env = "NODERA_KAKAO_SELECTION"
+link_env = "NODERA_KAKAO_PUBLIC_LINK"
+
+# Requires a verified inbound request and a supported version for your app.
+[[channels]]
+name = "requested-brief"
+kind = "instagram"
+enabled = false
+version = "v25.0"
+token_env = "NODERA_IG_USER_TOKEN"
+account_id_env = "NODERA_IG_PRO_ACCOUNT_ID"
+conversation_env = "NODERA_IG_INBOUND"
+
+[[channels]]
+name = "club"
+kind = "discord"
+enabled = false
+url_env = "NODERA_DISCORD_WEBHOOK"
+
+[[channels]]
+name = "classroom"
+kind = "telegram"
+enabled = false
+token_env = "NODERA_TELEGRAM_BOT_TOKEN"
+chat_id_env = "NODERA_TELEGRAM_CHAT_ID"
+
+[[channels]]
+name = "bridge"
+kind = "webhook"
+enabled = false
+url_env = "NODERA_ARCHIVE_ENDPOINT"
+# token_env = "NODERA_ARCHIVE_BEARER"

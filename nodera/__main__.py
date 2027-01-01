@@ -10,7 +10,7 @@ from pathlib import Path
 from threading import Event
 
 from . import batch as partitions
-from . import civilization, frontier, scenario
+from . import civilization, frontier, scenario, sharing
 from .batch import CONDITIONS
 from .core import Config
 from .experiments import experiment, resume_batch, status
@@ -98,7 +98,32 @@ def main():
         command.add_argument("--out", type=Path, help="new run or comparison directory")
     resume = commands.add_parser("resume", help="recover an interrupted world from its latest commit")
     resume.add_argument("directory", type=Path)
+    sharing.arguments(commands)
+    for key in (
+        "run",
+        "t18",
+        "experiment",
+        "civilization",
+        "frontier",
+        "merge",
+        "resume",
+        "resume-batch",
+        "resume-civilization",
+        "resume-frontier",
+    ):
+        commands.choices[key].add_argument(
+            "--share-config", type=Path, help="TOML settings for the completed report"
+        )
     args = parser.parse_args()
+    if args.command in sharing.COMMANDS:
+        try:
+            return sharing.main(args)
+        except KeyboardInterrupt:
+            return 130
+        except (ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
+        except (OSError, sqlite3.Error):
+            parser.error("inbox I/O failed. Check the directory, database or port.")
     if args.command == "status":
         try:
             reader = status
@@ -132,10 +157,17 @@ def main():
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         print(args.out / "report.md")
-        return 0
+        return sharing.completed(args.out, args.share_config)
     cancel = Event()
-    for sig in (signal.SIGINT, signal.SIGTERM):
-        signal.signal(sig, lambda *_: cancel.set())
+    previous = {sig: signal.signal(sig, lambda *_: cancel.set()) for sig in (signal.SIGINT, signal.SIGTERM)}
+
+    def completed():
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+        if cancel.is_set():
+            return 130
+        return sharing.completed(directory, args.share_config)
+
     directory = (
         args.directory
         if args.command
@@ -168,7 +200,7 @@ def main():
                 )
                 return 130
             print(directory / frontier.VIEW)
-            return 0
+            return completed()
         if args.command in ("civilization", "resume-civilization"):
             if args.command == "civilization":
                 info = civilization.start(
@@ -190,7 +222,7 @@ def main():
                 print(f"paused • {info['completed']}/{info['total']} runs • resume-civilization {directory}")
                 return 130
             print(f"{info['generations']} generations • {directory / 'chronicle.md'}")
-            return 0
+            return completed()
         if args.command == "experiment":
             summaries = experiment(
                 directory,
@@ -212,7 +244,7 @@ def main():
                 print(f"paused • {len(summaries)}/{summaries.info['total']} runs • resume-batch {directory}")
                 return 130
             print(f"{len(summaries)} runs • {directory / 'report.md'}")
-            return 0
+            return completed()
         if args.command == "resume":
             summary = supervise(directory, cancel)
         else:
@@ -238,7 +270,9 @@ def main():
         f"{summary['reason']} • {summary['last_turn']} turns • "
         f"{summary['spent']} spent • {summary['remaining']} remaining"
     )
-    return int(summary["reason"] not in ("turn_limit", "budget_exhausted"))
+    if summary["reason"] not in ("turn_limit", "budget_exhausted"):
+        return 1
+    return completed()
 
 
 if __name__ == "__main__":

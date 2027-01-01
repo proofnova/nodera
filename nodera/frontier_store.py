@@ -14,7 +14,7 @@ from copy import deepcopy
 from pathlib import Path
 from uuid import uuid4
 
-from . import __version__
+from . import FRONTIER_VERSION
 from .batch import _read
 from .store import encode, open_store
 
@@ -102,7 +102,7 @@ class Journal:
         record = dict(
             kind="frontier",
             protocol=PROTOCOL,
-            version=__version__,
+            version=FRONTIER_VERSION,
             run_id=self.run_id,
             backend=self.backend,
             config=self._config,

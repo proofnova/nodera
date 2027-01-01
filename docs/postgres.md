@@ -20,7 +20,7 @@ python3 -m pip install '.[postgres]'
 
 ## 2. 관리자 계정으로 스키마 준비하기
 
-`init-db`는 **접속한 데이터베이스 내부**에 `nodera` 스키마와 테이블 다섯 개를 만듭니다. 데이터베이스와 로그인 계정은 관리자가 먼저 준비해야 합니다.
+`init-db`는 **접속한 데이터베이스 내부**에 `nodera` 스키마와 테이블 일곱 개를 만듭니다. 데이터베이스와 로그인 계정은 관리자가 먼저 준비해야 합니다.
 
 ```bash
 export NODERA_DATABASE_URL='service=nodera_owner'
@@ -35,7 +35,8 @@ python3 -m nodera init-db
 GRANT CONNECT ON DATABASE nodera_db TO nodera_worker;
 GRANT USAGE ON SCHEMA nodera TO nodera_worker;
 GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA nodera TO nodera_worker;
-GRANT UPDATE ON nodera.runs TO nodera_worker;
+GRANT UPDATE ON nodera.runs, nodera.deliveries TO nodera_worker;
+GRANT USAGE ON SEQUENCE nodera.briefs_seq_seq TO nodera_worker;
 ```
 
 ## 3. 실행 계정으로 연결 확인하기
@@ -50,6 +51,24 @@ python3 -m nodera status runs/pg-pairs
 T18은 131턴에서 46점을 쓰고 2,354점을 남깁니다. 묶음은 `completed • 6/6 runs • postgres`로 끝납니다. `NODERA_DATABASE_URL`을 설정하면 새 실행의 기본 저장소가 PostgreSQL로 바뀝니다. PostgreSQL 연결에 실패하면 실행은 오류로 끝납니다. 로컬 실험은 `--store sqlite`로 명시할 수 있습니다.
 
 > **실행 폴더는 보관하세요.** PostgreSQL을 사용해도 진행 정보와 보고서는 파일로 남습니다. 세계별 `postgres.json`에는 실행 ID만 있습니다. 묶음 전체를 재개할 때는 `experiment.json`과 각 세계의 폴더가 필요합니다.
+
+## 여러 실행기가 받은편지함을 공유하기
+
+0.6.0부터 브리핑을 담는 `nodera.briefs`와 채널별 전송 상태를 담는 `nodera.deliveries`가 있습니다. 이전 버전에서 올라올 때는 소유자로 `init-db`를 다시 실행하고 위 권한을 갱신하세요. 기존 테이블에 대한 권한만으로는 새 테이블과 순차 번호를 쓸 수 없습니다. 시뮬레이션 저장소와 받은편지함은 독립적으로 선택합니다.
+
+```bash
+export NODERA_DATABASE_URL='service=nodera_worker'
+python3 -m nodera share reports/frontier/study --store postgres --namespace lab
+python3 -m nodera inbox --store postgres --namespace lab --format jsonl
+python3 -m nodera inbox --store postgres --namespace lab --format html
+```
+
+위 명령은 외부 채널에 발송하지 않습니다. 여러 호스트에서 같은 DB와 `namespace`를 사용하면 같은 소식을 읽습니다. 브라우저용 HTML은 명령을 실행한 장비에 저장됩니다. 다른 장비에서 새로 넣은 소식을 보려면 마지막 명령을 다시 실행하고 파일을 새로고침하세요.
+
+- [공유 설정](sharing.md)에서 `store = "postgres"`와 `namespace = "lab"`을 지정하면 발행·발송·조회에 같은 설정을 사용할 수 있습니다. 채널마다 고유한 이름을 쓰세요.
+- 소식과 전송 대상을 하나의 트랜잭션에 등록합니다. 여러 실행기가 같은 행을 가져가려고 해도 한 곳만 발송 권한을 얻습니다. 네트워크 요청 중에는 트랜잭션을 잡아 두지 않습니다.
+- 발송 도중 실행기가 중단되면 120초 뒤 다음 상태 확인에서 `unknown`이 됩니다. 실제 도착 여부를 확인한 뒤에만 [수동 재시도](sharing.md)를 검토하세요.
+- `namespace`는 조회 범위를 정하는 값입니다. 별도 접근 권한을 부여하지 않습니다. 서로 신뢰하지 않는 조직은 DB와 역할을 분리하세요. 조회 전용 앱에는 스키마 사용 권한과 `nodera.briefs`의 조회 권한만 주면 됩니다.
 
 ## 4. 상태 조회와 복구
 
@@ -125,7 +144,7 @@ LIMIT 20;
 `NODERA_TEST_DATABASE_URL`에는 **격리된 시험용 데이터베이스**를 지정하세요. 테스트는 스키마를 초기화하고 고유한 실행 ID를 발급한 뒤 자신이 만든 행을 지웁니다. 시험 역할에는 초기화와 삭제 권한도 필요합니다.
 
 ```bash
-NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest tests.test_postgres -v
+NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest tests.test_postgres tests.test_inbox -v
 ```
 
 [검증 기록](acceptance.md)에는 실제 PostgreSQL에서 확인한 복구, 중복 작성자 차단, 트랜잭션 롤백과 SQLite 대조 결과가 있습니다. 장비 수를 늘리기 전에는 [용량 측정과 시드 분할 방법](scaling.md)을 참고하세요.

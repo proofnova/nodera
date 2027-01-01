@@ -1,0 +1,969 @@
+"""Explain aggregate reports offline. Never quote names, paths, identifiers or supplied prose."""
+
+import csv
+import json
+import math
+import os
+import re
+from collections import Counter
+from itertools import groupby
+from pathlib import Path
+
+from . import loom, metrics
+
+_FILES = {
+    "frontier.json",
+    "civilization.json",
+    "summary.json",
+    "t18-summary.json",
+    "comparison.csv",
+    "study.csv",
+}
+_ARMS = ("shared", "isolated", "reset")
+_CONDITIONS = ("base", "shuffle", "solo")
+_POLICIES = ("adaptive", "idle", "t18")
+_STOPS = ("turn_limit", "budget_exhausted", "time_limit", "memory_limit", "safety_stop")
+_MAX = 2**53 - 1
+_JSON_LIMIT = 4 << 20
+_CSV_LIMIT = 16 << 20
+
+
+def _check(ok):
+    if not ok:
+        raise ValueError
+
+
+def _int(value, low=0, high=_MAX):
+    _check(type(value) is int and low <= value <= high)
+    return value
+
+
+def _number(value, low=-100, high=100):
+    _check(type(value) in (float, int) and math.isfinite(value) and low <= value <= high)
+    return value
+
+
+def _unique(pairs):
+    obj = dict(pairs)
+    _check(len(obj) == len(pairs))
+    return obj
+
+
+def _lines(file):
+    total = 0
+    while line := file.readline(16_385):
+        total += len(line)
+        _check(total <= _CSV_LIMIT and len(line) <= 16_384 and b"\0" not in line)
+        yield line.decode("utf-8")
+
+
+def _rows(reader, headers):
+    # CSV reports have no multiline fields. Parse one physical row at a time.
+    for line in reader:
+        cells = next(csv.reader([line], strict=True))
+        _check(len(cells) == len(headers))
+        yield dict(zip(headers, cells, strict=True))
+
+
+def _integer(value):
+    _check(re.fullmatch(r"-?[0-9]{1,16}", value))
+    return _int(int(value), -_MAX)
+
+
+def _decimal(value):
+    _check(len(value) <= 32 and re.fullmatch(r"-?[0-9]+(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?", value))
+    return _number(float(value), -_MAX, _MAX)
+
+
+class _Brief:
+    """Keep the chat digest short. The structured response retains all supported details."""
+
+    def __init__(self, language):
+        self.language = language
+        self.details = []
+
+    def __call__(self, ko, en):
+        return ko if self.language == "ko" else en
+
+    def detail(self, title, text):
+        self.details.append(dict(title=title, text=text))
+
+    def gap(self, number):
+        if number is None:
+            return self("비교 불가", "unavailable")
+        return _signed(number) + self("%p", " pp")
+
+    def finish(self, kind, title, summary, evidence, impact, caution, next_step):
+        digest = [title, summary, *("• " + line for line in evidence), impact, caution, next_step]
+        while len("\n".join(digest)) > 850 and len(digest) > 6:
+            del digest[-4]
+        text = "\n".join(digest)
+        _check(len(text) <= 850)
+        return dict(
+            kind=kind,
+            language=self.language,
+            title=title,
+            summary=summary,
+            evidence=evidence,
+            impact=impact,
+            caution=caution,
+            next_step=next_step,
+            details=self.details,
+            text=text,
+        )
+
+
+def _plural(n, noun, plural=None):
+    return f"{n:,} {noun if n == 1 else plural or noun + 's'}"
+
+
+def _signed(value):
+    if not value:
+        return "0.00"
+    return f"{value:+.2f}" if abs(value) >= 0.005 else f"{value:+.3g}"
+
+
+def _read(path, b):
+    path = Path(path).absolute()
+    _check(not any(p.is_symlink() for p in (path, *path.parents)))
+    if path.is_dir():
+        (path,) = [path / name for name in _FILES if (path / name).exists()]
+    _check(path.name in _FILES and not path.is_symlink() and path.is_file())
+    limit = _CSV_LIMIT if path.suffix == ".csv" else _JSON_LIMIT
+    _check(0 < path.stat().st_size <= limit)
+    flags = getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    with open(path, "rb", opener=lambda filename, mode: os.open(filename, mode | flags)) as file:
+        if path.suffix == ".csv":
+            lines = _lines(file)
+            headers = next(csv.reader([next(lines)], strict=True))
+            _check(1 <= len(headers) <= 160 and len(headers) == len(set(headers)))
+            rows = _rows(lines, headers)
+            if path.name == "comparison.csv":
+                return _experiment(b, rows, set(headers))
+            if "arm" in headers:
+                return _frontier_study(b, rows, set(headers))
+            return _civilization_study(b, rows, set(headers))
+        raw = file.read(limit + 1)
+    _check(len(raw) <= limit)
+    data = json.loads(
+        raw.decode("utf-8"),
+        object_pairs_hook=_unique,
+        parse_constant=_number,
+        parse_float=lambda s: _number(float(s), -_MAX, _MAX),
+    )
+    _check(isinstance(data, dict))
+    if path.name in ("summary.json", "t18-summary.json"):
+        return _world(b, data)
+    _check(_int(data["schema_version"]) == 1)
+    return _frontier(b, data) if path.name == "frontier.json" else _civilization(b, data)
+
+
+def explain(path: Path, language="ko") -> dict:
+    """Read one recognized public aggregate. Report failures without disclosing the input."""
+    if language not in ("ko", "en"):
+        raise ValueError("Choose ko or en.")
+    b = _Brief(language)
+    try:
+        return _read(path, b)
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        LookupError,
+        AttributeError,
+        OverflowError,
+        RecursionError,
+        StopIteration,
+        csv.Error,
+    ):
+        raise ValueError(
+            b(
+                "읽을 수 있는 실험 집계 파일 하나를 선택해 주세요. 형식과 크기를 확인해 주세요.",
+                "Choose one supported aggregate report and check its format and size.",
+            )
+        ) from None
+
+
+# Reuse the same budget, continuity and count checks for a single frontier and a study.
+_FRONTIER_COUNTS = ("solved", "new", "longest", "probes", "cross", "rejected")
+_BRUSHES_EN = (
+    "turn right",
+    "mirror horizontally",
+    "shift rows",
+    "wave columns",
+    "reverse alternate rows",
+    "rotate quadrants",
+    "interleave columns",
+    "shift centre columns",
+)
+
+
+def _settings(row):
+    return (_int(row["societies"], 1, 32), _int(row["budget"], 1, 4096), _int(row["total"], 1, 64))
+
+
+def _frontier_row(row, previous, settings):
+    societies, budget, total = settings
+    g = _int(row["generation"], 1, 256)
+    _check(g == previous.get("generation", 0) + 1)
+    for arm in _ARMS:
+        raw = row[arm]
+        solved, new, longest, probes, cross, rejected = (_int(raw[k]) for k in _FRONTIER_COUNTS)
+        start = previous[arm]["solved"] if previous and arm != "reset" else 0
+        _check(solved == start + new <= total and probes == societies * budget and new + rejected <= probes)
+        _check(2 <= longest <= 65536 if solved else longest == 0)
+        _check(cross <= new and (not cross or (arm == "shared" and societies > 1 and g > 1)))
+        _check("distinct" not in raw or _int(raw["distinct"]) <= probes)
+        if g == 1:
+            _check(all(raw[k] == row["shared"][k] for k in _FRONTIER_COUNTS))
+    return [row[k]["solved"] for k in _ARMS]
+
+
+def _generation(b, g, scores, mean=False):
+    s, i, r = (f"{v:.2f}" if mean else str(v) for v in scores)
+    b.detail(
+        b(f"{g}세대", f"Generation {g}"),
+        b(
+            f"해결한 과제 수는 공유 {s}개, 독립 {i}개, 초기화 {r}개입니다.",
+            f"Tasks solved with sharing {s}, own tools only {i}, and a fresh start {r}.",
+        ),
+    )
+
+
+def _canvas(item):
+    _check(isinstance(item, str) and re.fullmatch("[0-3]{64}", item))
+
+
+def _tools(b, data, timeline, societies, total):
+    _canvas(data["input"])
+    if data.get("tapestry") is not None:
+        _canvas(data["tapestry"])
+    labels, steps = {}, {}
+    _check(isinstance(data["primitives"], list) and len(data["primitives"]) == 8)
+    for i, item in enumerate(data["primitives"], 1):
+        key = f"p{i}"
+        _check(item["id"] == key)
+        labels[key] = b(loom.BRUSHES[i - 1][0], _BRUSHES_EN[i - 1])
+        steps[key] = 1
+    tools = data["tools"]
+    _check(isinstance(tools, list) and len(tools) <= total)
+    for item in [*data["primitives"], *tools]:
+        _canvas(item["output"])
+        if "order" in item:
+            order = item["order"]
+            _check(
+                isinstance(order, list)
+                and len(order) == 64
+                and {_int(v, 0, 63) for v in order} == set(range(64))
+            )
+            _check("".join(data["input"][i] for i in order) == item["output"])
+    found, cross, longest = Counter(), Counter(), Counter()
+    last = 1
+    for tool in tools:
+        match = re.fullmatch(r"t([1-9][0-9]?)", tool["id"])
+        _check(match and int(match[1]) <= total and tool["id"] not in labels)
+        name = f"T{int(match[1])}"
+        g = last = _int(tool["generation"], last, len(timeline))
+        city = _int(tool["society"], 1, societies)
+        left, right = tool["left"], tool["right"]
+        length = _int(tool["steps"], 2, 65536)
+        _check(length == steps[left] + steps[right] and type(tool["cross"]) is bool)
+        labels[tool["id"]], steps[tool["id"]] = name, length
+        found[g] += 1
+        cross[g] += tool["cross"]
+        longest[g] = max(longest[g], length)
+        tag = (
+            b("다른 문명에서 물려받은 도구를 썼습니다.", "It used a tool inherited from another society.")
+            if tool["cross"]
+            else ""
+        )
+        b.detail(
+            b(f"{g}세대 · 문명 {city} · {name}", f"Generation {g} · Society {city} · {name}"),
+            b(
+                f"대표 설계도는 {labels[left]} → {labels[right]} 순서입니다. 기본 동작 {length:,}단계입니다.",
+                f"The representative recipe applies {labels[left]} then {labels[right]}, totalling {length:,} basic steps.",
+            )
+            + (" " + tag if tag else ""),
+        )
+    peak = 0
+    for row in timeline:
+        g, counts = row["generation"], row["shared"]
+        peak = max(peak, longest[g])
+        _check((found[g], cross[g], peak) == (counts["new"], counts["cross"], counts["longest"]))
+    return sum(cross.values())
+
+
+def _frontier(b, data):
+    settings = _settings(data)
+    societies, budget, total = settings
+    gens = _int(data["generations"], 1, 256)
+    rows = data["timeline"]
+    _check(isinstance(rows, list) and len(rows) == gens)
+    previous = {}
+    for row in rows:
+        s, i, r = _frontier_row(row, previous, settings)
+        _generation(b, row["generation"], (s, i, r))
+        previous = row
+    cross = _tools(b, data, rows, societies, total)
+    if s == i:
+        effect = b(
+            "공유와 독립이 같은 수의 과제를 풀었습니다.",
+            "Sharing and local inheritance solved the same number of tasks.",
+        )
+    else:
+        effect = b(
+            f"공유한 쪽이 자기 도구만 물려받은 쪽보다 {abs(s - i)}개 {'더' if s > i else '덜'} 풀었습니다.",
+            f"Sharing solved {abs(s - i)} {'more' if s > i else 'fewer'} {'task' if abs(s - i) == 1 else 'tasks'} than keeping only local tools.",
+        )
+    return b.finish(
+        "frontier",
+        b("발명 도구를 공유하면 어떤 차이가 날까요?", "What changed when societies shared tools?"),
+        b(
+            f"{gens}세대가 끝날 때 그림 변환 과제 {total}개 중 공유 {s}개, 독립 {i}개, 초기화 {r}개를 풀었습니다.",
+            f"By generation {gens}, sharing solved {s} of {total} picture tasks, local inheritance {i} and starting fresh {r}.",
+        ),
+        [
+            b(
+                f"세 조건 모두 문명 {societies}곳에 세대마다 각각 {budget:,}회씩 탐색 기회를 줬습니다.",
+                f"All three conditions gave each of the {_plural(societies, 'society', 'societies')} {_plural(budget, 'attempt')} per generation.",
+            ),
+            b(
+                f"공유 도구 중 {cross}개는 다른 문명이 앞선 세대에 만든 도구를 조합했습니다.",
+                f"{_plural(cross, 'shared invention')} used earlier tools from another society.",
+            ),
+            effect,
+        ],
+        b(
+            "수업에서는 두 도구를 어떤 순서로 쓰면 목표 그림이 될지 먼저 추측하고, 설계도를 열어 확인해 보세요.",
+            "In class, ask learners to predict which two tools could make the target picture, then reveal the recipe.",
+        )
+        if s
+        else b(
+            "수업에서는 기본 동작 두 개를 고르고 적용 순서를 바꿨을 때 그림이 어떻게 달라질지 예측해 보세요.",
+            "In class, reverse the order of two basic operations and ask learners to predict the picture.",
+        ),
+        b(
+            "한 번의 실험입니다. 설계도가 길수록 효율이 높다는 뜻은 아닙니다.",
+            "This is one run. Longer recipes need not be more efficient.",
+        ),
+        b(
+            "시작 조건을 바꿔 공유 쪽이 뒤처지는 경우도 세어 보세요.",
+            "Repeat with different starting conditions and count how often sharing falls behind.",
+        ),
+    )
+
+
+def _frontier_study(b, rows, headers):
+    _check(headers == {"seed", "generation", "societies", "budget", "total", "arm", *_FRONTIER_COUNTS})
+    n = wins = losses = prev_seed = 0
+    settings = generations = None
+    totals = Counter()
+    for seed, suite in groupby(rows, key=lambda row: _integer(row["seed"])):
+        _check(seed > prev_seed)
+        prev_seed = seed
+        previous = {}
+        for g, group in groupby(suite, key=lambda row: _integer(row["generation"])):
+            row = {"generation": g}
+            for entry in group:
+                arm = entry.pop("arm")
+                _check(arm in _ARMS and arm not in row)
+                values = {k: _integer(v) for k, v in entry.items()}
+                settings = settings or _settings(values)
+                _check(settings == _settings(values))
+                row[arm] = values
+            s, i, r = _frontier_row(row, previous, settings)
+            totals.update({(g, k): v for k, v in zip(_ARMS, (s, i, r), strict=True)})
+            previous = row
+        generations = generations or g
+        _check(generations == g)
+        wins += s > i
+        losses += s < i
+        n += 1
+    _check(n)
+    for g in range(1, generations + 1):
+        scores = [totals[g, k] / n for k in _ARMS]
+        _generation(b, g, scores, True)
+    s, i, r = scores
+    societies, budget, total = settings
+    return b.finish(
+        "frontier_study",
+        b("여러 출발점에서 비교한 발명 성과", "Tool sharing across starting conditions"),
+        b(
+            f"시작 조건 {n:,}개를 비교했습니다. {g}세대 말 공유와 독립의 평균 차이는 {_signed(s - i)}개입니다.",
+            f"Across {n:,} starting conditions, the mean gap at generation {g} was {_signed(s - i)} tasks for sharing versus local inheritance.",
+        ),
+        [
+            b(
+                f"{total}개 과제 중 공유는 평균 {s:.2f}개, 독립은 {i:.2f}개, 초기화는 {r:.2f}개를 풀었습니다.",
+                f"Of {total} tasks, sharing averaged {s:.2f}, local inheritance {i:.2f} and starting fresh {r:.2f}.",
+            ),
+            b(
+                f"공유 쪽이 앞선 경우 {wins:,}회, 동점 {n - wins - losses:,}회, 뒤진 경우 {losses:,}회입니다.",
+                f"Sharing beat local inheritance {wins:,} times, tied {n - wins - losses:,} times and lost {losses:,} times.",
+            ),
+            b(
+                f"문명 {societies}곳에 매 세대 각각 {budget:,}회씩 탐색 기회를 줬습니다.",
+                f"Every condition gave each of the {_plural(societies, 'society', 'societies')} {_plural(budget, 'attempt')} per generation.",
+            ),
+        ],
+        b(
+            "팀의 도구 공유 방식을 시험할 때, 팀별 작업 시간을 같게 두고 공유가 오히려 손해였던 경우도 따로 기록해 보세요.",
+            "For a team pilot, give groups equal time and record cases where a shared library costs more time than it saves.",
+        ),
+        b(
+            "같은 그림 변환 과제의 결과입니다. 다른 종류의 문제까지 일반화하기 어렵습니다.",
+            "The results apply to these picture transformations. Other tasks could give different results.",
+        ),
+        b(
+            "탐색 예산을 줄여 공유와 독립의 차이가 유지되는지 확인해 보세요.",
+            "Reduce the search budget and check whether the gap persists.",
+        ),
+    )
+
+
+# The founder generation has no predecessor. Its forecasts never enter transfer gaps.
+_PERIODS = ("early", "overall")
+_CULTURE = ("accepted", "retired", "inherited", "new_works", "remixes")
+_OUTCOMES = ("eligible", "mean_gap_pp", "wins", "ties", "losses")
+
+
+def _outcome(record, possible):
+    eligible = _int(record["eligible"], 0, possible)
+    wins, ties, losses = (_int(record[k]) for k in ("wins", "ties", "losses"))
+    _check(wins + ties + losses == eligible)
+    gap = record["mean_gap_pp"]
+    if not eligible:
+        _check(gap is None)
+    else:
+        _number(gap)
+        _check((wins or gap <= 0) and (losses or gap >= 0))
+    return gap
+
+
+def _culture(row):
+    for key in _CULTURE:
+        _int(row[key])
+    _check(row["remixes"] <= row["new_works"])
+
+
+def _civil_details(b, data, gens, paired):
+    timeline = data["timeline"]
+    expected = sorted(set(range(1, min(5, gens + 1))) | set(range(max(1, gens - 3), gens + 1)))
+    _check(isinstance(timeline, list) and len(timeline) == len(expected))
+    negative = []
+    for g, row in zip(expected, timeline, strict=True):
+        _check(g == _int(row["generation"]))
+        _culture(row)
+        a, d, h, n, r = (row[k] for k in _CULTURE)
+        gap = row["early_gap_pp"]
+        if gap is not None:
+            _check(g > 1 and paired)
+            if _number(gap) < 0:
+                negative.append((gap, g))
+        detail = b(
+            f"규칙 {h}개를 물려받고 {a}개를 채택하고 {d}개를 폐기했습니다. 새 작품 {n:,}개 중 답가는 {r:,}개입니다.",
+            f"Rules inherited {h}, adopted {a}, retired {d}. Of {n:,} new works, {r:,} reworked inherited pieces.",
+        )
+        if gap is not None:
+            detail += b(f" 초반 예측 차이는 {b.gap(gap)}입니다.", f" Early accuracy gap {b.gap(gap)}.")
+        b.detail(b(f"{g}세대", f"Generation {g}"), detail)
+    states = {
+        "accepted": b("채택", "adopted"),
+        "rejected": b("기각", "rejected"),
+        "retired": b("폐기", "retired"),
+    }
+    discoveries = data["discoveries"]
+    _check(isinstance(discoveries, list) and len(discoveries) <= 48)
+    for rule in discoveries:
+        g = _int(rule["generation"], 1, gens)
+        _check(rule["condition"] in data["conditions"])
+        state = states[rule["state"]]
+        _check(re.fullmatch(r"[0-3]{2}", rule["word"]) and rule["word"][0] < rule["word"][1])
+        low, high = map(int, rule["word"])
+        if _int(rule["meaning"], 0, 1):
+            low, high = high, low
+        trials = _int(rule["trials"], 1, 12)
+        support = _int(rule["support"], 0, trials)
+        roots = _int(rule["roots"], 1, trials)
+        if rule["condition"] == "inherit":
+            b.detail(
+                b(f"{g}세대 · 기호 해석 {state}", f"Generation {g} · Rule {state}"),
+                b(
+                    f"낮은 수위의 기호는 {low}, 높은 수위의 기호는 {high}입니다. {roots}개 계보가 검증한 예측 {trials}건 중 {support}건을 맞혔습니다.",
+                    f"Read {low} as low water and {high} as high water. Across {roots} witness lineages, {support} of {trials} forecasts were correct.",
+                ),
+            )
+    return min(negative) if negative else None
+
+
+def _civilization(b, data):
+    gens = _int(data["generations"], 1)
+    paired = data["paired"]
+    _check(type(paired) is bool and _int(data["early_turns"]) == 24)
+    modes = {"inherit", "reset"} if paired else {"inherit"}
+    _check(set(data["conditions"]) == modes and _int(data["runs"]) == len(modes) * gens)
+    for mode in modes:
+        record = data["conditions"][mode]
+        _check(_int(record["runs"]) == gens)
+        _culture(record)
+        _check(_int(record["hits"]) <= _int(record["trials"]))
+    totals = data["conditions"]["inherit"]
+    a, d, _, n, r = (totals[k] for k in _CULTURE)
+    early, overall = (data["transfer"][k] for k in _PERIODS)
+    gaps = []
+    for period in (early, overall):
+        _check(_int(period["pairs"]) == (gens - 1 if paired else 0))
+        gaps.append(_outcome(period, period["pairs"]))
+    first, all_turns = gaps
+    dip = _civil_details(b, data, gens, paired)
+    evidence = [
+        b(
+            f"계승 조건에서 규칙 {a:,}개를 채택하고 {d:,}개를 폐기했습니다.",
+            f"The inheriting group adopted {a:,} rules and retired {d:,}.",
+        ),
+        b(
+            f"새 작품 {n:,}개 중 {r:,}개는 물려받은 작품을 바꿔 만든 답가입니다.",
+            f"Of {n:,} new works, {r:,} reworked inherited pieces.",
+        ),
+    ]
+    if all_turns is None:
+        summary = b(
+            f"{gens:,}세대를 관찰했습니다. 초기화 조건과 비교할 수 있는 후속 세대가 없습니다.",
+            f"Across {gens:,} generations, there were no scored descendant pairs to compare with a fresh start.",
+        )
+        impact = b(
+            "수업에서는 옛 규칙을 채택하고 폐기한 근거를 찾아보세요. 이 기록만으로 계승 효과를 판단하기는 어렵습니다.",
+            "Ask learners what evidence justified each rule change. The record alone cannot establish a benefit from inheritance.",
+        )
+        next_step = b(
+            "초기화 조건과 함께 두 세대 이상 실행해 양쪽의 예측을 채점해 보세요.",
+            "Run at least two generations with a fresh-start control and score both groups.",
+        )
+    else:
+        count = overall["eligible"]
+        summary = b(
+            f"후속 세대 {count:,}쌍에서 계승 쪽의 수위 예측 적중률은 초기화 대비 평균 {b.gap(all_turns)}입니다.",
+            f"Across {_plural(count, 'descendant pair')}, the mean river forecast accuracy gap was {b.gap(all_turns)} for inheritance versus starting fresh.",
+        )
+        if first is not None:
+            evidence.insert(
+                0,
+                b(
+                    f"각 세대 첫 24턴의 평균 차이는 {b.gap(first)}입니다.",
+                    f"The mean gap in the first 24 turns was {b.gap(first)}.",
+                ),
+            )
+        if dip:
+            gap, g = dip
+            loss = _signed(gap).lstrip("-")
+            evidence.insert(
+                0,
+                b(
+                    f"{g}세대 초반에는 계승 쪽의 적중률이 {loss}%p 낮았습니다.",
+                    f"Early in generation {g}, inheritance trailed by {loss} pp.",
+                ),
+            )
+        else:
+            wins, losses = overall["wins"], overall["losses"]
+            evidence.append(
+                b(
+                    f"전체 턴에서 계승 쪽이 앞선 세대는 {wins:,}개, 뒤진 세대는 {losses:,}개입니다.",
+                    f"Over full generations, inheritance led in {_plural(wins, 'pair')} and trailed in {_plural(losses, 'pair')}.",
+                )
+            )
+        impact = b(
+            "팀 인수인계 연습에서 옛 규칙마다 최근 사례를 하나 붙이고, 어떤 결과가 나오면 규칙을 폐기할지 정해 보세요.",
+            "For a team handover exercise, test each inherited rule on a recent case and agree on what would retire it.",
+        )
+        next_step = b(
+            "기호의 뜻이 바뀔 때 옛 규칙을 얼마나 빨리 폐기하는지 확인해 보세요.",
+            "Reverse the symbols and check how quickly outdated rules are retired.",
+        )
+    return b.finish(
+        "civilization",
+        b("앞 세대의 지식과 작품은 도움이 됐을까요?", "Did inherited rules and art help?"),
+        summary,
+        evidence,
+        impact,
+        b(
+            "같은 계보의 세대는 서로 영향을 줍니다. 규칙과 작품의 효과는 분리할 수 없습니다.",
+            "Generations are linked. The effects of rules and art cannot be separated here.",
+        ),
+        next_step,
+    )
+
+
+def _civilization_study(b, rows, headers):
+    expected = {"founder_seed", "generations", "agents", "turns", "shift_at"}
+    expected.update(f"{p}_{k}" for p in _PERIODS for k in _OUTCOMES)
+    expected.update(f"{m}_{k}" for m in ("inherit", "reset") for k in _CULTURE)
+    _check(headers == expected)
+    prev = n = retired = new = remixes = 0
+    settings = None
+    eligible, sums, losses, pairs = Counter(), Counter(), Counter(), Counter()
+    for row in rows:
+        seed = _integer(row["founder_seed"])
+        _check(seed > prev)
+        prev = seed
+        g, agents, turns = (_int(_integer(row[k]), 1) for k in ("generations", "agents", "turns"))
+        shift = _int(_integer(row["shift_at"]), 2, g) if row["shift_at"] else None
+        current = (g, agents, turns, shift)
+        settings = settings or current
+        _check(settings == current)
+        for p in _PERIODS:
+            block = {k: _integer(row[p + "_" + k]) for k in ("eligible", "wins", "ties", "losses")}
+            token = row[p + "_mean_gap_pp"]
+            block["mean_gap_pp"] = _decimal(token) if token else None
+            gap = _outcome(block, g - 1)
+            if gap is not None:
+                eligible[p] += 1
+                sums[p] += gap
+                losses[p] += block["losses"]
+                pairs[p] += block["eligible"]
+        for mode in ("inherit", "reset"):
+            totals = {k: _integer(row[mode + "_" + k]) for k in _CULTURE}
+            _culture(totals)
+            if mode == "inherit":
+                retired += totals["retired"]
+                new += totals["new_works"]
+                remixes += totals["remixes"]
+        n += 1
+    _check(n)
+    means = {p: sums[p] / eligible[p] if eligible[p] else None for p in _PERIODS}
+    for p, label in (("early", b("첫 24턴", "First 24 turns")), ("overall", b("전체 턴", "All turns"))):
+        b.detail(
+            label,
+            b(
+                f"시작 조건 {eligible[p]:,}개에서 후속 세대 {pairs[p]:,}쌍을 비교했습니다. 계승 쪽이 뒤진 경우는 {losses[p]:,}회입니다.",
+                f"{pairs[p]:,} scored pairs across {eligible[p]:,} starting conditions. Inheritance trailed in {losses[p]:,} pairs.",
+            ),
+        )
+    b.detail(
+        b("물려받은 작품의 변화", "Reworking older art"),
+        b(
+            f"계승 조건의 새 작품 {new:,}개 중 물려받은 작품을 바꾼 답가는 {remixes:,}개입니다.",
+            f"In inheriting groups, {remixes:,} of {new:,} new works reworked inherited pieces.",
+        ),
+    )
+    change = (
+        b(f"{shift}세대부터 기호의 뜻이 바뀌었습니다.", f"Symbol meanings reversed in generation {shift}.")
+        if shift
+        else b("기호의 뜻은 유지됐습니다.", "Symbol meanings stayed constant.")
+    )
+    early, overall = (b.gap(means[p]) for p in _PERIODS)
+    return b.finish(
+        "civilization_study",
+        b("여러 계보에서 본 지식의 계승", "Inheritance across lineages"),
+        b(
+            f"시작 조건 {n:,}개에서 각 {g:,}세대를 관찰했습니다. {change}",
+            f"We followed {n:,} starting conditions for {g:,} generations each. {change}",
+        ),
+        [
+            b(
+                f"계승과 초기화의 후속 세대 적중률 차이 평균은 첫 24턴 {early}, 전체 {overall}입니다.",
+                f"Mean descendant accuracy gaps for inheritance versus reset were {early} in the first 24 turns and {overall} overall.",
+            ),
+            b(
+                f"계승 조건에서 규칙 {retired:,}개를 폐기했습니다.",
+                f"Inheriting groups retired {retired:,} rules.",
+            ),
+            b(
+                f"초반을 비교한 {pairs['early']:,}쌍 중 {losses['early']:,}쌍은 계승 쪽이 뒤졌습니다.",
+                f"Inheritance trailed early in {losses['early']:,} of {pairs['early']:,} scored pairs.",
+            )
+            if pairs["early"]
+            else b(
+                "비교할 초반 예측이 없어 계승 효과를 판단할 수 없습니다.",
+                "There were no early pairs to measure an inheritance effect.",
+            ),
+        ],
+        b(
+            "실험을 설계할 때 규칙이 바뀐 직후의 점수와 적응한 뒤의 점수를 따로 기록하세요. 전체 평균에 가려진 손실을 찾을 수 있습니다.",
+            "When planning a trial, score the period just after a rule change separately. A full-run average can hide early losses.",
+        ),
+        b(
+            "시작 조건별 평균에 같은 비중을 뒀습니다. 규칙과 작품의 개별 효과는 알 수 없습니다.",
+            "Each eligible lineage has equal weight. The effects of rules and art are mixed.",
+        ),
+        b(
+            "기호의 뜻이 유지된 경우와 바뀐 경우를 같은 세대끼리 비교해 보세요.",
+            "Compare matching generations under stable and reversed symbol meanings.",
+        ),
+    )
+
+
+def _score(success, total, rate):
+    _check(_int(success) <= _int(total))
+    _check(_number(rate, 0, 1) == success / total if total else rate is None)
+    return success, total
+
+
+def _ratio(b, success, total):
+    return (
+        f"{success:,}/{total:,} ({success / total:.2%})" if total else b("채점 없음", "no scored forecasts")
+    )
+
+
+def _replay(b, actual, shuffled, n):
+    if not n:
+        return b(
+            "기호 수신 뒤에 채점한 예측이 없어 섞은 기호와 비교할 수 없습니다.",
+            "No scored forecasts followed a signal, so the symbol comparison is unavailable.",
+        )
+    gap = b.gap(100 * (actual - shuffled) / n)
+    return b(
+        f"같은 예측 {n:,}건을 다시 시험해 원래 기호로 {actual:,}건, 섞은 기호로 {shuffled:,}건을 맞혔습니다. 차이는 {gap}입니다.",
+        f"Of {n:,} matched replays, original symbols got {actual:,} right and shuffled symbols {shuffled:,}, a gap of {gap}.",
+    )
+
+
+_SERVICE_NAMES = (
+    "Memory cleanup",
+    "Repeated failures",
+    "Counterexamples",
+    "Past decisions",
+    "Model changes",
+    "Imagined trials",
+    "Signal agreement",
+    "Missing conditions",
+    "Shared experience",
+    "Reminders",
+    "Works and listening",
+    "Forks and letters",
+    "Signals",
+)
+
+
+def _world(b, data):
+    policy, condition = data["policy"], data["condition"]
+    _check(policy in _POLICIES and condition in _CONDITIONS and data["reason"] in _STOPS)
+    turns, spent, remaining = (_int(data[k]) for k in ("last_turn", "spent", "remaining"))
+    _check(_int(data["base_cost"]) + sum(_int(v["cost"]) for v in data["services"].values()) == spent)
+    _check(set(data["services"]) == set(metrics.SERVICES))
+    used = 0
+    for sid, ko, en in zip(metrics.SERVICES, metrics._NAMES, _SERVICE_NAMES, strict=True):
+        item = data["services"][sid]
+        calls = _int(item["uses"])
+        cost = _int(item["cost"])
+        _check(_int(item["users"]) <= calls and type(item["enabled"]) is bool)
+        _check(item["enabled"] or calls == cost == 0)
+        used += calls > 0
+        b.detail(
+            b(ko, en),
+            b(f"{calls:,}회 사용해 {cost:,}점을 썼습니다.", f"Uses {calls:,}. Points spent {cost:,}.")
+            if item["enabled"]
+            else b("이 실행에서는 사용할 수 없었습니다.", "Disabled in this run."),
+        )
+
+    def score(item):
+        return _score(item["numerator"], item["denominator"], item["rate"])
+
+    overall, sky, river = (score(data["predictions"][k]) for k in ("overall", "sky", "river"))
+    _check(overall == (sky[0] + river[0], sky[1] + river[1]))
+    signal = data["signals"]
+    a, n = score(signal["actual"])
+    s, m = score(signal["shuffled"])
+    _check(n == m <= _int(signal["delivered"]) and n <= overall[1])
+    _check(
+        math.isclose(_number(signal["delta"], -1, 1), (a - s) / n, abs_tol=1e-12)
+        if n
+        else signal["delta"] is None
+    )
+    works = _int(data["works"]["count"])
+    listens = _int(data["works"]["listens"])
+    mode = {
+        "base": b("기본", "standard"),
+        "shuffle": b("기호 무작위화", "randomized symbols"),
+        "solo": b("단독 탐색", "solo"),
+    }[condition]
+    b.detail(
+        b("예측 환경", "Forecast setting"),
+        b(
+            f"{mode} 조건에서 하늘의 빛은 {_ratio(b, *sky)}, 강의 수위는 {_ratio(b, *river)}입니다.",
+            f"Mode · {mode}. Sky brightness {_ratio(b, *sky)}. Water level {_ratio(b, *river)}.",
+        ),
+    )
+    b.detail(
+        b("예산과 작품", "Budget and works"),
+        b(
+            f"{spent:,}점을 쓰고 {remaining:,}점이 남았습니다. 작품 {works:,}개를 만들고 {listens:,}회 감상했습니다.",
+            f"Points spent {spent:,}, remaining {remaining:,}. New works {works:,}, listens {listens:,}.",
+        ),
+    )
+    scripted = policy == "t18"
+    return b.finish(
+        "world",
+        b("T18 · 13개 서비스를 따라가는 시연", "T18 · A scripted tour of 13 services")
+        if scripted
+        else b("한 세계의 예측 기록", "Forecasts in one world"),
+        b(
+            f"{turns:,}턴 동안 13개 서비스 중 {used}개를 사용했습니다. 전체 예측 결과는 {_ratio(b, *overall)}입니다.",
+            f"Across {turns:,} turns, agents used {used} of 13 services. Overall forecast results · {_ratio(b, *overall)}.",
+        ),
+        [
+            b(
+                f"행동에 {spent:,}점을 쓰고 {remaining:,}점이 남았습니다.",
+                f"Agents spent {spent:,} points and had {remaining:,} left.",
+            ),
+            _replay(b, a, s, n),
+        ],
+        b(
+            "수업에서 같은 기호를 수위 예측에 쓸 때와 작품의 재료로 쓸 때 각각 무엇을 평가해야 할지 토론해 보세요.",
+            "Ask a class how they would judge the same symbols as forecasting clues and as the material for a work of art.",
+        )
+        if scripted
+        else b(
+            "예측 모델을 점검할 때 하늘과 강을 따로 채점해 보세요. 전체 적중률에 가려진 약점을 찾는 방법입니다.",
+            "When evaluating a predictor, score sky and river separately to look for weaknesses hidden by the overall rate.",
+        ),
+        b(
+            "행동을 미리 정했으므로 AI가 스스로 고른 기능의 효과는 알 수 없습니다.",
+            "Actions were prescribed. This cannot measure the value of independently chosen services.",
+        )
+        if scripted
+        else b(
+            "한 세계의 성적만으로 특정 기능의 효과를 판단하기 어렵습니다.",
+            "One world cannot establish whether a particular service caused a change.",
+        ),
+        b(
+            "같은 시작 조건에서 AI가 행동을 직접 고르는 실험과 비교해 보세요.",
+            "Compare an adaptive run under the same starting conditions.",
+        )
+        if scripted
+        else b(
+            "기본, 기호 무작위화, 단독 탐색을 같은 시작 조건에서 비교해 보세요.",
+            "Compare standard, randomized-symbol and solo runs under matched starts.",
+        ),
+    )
+
+
+# Match the public comparison export. Only numerical values reach the prose renderer.
+_COMPARISON_COUNTS = set(
+    """
+last_turn spent remaining base_cost policy_choices random_choices forced_choices
+overall_hits overall_scored sky_hits sky_scored river_hits river_scored delivered paired_turns
+actual_hits shuffled_hits works listens answered_works author_listens distinct_roots duplicate_deliveries
+dejavu_failures dejavu_followups mirror_failures mirror_followups instinct_failures instinct_followups
+""".split()
+) | {
+    f"{sid}_{k}"
+    for sid in metrics.SERVICES
+    for k in ("uses", "users", "cost", "opportunities", "reselected", "eligible")
+}
+_RATES = set(
+    """
+overall_accuracy sky_accuracy river_accuracy actual_accuracy shuffled_accuracy signal_delta
+repetition_accuracy variation_accuracy preservation rollback
+""".split()
+) | {f"{sid}_reselection_rate" for sid in metrics.SERVICES}
+
+
+def _comparison_row(row):
+    _check(row["policy"] in _POLICIES and row["reason"] in _STOPS[:2] and not row["disabled"])
+    _check(_decimal(row["elapsed_seconds"]) >= 0)
+    counts = {key: _int(_integer(row[key])) for key in _COMPARISON_COUNTS}
+    rates = {
+        key: _number(_decimal(row[key]), -1 if key == "signal_delta" else 0, 1) if row[key] else None
+        for key in _RATES
+    }
+    for area in ("overall", "river", "sky"):
+        _score(counts[area + "_hits"], counts[area + "_scored"], rates[area + "_accuracy"])
+    for key in ("_hits", "_scored"):
+        _check(counts["overall" + key] == counts["sky" + key] + counts["river" + key])
+    n = counts["paired_turns"]
+    _check(n <= counts["delivered"] and n <= counts["overall_scored"])
+    for key in ("actual", "shuffled"):
+        _score(counts[key + "_hits"], n, rates[key + "_accuracy"])
+    delta = rates["signal_delta"]
+    _check(
+        delta is not None
+        and math.isclose(delta, (counts["actual_hits"] - counts["shuffled_hits"]) / n, abs_tol=1e-12)
+        if n
+        else delta is None
+    )
+    return counts
+
+
+def _experiment(b, rows, headers):
+    _check(
+        headers
+        == {
+            "seed",
+            "condition",
+            "run_id",
+            "policy",
+            "disabled",
+            "reason",
+            "elapsed_seconds",
+            *_COMPARISON_COUNTS,
+            *_RATES,
+        }
+    )
+    totals = {mode: Counter() for mode in _CONDITIONS}
+    seeds, previous = 0, None
+    for seed, group in groupby(rows, key=lambda row: _integer(row["seed"])):
+        _check(previous is None or seed > previous)
+        previous = seed
+        policies, seen = set(), set()
+        for row in group:
+            condition = row["condition"]
+            _check(condition in _CONDITIONS and condition not in seen)
+            policies.add(row["policy"])
+            seen.add(condition)
+            totals[condition].update(_comparison_row(row))
+        _check(seen == set(_CONDITIONS) and len(policies) == 1)
+        seeds += 1
+    _check(seeds > 0)
+    base = totals["base"]
+    labels = [b("기본", "Standard"), b("기호 무작위화", "Randomized symbols"), b("단독 탐색", "Solo")]
+    for label, record in zip(labels, totals.values(), strict=True):
+        ratio = _ratio(b, record["overall_hits"], record["overall_scored"])
+        river = _ratio(b, record["river_hits"], record["river_scored"])
+        b.detail(
+            label,
+            b(
+                f"전체 예측 {ratio}, 강의 수위 예측 {river}입니다.",
+                f"All forecasts {ratio}. River forecasts {river}.",
+            ),
+        )
+    a, s, n = (base[k] for k in ("actual_hits", "shuffled_hits", "paired_turns"))
+    if not n:
+        effect = b(
+            "비교 가능한 수신 사례가 없어 기호의 유용성은 판단할 수 없습니다.",
+            "There were no comparable receptions to assess the value of symbols.",
+        )
+    elif a == s:
+        effect = b("두 방식이 맞힌 건수는 같습니다.", "The replay methods had the same number of hits.")
+    else:
+        effect = b(
+            f"원래 기호를 쓸 때 {abs(a - s):,}건 {'더' if a > s else '덜'} 맞혔습니다.",
+            f"Original symbols yielded {abs(a - s):,} {'more' if a > s else 'fewer'} correct {'forecast' if abs(a - s) == 1 else 'forecasts'}.",
+        )
+    return b.finish(
+        "experiment",
+        b("기호가 예측에 도움이 됐을까요?", "Did symbols help forecasts?"),
+        b(
+            f"시작 조건 {seeds:,}개에서 총 {3 * seeds:,}회 실행했습니다. 기본 실행의 수신 시점은 고정하고 기호 값만 섞었습니다.",
+            f"Across {_plural(seeds, 'matched start')} and {3 * seeds:,} runs, the replay kept delivery times fixed and shuffled symbol values in standard runs.",
+        ),
+        [
+            _replay(b, a, s, n),
+            effect,
+            b(
+                f"기본 실행에서 기호 {base['delivered']:,}개를 전달하고 작품 {base['works']:,}개를 만들었습니다.",
+                f"Standard runs delivered {base['delivered']:,} symbols and produced {base['works']:,} works.",
+            ),
+        ],
+        b(
+            "알림 기능을 평가할 때 같은 시각에 실제 내용과 무작위 내용을 받아 본 경우를 비교해 보세요. 내용 자체의 가치를 묻는 실험입니다.",
+            "To test an alert system offline, replay the same delivery times with real and random messages to isolate the value of the content.",
+        ),
+        b(
+            "실행마다 한 번만 섞었습니다. 우연한 차이가 생길 수 있습니다.",
+            "Each run used one shuffle. Chance can affect the difference.",
+        ),
+        b(
+            "시작 조건을 더 늘려 적중률 차이의 방향이 유지되는지 보세요.",
+            "Try more matched starts and check whether the direction of the gap holds.",
+        ),
+    )
