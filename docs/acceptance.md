@@ -2,6 +2,29 @@
 
 # NODERA 검증 기록
 
+## 0.5.0에서 새로 확인한 것
+
+[발명 관측소](frontier.md)는 다른 문명의 도구를 가져오는 조건, 자기 문명의 도구만 계승하는 조건, 기본 동작만 남기는 조건을 같은 탐색 예산에서 비교합니다. 기존 강가의 세계는 저장 형식과 동작이 같아 엔진 버전을 0.4.0으로 유지했습니다.
+
+| 검증 항목 | 확인한 내용 |
+| --- | --- |
+| 같은 과제와 예산 | [공개 실험](../reports/frontier/study/study.md)의 시드 32개에서 12세대씩 4개 문명, 3개 조건을 실행했습니다. 세 조건의 첫 세대 지표가 시드마다 같았습니다. 총 후보 442,368회를 시험했습니다. |
+| 저장소 재현성 | PostgreSQL 18.7과 SQLite에서 시작 시드 1~32의 `frontier.json` 32쌍과 집계 CSV·Markdown의 바이트가 각각 일치했습니다. |
+| 중단과 재개 | PostgreSQL에서 시드 19, 문명 8개, 총 64세대 중 8세대를 확정한 직후 종료 신호를 보냈습니다. 종료 코드 130과 일시 정지를 확인했습니다. 재개한 뒤 연속 실행과 공개 JSON 및 HTML이 일치했습니다. |
+| 계승과 격리 | 같은 시점의 후보를 미리 사용하지 않는지, 문명이 하나일 때 공유 효과가 사라지는지, 잘못 연결된 설계도를 거절하는지 확인했습니다. |
+| 이전 문명과 연결 | 0.4.0 실험의 마지막 작품 8개를 두 저장소에서 각각 가져왔습니다. 새 도구와 과제, 결과가 일치했고 변경한 작품은 거절했습니다. |
+| 관측소 | Chrome에서 320~1,440px 화면, 발명 0건과 256세대 사례, 계보 이동, 재생과 정지, 그림 편집과 복원, 지표 변경을 확인했습니다. 로컬 HTML 외에 네트워크 요청은 없었습니다. |
+
+Linux 한 대에서 Python 3.14.4와 별도 시험용 PostgreSQL 18.7을 사용했습니다. PostgreSQL을 포함해 **자동 테스트 180개**를 통과했습니다. 시험용 연결이 없으면 PostgreSQL 관련 테스트 7개를 건너뜁니다.
+
+```bash
+NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest discover -v
+python3 -m nodera verify-frontier reports/frontier/example
+python3 -m nodera verify-frontier reports/frontier/heritage
+```
+
+[세대별 저장](../tests/test_frontier_store.py) · [발명과 검증](../tests/test_loom.py) · [실제 공개 결과 재계산](../tests/test_frontier.py) · [브라우저용 파일 생성](../tests/test_observatory.py) · [시드별 집계](../tests/test_study_frontier.py)
+
 ## 0.4.0에서 새로 확인한 것
 
 **다른 AI가 남긴 지식을 새 세대가 활용하고, 틀린 지식은 바꿀 수 있을까요?** 서로 다른 시작 시드 8개에서 네 세대씩 계승·초기화 세계를 실행했습니다. 같은 시드로 기호의 뜻을 유지하는 실험과 3세대에 뒤집는 실험을 진행해 총 128개 세계를 관찰했습니다.
@@ -29,7 +52,7 @@ python3 -m unittest discover -v
 NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest discover -v
 ```
 
-첫 명령에서 시험용 접속 정보를 설정하지 않으면 PostgreSQL 테스트 5개를 건너뜁니다. 두 번째 명령은 [시험용 데이터베이스](postgres.md)를 준비한 환경에서 사용하세요. PostgreSQL을 포함한 자동 테스트 **145개**가 통과했습니다.
+0.4.0 당시에는 시험용 접속 정보를 설정하지 않으면 PostgreSQL 테스트 5개를 건너뛰었습니다. 두 번째 명령은 [시험용 데이터베이스](postgres.md)를 준비한 환경에서 사용하세요. PostgreSQL을 포함한 자동 테스트 **145개**가 통과했습니다.
 
 [공동 꿈](../tests/test_inquiry.py) · [작품 계승](../tests/test_culture.py) · [복구와 계승](../tests/test_civilization.py) · [연대기](../tests/test_chronicle.py) · [여러 시드](../tests/test_study_civilizations.py) · [저장소 대조](../tests/test_verify_civilizations.py)
 

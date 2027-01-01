@@ -1,3 +1,6 @@
 """NODERA · AI가 살아가는 세상."""
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
+
+# The classic river simulation and its persisted protocols remain unchanged.
+WORLD_VERSION = "0.4.0"

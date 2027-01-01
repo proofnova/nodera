@@ -6,7 +6,7 @@ import time
 import uuid
 from dataclasses import asdict
 
-from . import __version__, personal, policy, scenario, social
+from . import WORLD_VERSION, personal, policy, scenario, social
 from .core import COST, SERVICE, SOCIAL, Config, Context, Reject, agent, stream
 from .store import encode, open_store
 
@@ -58,7 +58,7 @@ class Engine:
             population[name] = agent(name, region, config.budget)
         self.state = dict(
             config=asdict(config),
-            version=__version__,
+            version=WORLD_VERSION,
             turn=0,
             agents=population,
             run_id=run_id,
@@ -95,7 +95,9 @@ class Engine:
         obj.store = open_store(directory, resume=True)
         try:
             obj.state = obj.store.load()
-            if obj.state["version"] not in {"0.2.0", "0.3.0", __version__}:
+            if obj.state.get("kind") == "frontier":
+                raise ValueError("use resume-frontier on this directory")
+            if obj.state["version"] not in {"0.2.0", "0.3.0", WORLD_VERSION}:
                 raise ValueError("checkpoint engine version mismatch")
             obj._attach(Config(**obj.state["config"]))
         except BaseException:

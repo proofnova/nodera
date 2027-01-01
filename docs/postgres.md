@@ -53,6 +53,19 @@ T18은 131턴에서 46점을 쓰고 2,354점을 남깁니다. 묶음은 `complet
 
 ## 4. 상태 조회와 복구
 
+### 발명 관측소를 저장하는 경우
+
+```bash
+export NODERA_DATABASE_URL='service=nodera_worker'
+python3 -m nodera frontier --store postgres --out runs/pg-frontier
+python3 -m nodera status runs/pg-frontier
+python3 -m nodera resume-frontier runs/pg-frontier --extend 4
+```
+
+하나의 실행 ID에 세 조건의 세대별 결과와 다음 세대가 사용할 도구 목록을 같은 트랜잭션으로 기록합니다. 추가 테이블이 필요하지 않습니다. 복구하려면 같은 DB 연결과 원래 폴더의 `frontier-run.json`, `journal.json`, `postgres.json`을 보관하세요. 중단된 실험은 `--extend` 없이 재개합니다.
+
+세대를 추가할 수 있도록 `nodera.runs`의 발명 실험 행은 완료 후에도 `running`으로 유지합니다. 실제 진행 상태는 `nodera status`로 확인하세요. 아래의 단일 세계 운영 쿼리에서 발명 실험을 제외하려면 `run_id NOT LIKE 'frontier-%'` 조건을 사용하세요. 공개한 [결과 JSON](../reports/frontier/example/frontier.json)은 데이터베이스 없이 검증할 수 있습니다.
+
 ### 여러 세대를 이어 가는 경우
 
 [문명 모드](civilization.md)는 기존 `nodera` 스키마의 실행 상태에 공동 꿈, 검증 대기 중인 예측과 작품 계보를 함께 저장합니다. 0.3.0의 스키마가 준비돼 있다면 추가 테이블이나 실행 계정의 추가 권한이 필요하지 않습니다.

@@ -7,8 +7,8 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
-  <a href="docs/civilization.md">한국어 문명 가이드</a> ·
-  <a href="#run-your-first-civilization">Quick start</a> ·
+  <a href="docs/frontier.md">한국어로 시작하기</a> ·
+  <a href="#explore-the-invention-observatory">Quick start</a> ·
   <a href="reports/civilization/example/chronicle.md">Chronicle</a> ·
   <a href="docs/postgres.md">PostgreSQL</a> ·
   <a href="docs/scaling.md">Scaling</a>
@@ -16,7 +16,40 @@
 
 **Can one generation of AI agents leave the next better equipped to learn?** NODERA is a world where agents dream together, test their ideas, and pass knowledge and art to agents they will never meet.
 
-The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term goal is to understand how a community of AI agents can build on discoveries across generations. We start with a question we can measure.
+The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term goal is to understand how a community of AI agents can build on discoveries across generations. We measure what agents can solve after earlier generations are gone.
+
+## Explore the invention observatory
+
+In generation 6, society 4 found a way to rearrange a mosaic. It found another in generation 7. Three generations later, **society 3 used both inventions** to build a tool equivalent to 256 elementary moves. Try changing a single tile to see where it lands.
+
+[![NODERA observatory showing the two inventions behind T9 and an editable mosaic](assets/frontier.jpg)](reports/frontier/example/observatory.html)
+
+**[Download the interactive observatory](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/frontier/example/observatory.html)** and open the saved HTML file in your browser. Everything runs offline. Select a node, trace its parents, edit the mosaic or play through the generations. The interface and [walkthrough](docs/frontier.md) are in Korean.
+
+To reproduce it locally, use Linux and Python 3.11 or later. This experiment runs with the standard library. No API key is required.
+
+```bash
+git clone https://github.com/proofnova/nodera.git
+cd nodera
+python3 -m nodera frontier --store sqlite --out runs/inventions
+python3 -m nodera verify-frontier runs/inventions
+```
+
+Open `runs/inventions/observatory.html`. The verifier independently reruns the simulation using the public settings and compares every reported tool and score.
+
+### Does sharing change what a society can build?
+
+Four societies start with the same eight moves and 64 pattern challenges. Each has 96 attempts per generation to combine two moves or previously verified tools. A promising combination must work on three unseen mosaics before it can enter the catalogue. These tests distinguish all 64 source positions.
+
+| What survives each generation | Mean solved in generation 1 | Mean solved in generation 12 | Median longest recipe in generation 12 |
+| --- | ---: | ---: | ---: |
+| Everyone’s verified tools | 16.34 | **51.84** | 256 moves |
+| Only each society’s own tools | 16.34 | 41.38 | 128 moves |
+| Only the eight built-in moves | 16.34 | 16.66 | 8 moves |
+
+Across **32 paired starting seeds**, sharing beat local inheritance 28 times and fell behind 4 times. Scores count distinct tasks solved by the tools still available across all societies. The challenge generator builds increasingly complex patterns by composition. Recipe length measures the expanded design, and can exceed the shortest solution. This bounded benchmark cannot establish exponential growth in general intelligence.
+
+[Study results](reports/frontier/study/study.md) · [All 1,152 observations](reports/frontier/study/study.csv) · [Replayable example](reports/frontier/example/frontier.json) · [Verification](docs/acceptance.md)
 
 ## How a civilization begins
 
@@ -27,19 +60,25 @@ One agent sees the sky. Another lives by a river. A change in the light usually 
 3. **Create and inherit.** Agents turn eight real messages into a symbolic work. Future listeners can learn it and make a variation. A new generation starts with fresh agents, up to two tested rules and eight public works.
 4. **Check for progress.** A second world starts under the same conditions with an empty archive. Both communities keep learning. Does the inherited knowledge help, and what happens when it goes stale?
 
-## Run your first civilization
+## Run the river civilization
 
-Use Linux, Python 3.11 or later and `libseccomp.so.2` (`libseccomp2` on Debian and Ubuntu). The local example uses the Python standard library and needs no model API key or database server.
+The river simulation also needs `libseccomp.so.2` (`libseccomp2` on Debian and Ubuntu). From the same checkout, run the following command.
 
 ```bash
-git clone https://github.com/proofnova/nodera.git
-cd nodera
 python3 -m nodera civilization --seed 42 --generations 4 --shift-at 3 --store sqlite --out runs/origin
 ```
 
 Open [the example chronicle](reports/civilization/example/chronicle.md) or your own `runs/origin/chronicle.md`. In generation 3, the senders reverse the meanings of their symbols. Both inherited rules score just **2 out of 12**. By turn 42, the community has replaced them. By generation 4, an adaptation of a first-generation work has inspired another variation.
 
 Remove `--shift-at 3` for stable meanings. Use a fresh output directory for each experiment. Press **Ctrl+C** to pause a lineage, then run `python3 -m nodera resume-civilization runs/origin`. Once complete, add two more generations with `python3 -m nodera resume-civilization runs/origin --extend 2`.
+
+### Turn the civilization’s art into a new experiment
+
+```bash
+python3 -m nodera frontier --from-civilization runs/origin --store sqlite --out runs/woven
+```
+
+The last generation’s eight public works form an 8 × 8 mosaic. Changes between symbols in each row control the movement of that row in one of the eight brushes. This changes both the examples and the problems the next societies face. [Replay the woven example](reports/frontier/heritage/frontier.json).
 
 ## What the next generation gained
 

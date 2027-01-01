@@ -7,7 +7,7 @@ from pathlib import Path
 from threading import Event
 from uuid import uuid4
 
-from . import __version__, runner
+from . import WORLD_VERSION, runner
 from .batch import CONDITIONS, _read, seed_range, validate_summary
 from .core import Config
 from .engine import Engine
@@ -36,7 +36,7 @@ def _validate(info):
         if (
             type(info["format"]) is not int
             or info["format"] != 1
-            or info["engine_version"] != __version__
+            or info["engine_version"] != WORLD_VERSION
             or not re.fullmatch("[0-9a-f]{32}", info["experiment_id"])
             or info["backend"] not in ("sqlite", "postgres")
             or info["status"] not in ("running", "completed", "paused", "failed")
@@ -218,7 +218,7 @@ def experiment(
     info = dict(
         format=1,
         experiment_id=uuid4().hex,
-        engine_version=__version__,
+        engine_version=WORLD_VERSION,
         seeds=seeds,
         shard=shard,
         shards=shards,

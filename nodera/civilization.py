@@ -8,7 +8,7 @@ from pathlib import Path
 from threading import Event
 from uuid import uuid4
 
-from . import __version__, chronicle, culture, inquiry, runner
+from . import WORLD_VERSION, chronicle, culture, inquiry, runner
 from .batch import _read
 from .core import Config
 from .engine import Engine
@@ -60,7 +60,7 @@ def _validate(info):
             )
             or not re.fullmatch(r"[0-9a-f]{32}", info["lineage_id"])
             or info["format"] != 1
-            or info["engine_version"] != __version__
+            or info["engine_version"] != WORLD_VERSION
             or info["backend"] not in ("sqlite", "postgres")
             or type(info["paired"]) is not bool
             or info["protocol"] != inquiry.PROTOCOL
@@ -144,7 +144,7 @@ def _validate_world(engine, config, path, identity, backend):
     if (
         engine.run_id != path.name
         or engine.store.backend != backend
-        or engine.state["version"] != __version__
+        or engine.state["version"] != WORLD_VERSION
         or _digest(asdict(engine.config)) != _digest(asdict(config))
         or any(society.get(k) != v for k, v in identity.items())
     ):
@@ -298,7 +298,7 @@ def start(
     info = dict(
         format=1,
         lineage_id=uuid4().hex,
-        engine_version=__version__,
+        engine_version=WORLD_VERSION,
         protocol=inquiry.PROTOCOL,
         seed=seed,
         generations=generations,

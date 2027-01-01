@@ -10,7 +10,7 @@ from pathlib import Path
 from threading import Event
 
 from . import batch as partitions
-from . import civilization, scenario
+from . import civilization, frontier, scenario
 from .batch import CONDITIONS
 from .core import Config
 from .experiments import experiment, resume_batch, status
@@ -36,6 +36,23 @@ def main():
     batch.add_argument("--turns", type=int, default=500)
     batch.add_argument("--shard", type=int, default=0)
     batch.add_argument("--shards", type=int, default=1)
+    front = commands.add_parser(
+        "frontier", help="compare invention across connected, independent and reset societies"
+    )
+    front.add_argument("--seed", type=int, default=42)
+    front.add_argument("--generations", type=int, default=12)
+    front.add_argument("--societies", type=int, default=4, help="societies per arm (1..32)")
+    front.add_argument(
+        "--budget", type=int, default=96, help="candidate trials per society per generation (1..4096)"
+    )
+    front.add_argument(
+        "--from-civilization", type=Path, help="weave the final eight S11 works into the training canvas"
+    )
+    evolve = commands.add_parser("resume-frontier", help="recover a frontier or add generations")
+    evolve.add_argument("directory", type=Path)
+    evolve.add_argument("--extend", type=int, default=0, metavar="N")
+    verify = commands.add_parser("verify-frontier", help="replay and compare a public frontier.json offline")
+    verify.add_argument("directory", type=Path)
     civ = commands.add_parser("civilization", help="let generations inherit peer-tested knowledge and works")
     civ.add_argument("--seed", type=int, default=42, help="founding seed, incremented for each generation")
     civ.add_argument("--generations", type=int, default=4)
@@ -72,7 +89,7 @@ def main():
     merge.add_argument("--out", type=Path, required=True)
     merge.add_argument("--seeds", type=int, default=20)
     commands.add_parser("init-db", help="initialize the PostgreSQL schema with NODERA_DATABASE_URL")
-    for command in (run, test, batch, civ):
+    for command in (run, test, batch, civ, front):
         command.add_argument(
             "--store",
             choices=("postgres", "sqlite"),
@@ -84,17 +101,19 @@ def main():
     args = parser.parse_args()
     if args.command == "status":
         try:
-            info = (
-                civilization.status(args.directory)
-                if (args.directory / civilization.MANIFEST).exists()
-                else status(args.directory)
-            )
+            reader = status
+            if (args.directory / frontier.MANIFEST).exists():
+                reader = frontier.status
+            elif (args.directory / civilization.MANIFEST).exists():
+                reader = civilization.status
+            info = reader(args.directory)
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         if args.json:
             print(json.dumps(info, indent=2))
         else:
-            print(f"{info['status']} • {info['completed']}/{info['total']} runs • {info['backend']}")
+            unit = "generations" if info.get("protocol") == frontier.PROTOCOL else "runs"
+            print(f"{info['status']} • {info['completed']}/{info['total']} {unit} • {info['backend']}")
             if "failed_run" in info:
                 print(f"failed run • {info['failed_run']}")
         return 0
@@ -119,11 +138,37 @@ def main():
         signal.signal(sig, lambda *_: cancel.set())
     directory = (
         args.directory
-        if args.command in ("resume", "resume-batch", "resume-civilization")
+        if args.command
+        in ("resume", "resume-batch", "resume-civilization", "resume-frontier", "verify-frontier")
         else args.out or Path("runs") / f"{args.command}-{uuid.uuid4().hex}"
     )
     print(f"NODERA  {directory}", flush=True)
     try:
+        if args.command == "verify-frontier":
+            result = frontier.verify(directory, cancel)
+            print(f"Verified {result['generations']} generations and {len(result['tools'])} shared tools")
+            return 0
+        if args.command in ("frontier", "resume-frontier"):
+            if args.command == "frontier":
+                info = frontier.start(
+                    directory,
+                    seed=args.seed,
+                    generations=args.generations,
+                    societies=args.societies,
+                    budget=args.budget,
+                    from_civilization=args.from_civilization,
+                    backend=args.store,
+                    cancel=cancel,
+                )
+            else:
+                info = frontier.resume(directory, extend=args.extend, cancel=cancel)
+            if info["status"] == "paused":
+                print(
+                    f"paused • {info['completed']}/{info['total']} generations • resume-frontier {directory}"
+                )
+                return 130
+            print(directory / frontier.VIEW)
+            return 0
         if args.command in ("civilization", "resume-civilization"):
             if args.command == "civilization":
                 info = civilization.start(
