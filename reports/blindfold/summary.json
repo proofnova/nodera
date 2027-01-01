@@ -1,0 +1,60 @@
+{
+  "protocol_commit": "686270030858be227465cbb8041e14318464a8ee",
+  "programs_commit": "01b7795f047a8d092a9ab0cd027dbf5f6e63d1c1",
+  "sources_sha256": {
+    "nodera/blindfold.py": "14bdf68cb94f6576161a8865bec1d60ded9dfb3f510e5cf99675e813c989090d",
+    "nodera/blindfold_a.py": "c6ce0856f5594839980e4651f74bb9218eedbafb59f85f920f34d6db93dfca35",
+    "nodera/blindfold_b.py": "7fc299294ddf6b18449db158a33af8a60c2dbfbe70f0fc05af4f14ba7a28daa3",
+    "nodera/blindfold_c.py": "23a7a49f2d407992cd41ee03263baa673336ca65b9f2caa73f8c6283ab89b6cb",
+    "nodera/attempt_bounds.py": "13fd80450e64feb45b5edd23b95ee642dad3e742fe2bb1bda179a6fb117a2673",
+    "tools/blindfold_packets.py": "62352711b32215ef200bded4fce26c233c9146568a5b18a5987d807e3f2767b5",
+    "tools/study_generalization.py": "1798073bce4c8d86cc5dc5766288b37058b3e7407c98bdd828ea6cd7c1a5020c"
+  },
+  "packets_sha256": {
+    "a": "34ee581ef701dfa25e80acfbcff6b69694efc1ed0212d75764bbdb26bcff1bd7",
+    "b": "ab3eeb00892088814331aa23dc54704abab5b6f040e17662ebe43607933f97b2",
+    "c": "18742727bfb972c70e399762691fa4e89edaeb3e33ed12fa1e231889b16523cf"
+  },
+  "bounds_sha256": "acf3b380cc09e7e9c9665f9bc24c251c3b8232899d62504702cc12b301b5dfeb",
+  "criterion_met": false,
+  "tasks": 24,
+  "inputs": 34,
+  "solved": 14,
+  "demo_fit": 24,
+  "covered": 19,
+  "all_visits": {
+    "eligible": 24,
+    "matched": 24,
+    "missing": 0,
+    "partial": 0,
+    "queries": 34,
+    "attempts": 284,
+    "lower": "39517/83160",
+    "upper": "982073/1330560",
+    "first": "5/8",
+    "comparison": "unresolved",
+    "gap": "-150473/1330560",
+    "above": 12,
+    "tied": 2,
+    "below": 10
+  },
+  "submitted": {
+    "eligible": 24,
+    "matched": 24,
+    "missing": 0,
+    "partial": 0,
+    "queries": 34,
+    "attempts": 244,
+    "lower": "41467/78624",
+    "upper": "427229/524160",
+    "first": "5/8",
+    "comparison": "unresolved",
+    "gap": "-99629/524160",
+    "above": 10,
+    "tied": 4,
+    "below": 10
+  },
+  "above_floor_95_of_74": 26,
+  "scope": "Disjoint public evaluation subset with complete human attempt coverage. Authors received demonstrations only. Per-task programs, not a fixed solver. Counts reflect other people's archival attempts.",
+  "trials_sha256": "538222fade0519ae7215f59d2d738df673af93e7c59fbfea28ed6b6bdf9eff0d"
+}
