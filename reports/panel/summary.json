@@ -1,0 +1,118 @@
+{
+  "archive_sha256": "90157e563115965647c0c2a83ef781c06c8ad17b635eae88eab34fdcc196e1e5",
+  "by_identifiers": {
+    "2": {
+      "attempts": 8,
+      "layouts": 4,
+      "longer": 3,
+      "shorter": 1,
+      "tied": 0
+    },
+    "3-4": {
+      "attempts": 3,
+      "layouts": 1,
+      "longer": 0,
+      "shorter": 1,
+      "tied": 0
+    },
+    "5+": {
+      "attempts": 2815,
+      "layouts": 1,
+      "longer": 1,
+      "shorter": 0,
+      "tied": 0
+    }
+  },
+  "by_size": {
+    "1-49": {
+      "attempts": 0,
+      "layouts": 0,
+      "longer": 0,
+      "shorter": 0,
+      "tied": 0
+    },
+    "100-149": {
+      "attempts": 0,
+      "layouts": 0,
+      "longer": 0,
+      "shorter": 0,
+      "tied": 0
+    },
+    "150+": {
+      "attempts": 2826,
+      "layouts": 6,
+      "longer": 4,
+      "shorter": 2,
+      "tied": 0
+    },
+    "50-99": {
+      "attempts": 0,
+      "layouts": 0,
+      "longer": 0,
+      "shorter": 0,
+      "tied": 0
+    }
+  },
+  "criterion_met": false,
+  "eligible_attempts": 16013,
+  "eligible_layouts": 13180,
+  "excluded": {
+    "incomplete": 0,
+    "invalid_destinations": 0,
+    "open": 26,
+    "skipped_prefix": 64
+  },
+  "extractor_sha256": "3dfb786104b0e71f3af8b93dfddac6ab2c6391ddb52b8553f1f47be88241de77",
+  "halves": {
+    "A": {
+      "attempts": 7,
+      "criterion_met": false,
+      "human_at_bound": 0,
+      "human_distance": 19680,
+      "layouts": 3,
+      "longer": 2,
+      "mean_reduction_pct": 2.519776,
+      "planner_at_bound": 0,
+      "planner_distance": 18960,
+      "shorter": 1,
+      "tied": 0
+    },
+    "B": {
+      "attempts": 2819,
+      "criterion_met": false,
+      "human_at_bound": 0,
+      "human_distance": 18960,
+      "layouts": 3,
+      "longer": 2,
+      "mean_reduction_pct": 0.358983,
+      "planner_at_bound": 0,
+      "planner_distance": 18840,
+      "shorter": 1,
+      "tied": 0
+    }
+  },
+  "layout_frequencies": {
+    "1": 13174,
+    "12": 1,
+    "2": 4,
+    "3": 1
+  },
+  "overall": {
+    "attempts": 2826,
+    "criterion_met": false,
+    "human_at_bound": 0,
+    "human_distance": 38640,
+    "layouts": 6,
+    "longer": 4,
+    "mean_reduction_pct": 1.43938,
+    "planner_at_bound": 0,
+    "planner_distance": 37800,
+    "shorter": 2,
+    "tied": 0
+  },
+  "planner_sha256": "bf6c6eb9717406296731f7d9d876c72886e55ca0106bd929256ae018bcdabe25",
+  "protocol_commit": "746d93b5df5cdd8642ff63af9df188f146ca4338",
+  "rows": 16103,
+  "schema_version": 1,
+  "source": "https://github.com/dculibrk/pathgame/blob/a9c0ce12f17e0ad034fd629a13e55dd584cb63fb/data%2Bscripts/game_data.zip"
+}
