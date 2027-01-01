@@ -1,0 +1,60 @@
+{
+  "protocol_commit": "f9a10c018f39e4ca9e991860a9c75e5bf76cb798",
+  "criterion_met": false,
+  "arc2_commit": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+  "arc1_commit": "399030444e0ab0cc8b4e199870fb20b863846f34",
+  "manifests_sha256": {
+    "training": "6dad1b32f6789d13ee8c8dc48feb1cb72fb8f4309ccb522ac33d071b58eb37b3",
+    "evaluation": "2bc87fb06f02d8524bf8fec43ba1b419895b01820fdd2d3e3e156982d9d9d8ad"
+  },
+  "sources_sha256": {
+    "nodera.induction": "dce418726f01ecde88b663c97240bbf3c10cad013d1b1df1c00feefa507e06a6",
+    "nodera.tile_rules": "deba0530c794e9760df869c2e7ba61b18b2d56c578e66583abf422c7dbabf280",
+    "nodera.pattern_rules": "0e1a696b770081ed7028454ce5b6d62e2ac3fb7c48241245c4d3f08e20b559c8",
+    "nodera.synthesis": "ef668f99220dc88ab0e52b84f7188ed43ea39de34be52e1417f35a91a67b753c"
+  },
+  "overlap": {
+    "training": {
+      "original": 1000,
+      "same_name": 767,
+      "same_prompt": 766,
+      "excluded": 767
+    },
+    "evaluation": {
+      "original": 120,
+      "same_name": 6,
+      "same_prompt": 6,
+      "excluded": 6
+    }
+  },
+  "training": {
+    "tasks": 233,
+    "inputs": 274,
+    "base_coverage": 0,
+    "base_first": 0,
+    "base_three": 0,
+    "extended_coverage": 0,
+    "extended_first": 0,
+    "extended_three": 0,
+    "targeted_gain": 0,
+    "other_gain": 0,
+    "losses": 0,
+    "criterion_met": false
+  },
+  "evaluation": {
+    "tasks": 114,
+    "inputs": 161,
+    "base_coverage": 0,
+    "base_first": 0,
+    "base_three": 0,
+    "extended_coverage": 0,
+    "extended_first": 0,
+    "extended_three": 0,
+    "targeted_gain": 0,
+    "other_gain": 0,
+    "losses": 0,
+    "criterion_met": false
+  },
+  "trials_sha256": "5db1464654e2bf75f6d2fc307ecf346f8c649c9a4156acb9bd4a71b9f5965e42",
+  "scope": "Public ARC-AGI-2 after excluding prior names or prompts. A task needs all inputs correct. No human or private leaderboard comparison."
+}
