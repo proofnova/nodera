@@ -2,6 +2,21 @@
 
 # NODERA 검증 기록
 
+## 0.15.0에서 새로 확인한 것
+
+| 검증 대상 | 확인 방법과 결과 |
+| --- | --- |
+| [고정 프로그램](generalization.md)과 [문제별 풀이](workshop.md) | 이전 314문제의 입력 387개를 다시 실행했습니다. 기존 정답 30개를 유지하고 훈련에서 8개를 더 풀었지만 평가에서는 0개였습니다. 별도 추첨한 18문제에서는 새 풀이가 입력 22개를 모두 맞혔습니다. |
+| [사람의 기록](bounds.md) | 공개 원본 4,681행으로 입력별 표를 다시 만들었습니다. PostgreSQL 임시 테이블에 세션 ID와 시간은 넣지 않고 두 가지 미제출 처리 방법으로 12개 비교를 검산했습니다. |
+| [예시만 본 팀](blindfold.md)과 [시험 입력도 본 팀](paired.md) | 24문제의 순서와 구성을 고정했습니다. 두 팀의 코드를 각각 공개한 뒤 채점했습니다. 완전 해결은 14개와 23개였습니다. 9개 개선, 15개 유지, 0개 손실입니다. |
+| [비교 탐색기](../reports/blindfold/explorer.html) | 오프라인 Chrome에서 두 조건의 24문제와 입력 34개를 열어 보고 두 미제출 설정의 지표를 비교했습니다. 320·390·470·620·768·900·1,024·1,440px에서 화면이 가로로 넘치지 않았고 외부 요청도 없었습니다. |
+| 패키지와 공유 | 저장소 밖에서 설치본으로 연구 25건을 조회하고 다섯 건을 재집계했습니다. 제한된 PostgreSQL 역할로 5개 연구의 한영 해설 10건을 저장하고 읽었습니다. 외부로 발송하지 않았습니다. |
+
+```bash
+python3 -m nodera research audit --learning --check reports
+python3 -m unittest tests.test_generalization tests.test_learning_audit tests.test_attempt_bounds tests.test_blindfold_view
+```
+
 ## 0.14.0에서 새로 확인한 것
 
 | 검증 대상 | 확인 방법과 결과 |

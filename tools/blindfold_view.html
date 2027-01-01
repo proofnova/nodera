@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@style_hash@'; script-src 'sha256-@script_hash@'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>같은 24문제, 두 가지 조건 · NODERA</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#15273e;--weak:#52657b;--teal:#006e61;--paper:#f4f7f9;--line:#d4dfe6;--blue:#5657a5;--highlight:#a0f4de}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#0c192b;color:white}
+.wrap{max-width:1190px;width:93%;margin:auto}
+.row,.logo,.tools,.tab,.meter{display:flex;align-items:center;gap:12px}
+.row{justify-content:space-between;flex-wrap:wrap}
+.logo{font:700 19px Arial,sans-serif;letter-spacing:.16em}
+header .wrap{min-height:66px;padding:10px 0}
+header a{color:var(--highlight);font-weight:600;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.6rem,3.3vw,2.35rem);letter-spacing:-.045em;line-height:1.35}
+h2{font-size:1.22rem;letter-spacing:-.02em}
+h3{font-size:1.05rem}
+main{padding:26px 0}
+.eyebrow{font-size:.82rem;color:var(--teal);letter-spacing:.05em;font-weight:800;margin-bottom:4px}
+.lead{margin:8px 0 20px;color:var(--weak)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.metrics{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.55fr);gap:28px;align-items:center}
+.result{border-right:1px solid var(--line);padding-right:20px}
+#solved{font-size:2.3rem;font-weight:780;line-height:1.3;letter-spacing:-.04em}
+.note,footer,small{font-size:.888rem;color:var(--weak)}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;background:#ddf3ec;color:#095c53;font-weight:750;font-size:.82rem}
+.bad{background:#fff0e4;color:#91430b}
+.tab{gap:4px;background:#eef2f7;border-radius:10px;padding:4px}
+button{font:inherit;font-size:.87rem;font-weight:650;color:var(--ink);cursor:pointer;background:white;border-radius:9px;border:1px solid #cad7df;padding:8px 13px;min-height:38px}
+button:hover{background:#eef9f5}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #dc7d04;outline-offset:3px}
+button:disabled{opacity:.45;cursor:auto}
+.tab button{border:0;background:transparent;padding:6px 11px;min-height:34px}
+.tab button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #1a3a551b}
+.meter{margin:11px 0;display:grid;grid-template-columns:92px minmax(50px,1fr) 149px}
+.meter span{font-weight:630;font-size:.92rem}
+.meter svg{display:block;width:100%;height:15px;border-radius:4px}
+.meter strong{text-align:right;font-size:1rem;font-variant-numeric:tabular-nums}
+#ai{color:var(--teal)}
+#human{color:var(--blue)}
+#detail{margin-top:12px}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+details p{margin:9px 0}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:17px;align-items:start}
+aside.panel{padding:15px}
+#cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+#cases button{display:grid;place-items:center;gap:5px;padding:6px 1px 3px;font-size:.79rem;font-variant-numeric:tabular-nums}
+#cases button svg{width:100%;height:34px;max-width:40px}
+#cases button[aria-current=true]{background:#e1f7ef;box-shadow:inset 0 0 0 2px var(--teal);border-color:var(--teal)}
+#cases .miss{color:#9b4009}
+aside .note{margin-top:13px}
+#only{font-size:.81rem;padding:6px 9px;min-height:34px}
+#only[aria-pressed=true]{color:white;background:#8c4210}
+#selected{font-size:1.24rem}
+.tools{gap:6px}
+.name{font:500 .85rem ui-monospace,monospace;color:var(--weak);letter-spacing:.015em}
+.bar{border-top:1px solid var(--line);padding-top:16px;margin:16px 0 10px}
+.outputs,.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.demos{grid-template-columns:1fr 1fr}
+figure{margin:0;min-width:0}
+figcaption{font-size:.9rem;font-weight:700;margin-bottom:7px}
+.board{height:184px;display:grid;place-items:center;border:1px solid #dce4ea;border-radius:12px;background:#f5f7f9;padding:10px;overflow:hidden}
+.board svg{height:162px;width:100%;display:block}
+details.numbers{font-size:.78rem;margin:5px 0}
+.numbers pre{white-space:pre;overflow:auto;line-height:1.25}
+.caption{background:#f3f6f9;border-radius:10px;margin-top:8px;padding:10px 13px;font-size:.9rem}
+.demo{margin-top:10px;font-size:.9rem}
+.demo[open] summary{margin-bottom:9px}
+footer{margin:6px auto 32px!important;border-top:1px solid var(--line);padding-top:18px}
+footer a{color:#135b77}
+footer pre{font-size:12px;white-space:pre-wrap}
+footer p{margin:6px 0}
+@media(max-width:920px){
+.grid{grid-template-columns:1fr}
+#cases{grid-template-columns:repeat(12,minmax(0,1fr))}
+#cases button svg{display:none}
+.metrics{grid-template-columns:1fr;gap:12px}
+.result{border-right:0;padding:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#solved{font-size:1.6rem}
+}
+@media(max-width:620px){
+.wrap{width:94%}header .wrap{min-height:54px}.logo{font-size:15px;gap:7px}
+header a{font-size:.8rem}
+main{padding-top:16px}.panel,aside.panel{padding:14px;border-radius:13px}
+.lead{font-size:.92rem;margin:8px 0 14px}
+#cases{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:9px}
+#cases button{padding:4px 0}
+.meter{grid-template-columns:1fr auto;gap:4px}
+.meter svg{grid-row:2;grid-column:1/3;height:11px}
+.outputs,.demos{grid-template-columns:1fr;gap:7px}
+.tools button{padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><div class="logo"><svg width="29" height="33" color="#91f5dc" viewBox="0 0 34 38" fill="currentColor" aria-hidden="true"><path d="M17 3 31 11V27L17 35 3 27V11Z M3 11 31 27 M3 27 31 11 M17 3V35" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="17" cy="3" r="2.7"/><circle cx="31" cy="11" r="2.7"/><circle cx="31" cy="27" r="2.7"/><circle cx="17" cy="35" r="2.7"/><circle cx="3" cy="27" r="2.7"/><circle cx="3" cy="11" r="2.7"/><circle cx="17" cy="19" r="4.2"/></svg>NODERA</div><a href="#sources">자료와 판정 기준 ↓</a></div></header>
+<main class="wrap">
+<p class="eyebrow">공개 평가 · 같은 24문제, 두 가지 조건</p>
+<div class="row"><h1>시험 그림을 가려도 규칙을 찾을까?</h1>
+<div class="tab" aria-label="풀이 작성 조건"><button id="hidden" aria-pressed="true">예시만 봄</button><button id="visible" aria-pressed="false">시험 입력도 봄</button></div></div>
+<p class="lead" id="description"></p>
+<section class="panel metrics" aria-label="전체 비교">
+<div class="result"><h2>완전히 푼 문제</h2><div id="solved"></div><p class="note" id="inputs"></p><span class="pill" id="verdict"></span></div>
+<div><div class="row"><h2>같은 입력에서의 정답률</h2>
+<div class="tab"><button id="include" aria-pressed="true">미제출 포함</button><button id="exclude" aria-pressed="false">미제출 제외</button></div></div>
+<div class="meter"><span>AI 첫 답</span><svg id="bar-ai" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"></svg><strong id="ai"></strong></div>
+<div class="meter"><span>사람 첫 답</span><svg id="bar-human" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"></svg><strong id="human"></strong></div>
+<p id="coverage" class="note" aria-live="polite"></p>
+<details id="detail" class="note"><summary>사람의 점수가 범위로 표시되는 이유</summary>
+<p>기록에는 제출한 횟수와 맞힌 횟수가 있고 순서는 없습니다. 모두 맞힌 기록은 첫 제출도 정답입니다. 맞은 답과 틀린 답이 섞인 기록은 첫 답이 어느 쪽일지 모릅니다. 이 경우를 모두 오답으로 세면 하한, 모두 정답으로 세면 상한입니다.</p>
+<p>‘미제출 포함’은 한 번도 답을 내지 않은 방문을 오답으로 셉니다. ‘미제출 제외’는 그 방문을 빼고, 기록이 없는 입력이 생기면 해당 문제 전체를 양쪽의 정답률 계산에서 뺍니다. 문제별로 입력의 평균을 낸 후 각 문제에 같은 가중치를 줍니다.</p></details></div>
+</section>
+<div class="grid">
+<aside class="panel"><div class="row"><h2>문제 선택</h2><button id="only" aria-pressed="false">실패만 보기</button></div><div id="cases"></div>
+<p class="note">✓ 모든 입력 정답<br>× 오답 또는 미응답 포함</p></aside>
+<section class="panel"><div class="row"><div><div id="selected" aria-live="polite"></div><div class="name" id="name"></div></div>
+<div class="tools"><button id="prev">← 이전</button><button id="next">다음 →</button></div></div>
+<details class="demo"><summary>AI가 학습할 때 본 예시 한 쌍</summary><div class="demos" id="demo"></div></details>
+<div id="queries"></div></section></div></main>
+<footer id="sources" class="wrap"><h2>이 비교의 범위</h2>
+<p>일반 풀이기가 해결하지 못했던 공개 평가 문제 중 사람의 기록이 온전하고 앞선 표본과 겹치지 않는 74개에서 24개를 추첨했습니다. 한 문제의 시험 입력을 모두 맞혀야 완전한 성공입니다. 고정된 하나의 프로그램이 모든 문제를 푼 결과로 해석할 수 없습니다.</p>
+<p>사전 기준은 24개 중 12개 이상 완전한 성공, 두 계산에서 모두 사람 상한 초과, 미제출 제외 후 비교 가능한 문제 20개 이상입니다. 시험 입력을 본 조건에는 완전히 푼 문제가 세 개 이상 순증해야 한다는 기준도 있습니다. 두 조건에서 서로 다른 대화의 AI가 풀이를 작성해 차이의 원인을 분리할 수 없습니다. 시간과 도구가 다른 외부 기록과의 비교이며, 개별 최고 기록이나 사람 전체와의 비교에 쓸 수 없습니다.</p>
+<p><a href="https://github.com/proofnova/nodera/blob/686270030858be227465cbb8041e14318464a8ee/docs/blindfold-protocol.md">예시만 본 실험 계획</a> · <a href="https://github.com/proofnova/nodera/blob/51cd2e85d24506cb3ab6c61ec0902e77ce3e0efe/docs/paired-protocol.md">시험 입력도 본 실험 계획</a> · <a href="https://huggingface.co/datasets/arcprize/arc_agi_2_human_testing/tree/83ef59f157465abdc6f858233ec796bdc485f676">ARC Prize 사람의 시도 기록</a> · <a href="https://github.com/arcprize/ARC-AGI-2/tree/f3283f727488ad98fe575ea6a5ac981e4a188e49">ARC-AGI-2 원자료</a></p>
+<p>ARC Prize Foundation의 공개 예시 한 쌍과 시험 입력 및 정답을 문제마다 발췌해 다시 그렸습니다. AI 예측과 계산 결과는 NODERA에서 추가했습니다.</p>
+<template id="data">@cards@</template>
+<details><summary>Apache License 2.0 전문</summary><pre>@license@</pre></details></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const original=JSON.parse($("data").content.textContent);
+let cards=original;
+const colors=["#0b1120","#0678de","#f04143","#2bb356","#ffdc19","#939da6","#ec3da6","#ff8322","#72ddf9","#872948"];
+let exclude=false,shown=cards,current=cards[0];
+const text=(tag,content,cls)=>{
+  const n=document.createElement(tag);
+  if(content!==undefined)n.textContent=content;
+  if(cls)n.className=cls;
+  return n;
+};
+function svg(tag,attrs){
+  const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+  return n;
+}
+function draw(grid){
+  if(!grid)return text("span","답을 내지 못했습니다.","note");
+  const image=svg("svg",{viewBox:"0 0 "+grid[0].length+" "+grid.length,"aria-hidden":"true"});
+  grid.forEach((row,y)=>[...row].forEach((c,x)=>image.append(svg("rect",{x,y,width:1,height:1,fill:colors[Number(c)],stroke:"#33445b","stroke-width":0.04}))));
+  return image;
+}
+function figure(label,g){
+  const n=text("figure"),frame=text("div",undefined,"board");
+  frame.append(draw(g));
+  n.append(text("figcaption",label+(g?" · "+g.length+"행 "+g[0].length+"열":"")),frame);
+  if(g){
+    const info=text("details",undefined,"numbers");
+    info.append(text("summary","숫자로 보기"),text("pre",g.map(row=>[...row].join(" ")).join("\n")));
+    n.append(info);
+  }
+  return n;
+}
+const mean=v=>v.reduce((a,b)=>a+b,0)/v.length;
+const pct=x=>(100*x).toFixed(2)+"%";
+const equal=t=>!!t.prediction && t.prediction.join("/")==t.output.join("/");
+function stats(drop){
+  let total=0,count=0;
+  const scores=[];
+  for(const c of cards){
+    const ns=c.tests.map(t=>t.visits-(drop?t.empty:0));
+    if(ns.includes(0))continue;
+    total+=ns.reduce((a,b)=>a+b,0);
+    count+=ns.length;
+    scores.push([mean(c.tests.map(t=>+equal(t))),...["lower","upper"].map(k=>mean(c.tests.map((t,i)=>t[k]/ns[i])))]);
+  }
+  return {n:scores.length,total,count,values:[0,1,2].map(i=>mean(scores.map(v=>v[i])))};
+}
+function bar(id,base,top,color){
+  const rect=(x,w,fill)=>svg("rect",{x,y:0,width:w,height:4,fill});
+  $(id).replaceChildren(rect(0,100,"#ebeff3"),rect(0,top*100,"#bdc1f1"),rect(0,base*100,color));
+}
+function refresh(){
+  const s=stats(exclude),[first,lower,upper]=s.values;
+  $("ai").textContent=s.n?pct(first):"기록 없음";
+  $("human").textContent=s.n?pct(lower)+"–"+pct(upper):"기록 없음";
+  bar("bar-ai",s.n?first:0,0,"#05816e");
+  bar("bar-human",s.n?lower:0,s.n?upper:0,"#666ab0");
+  $("coverage").textContent="비교한 "+s.n+"문제 · 입력 "+s.count+"개 · 사람의 시도 "+s.total.toLocaleString("ko-KR")+"건";
+  $("include").setAttribute("aria-pressed",String(!exclude));
+  $("exclude").setAttribute("aria-pressed",String(exclude));
+  show(current);
+}
+function show(card){
+  current=card;
+  $("selected").textContent="문제 "+card.id+" · "+(card.solved?"모두 정답":"미해결");
+  $("name").textContent=card.name+"   /   AI "+card.author;
+  $("prev").disabled=shown.indexOf(card)<=0;
+  $("next").disabled=shown.indexOf(card)>=shown.length-1;
+  for(const b of $("cases").children)b.setAttribute("aria-current",String(b.dataset.id===card.id));
+  $("demo").replaceChildren(figure("예시 입력",card.demo.input),figure("예시 출력",card.demo.output));
+  $("queries").replaceChildren();
+  card.tests.forEach((t,i)=>{
+    const head=text("div",undefined,"row bar"),hit=equal(t);
+    head.append(text("h3","시험 입력 "+(i+1)),text("span",hit?"정답":!card.fit?"예시 재현 실패":t.prediction?"오답":"기권",hit?"pill":"pill bad"));
+    const block=text("div",undefined,"outputs");
+    block.append(figure("입력",t.input),figure("AI 첫 답",t.prediction),figure("공식 정답",t.output));
+    const n=t.visits-(exclude?t.empty:0);
+    const message=n?"사람의 시도 "+n+"건 중 첫 답으로 맞힌 수는 "+(t.lower===t.upper?t.lower:t.lower+"~"+t.upper)+"건입니다.":"미제출을 빼면 비교할 기록이 없습니다.";
+    $("queries").append(head,block,text("p",message+" 원래 미제출 "+t.empty+"건.","caption"));
+  });
+}
+function list(failed){
+  shown=cards.filter(c=>!failed||!c.solved);
+  $("only").setAttribute("aria-pressed",String(failed));
+  $("only").textContent=failed?"전체 보기":"실패만 보기";
+  $("cases").replaceChildren();
+  for(const c of shown){
+    const btn=text("button",undefined,c.solved?"":"miss");
+    btn.dataset.id=c.id;
+    btn.setAttribute("aria-label","문제 "+c.id+(c.solved?" 정답":" 미해결"));
+    btn.append(draw(c.tests[0].input),text("span",c.id+(c.solved?" ✓":" ×")));
+    btn.onclick=()=>show(c);
+    $("cases").append(btn);
+  }
+  show(shown.includes(current)?current:shown[0]);
+}
+function changeMode(visible){
+const chosen=current.id;
+cards=visible?original.map(c=>({...c,fit:c.visibleFit,solved:c.visibleSolved,tests:c.tests.map(t=>({...t,prediction:t.visible}))})):original;
+current=cards.find(c=>c.id===chosen);
+$("hidden").setAttribute("aria-pressed",String(!visible));
+$("visible").setAttribute("aria-pressed",String(visible));
+$("description").textContent=visible?
+"새 AI 세 개가 같은 예시와 시험 입력을 보고 문제마다 풀이를 작성했습니다. 시험 정답과 이전 풀이, 점수는 제공하지 않았습니다.":
+"AI 세 개가 예시만 보고 문제마다 풀이를 작성했습니다. 코드를 공개한 뒤 처음 보여 준 시험 입력에서 각 프로그램의 첫 답을 채점했습니다.";
+const count=cards.filter(c=>c.solved).length,a=stats(false),b=stats(true);
+const passed=(!visible || count-original.filter(c=>c.solved).length>=3) && count>=12 && a.values[0]>a.values[2] && b.n>=20 && b.values[0]>b.values[2];
+$("solved").textContent=count+" / "+cards.length;
+$("inputs").textContent="시험 입력 "+a.count+"개 중 "+cards.flatMap(c=>c.tests).filter(equal).length+"개 정답";
+$("verdict").textContent=passed?"사전 기준 충족":"사전 기준 미달";
+$("verdict").classList.toggle("bad",!passed);
+$("only").disabled=count===cards.length;
+list(false);
+refresh();
+}
+$("visible").onclick=()=>changeMode(true);
+$("hidden").onclick=()=>changeMode(false);
+$("only").onclick=()=>list(shown.length===cards.length);
+$("prev").onclick=()=>show(shown[shown.indexOf(current)-1]);
+$("next").onclick=()=>show(shown[shown.indexOf(current)+1]);
+$("include").onclick=()=>{exclude=false;refresh()};
+$("exclude").onclick=()=>{exclude=true;refresh()};
+changeMode(false);
+</script>
+</body></html>

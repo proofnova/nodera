@@ -243,6 +243,11 @@ def _published(b, raw, data):
             "apprentice",
             "revision",
             "teaming",
+            "generalization",
+            "workshop",
+            "bounds",
+            "blindfold",
+            "paired",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -250,6 +255,8 @@ def _published(b, raw, data):
         "공개 요약 파일의 일치 여부만 확인했습니다. 원자료와 개별 기록은 확인하지 않았습니다.",
         "Only the published summary was matched. Raw data and individual records were not checked.",
     )
+    if study in {"generalization", "workshop", "bounds", "blindfold", "paired"}:
+        return _learning(b, study, data, scope)
     if study in {"apprentice", "revision", "teaming"}:
         return _teaching(b, study, data, scope)
     if study in {"council", "novel", "unseen", "repertoire"}:
@@ -319,6 +326,106 @@ def _published(b, raw, data):
         )
         + scope,
         b("집단별 동점과 패배도 살펴보세요.", "Check the ties and losses in each group."),
+    )
+
+
+def _learning(b, study, data, scope):
+    from fractions import Fraction
+
+    if study == "generalization":
+        return b.finish(
+            "research",
+            b("고정된 프로그램으로 다시 푼 284문제", "A fixed library on 284 earlier misses"),
+            b(
+                "훈련 8/197, 평가 0/87로 두 묶음 모두 개선한다는 기준은 미달했습니다.",
+                "Training 8/197, evaluation 0/87. The requirement to improve in both splits failed.",
+            ),
+            [b("기존 30개 정답은 모두 유지했습니다.", "All 30 classroom successes were retained.")],
+            b(
+                "훈련에서 세 후보까지 허용하면 9문제를 풀었습니다.",
+                "Allowing three proposals solved nine training tasks.",
+            ),
+            b(
+                "공개 문제이며 이전 단계의 실패는 알려져 있었습니다. ",
+                "Public tasks with known prior failures. ",
+            )
+            + scope,
+            b("새 코드를 작성한 별도 결과와 비교하세요.", "Compare with the separately generated programs."),
+        )
+    if study == "workshop":
+        return b.finish(
+            "research",
+            b("AI가 문제마다 새 풀이를 쓴 결과", "New AI programs for a random sample"),
+            b(
+                "예시와 시험 입력을 본 AI가 추첨한 18문제에서 입력 22개를 모두 맞혔습니다.",
+                "AI authors saw examples and queries and solved all 22 inputs across 18 randomly selected tasks.",
+            ),
+            [
+                b(
+                    "같은 문제에서 고정 풀이기는 1개를 완전히 풀었습니다.",
+                    "The fixed library solved one of the same tasks.",
+                )
+            ],
+            b(
+                "AI가 새 코드를 쓰는 시간과 비용이 추가됩니다.",
+                "Generating new code takes additional time and resources.",
+            ),
+            b("전체 284개의 성공률로 볼 수 없습니다. ", "Do not extrapolate the score to all 284 tasks. ")
+            + scope,
+            b("시험 입력을 가린 결과도 확인하세요.", "Inspect the separate demonstration-only study."),
+        )
+    if study == "bounds":
+        return b.finish(
+            "research",
+            b("사람의 첫 정답률을 어디까지 알 수 있을까?", "Bounding the human first-answer rate"),
+            b(
+                "고정 프로그램은 기록이 있는 훈련 72문제와 평가 83문제 모두에서 평균이 사람 하한보다 낮았습니다.",
+                "The fixed library fell below the human lower bound on average in both matched sets of 72 and 83 tasks.",
+            ),
+            [
+                b(
+                    "평가에서 프로그램 0%, 사람 43.18~68.69%였습니다.",
+                    "Evaluation means were 0% for the program and 43.18–68.69% for people.",
+                )
+            ],
+            b(
+                "사람의 여러 제출 중 첫 답은 일부만 알 수 있습니다.",
+                "Submission order is missing from the archive.",
+            ),
+            b("외부 자료의 입력별 비교입니다. ", "Input-level comparison on an external archive. ") + scope,
+            b("미제출을 제외한 결과도 살펴보세요.", "Check the sensitivity to dropping empty visits."),
+        )
+    paired = study == "paired"
+    solved = data["solved"]
+    scores = []
+    for key, label in (
+        ("all_visits", b("미제출 포함", "All visits")),
+        ("submitted", b("미제출 제외", "Submitted only")),
+    ):
+        values = data[key]
+        rate, lo, hi = [float(Fraction(values[k])) for k in ("first", "lower", "upper")]
+        scores.append(
+            b(
+                f"{label} · AI {rate:.2%}, 사람 {lo:.2%}~{hi:.2%}.",
+                f"{label} · AI {rate:.2%}, human {lo:.2%}–{hi:.2%}.",
+            )
+        )
+    return b.finish(
+        "research",
+        b("시험 입력도 보고 만든 풀이", "Programs written with query inputs")
+        if paired
+        else b("예시만 보고 만든 풀이", "Programs written from demonstrations alone"),
+        b(f"24문제 중 {solved}개를 완전히 풀었습니다.", f"All inputs were correct for {solved} of 24 tasks."),
+        scores,
+        b("사전 기준을 모두 통과했습니다.", "All registered thresholds were met.")
+        if data["criterion_met"]
+        else b("사전 기준을 모두 충족하지는 못했습니다.", "At least one registered threshold failed."),
+        b(
+            "같은 공개 문제의 외부 기록과 문제별 코드를 비교했습니다. ",
+            "Per-task programs compared with external records on the same public tasks. ",
+        )
+        + scope,
+        b("두 조건과 각 문제의 답을 함께 살펴보세요.", "Inspect the answers in both conditions."),
     )
 
 

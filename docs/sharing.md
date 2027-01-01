@@ -6,6 +6,15 @@
 
 파일을 내려받아 브라우저에서 여세요. 코드가 보이면 파일 이름을 `index.html`로 저장한 뒤 다시 열어 보세요. 예제에는 실험 여덟 가지가 한국어와 영어로 들어 있습니다. 파일 하나만 있으면 설치나 로그인 없이 읽을 수 있습니다.
 
+**같은 문제를 두 AI 팀이 어떻게 풀었는지** [비교 화면](paired.md)에서 확인한 뒤 두 결과를 함께 읽어 보세요. 아래 명령은 한국어와 영어 해설을 만들고, 외부 채널을 지정하지 않은 로컬 받은편지함에 두 실험을 저장합니다. 그림과 개별 방문 기록은 브리핑에 넣지 않습니다.
+
+```bash
+python3 -m nodera brief reports/blindfold --lang ko
+python3 -m nodera brief reports/paired --lang en
+python3 -m nodera share reports/blindfold reports/paired --lang ko --inbox runs/comparison
+python3 -m nodera inbox --inbox runs/comparison
+```
+
 [내 실험으로 시작하기](#내-실험을-브리핑으로-만들기) · [외부 채널 연결하기](#외부-채널을-연결하려면) · [자동화](#실험이-끝날-때-자동으로-받기) · [발송 문제 해결](#전송이-멈췄을-때)
 
 ![NODERA 발견 소식 화면. 왼쪽에 실험 목록, 가운데에 도구 공유 실험의 결과와 근거, 오른쪽에 세대별 기록이 보입니다.](../assets/messenger.jpg)

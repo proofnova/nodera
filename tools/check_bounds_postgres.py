@@ -1,4 +1,4 @@
-"""Cross-check both per-task comparisons directly in a temporary PostgreSQL session."""
+"""Cross-check the fixed, workshop and paired comparisons directly in a temporary PostgreSQL session."""
 
 import argparse
 import csv
@@ -14,6 +14,7 @@ from pathlib import Path
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from nodera.comparison import _published
 from tools import study_bounds as study
 from tools.study_induction import _read, _require
 
@@ -49,10 +50,13 @@ def _matches(value, ref):
     return abs(value - Decimal(f.numerator) / f.denominator) < Decimal("1e-14")
 
 
-def verify(db, path, root):
+def verify(db, path, root, matched=False):
     raw = _read(path, 1 << 20)
     _require(hashlib.sha256(raw).hexdigest() == study.SHA, "invalid archive")
-    summary = json.loads(_read(root / "bounds" / "summary.json", 1 << 20))
+    summary = _published(root, "bounds")
+    extra = {name: _published(root, name) for name in ("blindfold", "paired")} if matched else {}
+    methods = {"fixed": ("generalization", "ranks"), "adaptive": ("workshop", "hits")}
+    methods.update({name: (name, "hits") for name in extra})
     db.execute("CREATE TEMP TABLE attempts(split text,name text,idx int,n int,c int) ON COMMIT DROP")
     db.execute(
         "CREATE TEMP TABLE predictions(split text,name text,idx int,method text,hit int) ON COMMIT DROP"
@@ -62,24 +66,30 @@ def verify(db, path, root):
             s = {"Public Eval": "evaluation", "Public Train": "training"}[r["task_set"]]
             pipe.write_row((s, r["task_ID"], r["test_index"], r["submissions"], r["correct_submissions"]))
     with db.cursor().copy("COPY pg_temp.predictions FROM STDIN") as pipe:
-        for method, name, col in (("fixed", "generalization", "ranks"), ("adaptive", "workshop", "hits")):
+        for method, (name, col) in methods.items():
+            expected = extra[method]["trials_sha256"] if method in extra else summary[name + "_sha256"]
             data = _read(root / name / "trials.csv", 1 << 20).replace(b"\r\n", b"\n")
-            _require(
-                hashlib.sha256(data).hexdigest() == summary[name + "_sha256"], "prediction table changed"
-            )
+            _require(hashlib.sha256(data).hexdigest() == expected, "prediction table changed")
             for row in csv.DictReader(io.StringIO(data.decode("ascii")), strict=True):
                 if row.get("cohort", "other") == "other":
                     for i, k in enumerate(row[col].split("|")):
                         pipe.write_row(
-                            (row["split"], row["task"].removesuffix(".json"), i, method, int(k == "1"))
+                            (
+                                row.get("split", "evaluation"),
+                                row["task"].removesuffix(".json"),
+                                i,
+                                method,
+                                int(k == "1"),
+                            )
                         )
     count = 0
     for sample in ("all_visits", "submitted"):
-        for method in ("fixed", "adaptive"):
+        for method in methods:
             rows = db.execute(SQL, (sample == "all_visits", method)).fetchall()
-            _require({r[0] for r in rows} == {"training", "evaluation"}, "missing split")
+            splits = {"evaluation"} if method in extra else {"training", "evaluation"}
+            _require({r[0] for r in rows} == splits, "missing split")
             for s, total, n, missing, inputs, attempts, lower, upper, first in rows:
-                ref = summary[sample][method][s]
+                ref = extra[method][sample] if method in extra else summary[sample][method][s]
                 _require(
                     (total, n, missing, total - n - missing, inputs, attempts)
                     == tuple(
@@ -102,6 +112,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--attempts", type=Path, required=True)
     p.add_argument("--check", type=Path, required=True, help="root of reports")
+    p.add_argument("--matched", action="store_true", help="also check both 24-task conditions")
     args = p.parse_args()
     dsn = os.environ.get("NODERA_TEST_DATABASE_URL", "")
     if not dsn.strip():
@@ -112,7 +123,7 @@ def main():
         p.error("psycopg is required")
     try:
         with psycopg.connect(dsn, connect_timeout=5) as db:
-            n = verify(db, args.attempts, args.check)
+            n = verify(db, args.attempts, args.check, args.matched)
             db.rollback()
     except (OSError, ValueError, TypeError, KeyError, csv.Error, psycopg.Error):
         p.error("could not confirm PostgreSQL comparison")

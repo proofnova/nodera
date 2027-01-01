@@ -157,6 +157,14 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 call("search_research", query="water", library="local.json")
 
+    def test_learning_cli_recounts_all_outcomes_and_uses_the_fixed_library(self):
+        proposal = self.call("induce", ROOT / "examples/panel-question.json", "--learn")
+        self.assertEqual(proposal["proposals"][0]["output"], [[5, 3, 1], [1, 6, 2]])
+        report = self.call("audit", "--learning", "--check", ROOT / "reports")
+        self.assertEqual({name for name, r in report.items() if r["criterion_met"]}, {"workshop", "paired"})
+        self.assertEqual(len(report), 5)
+        self.call("audit", "--learning", "--teaching", "--check", ROOT / "reports", code=2)
+
     def test_bundled_study_index_preserves_protocols_evidence_and_failures(self):
         result = self.call("findings")
         rpc = gateway._MCP(None)
@@ -170,7 +178,7 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rpc.request("tools/call", dict(name="list_studies", arguments={"path": "file"}))
         data = {r["id"]: r for r in result["items"]}
-        self.assertEqual(len(result["items"]), 20)
+        self.assertEqual(len(result["items"]), 25)
         self.assertEqual(
             set(data),
             {
@@ -194,6 +202,11 @@ class ResearchTests(unittest.TestCase):
                 "teaming",
                 "apprentice",
                 "revision",
+                "generalization",
+                "workshop",
+                "bounds",
+                "blindfold",
+                "paired",
             },
         )
         self.assertEqual(data["ledger"]["follows"], "learning")
@@ -211,6 +224,8 @@ class ResearchTests(unittest.TestCase):
                 "teaming",
                 "apprentice",
                 "revision",
+                "workshop",
+                "paired",
             ],
         )
         self.assertEqual(data["relay"]["follows"], "ledger")
@@ -226,6 +241,11 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(data["teaming"]["follows"], "council")
         self.assertEqual(data["apprentice"]["follows"], "repertoire")
         self.assertEqual(data["revision"]["follows"], "apprentice")
+        self.assertEqual(data["generalization"]["follows"], "revision")
+        self.assertEqual(data["workshop"]["follows"], "generalization")
+        self.assertEqual(data["bounds"]["follows"], "generalization")
+        self.assertEqual(data["blindfold"]["follows"], "workshop")
+        self.assertEqual(data["paired"]["follows"], "blindfold")
         base = "https://github.com/proofnova/nodera/blob/"
         for name, entry in data.items():
             self.assertTrue(entry["limits"] and entry["next_question"])

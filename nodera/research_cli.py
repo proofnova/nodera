@@ -97,6 +97,11 @@ def arguments(commands):
         if key == "audit":
             audit = cmd.add_mutually_exclusive_group()
             audit.add_argument(
+                "--learning",
+                action="store_true",
+                help="recount five studies of rule learning and matched human attempts",
+            )
+            audit.add_argument(
                 "--teaching", action="store_true", help="check teaching, repairs and external human decisions"
             )
             audit.add_argument(
@@ -191,6 +196,10 @@ def execute(args):
             )
         return dict(status="proposed" if items else "abstained", proposals=items)
     if key == "audit":
+        if args.learning:
+            from . import learning_audit
+
+            return learning_audit.verify(args.check)
         if args.teaching:
             from . import teaching_audit
 

@@ -7,6 +7,7 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/paired.md">같은 24문제와 사람의 기록 비교</a> ·
   <a href="docs/apprentice.md">AI가 AI에게 가르친 30가지 규칙</a> ·
   <a href="docs/revision.md">실패를 고친 다음 AI</a> ·
   <a href="docs/teaming.md">사람과 AI의 공동 판단</a> ·
@@ -32,6 +33,31 @@
 **NODERA is an experiment in building a peaceful civilization together with AI.** What can six villages invent together that none would discover alone? When they share what they have built, who benefits, and who ends up with less?
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
+
+## What changes when an AI can see the question?
+
+**Two groups of AI authors wrote programs for the same 24 visual puzzles. One solved 14 completely. The other solved 23, including all 14 of the first group's successes.** Both missed puzzle 05. [Download the Korean comparison explorer](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/blindfold/explorer.html) and open it offline. Pick **시험 입력도 봄** and **실패만 보기** to inspect the three incorrect cells in row 15. Switch back to **예시만 봄** to compare the two guesses.
+
+[![Korean offline explorer showing a puzzle, the AI prediction, the answer and the range of possible human scores](assets/blindfold.jpg)](docs/paired.md)
+
+| What each author saw before writing a program | Tasks solved in full | Correct test grids | Mean first-answer accuracy across tasks |
+| --- | ---: | ---: | ---: |
+| [Demonstrations alone](docs/blindfold.md) | 14/24 | 20/34 | 62.50% |
+| [Demonstrations and the unanswered test grids](docs/paired.md) | 23/24 | 33/34 | 95.83% |
+
+The [ARC Prize archive](https://huggingface.co/datasets/arcprize/arc_agi_2_human_testing/tree/83ef59f157465abdc6f858233ec796bdc485f676) records how many answers were correct but omits their order. On these same inputs, [the possible human first-answer average](docs/bounds.md) was **47.52–73.81%** across 284 visits, or **52.74–81.51%** across the 244 visits with submissions. Each task has equal weight even if it has several test grids. Only the second group exceeded both upper bounds. We published its [criteria](docs/paired-protocol.md) and [code](https://github.com/proofnova/nodera/commit/8b774f9c493ab4de9d841b90478bba9f5fa32c66) before scoring it.
+
+The authors changed between conditions. Time, tools and prior exposure to public puzzles were uncontrolled. These results describe task-specific programs on this sample. They leave open whether seeing the questions caused the difference, whether people benefit from using NODERA, and how either team would perform on private material.
+
+**Can the same software solve new problems without a new author?** Starting with [284 earlier misses](docs/revision.md), the [fixed program](docs/generalization.md) solved 8/197 training tasks and **0/87 evaluation tasks**, retaining all 30 earlier lessons. A separate [workshop](docs/workshop.md) solved 18/18 sampled tasks by writing new code for each. The samples overlap the original 284. We keep their scores separate.
+
+Try the fixed program with [your own example](examples/panel-question.json), recount all five studies, or read a short explanation for a team. These commands work offline from a checkout with Python 3.11 or later.
+
+```bash
+python3 -m nodera research induce examples/panel-question.json --learn
+python3 -m nodera research audit --learning --check reports
+python3 -m nodera brief reports/paired --lang en
+```
 
 ## Can one AI teach another a skill in words?
 
@@ -182,7 +208,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [twenty published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [twenty-five published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings
