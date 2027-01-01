@@ -1,0 +1,138 @@
+{
+  "completers": {
+    "ChatGPT": 98,
+    "Human tutor": 86,
+    "No-hint control": 90
+  },
+  "credit": "Zachary Pardos and Shreya Bhandari (2023). Figshare 23935269 v1. Aggregated and reanalysed by NODERA. CC BY 4.0 per the paper's data availability statement.",
+  "criterion_met": true,
+  "excluded": {
+    "ChatGPT": 36,
+    "Human tutor": 43,
+    "No-hint control": 41
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "paper": "https://doi.org/10.1371/journal.pone.0304013",
+  "participants": 274,
+  "primary": {
+    "approximate_95_interval": [
+      0.06420634452196243,
+      0.24806032753892027
+    ],
+    "comparator": "No-hint control",
+    "criterion_met": true,
+    "gain_difference": 0.15613333603044136,
+    "gain_difference_exact": "69467/444921",
+    "lessons": {
+      "addition": {
+        "chatgpt_gain": 0.2948717948717949,
+        "comparator_gain": 0.22666666666666666,
+        "gain_difference": 0.06820512820512821,
+        "gain_difference_exact": "133/1950",
+        "post_difference": -0.019487179487179488,
+        "pre_difference": -0.0876923076923077,
+        "weight_exact": "650/51"
+      },
+      "equations": {
+        "chatgpt_gain": 0.09523809523809523,
+        "comparator_gain": -0.04,
+        "gain_difference": 0.13523809523809524,
+        "gain_difference_exact": "71/525",
+        "post_difference": 0.15365079365079365,
+        "pre_difference": 0.018412698412698412,
+        "weight_exact": "525/46"
+      },
+      "linear": {
+        "chatgpt_gain": 0.09523809523809523,
+        "comparator_gain": -0.07407407407407407,
+        "gain_difference": 0.1693121693121693,
+        "gain_difference_exact": "32/189",
+        "post_difference": 0.026455026455026454,
+        "pre_difference": -0.14285714285714285,
+        "weight_exact": "252/23"
+      },
+      "probability": {
+        "chatgpt_gain": 0.18840579710144928,
+        "comparator_gain": -0.07575757575757576,
+        "gain_difference": 0.264163372859025,
+        "gain_difference_exact": "401/1518",
+        "post_difference": 0.14031620553359683,
+        "pre_difference": -0.12384716732542819,
+        "weight_exact": "506/45"
+      }
+    },
+    "p": 0.0006937052010885307,
+    "p_exact": "14057146515785533275171431571989933249082853963/20263862075313401083519766441395521694248864528000",
+    "positive_lessons": 4,
+    "post_difference": 0.07275571495736424,
+    "pre_difference": -0.08337762107307713,
+    "unstratified_all_recruit_bounds": [
+      -0.4699783525122479,
+      0.6932892787968554
+    ]
+  },
+  "protocol_commit": "17de897e954f59bc26a3311a17425a4fbb059dd8",
+  "recruited": 394,
+  "schema_version": 1,
+  "scope": "External randomized practice study. Same three questions before and after practice. Completers only. No item-level revisions or NODERA participants.",
+  "secondary": {
+    "approximate_95_interval": [
+      -0.03304707787597043,
+      0.1552357317866787
+    ],
+    "comparator": "Human tutor",
+    "criterion_met": false,
+    "gain_difference": 0.06109432695535415,
+    "gain_difference_exact": "182/2979",
+    "lessons": {
+      "addition": {
+        "chatgpt_gain": 0.2948717948717949,
+        "comparator_gain": 0.20512820512820512,
+        "gain_difference": 0.08974358974358974,
+        "gain_difference_exact": "7/78",
+        "post_difference": -0.01282051282051282,
+        "pre_difference": -0.10256410256410256,
+        "weight_exact": "13"
+      },
+      "equations": {
+        "chatgpt_gain": 0.09523809523809523,
+        "comparator_gain": 0.057971014492753624,
+        "gain_difference": 0.037267080745341616,
+        "gain_difference_exact": "6/161",
+        "post_difference": 0.011042097998619738,
+        "pre_difference": -0.026224982746721876,
+        "weight_exact": "483/44"
+      },
+      "linear": {
+        "chatgpt_gain": 0.09523809523809523,
+        "comparator_gain": 0.0625,
+        "gain_difference": 0.03273809523809524,
+        "gain_difference_exact": "11/336",
+        "post_difference": -0.026785714285714284,
+        "pre_difference": -0.05952380952380952,
+        "weight_exact": "112/11"
+      },
+      "probability": {
+        "chatgpt_gain": 0.18840579710144928,
+        "comparator_gain": 0.1111111111111111,
+        "gain_difference": 0.07729468599033816,
+        "gain_difference_exact": "16/207",
+        "post_difference": 0.04002760524499655,
+        "pre_difference": -0.037267080745341616,
+        "weight_exact": "483/44"
+      }
+    },
+    "p": 0.11686852508197121,
+    "p_exact": "129747052806153381427110088070801383888261463681/1110196716482467950292870384130829889708878489600",
+    "positive_lessons": 4,
+    "post_difference": 0.002685464921114468,
+    "pre_difference": -0.05840886203423968,
+    "unstratified_all_recruit_bounds": [
+      -0.5551313201434687,
+      0.6488487793590189
+    ]
+  },
+  "source": "https://doi.org/10.6084/m9.figshare.23935269.v1",
+  "source_sha256": "e6801fb72e0642df548d63fa75ec3487e3b4b283df5759ba2b70d7e2e41289c4",
+  "trials_sha256": "5b3a08f9f4318e1d3697d04c9a1c6879d18c9a29ede97d7b8217f3c80d233ec9"
+}

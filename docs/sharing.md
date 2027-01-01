@@ -6,6 +6,13 @@
 
 파일을 내려받아 브라우저에서 여세요. 코드가 보이면 파일 이름을 `index.html`로 저장한 뒤 다시 열어 보세요. 예제에는 실험 여덟 가지가 한국어와 영어로 들어 있습니다. 파일 하나만 있으면 설치나 로그인 없이 읽을 수 있습니다.
 
+**수식을 공유한 실험과 사람이 받은 도움**을 함께 읽으려면 아래 명령으로 한국어 해설 네 건을 저장하세요. 영어로 읽으려면 `--lang en`을 지정하세요. 외부로 발송할 필요가 없습니다. 보고서에 등록된 요약의 해시를 대조하며 원자료와 참여 기록은 가져오지 않습니다.
+
+```bash
+python3 -m nodera share reports/transmission reports/measurements reports/adaptation reports/tutoring --lang ko --inbox runs/transfer-news
+python3 -m nodera inbox --inbox runs/transfer-news
+```
+
 **결과가 엇갈릴 때** [기존 답을 유지한 시험](concepts.md)과 [바꿀 수 있도록 한 시험](deliberate.md)을 함께 읽어 보세요. 아래 명령은 개인 응답이나 가린 값 없이 한글 해설 네 건만 로컬에 저장합니다.
 
 ```bash

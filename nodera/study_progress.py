@@ -5,16 +5,20 @@ from pathlib import Path
 
 from . import (
     academy,
+    adaptation,
     advice,
     concepts_audit,
     deliberate_audit,
     ensemble,
     inheritance_audit,
+    measurements,
     optimality,
     reconsider,
     remaining,
     strings_audit,
     tours,
+    transmission,
+    tutoring,
 )
 from .academy import require
 from .comparison import _read
@@ -69,4 +73,8 @@ def verify(root):
     result["strings"] = strings_audit.verify(root)
     result["concepts"] = concepts_audit.verify(root)
     result["deliberate"] = deliberate_audit.verify(root)
+    result["tutoring"] = tutoring.verify(root)
+    result["transmission"] = transmission.verify(root)
+    result["measurements"] = measurements.verify(root)
+    result["adaptation"] = adaptation.verify(root)
     return result

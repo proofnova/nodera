@@ -1,0 +1,193 @@
+lesson,arm,pre_correct,post_correct,learners
+addition,ChatGPT,0,0,1
+addition,ChatGPT,0,1,0
+addition,ChatGPT,0,2,0
+addition,ChatGPT,0,3,4
+addition,ChatGPT,1,0,1
+addition,ChatGPT,1,1,0
+addition,ChatGPT,1,2,4
+addition,ChatGPT,1,3,0
+addition,ChatGPT,2,0,0
+addition,ChatGPT,2,1,0
+addition,ChatGPT,2,2,4
+addition,ChatGPT,2,3,8
+addition,ChatGPT,3,0,0
+addition,ChatGPT,3,1,0
+addition,ChatGPT,3,2,0
+addition,ChatGPT,3,3,4
+addition,No-hint control,0,0,0
+addition,No-hint control,0,1,0
+addition,No-hint control,0,2,3
+addition,No-hint control,0,3,0
+addition,No-hint control,1,0,0
+addition,No-hint control,1,1,1
+addition,No-hint control,1,2,2
+addition,No-hint control,1,3,3
+addition,No-hint control,2,0,0
+addition,No-hint control,2,1,0
+addition,No-hint control,2,2,5
+addition,No-hint control,2,3,3
+addition,No-hint control,3,0,0
+addition,No-hint control,3,1,0
+addition,No-hint control,3,2,0
+addition,No-hint control,3,3,8
+addition,Human tutor,0,0,1
+addition,Human tutor,0,1,0
+addition,Human tutor,0,2,2
+addition,Human tutor,0,3,1
+addition,Human tutor,1,0,0
+addition,Human tutor,1,1,1
+addition,Human tutor,1,2,1
+addition,Human tutor,1,3,1
+addition,Human tutor,2,0,0
+addition,Human tutor,2,1,0
+addition,Human tutor,2,2,5
+addition,Human tutor,2,3,6
+addition,Human tutor,3,0,0
+addition,Human tutor,3,1,0
+addition,Human tutor,3,2,0
+addition,Human tutor,3,3,8
+equations,ChatGPT,0,0,0
+equations,ChatGPT,0,1,0
+equations,ChatGPT,0,2,0
+equations,ChatGPT,0,3,1
+equations,ChatGPT,1,0,0
+equations,ChatGPT,1,1,1
+equations,ChatGPT,1,2,0
+equations,ChatGPT,1,3,2
+equations,ChatGPT,2,0,0
+equations,ChatGPT,2,1,3
+equations,ChatGPT,2,2,3
+equations,ChatGPT,2,3,4
+equations,ChatGPT,3,0,0
+equations,ChatGPT,3,1,0
+equations,ChatGPT,3,2,2
+equations,ChatGPT,3,3,5
+equations,No-hint control,0,0,0
+equations,No-hint control,0,1,0
+equations,No-hint control,0,2,0
+equations,No-hint control,0,3,0
+equations,No-hint control,1,0,1
+equations,No-hint control,1,1,3
+equations,No-hint control,1,2,0
+equations,No-hint control,1,3,1
+equations,No-hint control,2,0,1
+equations,No-hint control,2,1,4
+equations,No-hint control,2,2,3
+equations,No-hint control,2,3,6
+equations,No-hint control,3,0,1
+equations,No-hint control,3,1,0
+equations,No-hint control,3,2,1
+equations,No-hint control,3,3,4
+equations,Human tutor,0,0,0
+equations,Human tutor,0,1,0
+equations,Human tutor,0,2,0
+equations,Human tutor,0,3,0
+equations,Human tutor,1,0,0
+equations,Human tutor,1,1,0
+equations,Human tutor,1,2,1
+equations,Human tutor,1,3,2
+equations,Human tutor,2,0,1
+equations,Human tutor,2,1,3
+equations,Human tutor,2,2,2
+equations,Human tutor,2,3,7
+equations,Human tutor,3,0,0
+equations,Human tutor,3,1,0
+equations,Human tutor,3,2,3
+equations,Human tutor,3,3,4
+linear,ChatGPT,0,0,14
+linear,ChatGPT,0,1,3
+linear,ChatGPT,0,2,2
+linear,ChatGPT,0,3,1
+linear,ChatGPT,1,0,2
+linear,ChatGPT,1,1,1
+linear,ChatGPT,1,2,0
+linear,ChatGPT,1,3,0
+linear,ChatGPT,2,0,0
+linear,ChatGPT,2,1,1
+linear,ChatGPT,2,2,0
+linear,ChatGPT,2,3,1
+linear,ChatGPT,3,0,0
+linear,ChatGPT,3,1,0
+linear,ChatGPT,3,2,0
+linear,ChatGPT,3,3,3
+linear,No-hint control,0,0,8
+linear,No-hint control,0,1,0
+linear,No-hint control,0,2,0
+linear,No-hint control,0,3,0
+linear,No-hint control,1,0,2
+linear,No-hint control,1,1,1
+linear,No-hint control,1,2,2
+linear,No-hint control,1,3,0
+linear,No-hint control,2,0,0
+linear,No-hint control,2,1,1
+linear,No-hint control,2,2,1
+linear,No-hint control,2,3,0
+linear,No-hint control,3,0,0
+linear,No-hint control,3,1,1
+linear,No-hint control,3,2,1
+linear,No-hint control,3,3,1
+linear,Human tutor,0,0,8
+linear,Human tutor,0,1,1
+linear,Human tutor,0,2,0
+linear,Human tutor,0,3,0
+linear,Human tutor,1,0,1
+linear,Human tutor,1,1,0
+linear,Human tutor,1,2,1
+linear,Human tutor,1,3,1
+linear,Human tutor,2,0,0
+linear,Human tutor,2,1,0
+linear,Human tutor,2,2,3
+linear,Human tutor,2,3,0
+linear,Human tutor,3,0,0
+linear,Human tutor,3,1,0
+linear,Human tutor,3,2,0
+linear,Human tutor,3,3,1
+probability,ChatGPT,0,0,0
+probability,ChatGPT,0,1,4
+probability,ChatGPT,0,2,0
+probability,ChatGPT,0,3,0
+probability,ChatGPT,1,0,0
+probability,ChatGPT,1,1,4
+probability,ChatGPT,1,2,4
+probability,ChatGPT,1,3,3
+probability,ChatGPT,2,0,0
+probability,ChatGPT,2,1,2
+probability,ChatGPT,2,2,5
+probability,ChatGPT,2,3,1
+probability,ChatGPT,3,0,0
+probability,ChatGPT,3,1,0
+probability,ChatGPT,3,2,0
+probability,ChatGPT,3,3,0
+probability,No-hint control,0,0,0
+probability,No-hint control,0,1,0
+probability,No-hint control,0,2,1
+probability,No-hint control,0,3,0
+probability,No-hint control,1,0,4
+probability,No-hint control,1,1,4
+probability,No-hint control,1,2,2
+probability,No-hint control,1,3,1
+probability,No-hint control,2,0,1
+probability,No-hint control,2,1,3
+probability,No-hint control,2,2,3
+probability,No-hint control,2,3,0
+probability,No-hint control,3,0,0
+probability,No-hint control,3,1,0
+probability,No-hint control,3,2,2
+probability,No-hint control,3,3,1
+probability,Human tutor,0,0,1
+probability,Human tutor,0,1,2
+probability,Human tutor,0,2,0
+probability,Human tutor,0,3,1
+probability,Human tutor,1,0,1
+probability,Human tutor,1,1,3
+probability,Human tutor,1,2,4
+probability,Human tutor,1,3,1
+probability,Human tutor,2,0,0
+probability,Human tutor,2,1,2
+probability,Human tutor,2,2,2
+probability,Human tutor,2,3,2
+probability,Human tutor,3,0,0
+probability,Human tutor,3,1,1
+probability,Human tutor,3,2,1
+probability,Human tutor,3,3,0

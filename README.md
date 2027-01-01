@@ -7,6 +7,8 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/transmission.md">수식을 가르치고 검토하기</a> ·
+  <a href="docs/tutoring.md">수학 학습과 AI 조언</a> ·
   <a href="docs/advice.md">사람이 조언을 보고 바꾼 답</a> ·
   <a href="docs/deliberate.md">여러 풀이의 검토 효과</a> ·
   <a href="docs/strings.md">표의 문자열 정리</a> ·
@@ -40,7 +42,39 @@
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
 
+## Teach another learner a formula
+
+A team has measured a relationship. A second team has different units and only a handful of local examples. Can it use what the first team learned without copying the observations?
+
+[![Compare 64 transfers and two real datasets in the Korean offline explorer](assets/transmission.jpg)](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/transmission/explorer.html)
+
+[Download the interactive comparison](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/transmission/explorer.html) and open it locally. Try the extra-cost button, then select tree volume and fold 2 to see a real case where following advice hurt. [한국어 실습 안내](docs/transmission.md)
+
+From the repository root, run these examples with Python 3.11 or later. Use a fresh output path for the first command.
+
+```bash
+python3 -m nodera research discover examples/rule-donor.json --export runs/formula.json
+python3 -m nodera research discover examples/rule-recipient.json --lesson runs/formula.json
+python3 -m nodera research discover examples/rule-mismatch.json --lesson runs/formula.json
+python3 -m nodera research adapt examples/rule-noisy.json --lesson runs/formula.json --max-error 0.05
+python3 -m nodera research guard examples/guard.json
+```
+
+The donor learns **2 × x² × y** and exports just a version and two exponents. The next learner checks the same powers with a new scale of 5, then predicts 225 and 360. The third rejects the advice and learns **3 × x × y²**. It also predicts 225 on the first query, but only 72 on the second. This is why each learner gets separate validation examples. On noisy data, `adapt` can withhold predictions. People still choose the variables, permissible formulas and error tolerance.
+
+| Evidence | What a team can use | What went wrong |
+| --- | --- | --- |
+| [64 generated transfers](docs/transmission.md) | Both approaches got every one of 1,024 recipient predictions right. Sharing cut candidate checks from 17,314 to 11,603, including the donor. | Incompatible advice added 31 checks. This measures search effort in a known family. |
+| [Timber and diamond measurements](docs/measurements.md) | A single learner beat ordinary linear regression on both datasets when it fitted each separately. | Borrowing exponents raised tree error by 26.77%. Continuous log-linear regression performed best on diamonds. |
+| [Eight local labels](docs/adaptation.md) | Comparing the borrowed rule with a local fit eliminated the earlier losses on replay. | On 4,175 new abalone measurements this choice increased mean absolute error by **2.84%** against learning locally. All five folds missed the goal. |
+
+When outcomes arrive one at a time, [`guard`](docs/safeguard.md) limits how much cumulative absolute error a peer can add over the local forecast. With reliable feedback after each prediction, the extra error can never exceed the initial budget. It cannot promise a more accurate forecast. The [evidence register](docs/claims.md) keeps failed comparisons visible.
+
 ## When does a second opinion help?
+
+In a [published mathematics experiment](https://doi.org/10.1371/journal.pone.0304013), participants practised with human-screened ChatGPT solutions, human-written solutions, or correctness feedback and answers alone. Our [independent reanalysis](docs/tutoring.md) compared changes on the same three questions, adjusting for the lesson. Among 274 completers, the ChatGPT group gained **15.61 percentage points more** than the feedback-only group. The difference against human-written solutions missed our threshold. Missing results for 120 of 394 recruits limit conclusions about the full group.
+
+NODERA's [own review pilot](docs/live.md) still has **0 of 64** completed volunteer sessions. The [private roster](docs/enrollment.md) records recruitment and exclusions without contact details. [Design calculations](docs/live-design.md) show how often the thresholds would be reached under specified assumptions. These calculations use no participant responses.
 
 **A better average can hide a lost answer.** In an [external Gomoku experiment](https://doi.org/10.5281/zenodo.23526490), 40 people chose a move, saw a prepared suggestion and chose again. All 40 improved on balance under each time limit. With seven seconds, people recovered 659 correct answers and lost 28. Without a deadline, they recovered 764 and lost 10. The same people took part in both conditions. There was no unaided second review, so we cannot isolate the effect of the advice. These people did not use NODERA.
 
@@ -87,7 +121,7 @@ python3 -m nodera brief reports/advice --lang en
 
 The [study register](nodera/findings.json) preserves **20 studies meeting their criteria and 15 missing them**. The studies overlap and answer different questions. The [evidence guide](docs/claims.md) explains why some decisions remain negative. The [64-person pilot](docs/live.md) still needs real volunteer observations. None of these studies establishes general superiority over people.
 
-From a source checkout, try an inherited rule, check all 35 protocol and report pairs and recount the ten latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
+From a source checkout, try an inherited rule, check all 39 protocol and report pairs and recount the 14 latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
 
 ```bash
 python3 -m nodera research induce examples/hinge.json --inherit
@@ -269,7 +303,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [35 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [39 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

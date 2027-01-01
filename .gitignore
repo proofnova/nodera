@@ -18,3 +18,5 @@ my-channels.toml
 
 # Anonymous pilot responses belong only in local analysis folders
 nodera-session-*.json
+roster.json
+**/sessions/*.json

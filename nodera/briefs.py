@@ -258,6 +258,10 @@ def _published(b, raw, data):
             "strings",
             "concepts",
             "deliberate",
+            "tutoring",
+            "transmission",
+            "measurements",
+            "adaptation",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -276,6 +280,10 @@ def _published(b, raw, data):
         "strings",
         "concepts",
         "deliberate",
+        "tutoring",
+        "transmission",
+        "measurements",
+        "adaptation",
     }:
         return _progress(b, study, data, scope)
     if study in {"generalization", "workshop", "bounds", "blindfold", "paired"}:
@@ -355,7 +363,86 @@ def _published(b, raw, data):
 def _progress(b, study, data, scope):
     from fractions import Fraction
 
-    if study == "advice":
+    if study == "tutoring":
+        title = b("수학 연습에서 상세 풀이의 효과", "Worked solutions in mathematics practice")
+        primary, secondary = [100 * data[k]["gain_difference"] for k in ("primary", "secondary")]
+        summary = b(
+            "검수한 ChatGPT 풀이를 볼 수 있었던 집단의 점수 상승 폭이 더 컸습니다.",
+            "Learners offered screened ChatGPT solutions improved more than controls.",
+        )
+        evidence = [
+            b(
+                f"채점과 정답만 제공한 집단 대비 +{primary:.2f}%p, 네 단원 모두 양수입니다.",
+                f"Gain vs feedback and answers alone was +{primary:.2f} percentage points across four lessons.",
+            ),
+            b(
+                f"사람이 작성한 풀이 대비 +{secondary:.2f}%p입니다.",
+                f"Gain vs human-authored solutions was +{secondary:.2f} percentage points.",
+            ),
+        ]
+        decision = b("첫 비교만 사전 기준을 충족했습니다.", "Only the first comparison passed its criteria.")
+        limit = b(
+            "외부 실험 394명 중 274명이 완료했습니다. 노데라 자체 효과는 아직 모릅니다. ",
+            "274 of 394 completed this external study. NODERA's own effect remains unknown. ",
+        )
+    elif study == "transmission":
+        title = b("다른 학습자에게 식을 전해도 될까?", "Sharing a formula between learners")
+        summary = b(
+            "맞는 식 64개를 재사용하고 맞지 않는 식 64개를 거절했습니다.",
+            "All 64 matching rules were reused and 64 incompatible rules rejected.",
+        )
+        saved = data["saved_probes"] / data["solo_probes"]
+        evidence = [
+            b(
+                f"제공자 포함 후보 검사 17,314 → 11,603회로 {saved:.2%} 절감했습니다.",
+                f"Probes including the donor fell from 17,314 to 11,603, saving {saved:.2%}.",
+            ),
+            b("맞지 않는 식으로 31회가 추가됐습니다.", "Mismatched advice added 31 checks."),
+        ]
+        decision = b(
+            "받는 쪽은 두 조건 모두 1,024개를 맞혀 기준을 충족했습니다.",
+            "Recipients got 1,024 correct in both modes. The study passed.",
+        )
+        limit = b(
+            "합성 자료를 썼고 시간은 재지 않았습니다. ", "Synthetic examples only. Runtime was unmeasured. "
+        )
+    elif study == "measurements":
+        title = b("나무와 다이아몬드에 같은 예측식 쓰기", "Predicting timber volume and diamond weight")
+        summary = b(
+            "두 자료 모두 자체 학습은 선형 회귀보다 오차가 작았습니다.",
+            "Local power laws beat ordinary linear regression in both datasets.",
+        )
+        evidence = [
+            b(
+                "다른 분야의 식을 그대로 쓰면 오차가 나무 26.77%, 다이아몬드 0.58% 늘었습니다.",
+                "Direct transfer raised error by 26.77% for trees and 0.58% for diamonds.",
+            )
+        ]
+        decision = b(
+            "자체 학습은 통과했고 전이 기준에는 미달했습니다.",
+            "The local comparison passed. Transfer missed its target.",
+        )
+        limit = b(
+            "다이아몬드는 연속 지수 회귀가 더 정확했습니다. ", "Continuous powers did better for diamonds. "
+        )
+    elif study == "adaptation":
+        title = b("예시 8개로 다른 분야의 식 검토하기", "Checking a borrowed rule with eight labels")
+        summary = b(
+            "검토 후 예전 두 자료의 손실은 사라졌지만 새 자료에서는 자체 학습보다 오차가 컸습니다.",
+            "Review repaired two earlier losses but trailed local learning on the new dataset.",
+        )
+        evidence = [
+            b(
+                "전복 4,175건을 반복 평가했습니다. 오차가 2.84% 늘었고 7승 66무 27패였습니다.",
+                "Across repeated splits of 4,175 abalone, error rose 2.84% with 7 wins, 66 ties and 27 losses.",
+            )
+        ]
+        decision = b(
+            "다섯 분할 모두 개선되지 않아 기준에 미달했습니다.",
+            "No fold improved on local learning. The criterion failed.",
+        )
+        limit = b("반복해서 같은 자료를 사용했습니다. ", "Repeated runs share observations. ")
+    elif study == "advice":
         title = b("오목에서 추천을 본 뒤 바뀐 답", "What changed after reviewing a suggested Gomoku move?")
         summary = b(
             "외부 실험에서 같은 40명의 정답 수가 두 조건 모두 늘었습니다.",

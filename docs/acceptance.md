@@ -2,9 +2,29 @@
 
 # NODERA 검증 기록
 
+## 0.18.0에서 새로 확인한 것
+
+[연구 39건](../nodera/findings.json) 모두의 계획서와 결과 요약을 대조합니다. 주 기준은 23건이 충족했고 [16건이 미달](claims.md)했습니다. 첫 명령은 등록된 해시와 연구 간 연결을 확인하고 최근 14건의 공개 집계를 검산합니다. 각 원자료로 학습부터 재현하는 방법은 아래 연구별 문서에 있습니다.
+
+```bash
+python3 -m nodera research audit --progress --check reports
+python3 tools/study_transmission.py --check reports/transmission
+python3 tools/build_transfer_view.py --check reports/transmission/explorer.html
+python3 -m nodera research live --design
+python3 -m unittest tests.test_tutoring tests.test_laws tests.test_hidden_worlds tests.test_transmission tests.test_transfer_view tests.test_measurements tests.test_adaptation tests.test_safeguard tests.test_live_design tests.test_enrollment
+```
+
+| 검증 | 확인한 범위 |
+| --- | --- |
+| [수학 학습](tutoring.md) | 공개 원본의 완료 기록 274개로 단원별 집계를 다시 만들고 PostgreSQL에서도 대조했습니다. 원본과 식별자는 저장소에 넣지 않았습니다. |
+| [학습자 간 전달](transmission.md) | 공개한 커밋 번호로 64회를 재생성했습니다. 오프라인 Chrome에서 64회와 10개 분할, 전체 평균을 대조하고 화면 너비 320~1,280픽셀 8종을 검사했습니다. |
+| [실측 자료](measurements.md) · [다른 분야에 적용](adaptation.md) | 원자료로 10개 분할과 예시 8개를 쓴 100회를 다시 계산했습니다. 위성 표는 원본 HTML과 보존한 네 열로 각각 검산했습니다. |
+| [추가 오차 제한](safeguard.md) | 39,366개 경로 시험과 전복 자료의 순차 재생 83,500개 지점에서 한도를 검사했습니다. |
+| [명부](enrollment.md) · [설계 민감도](live-design.md) | 동의 확인, 중복 파일, 제외 사유와 열람 제한을 합성 입력으로 검사했습니다. 실제 참여자는 0명입니다. |
+
 ## 0.17.0에서 새로 확인한 것
 
-[35개 연구](../nodera/findings.json)의 계획서와 결과 요약을 검증합니다. 주 기준은 20개가 충족했고 [15개가 미달](claims.md)했습니다. 아래 첫 명령은 각 연구의 해시와 선행 관계를 확인하고 최근 10개의 공개 자료를 검산합니다. 원본으로 계산을 반복하려면 표의 문서를 참고하세요.
+[당시 35개 연구](https://github.com/proofnova/nodera/blob/f68f32a438fabd62398d8d4e5d255cb37c40939b/nodera/findings.json)의 계획서와 결과 요약을 검증합니다. 주 기준은 20개가 충족했고 [15개가 미달](claims.md)했습니다. 아래 첫 명령은 각 연구의 해시와 선행 관계를 확인하고 최근 10개의 공개 자료를 검산합니다. 원본으로 계산을 반복하려면 표의 문서를 참고하세요.
 
 ```bash
 python3 -m nodera research audit --progress --check reports

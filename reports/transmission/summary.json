@@ -1,0 +1,33 @@
+{
+  "protocol_commit": "17de897e954f59bc26a3311a17425a4fbb059dd8",
+  "programs_commit": "e69aaf45c244fde192bb9b77ae0f900a0367dc57",
+  "trials_sha256": "3d908240dcd0b04698d9bbbb7167ebf1f9a41cc219c81591025877d1baaee7ec",
+  "programs_sha256": {
+    "nodera/laws.py": "8fbc56db00fe2cb9d1fa876b0a57778c005260e538647ac5b7e9c318dccbe079",
+    "tools/hidden_worlds.py": "21d5c63b473055e6658451e2bcd913e7a41f9d0580949a03c84148152aa9d56e",
+    "tools/transfer_trials.py": "16f0b6f788c2a52736a0f81a1fe5887cfb671408466ef55c5978e1a592a3cd7a"
+  },
+  "episodes": 64,
+  "donors": 64,
+  "reused": 64,
+  "rejected": 64,
+  "probes": {
+    "source": 5806,
+    "same": 64,
+    "same_solo": 5806,
+    "different": 5733,
+    "different_solo": 5702
+  },
+  "correct": {
+    "source": 512,
+    "same": 512,
+    "same_solo": 512,
+    "different": 512,
+    "different_solo": 512
+  },
+  "solo_probes": 17314,
+  "shared_probes": 11603,
+  "saved_probes": 5711,
+  "incompatible_overhead": 31,
+  "criterion_met": true
+}

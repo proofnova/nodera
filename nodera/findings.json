@@ -540,6 +540,66 @@
       "protocol_sha256": "5b2b3b123649bb35bac4e38109d34727b7cadb77b382a115415dd008ee9f64de",
       "evidence": "https://github.com/proofnova/nodera/blob/main/reports/deliberate/summary.json",
       "evidence_sha256": "7cca3d525c801efc2e0cb7b32da9fc5650837d4784475ef790d215c42c49db67"
+    },
+    {
+      "id": "tutoring",
+      "kind": "archive_comparison",
+      "question": "같은 수학 문제를 다시 풀 때 사람이 검수한 ChatGPT 풀이를 볼 수 있었던 집단이 상세 풀이 없이 연습한 집단보다 더 향상됐을까?",
+      "criterion_met": true,
+      "observation": "완료자 274명의 자료에서 수업별로 비교한 점수 상승폭은 검수한 ChatGPT 풀이 제공 집단이 채점·정답만 제공한 집단보다 15.61%p 컸습니다. 네 수업에서 모두 차이가 양수였습니다.",
+      "limits": "사람 튜터 힌트 대비 6.11%p 차이는 기준에 미달했습니다. 394명 중 120명의 결과가 빠져 있습니다. 외부 수업 자료로 NODERA의 효과를 판정할 수 없습니다.",
+      "next_question": "처음 보는 문제를 풀거나 며칠 뒤 다시 평가해도 같은 차이가 남을까요?",
+      "source_ids": [],
+      "follows": "advice",
+      "protocol": "https://github.com/proofnova/nodera/blob/17de897e954f59bc26a3311a17425a4fbb059dd8/docs/tutoring-protocol.md",
+      "protocol_sha256": "6f903d125c1704ce4c3e0b15c48f414cd72a6a7c28094280d7110373e25cd8fa",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/tutoring/summary.json",
+      "evidence_sha256": "ce5d9531998f82c0f2fae30fb034ff9576f87922d2566cc1b72e4b30c0cfe863"
+    },
+    {
+      "id": "transmission",
+      "kind": "simulation",
+      "question": "학습자가 찾은 수식을 동료에게 보내면 맞지 않는 조언을 거절하면서 탐색을 줄일 수 있을까?",
+      "criterion_met": true,
+      "observation": "64회 모두 맞는 지수를 재사용하고 다른 지수를 거절했습니다. 제공자 비용까지 포함한 후보 검사는 17,314회에서 11,603회로 줄었고 받는 쪽은 두 조건 모두 1,024개를 맞혔습니다.",
+      "limits": "잘못된 조언으로 후보 검사 31회가 추가됐습니다. 설계한 수식 범위의 합성 자료이며 실제 소요 시간은 측정하지 않았습니다.",
+      "next_question": "오차와 극단값이 있는 실측 자료에서도 다른 분야의 지수를 그대로 쓸 수 있을까요?",
+      "source_ids": [],
+      "follows": "strings",
+      "protocol": "https://github.com/proofnova/nodera/blob/17de897e954f59bc26a3311a17425a4fbb059dd8/docs/transmission-protocol.md",
+      "protocol_sha256": "33ec58b524c34ff722b681ca246ad92abb0b6885bf6b9bae53208cb7e9027041",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/transmission/summary.json",
+      "evidence_sha256": "de3f01cad5c9dfd36de89b429aa6a612479184e73117757f76b7afbae69b7da1"
+    },
+    {
+      "id": "measurements",
+      "kind": "archive_comparison",
+      "question": "나무 부피와 다이아몬드 무게를 같은 방식으로 예측하고 서로의 지수도 활용할 수 있을까?",
+      "criterion_met": true,
+      "observation": "각자 배운 식은 나무 31건과 다이아몬드 53,920건에서 모두 선형 회귀보다 평균절대오차가 작았습니다. 위성 자료에서 네 행성 모두 알려진 지수 1.5를 골랐습니다.",
+      "limits": "다른 분야의 지수를 그대로 쓰자 나무의 오차가 26.77% 늘어 추가 기준에 미달했습니다. 다이아몬드는 지수를 연속적으로 맞춘 모형의 오차가 더 작았습니다.",
+      "next_question": "받은 식을 현지 자료로 먼저 비교하면 전이로 인한 손실을 줄일 수 있을까요?",
+      "source_ids": [],
+      "follows": "transmission",
+      "protocol": "https://github.com/proofnova/nodera/blob/17de897e954f59bc26a3311a17425a4fbb059dd8/docs/measurements-protocol.md",
+      "protocol_sha256": "e47c08dfd54d71357de0d88828047e7de99982f0af5acf61a0228d3cecd4ec43",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/measurements/summary.json",
+      "evidence_sha256": "7f78ce6d3488cf3ab10a1445c7b983408f7224058aa01afca8dc9546320f8090"
+    },
+    {
+      "id": "adaptation",
+      "kind": "archive_comparison",
+      "question": "다른 분야에서 배운 식을 내 자료로 검토하면 예시 8개만으로도 예측이 나아질까?",
+      "criterion_met": false,
+      "observation": "기존 두 자료의 오차 증가는 해소했습니다. 새 전복 4,175건에서는 무조건 가져온 식보다 오차가 줄었지만 자체 학습과 비교하면 100회 중 7승 66무 27패였습니다.",
+      "limits": "자체 학습 대비 평균절대오차가 2.84% 늘었습니다. 다섯 분할 모두 개선하지 못했습니다. 같은 관측치를 여러 번 사용했습니다.",
+      "next_question": "외부 조언이 틀린 경우에도 자체 예측보다 손해가 얼마나 커질 수 있는지 제한할 수 있을까요?",
+      "source_ids": [],
+      "follows": "measurements",
+      "protocol": "https://github.com/proofnova/nodera/blob/596f59942b0d8861d6a5a5eba3c098f7aea54f0f/docs/adaptation-protocol.md",
+      "protocol_sha256": "d598c3d5c7896b2a1d5cc0c8a575e568fa83ab9e9d53fbe20cbce8f8f119d3df",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/adaptation/summary.json",
+      "evidence_sha256": "f762131942ed1372ee3af0d9ffd247c8951aa6200afa1b544821e28f7c74ba77"
     }
   ]
 }

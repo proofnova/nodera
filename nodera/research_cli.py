@@ -15,6 +15,13 @@ def arguments(commands):
     )
     actions = parser.add_subparsers(dest="action", required=True)
     for key, help_text in [
+        (
+            "adapt",
+            "compare peer and local rules on noisy measurements and withhold poorly validated predictions",
+        ),
+        ("guard", "bound cumulative extra absolute error when considering a peer prediction"),
+        ("discover", "learn and validate a quantitative rule or test a lesson from another dataset"),
+        ("enrollment", "manage an offline consent and participation roster"),
         ("live", "export the offline review pilot, check the page or summarize local sessions"),
         ("council", "protect a strict human majority on an unlabeled grid"),
         ("lessons", "read the 30 plain-language AI lessons offline"),
@@ -70,10 +77,29 @@ def arguments(commands):
             cmd.add_argument("plan", type=Path)
         if key == "record":
             cmd.add_argument("csv", type=Path)
+        if key == "guard":
+            cmd.add_argument("data", type=Path, help="JSON containing budget, history and next")
+        if key in ("discover", "adapt"):
+            cmd.add_argument("data", type=Path, help="JSON containing train, validation and queries")
+            cmd.add_argument("--lesson", type=Path, help="a proposed JSON rule to validate first")
+            cmd.add_argument("--export", type=Path, help="write only validated exponents to a new file")
+        if key == "adapt":
+            cmd.add_argument(
+                "--max-error", type=float, required=True, help="maximum validation log error in (0,1]"
+            )
+        if key == "discover":
+            cmd.add_argument("--tolerance", type=float, default=1e-6, help="maximum absolute log error")
+        if key == "enrollment":
+            from . import enrollment
+
+            enrollment.add_arguments(cmd)
         if key == "live":
             mode = cmd.add_mutually_exclusive_group(required=True)
             mode.add_argument("--out", type=Path, help="write a new standalone pilot page")
             mode.add_argument("--check", type=Path, help="check an exported pilot page")
+            mode.add_argument(
+                "--design", action="store_true", help="compute design sensitivity without responses"
+            )
             mode.add_argument("--sessions", type=Path, help="directory of local anonymous session files")
         if key in ("induce", "council", "fields"):
             cmd.add_argument("puzzle", type=Path, help="JSON containing train pairs and a query")
@@ -138,6 +164,26 @@ def arguments(commands):
 
 def execute(args):
     key = args.action
+    if key == "enrollment":
+        from . import enrollment
+
+        return enrollment.run(args)
+    if key == "guard":
+        from . import safeguard
+
+        return safeguard.run(args)
+    if key == "adapt":
+        from . import adaptive
+
+        return adaptive.run(args)
+    if key == "discover":
+        from . import laws
+
+        return laws.run(args)
+    if key == "live" and args.design:
+        from . import live_design
+
+        return live_design.analyze()
     if key == "lessons":
         from .apprentice import lessons
 
