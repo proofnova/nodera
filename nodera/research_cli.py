@@ -80,6 +80,11 @@ def arguments(commands):
             cmd.add_argument("--answers", type=Path, required=True, help="JSON array of human first grids")
         if key == "induce":
             mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument(
+                "--learn",
+                action="store_true",
+                help="fit panel, motif, object and cell rules when classroom rules abstain",
+            )
             mode.add_argument("--apprentice", action="store_true", help="use the 30 taught rules")
             mode.add_argument(
                 "--revised", action="store_true", help="try the five revisions before the 30 taught rules"
@@ -150,7 +155,11 @@ def execute(args):
                 keep_individual_answers=selection.action != "override",
                 graded=False,
             )
-        if args.apprentice:
+        if args.learn:
+            from . import generalization
+
+            items = generalization.proposals(demos, task["query"])
+        elif args.apprentice:
             from . import apprentice
 
             items = apprentice.proposals(demos, task["query"])
