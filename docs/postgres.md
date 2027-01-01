@@ -72,6 +72,21 @@ python3 -m nodera inbox --store postgres --namespace lab --format html
 
 ## 4. 상태 조회와 복구
 
+### AI 마을의 헌장과 비축량을 이어 가는 경우
+
+[물 공동체 실험](commons.md)에서도 기존 `nodera` 스키마와 실행용 계정을 사용합니다. 매 세대의 네 비교 조건, 검토를 거친 집수 설계, 마을별 비축량과 다음 세대를 시작할 상태를 하나의 트랜잭션에 기록합니다.
+
+```bash
+export NODERA_DATABASE_URL='service=nodera_worker'
+python3 -m nodera commons --store postgres --out runs/pg-basin
+python3 -m nodera status runs/pg-basin
+python3 -m nodera council runs/pg-basin --charter examples/charter-opt-out.json
+```
+
+실행을 멈췄다면 같은 DB 연결과 원래 폴더로 `python3 -m nodera resume-commons runs/pg-basin`을 실행하세요. 완료 후 새 헌장으로 연장하기로 결정했다면 `--extend 4 --charter examples/charter-opt-out.json`을 붙이세요. 변경은 다음 세대부터 적용됩니다.
+
+백업할 때 DB 기록과 실행 폴더의 `commons-run.json`, `journal.json`, `postgres.json`을 함께 보관하세요. `commons.json`과 `council.html`은 데이터베이스에 접속하지 않고도 읽을 수 있는 공개 결과입니다. 지도와 JSON에는 규약과 마을별 기록도 들어 있습니다. 외부에 공유하기 전에 내용을 검토하세요.
+
 ### 발명 관측소를 저장하는 경우
 
 ```bash
@@ -83,7 +98,7 @@ python3 -m nodera resume-frontier runs/pg-frontier --extend 4
 
 하나의 실행 ID에 세 조건의 세대별 결과와 다음 세대가 사용할 도구 목록을 같은 트랜잭션으로 기록합니다. 추가 테이블이 필요하지 않습니다. 복구하려면 같은 DB 연결과 원래 폴더의 `frontier-run.json`, `journal.json`, `postgres.json`을 보관하세요. 중단된 실험은 `--extend` 없이 재개합니다.
 
-세대를 추가할 수 있도록 `nodera.runs`의 발명 실험 행은 완료 후에도 `running`으로 유지합니다. 실제 진행 상태는 `nodera status`로 확인하세요. 아래의 단일 세계 운영 쿼리에서 발명 실험을 제외하려면 `run_id NOT LIKE 'frontier-%'` 조건을 사용하세요. 공개한 [결과 JSON](../reports/frontier/example/frontier.json)은 데이터베이스 없이 검증할 수 있습니다.
+세대를 추가할 수 있도록 `nodera.runs`의 발명 및 공동체 실험 행은 완료 후에도 `running`으로 유지합니다. 실제 진행 상태는 `nodera status`로 확인하세요. 아래 단일 세계 운영 쿼리에서는 두 실험의 실행 ID를 제외합니다. 공개한 [결과 JSON](../reports/frontier/example/frontier.json)은 데이터베이스 없이 검증할 수 있습니다.
 
 ### 여러 세대를 이어 가는 경우
 
@@ -104,11 +119,12 @@ python3 -m nodera status runs/pg-origin
 ```sql
 SELECT status, reason, count(*) AS worlds, max(last_turn) AS max_turn
 FROM nodera.runs
+WHERE run_id NOT LIKE 'frontier-%' AND run_id NOT LIKE 'commons-%'
 GROUP BY status, reason;
 
 SELECT run_id, last_turn, revision, updated_at
 FROM nodera.runs
-WHERE status = 'running'
+WHERE status = 'running' AND run_id NOT LIKE 'frontier-%' AND run_id NOT LIKE 'commons-%'
 ORDER BY updated_at DESC
 LIMIT 20;
 ```

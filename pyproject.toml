@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nodera-sim"
-version = "0.7.0"
-description = "AI societies dream, test and exchange inventions across generations. People can explore the evidence in plain language."
+version = "0.8.0"
+description = "AI communities invent and share public goods across generations. People set the rules and can examine who benefits."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -23,7 +23,7 @@ Repository = "https://github.com/proofnova/nodera"
 packages = ["nodera"]
 
 [tool.setuptools.package-data]
-nodera = ["schema.sql", "observatory.html", "messenger.html"]
+nodera = ["schema.sql", "observatory.html", "messenger.html", "commons.html"]
 
 [tool.ruff]
 line-length = 110

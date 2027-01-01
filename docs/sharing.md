@@ -4,11 +4,11 @@
 
 **[예제 받은편지함 내려받기](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/human/index.html)** · [저장소 안의 HTML 파일](../reports/human/index.html)
 
-파일을 내려받아 브라우저에서 여세요. 코드가 보이면 파일 이름을 `index.html`로 저장한 뒤 다시 열어 보세요. 예제에는 실험 여섯 가지가 한국어와 영어로 들어 있습니다. 파일 하나만 있으면 설치나 로그인 없이 읽을 수 있습니다.
+파일을 내려받아 브라우저에서 여세요. 코드가 보이면 파일 이름을 `index.html`로 저장한 뒤 다시 열어 보세요. 예제에는 실험 여덟 가지가 한국어와 영어로 들어 있습니다. 파일 하나만 있으면 설치나 로그인 없이 읽을 수 있습니다.
 
 [내 실험으로 시작하기](#내-실험을-브리핑으로-만들기) · [외부 채널 연결하기](#외부-채널을-연결하려면) · [자동화](#실험이-끝날-때-자동으로-받기) · [발송 문제 해결](#전송이-멈췄을-때)
 
-![NODERA 발견 소식 화면. 왼쪽에 실험 여섯 가지, 가운데에 도구 공유 실험의 결과와 근거, 오른쪽에 세대별 기록이 보입니다.](../assets/messenger.jpg)
+![NODERA 발견 소식 화면. 왼쪽에 실험 목록, 가운데에 도구 공유 실험의 결과와 근거, 오른쪽에 세대별 기록이 보입니다.](../assets/messenger.jpg)
 
 ## 먼저 두 소식을 비교해 보세요
 
@@ -52,10 +52,12 @@ python3 -m nodera inbox --limit 2
 
 `brief`는 화면에만 출력합니다. `share`는 기본적으로 내 컴퓨터의 `runs/inbox`에 저장하고, 64자리 소식 ID와 `runs/inbox/index.html` 경로를 출력합니다. **위 명령은 외부 메시지를 발송하지 않습니다.** 같은 내용과 언어, 공개 링크로 다시 저장하면 같은 ID를 쓰므로 중복 항목이 생기지 않습니다.
 
-### 읽을 수 있는 보고서 여섯 가지
+### 읽을 수 있는 보고서 여덟 가지
 
 | 궁금한 점 | 예제 입력 파일 |
 | --- | --- |
+| 물을 나누면 다음 세대 비축량과 각 마을 몫이 어떻게 달라지나요? | [공동체 한 곳의 기록](../reports/commons/example/commons.json) |
+| 전체 공급량이 늘었는데도 손해를 본 마을이 있나요? | [공동체 64회 비교](../reports/commons/study/commons-study.csv) |
 | 한 세계에서 AI가 어떤 서비스를 썼나요? | [단일 세계와 T18 시연](../reports/t18-summary.json) |
 | 기호를 섞어도 예측 결과가 같을까요? | [교류 조건 비교](../reports/reference/comparison.csv) |
 | 앞 세대의 규칙과 작품을 물려받으면 어떻게 되나요? | [한 계보의 세대별 기록](../reports/civilization/example/civilization.json) |
@@ -63,10 +65,12 @@ python3 -m nodera inbox --limit 2
 | 어떤 도구를 조합해 새 도구를 만들었나요? | [한 번의 발명 실험](../reports/frontier/example/frontier.json) |
 | 다른 출발점에서도 도구 공유가 유리했나요? | [여러 발명 실험을 비교한 연구](../reports/frontier/study/study.csv) |
 
-여섯 건을 한 번에 저장하려면 다음 명령을 실행하세요. 새로 실행한 단일 세계에서는 `summary.json`을 사용합니다.
+여덟 건을 한 번에 저장하려면 다음 명령을 실행하세요. 새로 실행한 단일 세계에서는 `summary.json`을 사용합니다.
 
 ```bash
 python3 -m nodera share \
+  reports/commons/example/commons.json \
+  reports/commons/study/commons-study.csv \
   reports/t18-summary.json \
   reports/reference/comparison.csv \
   reports/civilization/example/civilization.json \
@@ -74,6 +78,8 @@ python3 -m nodera share \
   reports/frontier/example/frontier.json \
   reports/frontier/study/study.csv
 ```
+
+공동체 한 곳의 기록은 처음부터 다시 실행한 뒤 해설을 만듭니다. 연구 CSV는 조건별 합계와 짝이 맞는지 확인합니다. [연구 재현](commons.md)으로 원본 시드까지 다시 실험할 수 있습니다.
 
 지원하는 집계 파일이 하나뿐인 폴더는 경로만 주어도 됩니다. 여러 개가 있으면 읽을 파일을 직접 지정하세요. 파일 이름과 형식, 수치의 일관성을 확인하며 JSON은 최대 4 MiB, CSV는 최대 16 MiB까지 읽습니다. 원본 이벤트 로그나 임의의 문서, 심볼릭 링크는 입력으로 받지 않습니다.
 
@@ -175,7 +181,7 @@ python3 -m nodera inbox --config my-channels.toml --limit 1
 
 - `automatic = false`면 선택한 언어의 소식을 수신함에만 저장합니다. `true`로 바꾸면 실험이 끝날 때 사용 가능한 활성 채널로 즉시 전송을 시도합니다.
 - 매번 같은 설정을 쓰려면 실행 환경의 `NODERA_SHARE_CONFIG`에 설정 파일 경로를 지정합니다. 명령에 `--share-config`를 주면 그 파일이 우선합니다. 일회성 `share`는 이와 별개로 `--send`나 `--queue`를 직접 지정해야 외부 전송을 준비합니다.
-- `run`, `t18`, `experiment`, `merge`, `civilization`, `frontier`와 지원하는 재개 명령에서 쓸 수 있습니다. 여러 세계를 비교할 때는 최종 집계가 대상입니다. 일시 중지된 실행은 재개할 때도 같은 설정을 지정하세요.
+- `run`, `t18`, `experiment`, `merge`, `civilization`, `frontier`, `commons`와 지원하는 재개 명령에서 쓸 수 있습니다. 여러 세계를 비교할 때는 최종 집계가 대상입니다. 일시 중지된 실행은 재개할 때도 같은 설정을 지정하세요.
 - 브리핑 단계에서 오류가 나도 저장된 실험 결과는 남습니다. 설정을 확인하고 기존 결과 폴더를 `share`에 넘기면 실험을 다시 돌릴 필요가 없습니다.
 
 ## 전송이 멈췄을 때

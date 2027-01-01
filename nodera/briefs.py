@@ -12,6 +12,8 @@ from pathlib import Path
 from . import loom, metrics
 
 _FILES = {
+    "commons.json",
+    "commons-study.csv",
     "frontier.json",
     "civilization.json",
     "summary.json",
@@ -123,7 +125,7 @@ def _signed(value):
     return f"{value:+.2f}" if abs(value) >= 0.005 else f"{value:+.3g}"
 
 
-def _read(path, b):
+def _source(path):
     path = Path(path).absolute()
     _check(not any(p.is_symlink() for p in (path, *path.parents)))
     if path.is_dir():
@@ -131,6 +133,26 @@ def _read(path, b):
     _check(path.name in _FILES and not path.is_symlink() and path.is_file())
     limit = _CSV_LIMIT if path.suffix == ".csv" else _JSON_LIMIT
     _check(0 < path.stat().st_size <= limit)
+    return path, limit
+
+
+def bilingual(directory):
+    """Make both handouts from a single verified commons history on completion."""
+    path, _ = _source(directory)
+    if path.name == "commons.json":
+        from . import commons
+
+        history = commons.verify(path)
+        return {lang: _commons(_Brief(lang), history) for lang in ("ko", "en")}
+    return {lang: explain(path, lang) for lang in ("ko", "en")}
+
+
+def _read(path, b):
+    path, limit = _source(path)
+    if path.name == "commons.json":
+        from . import commons
+
+        return _commons(b, commons.verify(path))
     flags = getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     with open(path, "rb", opener=lambda filename, mode: os.open(filename, mode | flags)) as file:
         if path.suffix == ".csv":
@@ -138,6 +160,8 @@ def _read(path, b):
             headers = next(csv.reader([next(lines)], strict=True))
             _check(1 <= len(headers) <= 160 and len(headers) == len(set(headers)))
             rows = _rows(lines, headers)
+            if path.name == "commons-study.csv":
+                return _commons_study(b, rows, set(headers))
             if path.name == "comparison.csv":
                 return _experiment(b, rows, set(headers))
             if "arm" in headers:
@@ -965,5 +989,244 @@ def _experiment(b, rows, headers):
         b(
             "시작 조건을 더 늘려 적중률 차이의 방향이 유지되는지 보세요.",
             "Try more matched starts and check whether the direction of the gap holds.",
+        ),
+    )
+
+
+# Commons and local use the same designs. Comparing their water use isolates
+# transfers and their later effect on reserves, including losses at individual villages.
+_WATER_ARMS = {
+    "commons": ("공동 운영", "Common rules"),
+    "local": ("물 이전 없음", "No transfers"),
+    "independent": ("자체 설계 계승", "Local designs only"),
+    "fresh": ("세대마다 설계 초기화", "Fresh designs each generation"),
+}
+
+
+def _commons(b, report):
+    config, rows = report["config"], report["timeline"]
+    villages, gens = config["villages"], report["generations"]
+    total = {arm: sum(r[arm]["unmet"] for r in rows) for arm in _WATER_ARMS}
+    sent = sum(r["commons"]["sent"] for r in rows)
+    worst = min(r["commons"]["worst"] for r in rows)
+    losses = []
+    for i in range(villages):
+        shared, local = (sum(r[arm]["villages"][i]["served"] for r in rows) for arm in ("commons", "local"))
+        losses.append(local - shared)
+        b.detail(
+            b(f"{i + 1}번 마을", f"Village {i + 1}"),
+            b(
+                f"누적 공급량은 공동 운영에서 {shared:,}단위, 물을 옮기지 않을 때 {local:,}단위였습니다. 차이는 {shared - local:+,}단위입니다.",
+                f"Total water used was {shared:,} units under common rules and {local:,} with no transfers. The difference was {shared - local:+,} units.",
+            ),
+        )
+    harmed = sum(x > 0 for x in losses)
+    if harmed:
+        village = losses.index(max(losses)) + 1
+        effect = b(
+            f"누적 공급량이 줄어든 마을은 {harmed}곳입니다. 감소폭이 가장 큰 {village}번 마을은 {max(losses):,}단위 덜 받았습니다.",
+            f"{_plural(harmed, 'village')} received less water overall. Village {village} had the largest loss at {_plural(max(losses), 'unit')}.",
+        )
+    else:
+        effect = b(
+            "누적 공급량이 줄어든 마을은 없었습니다.",
+            "No village received less water over the full run.",
+        )
+    for arm, label in _WATER_ARMS.items():
+        learned = sum(r[arm]["learned"] for r in rows)
+        reused = sum(r[arm]["reused"] for r in rows)
+        b.detail(
+            b(*label),
+            b(
+                f"누적 부족량 {total[arm]:,}단위, 새 설계 채택 {learned:,}회, 다른 마을의 설계 활용 {reused:,}회입니다.",
+                f"Total shortfall was {_plural(total[arm], 'unit')}. Villages adopted new designs {learned:,} times and used another village’s design {reused:,} times.",
+            ),
+        )
+    for entry in config["charters"]:
+        g, rules = entry["generation"], entry["rules"]
+        priority = rules["priority"] or b("없음", "none")
+        withheld = ", ".join(map(str, rules["withhold"])) or b("없음", "none")
+        b.detail(
+            b(f"{g}세대부터 적용한 규칙", f"Rules from generation {g}"),
+            b(
+                f"물 나눔 {'허용' if rules['sharing'] else '중지'}, 비축 {rules['reserve']}단위, 먼저 도울 충족률 기준 {rules['minimum']}%, 우선 마을 {priority}, 물을 내놓지 않는 마을 {withheld}.",
+                f"Transfers {'enabled' if rules['sharing'] else 'disabled'}. Reserve {rules['reserve']} units, priority threshold {rules['minimum']}%, preferred village {priority}, villages exempt from giving {withheld}.",
+            ),
+        )
+    adverse = 0
+    for row in rows:
+        g, arm, local = row["generation"], row["commons"], row["local"]
+        lost = sum(
+            common["served"] < own["served"]
+            for common, own in zip(arm["villages"], local["villages"], strict=True)
+        )
+        adverse += bool(lost)
+        label = b(f"{g}세대", f"Generation {g}") + (b(" · 가뭄", " · Drought") if row["drought"] else "")
+        b.detail(
+            label,
+            b(
+                f"부족량은 공동 운영 {arm['unmet']:,}단위, 물 이전 없음 {local['unmet']:,}단위입니다. 공동 운영에서 공급량이 줄어든 마을은 {lost}곳입니다.",
+                f"Shortfall was {arm['unmet']:,} units under common rules and {local['unmet']:,} with no transfers. {_plural(lost, 'village')} received less under common rules.",
+            ),
+        )
+    return b.finish(
+        "commons",
+        b("물을 나눌 때 각 마을의 몫은 어떻게 달라졌을까요?", "How did sharing water affect each village?"),
+        b(
+            f"마을 {villages}곳의 {gens}세대 누적 물 부족량은 공동 운영에서 {total['commons']:,}단위, 같은 설계로 물을 옮기지 않을 때 {total['local']:,}단위였습니다.",
+            f"Across {_plural(gens, 'generation')} and {villages} villages, the water shortfall was {total['commons']:,} units under common rules and {total['local']:,} with the same designs and no transfers.",
+        ),
+        [
+            effect,
+            b(
+                f"한 마을이라도 물을 덜 받은 세대는 {gens}세대 중 {adverse}세대였습니다.",
+                f"At least one village received less in {adverse} of {_plural(gens, 'generation')}.",
+            ),
+            b(
+                f"마을 사이에 물 {sent:,}단위가 이동했습니다. 한 마을이 한 세대에 충족한 수요의 최저 비율은 {worst}%였습니다.",
+                f"Villages transferred {_plural(sent, 'unit')}. The lowest share of demand met by any village in one generation was {worst}%.",
+            ),
+        ],
+        b(
+            "수업에서 마을별로 역할을 나눠 보세요. 비축한 물을 언제 이웃에게 내줄지 각자 기준을 정해 보세요.",
+            "In class, assign each group a village and ask when it would release stored water to a neighbour.",
+        ),
+        b(
+            "한 번의 모의실험입니다. 지금 나눈 물은 다음 세대의 비축량에도 영향을 줍니다.",
+            "This is one simulation. A transfer today can change the next generation’s reserves.",
+        ),
+        b(
+            "같은 날씨에서 비축 기준을 바꾸고 마을별 부족량을 다시 비교해 보세요.",
+            "Try a different reserve under the same weather and compare each village’s shortfall.",
+        ),
+    )
+
+
+_WATER_COUNTS = {
+    "need",
+    "served",
+    "unmet",
+    "worst",
+    "sent",
+    "learned",
+    "reused",
+    "drought_need",
+    "drought_served",
+    "drought_worst",
+    "drought_sent",
+    "commons_gain",
+    "villages_worse",
+}
+
+
+def _water_pair(group):
+    """Check one four-arm group from the fixed six-village, twelve-generation study."""
+    arms = {}
+    for record in group:
+        arm = record["arm"]
+        _check(arm in _WATER_ARMS and arm not in arms)
+        data = {k: _integer(record[k]) for k in _WATER_COUNTS}
+        _check(all(n >= 0 for k, n in data.items() if k != "commons_gain"))
+        need, served, sent = data["need"], data["served"], data["sent"]
+        dry_need, dry_served, dry_sent = (data["drought_" + k] for k in ("need", "served", "sent"))
+        _check(72 * 67 <= need <= 72 * 89 and need % 12 == 0 and need == 6 * dry_need)
+        _check(need == served + data["unmet"] and dry_sent <= dry_served <= dry_need)
+        _check(0 <= sent - dry_sent <= served - dry_served <= need - dry_need)
+        _check(data["worst"] <= data["drought_worst"] <= 100)
+        for low, amount, demand in (
+            (data["worst"], served, need),
+            (data["drought_worst"], dry_served, dry_need),
+        ):
+            _check(low * demand <= 100 * amount and (low == 100) == (amount == demand))
+        _check(data["learned"] <= 72 and data["reused"] <= 72)
+        _check(arm in ("commons", "local") or not data["reused"])
+        _check(arm != "local" or not sent)
+        arms[arm] = data
+    _check(arms.keys() == _WATER_ARMS.keys())
+    common = arms["commons"]
+    _check(common["villages_worse"] == 0)
+    _check(all(common[k] == arms["local"][k] for k in ("learned", "reused")))
+    for data in arms.values():
+        gain, losses = data["commons_gain"], data["villages_worse"]
+        _check(data["need"] == common["need"] and gain == common["served"] - data["served"])
+        _check(losses <= min(6, common["unmet"], data["served"]))
+        _check(losses > 0 if gain < 0 else losses < 6)
+    return arms
+
+
+def _commons_study(b, rows, headers):
+    _check(headers == {"seed", "arm", *_WATER_COUNTS})
+    n = last = hidden = 0
+    sums = {arm: Counter() for arm in _WATER_ARMS}
+    for seed, group in groupby(rows, key=lambda row: _integer(row["seed"])):
+        _check(seed > last)
+        last = seed
+        paired = _water_pair(group)
+        for arm, data in paired.items():
+            sums[arm].update(data)
+            gain = data["commons_gain"]
+            sums[arm].update(
+                wins=int(gain > 0), losses=int(gain < 0), affected=int(data["villages_worse"] > 0)
+            )
+        hidden += paired["local"]["commons_gain"] > 0 and paired["local"]["villages_worse"] > 0
+        n += 1
+    _check(n)
+    for arm, label in _WATER_ARMS.items():
+        data = sums[arm]
+        shortfall = data["unmet"] / n
+        drought = (data["drought_need"] - data["drought_served"]) / n
+        text = b(
+            f"평균 부족량은 전체 {shortfall:,.2f}단위, 가뭄 두 세대에 {drought:,.2f}단위였습니다.",
+            f"Mean shortfall was {shortfall:,.2f} units in total, including {drought:,.2f} in the two drought generations.",
+        )
+        if arm != "commons":
+            text += b(
+                f" 이 조건보다 공동 운영에서 공급량이 줄어든 마을이 나온 경우는 {n:,}회 중 {data['affected']:,}회입니다.",
+                f" In {data['affected']:,} of {_plural(n, 'run')}, at least one village received less under common rules than under this condition.",
+            )
+        b.detail(b(*label), text)
+    local = sums["local"]
+    wins, losses = local["wins"], local["losses"]
+    difference = _signed(local["commons_gain"] / n)
+    return b.finish(
+        "commons_study",
+        b(
+            "전체 공급이 늘어도 손해를 본 마을이 있을까요?",
+            "Can a village lose out when total water use rises?",
+        ),
+        b(
+            f"마을 6곳의 12세대 기록을 시작 조건 {n:,}개에서 비교했습니다. 같은 설계로 물을 옮기지 않을 때보다 공동 운영의 총공급량은 평균 {difference}단위 차이 났습니다.",
+            f"Across {_plural(n, 'run')} of six villages over 12 generations, the mean change in total water supplied was {difference} units under common rules versus identical designs with no transfers.",
+        ),
+        [
+            b(
+                f"총공급량이 늘어난 {wins:,}회 중 {hidden:,}회는 누적 공급량이 줄어든 마을이 있었습니다.",
+                f"In {hidden:,} of the {_plural(wins, 'run')} with a total gain, at least one village received less water overall.",
+            )
+            if wins
+            else b(
+                "총공급량이 늘어난 경우는 없었습니다.",
+                "No run showed an increase in total supply.",
+            ),
+            b(
+                f"같은 마을끼리 비교한 {6 * n:,}건 중 {local['villages_worse']:,}건에서 공급량이 줄었습니다.",
+                f"Supply fell in {local['villages_worse']:,} of {6 * n:,} matched village comparisons.",
+            ),
+            b(
+                f"총공급량이 같은 경우는 {n - wins - losses:,}회, 줄어든 경우는 {losses:,}회였습니다.",
+                f"Total supply tied in {_plural(n - wins - losses, 'run')} and fell in {_plural(losses, 'run')}.",
+            ),
+        ],
+        b(
+            "팀이 자원을 나눌 때 전체 성과와 함께 각 팀의 손실도 기록해 보세요.",
+            "When teams pool resources, track each team’s losses alongside the overall result.",
+        ),
+        b(
+            "이 집계만으로 어느 마을이 언제 어려웠는지 알 수 없습니다.",
+            "These simulation totals cannot identify which village struggled or when.",
+        ),
+        b(
+            "개별 실험에서 물을 보낸 뒤 비축량과 다음 세대의 부족량을 확인하세요.",
+            "Open a single run to check reserves after a transfer and shortfalls in the next generation.",
         ),
     )

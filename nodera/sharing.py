@@ -217,7 +217,7 @@ def completed(directory, config_path=None):
     config_path = config_path or os.getenv("NODERA_SHARE_CONFIG")
     try:
         directory = Path(directory)
-        reports = {language: briefs.explain(directory, language) for language in ("ko", "en")}
+        reports = briefs.bilingual(directory)
         with TemporaryDirectory(dir=directory, prefix=".brief-") as folder:
             for language, data in reports.items():
                 name = f"brief.{language}.md"

@@ -1,0 +1,7 @@
+{
+  "reserve": 12,
+  "minimum": 75,
+  "priority": 0,
+  "withhold": [1],
+  "sharing": true
+}

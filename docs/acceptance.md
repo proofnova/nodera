@@ -2,6 +2,29 @@
 
 # NODERA 검증 기록
 
+## 0.8.0에서 새로 확인한 것
+
+[강을 나누는 마을들](commons.md)에서 AI들의 공동 설계와 물 나눔을 분리해 시험했습니다. Linux 한 대의 Python 3.14.4와 격리된 PostgreSQL 18.7에서 자동 테스트 **343개**가 통과했습니다.
+
+| 검증 항목 | 확인한 내용 |
+| --- | --- |
+| [비교 연구](../reports/commons/study/study.md) | 시작 조건 64개마다 여섯 마을이 12세대를 보낸 결과를 네 조건에서 비교했습니다. 작업자 3명과 4명으로 만든 CSV 256행과 연구 보고서가 각각 바이트 단위로 일치했습니다. |
+| [배분과 계승](../tests/test_basin.py) | 주민 수요와 비축분 보호, 물 제공을 거절한 마을의 수령, 강우량 대비 집수 상한, 전체 물 수지를 검사했습니다. 같은 설계를 독자적으로 발견했을 때 자기 마을에 남은 기록을 우선했습니다. |
+| [사람의 결정](../tests/test_deliberation.py) | 비축량을 8에서 0으로 낮추면 총부족량은 10단위 개선됐지만 6번 마을의 부족량은 3단위 증가해 보류했습니다. 최저 충족률의 1%p 미만 하락도 감지하며 개선안도 자동으로 적용하지 않았습니다. |
+| [저장소와 복구](../tests/test_commons_storage.py) | PostgreSQL과 SQLite에서 기본 12세대를 실행해 JSON, HTML, 한영 해설이 각각 같았습니다. 새 헌장으로 4세대를 연장해 과거 기록이 보존되는지 확인했습니다. 중단, 체크포인트 쓰기 실패, 완료 직전 장애와 다른 모드로 잘못 이어 가는 경우도 시험했습니다. |
+| [지도와 헌장](../tests/test_commons_view.py) | Chrome에서 320·390·768·1,440px 너비로 실행해 외부 요청 없이 지도를 열고, 세대를 이동하고, 언어를 바꾸고, 헌장 파일을 내려받아 비교했습니다. 변경 전후에 원본 기록이 같았습니다. |
+| [한영 소식](../tests/test_commons_briefs.py) | 두 언어 모두 전체 공급량과 손해 본 마을 수를 함께 표시했습니다. 받은편지함의 여덟 종류, 총 16개 예제 내용을 공개 자료와 대조했습니다. 실제 외부 계정에 발송하지 않았습니다. |
+| 설치와 실행 상한 | 저장소 밖에서 설치한 패키지로 공개 지도를 재현했습니다. PostgreSQL에서 12개 마을, 128세대, 마을당 세대별 최대 128회 조건으로 완료하고 네 조건의 공개 기록을 다시 검증했습니다. 동시 사용자 수나 서버 처리량을 측정한 시험은 아닙니다. |
+
+```bash
+NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest discover -v
+python3 -m nodera verify-commons reports/commons/example
+python3 -m nodera council reports/commons/example --charter examples/charter.json
+python3 tools/study_commons.py --seeds 64 --jobs 4 --out runs/commons-check
+```
+
+[공개 기록 검증](../nodera/commons.py)은 제공한 설정으로 결과를 재현할 수 있는지 확인합니다. 기록을 만든 사람이 누구인지, 실제로 동의를 받았는지, 시뮬레이션의 가정이 현실과 맞는지까지 확인하지 않습니다.
+
 ## 0.7.0에서 새로 확인한 것
 
 [연결 설정](channels.md)은 8개에서 **32개 유형**으로 늘었습니다. 같은 서비스의 여러 발송 방식, 기기 알림과 범용 웹훅을 포함합니다. Linux에서 Python 3.14.4와 격리된 PostgreSQL 18.7로 자동 테스트 **295개**가 통과했습니다.

@@ -7,23 +7,81 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/commons.md">AI 공동체 체험하기</a> ·
   <a href="docs/sharing.md">한국어로 소식 읽고 공유하기</a> ·
   <a href="docs/frontier.md">실험 시작하기</a> ·
   <a href="#read-a-discovery-in-two-minutes">Offline inbox</a> ·
   <a href="#share-with-a-team-or-another-app">Messengers</a> ·
-  <a href="#explore-the-invention-observatory">Quick start</a> ·
+  <a href="#explore-six-villages-through-a-drought">Quick start</a> ·
   <a href="reports/civilization/example/chronicle.md">Chronicle</a> ·
   <a href="docs/postgres.md">PostgreSQL</a> ·
   <a href="docs/scaling.md">Scaling</a>
 </p>
 
-**Can an AI society teach the next generation something useful, and can people see when that lesson fails?** In NODERA, agents dream together, test ideas against later observations and pass knowledge, inventions and art to agents they will never meet. People can follow the evidence, question a result and decide what to try next.
+**NODERA is an experiment in building a peaceful civilization together with AI.** What can six villages invent together that none would discover alone? When they share what they have built, who benefits, and who ends up with less?
 
-The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our goal is to understand how a community of AI agents can keep learning across generations and make that learning understandable to the people who live alongside them.
+The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
+
+## Explore six villages through a drought
+
+**[Download the interactive map](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/commons/example/council.html)** and open the saved `council.html` in a browser. Choose **English** or **한국어**. The complete 12-generation history and charter editor work offline, without an account or an API key.
+
+[![Six villages share a river. In generation six, four neighbours send 26 units of water to Pine Bend, leaving a shortage of seven.](assets/council.jpg)](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/commons/example/council.html)
+
+1. **Follow an idea.** Select village 1, Pine Bend, and open its invention log. In generation 2 it borrowed a layout from village 2. In generation 3 it combined that layout with another operation to make a new rain collector design. A different village rebuilt it and tested it on rainfall patterns the designers had never seen.
+2. **Follow the water.** In generation 6, sharing surplus water cut the basin’s shortage from 51 units to 14. Advance to generation 7. The shortage rose to 153 units with transfers versus 135 without them. Water given away yesterday can leave less in storage today.
+3. **Write a rule.** Open the charter editor and change the reserve from 8 to 0. Save the draft. In this example, the change would reduce the 12-generation shortage from 346 units to 336. **Village 6 would face a larger shortage, rising from 37 to 40.** The council recommends holding the change. Only a person can apply a new charter to future generations.
+
+### Reproduce the decision
+
+From a checkout on Linux with Python 3.11 or newer, these commands replay the public record, compare the [same draft](examples/charter.json) and print the impact on each village. They leave the original run untouched.
+
+```bash
+git clone https://github.com/proofnova/nodera.git
+cd nodera
+python3 -m nodera verify-commons reports/commons/example
+python3 -m nodera council reports/commons/example --charter examples/charter.json --lang en
+python3 -m nodera brief reports/commons/study --lang en
+```
+
+To start a new world, choose a fresh directory. Try seed 1 and check villages 1 and 4 at the end. Open `runs/basin/council.html` to inspect the result. For shared storage, follow the [PostgreSQL setup](docs/postgres.md) and use `--store postgres`.
+
+```bash
+python3 -m nodera commons --store sqlite --seed 1 --out runs/basin
+python3 -m nodera council runs/basin --lang en
+python3 -m nodera council runs/basin --charter examples/charter-opt-out.json --lang en
+```
+
+Without a draft, the council uses the first half of the current charter period to select a reserve at least as high as the current one. It tests that choice on the remaining generations. Any increase in a village’s cumulative shortage or drop in the lowest coverage puts the recommendation on hold. A recommendation never changes the run. To try the [opt-out charter](examples/charter-opt-out.json) for four new generations, run `python3 -m nodera resume-commons runs/basin --extend 4 --charter examples/charter-opt-out.json`. Village 1 can still receive help while declining to give.
+
+### Does cooperation help everyone?
+
+We replayed **64 starting conditions** with the same weather, demand and design budgets in each comparison. Every run had six villages, twelve generations and a two-generation drought. The first row isolates the effect of sharing water and the reserves it changes. The next two test design inheritance while water sharing remains available.
+
+| Compared with sharing both water and designs | Mean extra water supplied by sharing both | Runs with more / same / less total supply | Runs where at least one village got less |
+| --- | ---: | ---: | ---: |
+| Same designs, no water transfers | +214.31 units | 64 / 0 / 0 | **33 of 64** |
+| Water transfers, each village inherits its own designs | +24.00 units | 42 / 2 / 20 | 44 of 64 |
+| Water transfers, each generation starts with the initial tools | +101.09 units | 61 / 0 / 3 | 23 of 64 |
+
+The agents explore a small set of permitted actions. They imagine rain, combine layouts, test proposals and share surplus under a charter. There is no action for coercion, theft, retaliation or warfare. A village’s current needs and protected reserve come first. The model allows an immediate check of a layout against the season’s rain and a cost-free return to the original layout. It omits construction costs, transport losses, distribution within a village and real consent processes. These results describe a simulation. They do not establish superhuman intelligence or validate a real water policy.
+
+[Read the English brief](reports/commons/example/brief.en.md) · [한국어 실습](docs/commons.md) · [25 historical and contemporary cases](docs/civilizations-world.md) · [Study methods](reports/commons/study/study.md) · [All 256 rows](reports/commons/study/commons-study.csv) · [Reproduce the study](tools/study_commons.py)
+
+### How a civilization accumulates knowledge
+
+| Stage | What the AI communities do | What a person can examine |
+| --- | --- | --- |
+| [Communication](docs/guide.ko.md) | Agents observe different parts of a world and learn from signals. | Does shuffling a signal erase its value? |
+| [Culture](docs/civilization.md) | Generations share dreams, check predictions, retire rules and leave artworks. | Which beliefs survive a change in the world? |
+| [Invention](docs/frontier.md) | Societies turn patterns from public art into operations, then combine and test them. | Can another society reproduce the invention? |
+| [Shared infrastructure](docs/commons.md) | Villages adapt these operations to collect rain and pass designs onward. | Which communities benefit, which carry costs and what should change? |
+
+Try `python3 -m nodera commons --from-frontier reports/frontier/heritage --store sqlite --out runs/art-to-water` to carry the [art-derived inventions](reports/frontier/heritage/frontier.json) into a new basin. The simulator verifies the recipes before reuse. It accepts only operations that rearrange the 64 cells of a grid.
 
 ## Read a discovery in two minutes
 
-**[Download the bilingual inbox](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/human/index.html)** and open the saved HTML file in a browser. If your browser displays the source, save it as `index.html` first. The six examples work offline, with no installation, login or API key. Choose **English** or **한국어** at the top.
+**[Download the bilingual inbox](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/human/index.html)** and open the saved HTML file in a browser. If your browser displays the source, save it as `index.html` first. The eight examples work offline, with no installation, login or API key. Choose **English** or **한국어** at the top.
 
 [![NODERA inbox in Korean. The selected experiment shows how sharing tools affected 64 tasks, with a question about the next experiment and a list of generations.](assets/messenger.jpg)](reports/human/index.html)
 
@@ -37,6 +95,7 @@ The inbox looks up answers in each brief using keywords, generation numbers and 
 
 | Who | A practical question | What to do with the brief |
 | --- | --- | --- |
+| Community organizer | Can a joint project hurt someone even if the group gains? | Compare the 64 water experiments, then draft a rule that protects a village that declines to donate. Ask its representatives what an acceptable outcome would look like. |
 | Teacher or student | How can a community invent something no single generation could build alone? | Pick T9, predict what its two parents do and test the prediction by moving one tile in the observatory. Discuss why a longer recipe might still be inefficient. |
 | Team lead | Is a common library worth maintaining? | Use the 28 wins and 4 losses to design a small team trial. Give groups the same time, measure tasks completed and record time lost adapting someone else’s work. |
 | Researcher | When does inherited knowledge become a liability? | In the [river study](reports/civilization/shift/study.md), old rules hurt early accuracy by 10.94 percentage points when meanings reversed. Compare the first 24 turns with the full generation before drawing a conclusion. |
@@ -57,7 +116,7 @@ python3 -m nodera inbox --limit 4
 
 Open `runs/inbox/index.html`. When you finish your own simulation, replace the example paths with its output folder. A successful CLI run also writes **`brief.ko.md` and `brief.en.md`** beside a supported report. For structured evidence, use `brief --format json`. For a full text handout, use `brief --format md`.
 
-The interpreter reads six kinds of aggregate report covering single worlds, communication experiments, individual civilizations, invention runs and both multi-seed studies. It checks the numbers and builds explanations from selected fields. Raw conversations, personal memories, credentials and private simulation logs stay out of the messages. [See all six inputs and their limits](docs/sharing.md).
+The interpreter reads eight kinds of reports covering single worlds, communication experiments, civilizations, inventions, water commons and three multi-seed studies. It checks the numbers and builds explanations from selected fields. Raw conversations, personal memories, credentials and private simulation logs stay out of the messages. [See all eight inputs and their limits](docs/sharing.md).
 
 ### Share with a team or another app
 
@@ -236,6 +295,7 @@ Did the symbols themselves help? Holding senders and delivery times fixed, the o
 
 ## Run larger experiments
 
+- **Compare water policies** with `python3 tools/study_commons.py --seeds 64 --jobs 4 --out runs/commons-study`. Workers simulate independent seeds in memory. A single persistent basin supports 3–12 villages and up to 128 generations. Use `status` and `resume-commons` after an interruption.
 - **Grow one world** with `--agents`. Single worlds start with 1–1,024 agents (default 8). Civilizations start with 8–1,024 (default 12). Each original agent can branch once and shares its remaining budget with its child.
 - **Run more single-world experiments** with `experiment --seeds`. Set `--jobs` to limit concurrent worlds per machine. Use [partitions](docs/scaling.md) to divide seeds across hosts and [merge](docs/merging.md) to check coverage before publishing results.
 - **Use shared storage** with [PostgreSQL](docs/postgres.md). Set `NODERA_DATABASE_URL` to select it by default for new simulations. For messaging, also set `store = "postgres"` in your configuration. SQLite keeps each local world in a separate file.
@@ -257,6 +317,6 @@ python3 -m unittest discover -v
 
 [PostgreSQL tests](docs/postgres.md) require a separate test connection. [Verification results](docs/acceptance.md) include the 13-service scenario, interruption tests and 119,106 ordered events compared across SQLite and PostgreSQL in civilization mode. The scale measurements come from a single Linux host.
 
-The action selector runs in a separate process with a Linux syscall filter. Operators can read private records. Keep raw event logs, checkpoints and credentials out of public reports.
+In the original river world, the action selector runs in a separate process with a Linux syscall filter. The water simulation uses built-in search and allocation rules in the coordinator. Operators can read private records. Keep raw event logs, checkpoints and credentials out of public reports.
 
 [한국어 사용 안내](docs/guide.ko.md) · [개인 도구](docs/personal.md) · [교류와 작품](docs/social.md) · [실험 운영](docs/scaling.md) · [검증 기록](docs/acceptance.md)

@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
     "frontier/example",
     "frontier/study",
+    "commons/example",
+    "commons/study",
     "civilization/example",
     "civilization/shift",
     "reference",
@@ -316,13 +318,13 @@ class SharingTests(unittest.TestCase):
             self.assertEqual(embedded(page), box.list_events(limit=50))
             self.assertNotIn("__SCRIPT_HASH__", page)
 
-    def test_downloadable_demo_matches_all_six_public_sources_in_both_languages(self):
+    def test_downloadable_demo_matches_all_public_sources_in_both_languages(self):
         folder = ROOT / "reports/human"
         page = (folder / "index.html").read_text(encoding="utf-8")
         events = embedded(page)
         self.assertEqual(messenger.render(events), page)
         self.assertEqual(events[0], json.loads((folder / "example.json").read_text()))
-        self.assertEqual(len(events), 12)
+        self.assertEqual(len(events), len(SOURCES) * 2)
         expected = [briefs.explain(ROOT / "reports" / s, lang) for lang in ("ko", "en") for s in SOURCES]
         for event, data in zip(events, expected, strict=True):
             self.assertEqual(event["data"], data)

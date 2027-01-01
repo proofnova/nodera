@@ -10,7 +10,7 @@ from pathlib import Path
 from threading import Event
 
 from . import batch as partitions
-from . import civilization, frontier, scenario, sharing
+from . import civilization, commons, frontier, scenario, sharing
 from .batch import CONDITIONS
 from .core import Config
 from .experiments import experiment, resume_batch, status
@@ -36,6 +36,37 @@ def main():
     batch.add_argument("--turns", type=int, default=500)
     batch.add_argument("--shard", type=int, default=0)
     batch.add_argument("--shards", type=int, default=1)
+    common = commands.add_parser(
+        "commons", help="let AI villages build a shared rainwater system under a human charter"
+    )
+    common.add_argument("--seed", type=int, default=42)
+    common.add_argument("--villages", type=int, default=6, help="communities in the basin (3..12)")
+    common.add_argument("--generations", type=int, default=12, help="number of generations (1..128)")
+    common.add_argument(
+        "--trials", type=int, default=24, help="design trials per village and generation (1..128)"
+    )
+    common.add_argument(
+        "--drought-at", type=int, default=6, help="first of two dry generations, 0 to disable"
+    )
+    common.add_argument("--charter", type=Path, help="human-approved JSON rules")
+    common.add_argument(
+        "--from-frontier", type=Path, help="replay an invention report and inherit its public recipes"
+    )
+    grow = commands.add_parser("resume-commons", help="resume the basin or extend under a new charter")
+    grow.add_argument("directory", type=Path)
+    grow.add_argument("--extend", type=int, default=0, metavar="N")
+    grow.add_argument("--charter", type=Path, help="change rules only for a new extension")
+    replay = commands.add_parser("verify-commons", help="verify the public history of a basin offline")
+    replay.add_argument("directory", type=Path)
+    council = commands.add_parser(
+        "council", help="compare a proposed charter on a verified history without changing it"
+    )
+    council.add_argument("directory", type=Path)
+    council.add_argument(
+        "--charter", type=Path, help="compare these human rules, or omit for a reserve proposal"
+    )
+    council.add_argument("--json", action="store_true")
+    council.add_argument("--lang", choices=("ko", "en"), default="ko")
     front = commands.add_parser(
         "frontier", help="compare invention across connected, independent and reset societies"
     )
@@ -89,7 +120,7 @@ def main():
     merge.add_argument("--out", type=Path, required=True)
     merge.add_argument("--seeds", type=int, default=20)
     commands.add_parser("init-db", help="initialize the PostgreSQL schema with NODERA_DATABASE_URL")
-    for command in (run, test, batch, civ, front):
+    for command in (run, test, batch, civ, front, common):
         command.add_argument(
             "--store",
             choices=("postgres", "sqlite"),
@@ -110,6 +141,8 @@ def main():
         "resume-batch",
         "resume-civilization",
         "resume-frontier",
+        "commons",
+        "resume-commons",
     ):
         commands.choices[key].add_argument(
             "--share-config", type=Path, help="TOML settings for the completed report"
@@ -127,7 +160,9 @@ def main():
     if args.command == "status":
         try:
             reader = status
-            if (args.directory / frontier.MANIFEST).exists():
+            if (args.directory / commons.MANIFEST).exists():
+                reader = commons.status
+            elif (args.directory / frontier.MANIFEST).exists():
                 reader = frontier.status
             elif (args.directory / civilization.MANIFEST).exists():
                 reader = civilization.status
@@ -137,11 +172,30 @@ def main():
         if args.json:
             print(json.dumps(info, indent=2))
         else:
-            unit = "generations" if info.get("protocol") == frontier.PROTOCOL else "runs"
+            unit = "generations" if info.get("protocol") in (frontier.PROTOCOL, commons.PROTOCOL) else "runs"
             print(f"{info['status']} • {info['completed']}/{info['total']} {unit} • {info['backend']}")
             if "failed_run" in info:
                 print(f"failed run • {info['failed_run']}")
         return 0
+    if args.command in ("council", "verify-commons"):
+        from . import deliberation
+
+        try:
+            report = commons.verify(args.directory)
+            if args.command == "verify-commons":
+                print(f"Verified {report['generations']} generations and all four water balances")
+            else:
+                decision = deliberation.evaluate(report, args.charter)
+                print(
+                    json.dumps(decision, ensure_ascii=False)
+                    if args.json
+                    else deliberation.describe(decision, args.lang)
+                )
+            return 0
+        except KeyboardInterrupt:
+            return 130
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.error(str(exc))
     if args.command == "init-db":
         from .postgres import initialize
 
@@ -171,11 +225,41 @@ def main():
     directory = (
         args.directory
         if args.command
-        in ("resume", "resume-batch", "resume-civilization", "resume-frontier", "verify-frontier")
+        in (
+            "resume",
+            "resume-batch",
+            "resume-civilization",
+            "resume-frontier",
+            "verify-frontier",
+            "resume-commons",
+        )
         else args.out or Path("runs") / f"{args.command}-{uuid.uuid4().hex}"
     )
     print(f"NODERA  {directory}", flush=True)
     try:
+        if args.command in ("commons", "resume-commons"):
+            if args.command == "commons":
+                info = commons.start(
+                    directory,
+                    seed=args.seed,
+                    villages=args.villages,
+                    generations=args.generations,
+                    trials=args.trials,
+                    drought_at=args.drought_at,
+                    charter=args.charter,
+                    from_frontier=args.from_frontier,
+                    backend=args.store,
+                    cancel=cancel,
+                )
+            else:
+                info = commons.resume(directory, extend=args.extend, charter=args.charter, cancel=cancel)
+            if info["status"] == "paused":
+                print(
+                    f"paused • {info['completed']}/{info['total']} generations • resume-commons {directory}"
+                )
+                return 130
+            print(directory / commons.VIEW)
+            return completed()
         if args.command == "verify-frontier":
             result = frontier.verify(directory, cancel)
             print(f"Verified {result['generations']} generations and {len(result['tools'])} shared tools")
