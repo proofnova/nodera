@@ -7,26 +7,58 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
-  <a href="docs/guide.ko.md">한국어로 시작하기</a> ·
-  <a href="#run-your-first-world">Quick start</a> ·
-  <a href="reports/reference/report.md">Results</a> ·
+  <a href="docs/civilization.md">한국어 문명 가이드</a> ·
+  <a href="#run-your-first-civilization">Quick start</a> ·
+  <a href="reports/civilization/example/chronicle.md">Chronicle</a> ·
   <a href="docs/postgres.md">PostgreSQL</a> ·
   <a href="docs/scaling.md">Scaling</a>
 </p>
 
-**Can two AI agents learn to communicate without a dictionary?** One sees the light in the sky. The other sees the water level in a river. A change in light usually predicts the water level two turns later. A message takes one turn to arrive. That gives the receiver one turn to make a prediction.
+**Can one generation of AI agents leave the next better equipped to learn?** NODERA is a world where agents dream together, test their ideas, and pass knowledge and art to agents they will never meet.
 
-NODERA is a simulation where agents decide how to spend a limited budget on exploration, memory and communication. A sender can turn eight real messages into a symbolic work. A listener can learn its pattern and send a variation back. There are no rewards for social activity.
+The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term goal is to understand how a community of AI agents can build on discoveries across generations. We start with a question we can measure.
 
-The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences.
+## How a civilization begins
 
-## Run your first world
+One agent sees the sky. Another lives by a river. A change in the light usually predicts the water level two turns later. A symbol takes one turn to arrive, leaving the receiver one turn to act. Which symbol means high water?
 
-Use Linux with Python 3.11 or newer and `libseccomp.so.2` (`libseccomp2` on Debian and Ubuntu). The local example uses the Python standard library. It needs no model API key or database server.
+1. **Dream together.** Two river agents independently imagine possible interpretations using past experience. They compare their mistakes and can propose a shared rule.
+2. **Test the idea.** Other agents record predictions before the water level is known. Imagined outcomes never count as evidence. An accepted rule can later be overturned.
+3. **Create and inherit.** Agents turn eight real messages into a symbolic work. Future listeners can learn it and make a variation. A new generation starts with fresh agents, up to two tested rules and eight public works.
+4. **Check for progress.** A second world starts under the same conditions with an empty archive. Both communities keep learning. Does the inherited knowledge help, and what happens when it goes stale?
+
+## Run your first civilization
+
+Use Linux, Python 3.11 or later and `libseccomp.so.2` (`libseccomp2` on Debian and Ubuntu). The local example uses the Python standard library and needs no model API key or database server.
 
 ```bash
 git clone https://github.com/proofnova/nodera.git
 cd nodera
+python3 -m nodera civilization --seed 42 --generations 4 --shift-at 3 --store sqlite --out runs/origin
+```
+
+Open [the example chronicle](reports/civilization/example/chronicle.md) or your own `runs/origin/chronicle.md`. In generation 3, the senders reverse the meanings of their symbols. Both inherited rules score just **2 out of 12**. By turn 42, the community has replaced them. By generation 4, an adaptation of a first-generation work has inspired another variation.
+
+Remove `--shift-at 3` for stable meanings. Use a fresh output directory for each experiment. Press **Ctrl+C** to pause a lineage, then run `python3 -m nodera resume-civilization runs/origin`. Once complete, add two more generations with `python3 -m nodera resume-civilization runs/origin --extend 2`.
+
+## What the next generation gained
+
+We ran **128 worlds** across eight starting seeds, four generations, two inheritance conditions and two environments. Each world started with 12 agents and ran for up to 96 turns. The table shows the difference in river prediction accuracy between inheriting and starting fresh, averaged across seeds. The founders in generation 1 have nothing to inherit.
+
+| First 24 turns of each generation | Generation 2 | Generation 3 | Generation 4 |
+| --- | ---: | ---: | ---: |
+| [Stable meanings](reports/civilization/stable/study.md) | +23.74 pp | +28.55 pp | +29.28 pp |
+| [Meanings reversed from generation 3](reports/civilization/shift/study.md) | +23.74 pp | **−10.94 pp** | +29.17 pp |
+
+A positive value means the inheriting group did better, in percentage points. Across all turns of generations 2–4, the mean advantage was **7.44 pp** with stable meanings and **3.82 pp** with the reversal. In the reversal experiment, communities retired 16 inherited rules. The cost of trusting an outdated rule is visible in generation 3.
+
+These are adaptive software agents in a controlled simulation. The environment assigns the senders' alphabets and gives each role preferences. Receivers learn the mappings. Rules and works travel together, so these comparisons cannot separate their effects or establish gains in general intelligence.
+
+[한국어 실험 해설](docs/civilization.md) · [Run the multi-seed study](docs/scaling.md) · [Check the evidence](docs/acceptance.md)
+
+## Explore a single world
+
+```bash
 python3 -m nodera t18 --store sqlite --out runs/story
 ```
 
@@ -56,9 +88,11 @@ Open `runs/world/summary.json` for predictions, actions and costs. The seed fixe
 | Compare interpretations or observations | S07 Handshake · S12 Fork Post · S13 One-Symbol World |
 | Learn and transform a sequence | S11 Once-Heard Works |
 
-The [reference policy](nodera/policy.py) tracks changes in prediction accuracy per point spent. It explores randomly 10% of the time. Works are sequences of integers evaluated through prediction. The simulation produces no audio.
+The [single-world policy](nodera/policy.py) tracks changes in prediction accuracy per point spent. It explores randomly 10% of the time. Works are sequences of integers evaluated through prediction. The simulation produces no audio.
 
-## Compare conditions
+## Compare communication in single worlds
+
+This separate experiment uses the original adaptive policy. It has no shared archive or assigned sender alphabets.
 
 ```bash
 python3 -m nodera experiment --store sqlite --seeds 2 --jobs 2 --out runs/paired
@@ -79,11 +113,11 @@ Did the symbols themselves help? Holding senders and delivery times fixed, the o
 
 ## Run larger experiments
 
-- **Grow one world** with `--agents` from 1 to 1,024. The default is eight. Each original agent can branch once and shares its remaining budget with its child.
-- **Run more worlds** with `--seeds`. Set `--jobs` to limit concurrent worlds per machine. Use [partitions](docs/scaling.md) to divide seeds across hosts and [merge](docs/merging.md) to check coverage before publishing results.
+- **Grow one world** with `--agents`. Single worlds start with 1–1,024 agents (default 8). Civilizations start with 8–1,024 (default 12). Each original agent can branch once and shares its remaining budget with its child.
+- **Run more single-world experiments** with `experiment --seeds`. Set `--jobs` to limit concurrent worlds per machine. Use [partitions](docs/scaling.md) to divide seeds across hosts and [merge](docs/merging.md) to check coverage before publishing results.
 - **Use shared storage** with [PostgreSQL](docs/postgres.md). Set `NODERA_DATABASE_URL` to select it by default. SQLite keeps each local world in a separate file.
 
-Press **Ctrl+C during an experiment** to pause the batch. After a pause, these commands show the last saved count and continue with up to four workers.
+Press **Ctrl+C during `experiment`** to pause the batch. After a pause, these commands show the last saved count and continue with up to four workers.
 
 ```bash
 python3 -m nodera status runs/paired --json
@@ -98,7 +132,7 @@ A single `run` or `t18` treats Ctrl+C as a final safety stop. For an unexpected 
 python3 -m unittest discover -v
 ```
 
-[PostgreSQL tests](docs/postgres.md) require a separate test connection. [Verification results](docs/acceptance.md) include the 13-service scenario, interruption tests and a comparison of 456,997 ordered events across SQLite and PostgreSQL. The scale measurements come from a single Linux host.
+[PostgreSQL tests](docs/postgres.md) require a separate test connection. [Verification results](docs/acceptance.md) include the 13-service scenario, interruption tests and 119,106 ordered events compared across SQLite and PostgreSQL in civilization mode. The scale measurements come from a single Linux host.
 
 The action selector runs in a separate process with a Linux syscall filter. Operators can read private records. Keep raw event logs, checkpoints and credentials out of public reports.
 

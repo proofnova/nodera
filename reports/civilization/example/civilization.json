@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "generations": 4,
+  "runs": 8,
+  "paired": true,
+  "early_turns": 24,
+  "conditions": {
+    "inherit": {
+      "runs": 4,
+      "turns": 384,
+      "active": 2,
+      "discovery_count": 6,
+      "dreams": 223,
+      "proposals": 4,
+      "accepted": 4,
+      "rejected": 0,
+      "retired": 2,
+      "inherited": 6,
+      "inherited_works": 24,
+      "new_works": 299,
+      "remixes": 28,
+      "signals": 2821,
+      "hits": 2588,
+      "trials": 3540,
+      "early_hits": 420,
+      "early_trials": 698,
+      "used": 2163,
+      "correct": 1897,
+      "inherited_listeners": 34,
+      "listener_pairs": 45,
+      "without_rule_hits": 1421,
+      "accuracy": 0.7310734463276836,
+      "early_accuracy": 0.6017191977077364,
+      "rule_accuracy": 0.8770226537216829,
+      "rule_comparison": {
+        "used": 2163,
+        "correct": 1897,
+        "without_rule_hits": 1421,
+        "gap_pp": 22.006472491909385
+      },
+      "descendants": {
+        "overall": {
+          "hits": 2002,
+          "trials": 2683,
+          "accuracy": 0.7461796496459188
+        },
+        "early": {
+          "hits": 347,
+          "trials": 529,
+          "accuracy": 0.6559546313799622
+        }
+      },
+      "motifs": [
+        {
+          "word": "111",
+          "generations": 3
+        },
+        {
+          "word": "223",
+          "generations": 3
+        },
+        {
+          "word": "001",
+          "generations": 2
+        },
+        {
+          "word": "011",
+          "generations": 2
+        },
+        {
+          "word": "110",
+          "generations": 2
+        }
+      ]
+    },
+    "reset": {
+      "runs": 4,
+      "turns": 384,
+      "active": 2,
+      "discovery_count": 8,
+      "dreams": 208,
+      "proposals": 8,
+      "accepted": 8,
+      "rejected": 0,
+      "retired": 0,
+      "inherited": 0,
+      "inherited_works": 0,
+      "new_works": 303,
+      "remixes": 0,
+      "signals": 2896,
+      "hits": 2563,
+      "trials": 3601,
+      "early_hits": 369,
+      "early_trials": 751,
+      "used": 1965,
+      "correct": 1746,
+      "inherited_listeners": 0,
+      "listener_pairs": 0,
+      "without_rule_hits": 1372,
+      "accuracy": 0.7117467370174951,
+      "early_accuracy": 0.49134487350199735,
+      "rule_accuracy": 0.8885496183206106,
+      "rule_comparison": {
+        "used": 1965,
+        "correct": 1746,
+        "without_rule_hits": 1372,
+        "gap_pp": 19.033078880407125
+      },
+      "descendants": {
+        "overall": {
+          "hits": 1977,
+          "trials": 2744,
+          "accuracy": 0.7204810495626822
+        },
+        "early": {
+          "hits": 296,
+          "trials": 582,
+          "accuracy": 0.5085910652920962
+        }
+      },
+      "motifs": [
+        {
+          "word": "333",
+          "generations": 3
+        },
+        {
+          "word": "010",
+          "generations": 2
+        },
+        {
+          "word": "011",
+          "generations": 2
+        },
+        {
+          "word": "100",
+          "generations": 2
+        },
+        {
+          "word": "233",
+          "generations": 2
+        }
+      ]
+    }
+  },
+  "transfer": {
+    "overall": {
+      "pairs": 3,
+      "eligible": 3,
+      "wins": 2,
+      "ties": 0,
+      "losses": 1,
+      "mean_gap_pp": 2.918800033530248,
+      "min_gap_pp": -6.1075069508804445,
+      "max_gap_pp": 7.602501536157934,
+      "inherit": {
+        "hits": 2002,
+        "trials": 2683,
+        "accuracy": 0.7461796496459188
+      },
+      "reset": {
+        "hits": 1977,
+        "trials": 2744,
+        "accuracy": 0.7204810495626822
+      },
+      "pooled_gap_pp": 2.569860008323653
+    },
+    "early": {
+      "pairs": 3,
+      "eligible": 3,
+      "wins": 2,
+      "ties": 0,
+      "losses": 1,
+      "mean_gap_pp": 15.80675476775482,
+      "min_gap_pp": -11.356168198273462,
+      "max_gap_pp": 31.978300690432576,
+      "inherit": {
+        "hits": 347,
+        "trials": 529,
+        "accuracy": 0.6559546313799622
+      },
+      "reset": {
+        "hits": 296,
+        "trials": 582,
+        "accuracy": 0.5085910652920962
+      },
+      "pooled_gap_pp": 14.736356608786597
+    }
+  },
+  "discovery_limit_per_condition": 24,
+  "discoveries": [
+    {
+      "generation": 1,
+      "seed": 42,
+      "condition": "inherit",
+      "id": "g1.h1",
+      "word": "01",
+      "meaning": 1,
+      "support": 12,
+      "trials": 12,
+      "roots": 5,
+      "state": "accepted"
+    },
+    {
+      "generation": 1,
+      "seed": 42,
+      "condition": "inherit",
+      "id": "g1.h2",
+      "word": "23",
+      "meaning": 1,
+      "support": 12,
+      "trials": 12,
+      "roots": 6,
+      "state": "accepted"
+    },
+    {
+      "generation": 3,
+      "seed": 44,
+      "condition": "inherit",
+      "id": "g1.h2",
+      "word": "23",
+      "meaning": 1,
+      "support": 2,
+      "trials": 12,
+      "roots": 6,
+      "state": "retired"
+    },
+    {
+      "generation": 3,
+      "seed": 44,
+      "condition": "inherit",
+      "id": "g1.h1",
+      "word": "01",
+      "meaning": 1,
+      "support": 2,
+      "trials": 12,
+      "roots": 7,
+      "state": "retired"
+    },
+    {
+      "generation": 3,
+      "seed": 44,
+      "condition": "inherit",
+      "id": "g3.h1",
+      "word": "01",
+      "meaning": 0,
+      "support": 12,
+      "trials": 12,
+      "roots": 6,
+      "state": "accepted"
+    },
+    {
+      "generation": 3,
+      "seed": 44,
+      "condition": "inherit",
+      "id": "g3.h2",
+      "word": "23",
+      "meaning": 0,
+      "support": 11,
+      "trials": 12,
+      "roots": 7,
+      "state": "accepted"
+    },
+    {
+      "generation": 1,
+      "seed": 42,
+      "condition": "reset",
+      "id": "g1.h1",
+      "word": "01",
+      "meaning": 1,
+      "support": 12,
+      "trials": 12,
+      "roots": 5,
+      "state": "accepted"
+    },
+    {
+      "generation": 1,
+      "seed": 42,
+      "condition": "reset",
+      "id": "g1.h2",
+      "word": "23",
+      "meaning": 1,
+      "support": 12,
+      "trials": 12,
+      "roots": 6,
+      "state": "accepted"
+    },
+    {
+      "generation": 2,
+      "seed": 43,
+      "condition": "reset",
+      "id": "g2.h1",
+      "word": "01",
+      "meaning": 1,
+      "support": 10,
+      "trials": 12,
+      "roots": 6,
+      "state": "accepted"
+    },
+    {
+      "generation": 2,
+      "seed": 43,
+      "condition": "reset",
+      "id": "g2.h2",
+      "word": "23",
+      "meaning": 1,
+      "support": 10,
+      "trials": 12,
+      "roots": 6,
+      "state": "accepted"
+    },
+    {
+      "generation": 3,
+      "seed": 44,
+      "condition": "reset",
+      "id": "g3.h1",
+      "word": "01",
+      "meaning": 0,
+      "support": 10,
+      "trials": 12,
+      "roots": 6,
+      "state": "accepted"
+    },
+    {
+      "generation": 3,
+      "seed": 44,
+      "condition": "reset",
+      "id": "g3.h2",
+      "word": "23",
+      "meaning": 0,
+      "support": 10,
+      "trials": 12,
+      "roots": 6,
+      "state": "accepted"
+    },
+    {
+      "generation": 4,
+      "seed": 45,
+      "condition": "reset",
+      "id": "g4.h1",
+      "word": "01",
+      "meaning": 0,
+      "support": 12,
+      "trials": 12,
+      "roots": 4,
+      "state": "accepted"
+    },
+    {
+      "generation": 4,
+      "seed": 45,
+      "condition": "reset",
+      "id": "g4.h2",
+      "word": "23",
+      "meaning": 0,
+      "support": 12,
+      "trials": 12,
+      "roots": 7,
+      "state": "accepted"
+    }
+  ],
+  "timeline": [
+    {
+      "generation": 1,
+      "inherited": 0,
+      "accepted": 2,
+      "retired": 0,
+      "active": 2,
+      "dreams": 41,
+      "new_works": 74,
+      "remixes": 0,
+      "early_gap_pp": null
+    },
+    {
+      "generation": 2,
+      "inherited": 2,
+      "accepted": 0,
+      "retired": 0,
+      "active": 2,
+      "dreams": 58,
+      "new_works": 72,
+      "remixes": 8,
+      "early_gap_pp": 26.798131811105346
+    },
+    {
+      "generation": 3,
+      "inherited": 2,
+      "accepted": 2,
+      "retired": 2,
+      "active": 2,
+      "dreams": 59,
+      "new_works": 70,
+      "remixes": 13,
+      "early_gap_pp": -11.356168198273462
+    },
+    {
+      "generation": 4,
+      "inherited": 2,
+      "accepted": 0,
+      "retired": 0,
+      "active": 2,
+      "dreams": 65,
+      "new_works": 83,
+      "remixes": 7,
+      "early_gap_pp": 31.978300690432576
+    }
+  ]
+}

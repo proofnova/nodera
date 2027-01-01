@@ -4,12 +4,13 @@ import argparse
 import json
 import os
 import signal
+import sqlite3
 import uuid
 from pathlib import Path
 from threading import Event
 
 from . import batch as partitions
-from . import scenario
+from . import civilization, scenario
 from .batch import CONDITIONS
 from .core import Config
 from .experiments import experiment, resume_batch, status
@@ -35,10 +36,31 @@ def main():
     batch.add_argument("--turns", type=int, default=500)
     batch.add_argument("--shard", type=int, default=0)
     batch.add_argument("--shards", type=int, default=1)
-    for command in (run, batch):
-        command.add_argument("--agents", type=int, default=8, help="initial population per world (1..1024)")
+    civ = commands.add_parser("civilization", help="let generations inherit peer-tested knowledge and works")
+    civ.add_argument("--seed", type=int, default=42, help="founding seed, incremented for each generation")
+    civ.add_argument("--generations", type=int, default=4)
+    civ.add_argument("--turns", type=int, default=96, help="maximum turns per generation")
+    civ.add_argument("--shift-at", type=int, metavar="G", help="reverse both dialects from generation G")
+    civ.add_argument("--no-control", action="store_true", help="skip matched memory-free worlds")
+    continuation = commands.add_parser(
+        "resume-civilization", help="continue a paused lineage or add generations"
+    )
+    continuation.add_argument("directory", type=Path)
+    continuation.add_argument(
+        "--extend", type=int, default=0, metavar="N", help="append N generations to a completed lineage"
+    )
+    for command in (run, batch, civ):
+        command.add_argument(
+            "--agents",
+            type=int,
+            default=8,
+            help="initial population per world (8..1024)"
+            if command is civ
+            else "initial population per world (1..1024)",
+        )
         command.add_argument("--seconds", type=float, default=600, help="wall time limit per world")
         command.add_argument("--memory-mib", type=int, default=1024, help="memory limit per worker in MiB")
+    civ.set_defaults(agents=12)
     progress = commands.add_parser("status", help="show saved experiment progress")
     progress.add_argument("directory", type=Path)
     progress.add_argument("--json", action="store_true")
@@ -50,7 +72,7 @@ def main():
     merge.add_argument("--out", type=Path, required=True)
     merge.add_argument("--seeds", type=int, default=20)
     commands.add_parser("init-db", help="initialize the PostgreSQL schema with NODERA_DATABASE_URL")
-    for command in (run, test, batch):
+    for command in (run, test, batch, civ):
         command.add_argument(
             "--store",
             choices=("postgres", "sqlite"),
@@ -62,7 +84,11 @@ def main():
     args = parser.parse_args()
     if args.command == "status":
         try:
-            info = status(args.directory)
+            info = (
+                civilization.status(args.directory)
+                if (args.directory / civilization.MANIFEST).exists()
+                else status(args.directory)
+            )
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         if args.json:
@@ -93,11 +119,33 @@ def main():
         signal.signal(sig, lambda *_: cancel.set())
     directory = (
         args.directory
-        if args.command in ("resume", "resume-batch")
+        if args.command in ("resume", "resume-batch", "resume-civilization")
         else args.out or Path("runs") / f"{args.command}-{uuid.uuid4().hex}"
     )
     print(f"NODERA  {directory}", flush=True)
     try:
+        if args.command in ("civilization", "resume-civilization"):
+            if args.command == "civilization":
+                info = civilization.start(
+                    directory,
+                    seed=args.seed,
+                    generations=args.generations,
+                    agents=args.agents,
+                    turns=args.turns,
+                    backend=args.store,
+                    seconds=args.seconds,
+                    memory_mib=args.memory_mib,
+                    paired=not args.no_control,
+                    shift_at=args.shift_at,
+                    cancel=cancel,
+                )
+            else:
+                info = civilization.resume(directory, extend=args.extend, cancel=cancel)
+            if info["status"] == "paused":
+                print(f"paused • {info['completed']}/{info['total']} runs • resume-civilization {directory}")
+                return 130
+            print(f"{info['generations']} generations • {directory / 'chronicle.md'}")
+            return 0
         if args.command == "experiment":
             summaries = experiment(
                 directory,
@@ -139,7 +187,7 @@ def main():
                 )
             )
             summary = execute(config, directory, cancel, backend=args.store)
-    except (ValueError, OSError, RuntimeError) as exc:
+    except (ValueError, OSError, RuntimeError, sqlite3.Error) as exc:
         parser.error(str(exc))
     print(
         f"{summary['reason']} • {summary['last_turn']} turns • "

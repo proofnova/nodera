@@ -239,7 +239,7 @@ class _Exchange:
             if original:
                 self.answered.add(original)
         elif name == "listen":
-            if actor != result["author"]:
+            if actor != result["author"] and not result["author"].startswith("archive:"):
                 self.participants.update((actor, result["author"]))
             original = result["original_id"]
             if original and self.works.get(original) == actor:

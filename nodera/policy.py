@@ -23,11 +23,16 @@ def learn(a):
         entry[1] += 1
 
 
-def choose(options, scores, epsilon, seed):
+def choose(options, scores, epsilon, seed, priorities=None):
     rng = random.Random(seed)
     if rng.random() < epsilon:
         return rng.choice(options), "random"
     means = {name: scores.get(name, [0, 1])[0] / scores.get(name, [0, 1])[1] for name in options}
+    if priorities is not None:
+        # Role preferences weight exploration of the shared language. The actor's
+        # observed gain per point can raise or lower the preference for an action.
+        weights = [priorities.get(k, 1) * 2 ** max(-3, min(3, means[k] * 8)) for k in options]
+        return rng.choices(options, weights=weights)[0], "policy"
     best = max(means.values())
     return rng.choice([name for name in options if means[name] == best]), "policy"
 

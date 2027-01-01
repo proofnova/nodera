@@ -48,7 +48,7 @@ def _request_key(request):
 
 
 class Engine:
-    def __init__(self, config=Config(), directory=None, *, run_id=None, backend="sqlite"):
+    def __init__(self, config=Config(), directory=None, *, run_id=None, backend="sqlite", civilization=None):
         run_id = run_id or uuid.uuid4().hex
         self.store = open_store(directory, backend=backend, run_id=run_id)
         population = {}
@@ -71,6 +71,8 @@ class Engine:
             spent=0,
             elapsed=0.0,
         )
+        if civilization is not None:
+            self.state["civilization"] = civilization
         try:
             self._attach(config)
             self.store.commit(self.state, [], [])
@@ -93,7 +95,7 @@ class Engine:
         obj.store = open_store(directory, resume=True)
         try:
             obj.state = obj.store.load()
-            if obj.state["version"] not in {"0.2.0", __version__}:
+            if obj.state["version"] not in {"0.2.0", "0.3.0", __version__}:
                 raise ValueError("checkpoint engine version mismatch")
             obj._attach(Config(**obj.state["config"]))
         except BaseException:
@@ -186,10 +188,14 @@ class Engine:
 
     def _start_turn(self):
         self.state["turn"] += 1
-        peers = social.Directory(self.agents, self.state["social"], self.turn)
-        contexts = {key: Context(self, key, peers) for key in peers}
         if (self.turn - 1) % self.config.session_length == 0:
             self.emit("engine", "session_start", "base", {"session_id": self.session})
+        if self.turn == 1 and "civilization" in self.state:
+            from . import culture
+
+            culture.start(self, self.state["civilization"]["works"])
+        peers = social.Directory(self.agents, self.state["social"], self.turn)
+        contexts = {key: Context(self, key, peers) for key in peers}
         for a in self.agents.values():
             a["inbox"] = []
         for item in self.state["queue"]:
@@ -201,7 +207,15 @@ class Engine:
         self.state["queue"] = []
         for c in contexts.values():
             self._observe(c)
+        if self.community:
+            from . import inquiry
+
+            inquiry.observe(self, contexts)
         return contexts
+
+    @property
+    def community(self):
+        return self.state.get("civilization", {}).get("protocol")
 
     def _options(self, c):
         available = {"wait": {"type": "wait"}}
@@ -215,6 +229,10 @@ class Engine:
 
     def _decisions(self, contexts, actions, predictions):
         options = {key: self._options(c) for key, c in contexts.items()}
+        if self.community:
+            from . import inquiry
+
+            priorities = inquiry.specialize(self, contexts, options)
         automatic = [k for k in contexts if k not in actions and self.config.policy == "adaptive"]
         selected = {}
         if automatic:
@@ -226,6 +244,7 @@ class Engine:
                     self.agents[k]["learning"].get("scores", {}),
                     self.config.epsilon,
                     contexts[k].rng.getrandbits(64),
+                    *([priorities[k]] if self.community else []),
                 ]
                 for k in automatic
             ]
@@ -256,6 +275,8 @@ class Engine:
                 model=c.a["model"],
                 remaining_turns=self.config.turns - self.turn,
             )
+        if self.community:
+            inquiry.predict(self, contexts, decisions, predictions)
         return decisions
 
     def _basic(self, c, action):
@@ -325,6 +346,8 @@ class Engine:
             cost=cost,
             signals=[e["data"] for e in a["inbox"] if e["kind"] == "signal"],
         )
+        if "rule" in d:
+            a["pending"].update(rule=d["rule"], without_rule=d["without_rule"])
         # Never echo unvalidated fields or rejected payloads into the exported audit log.
         data = {**d, **response}
         if code:
@@ -389,6 +412,10 @@ class Engine:
             for actor, c in contexts.items():
                 key = request_ids.get(actor, f"{self.run_id}-{actor}-{self.turn}")
                 responses[actor] = self._settle(c, decisions[actor], key)
+            if self.community:
+                from . import inquiry
+
+                inquiry.exchange(self, contexts, decisions, responses)
             balance = sum(a["balance"] for a in self.agents.values())
             if balance + self.state["spent"] != self.config.budget * self.config.agents:
                 raise RuntimeError("budget conservation failure")
@@ -449,7 +476,7 @@ class Engine:
             config=asdict(self.config),
             engine_version=self.state["version"],
             policy=self.config.policy,
-            policy_version="v1",
+            policy_version="community-v1" if self.community else "v1",
             session_id=self.session,
             last_turn=self.turn,
             status=self.state["status"],

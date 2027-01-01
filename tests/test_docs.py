@@ -72,3 +72,61 @@ class DocumentationTests(unittest.TestCase):
         for record in (published, summary):
             del record["elapsed_seconds"], record["run_id"]
         self.assertEqual(published, summary)
+
+
+class PublishedCivilizationTests(unittest.TestCase):
+    def test_study_claims_recompute_from_public_pair_counts(self):
+        import csv
+        from statistics import mean
+
+        # Recalculate the headlines without the aggregation implementation.
+        root = ROOT / "reports" / "civilization"
+        for folder, early, overall, retired in (
+            ("stable", [23.74, 28.55, 29.28], 7.44, 0),
+            ("shift", [23.74, -10.94, 29.17], 3.82, 16),
+        ):
+            with (root / folder / "pairs.csv").open(encoding="utf-8") as file:
+                pairs = list(csv.DictReader(file))
+            self.assertTrue(all(v.isdecimal() for row in pairs for v in row.values()))
+            self.assertEqual(len(pairs), 32)
+            self.assertEqual(
+                {(int(r["founder_seed"]), int(r["generation"])) for r in pairs},
+                {(index * 10000 + 1, g) for index in range(8) for g in range(1, 5)},
+            )
+
+            def gap(row, period=""):
+                def rate(mode):
+                    return int(row[mode + period + "hits"]) / int(row[mode + period + "trials"])
+
+                return 100 * (rate("inherit_") - rate("reset_"))
+
+            self.assertTrue(all(gap(r) == 0 for r in pairs if r["generation"] == "1"))
+            values = [
+                round(mean(gap(r, "early_") for r in pairs if r["generation"] == generation), 2)
+                for generation in ("2", "3", "4")
+            ]
+            self.assertEqual(values, early)
+            self.assertEqual(round(mean(gap(r) for r in pairs if r["generation"] != "1"), 2), overall)
+            self.assertEqual(sum(int(r["inherit_retired"]) for r in pairs), retired)
+
+    def test_example_chronicle_is_reproducible_from_the_shipped_csv(self):
+        import csv
+        from tempfile import TemporaryDirectory
+
+        from nodera.chronicle import build
+
+        root = ROOT / "reports" / "civilization" / "example"
+        with (root / "generations.csv").open(encoding="utf-8") as file:
+            rows = []
+            for row in csv.DictReader(file):
+                converted = {"condition": row["condition"]}
+                for key, value in row.items():
+                    if key in ("motifs", "discoveries"):
+                        converted[key] = json.loads(value)
+                    elif value.isdecimal():
+                        converted[key] = int(value)
+                rows.append(converted)
+        with TemporaryDirectory() as folder:
+            build(rows, folder)
+            for name in ("generations.csv", "chronicle.md", "civilization.json"):
+                self.assertEqual((Path(folder) / name).read_bytes(), (root / name).read_bytes())

@@ -1,19 +1,52 @@
 [홈](../README.md) · [첫 세계 열기](guide.ko.md) · **검증 기록** · [사건 대조 방법](verification.md) · [대규모 실험](scaling.md)
 
-# NODERA 0.3.0 검증 기록
+# NODERA 검증 기록
+
+## 0.4.0에서 새로 확인한 것
+
+**다른 AI가 남긴 지식을 새 세대가 활용하고, 틀린 지식은 바꿀 수 있을까요?** 서로 다른 시작 시드 8개에서 네 세대씩 계승·초기화 세계를 실행했습니다. 같은 시드로 기호의 뜻을 유지하는 실험과 3세대에 뒤집는 실험을 진행해 총 128개 세계를 관찰했습니다.
+
+- [뜻을 유지한 실험](../reports/civilization/stable/study.md)에서 2~4세대 전체 턴의 수위 예측 적중률은 계승 쪽이 평균 7.44%p 높았습니다.
+- [기호를 뒤집은 실험](../reports/civilization/shift/study.md)의 3세대 첫 24턴에는 계승 쪽이 평균 10.94%p 낮았습니다. 이 세대에서 기존 규칙 16개가 폐기됐습니다. 4세대 첫 24턴에는 계승 쪽이 평균 29.17%p 높았습니다.
+- [뜻 유지 원자료](../reports/civilization/stable/pairs.csv)와 [뜻 반전 원자료](../reports/civilization/shift/pairs.csv)에 쌍별 적중 건수를 공개했습니다. [문서 테스트](../tests/test_docs.py)는 이 파일에서 평균을 다시 계산하고 예시 연대기를 CSV에서 복원해 비교합니다.
+
+한 세계당 12개체로 시작해 최대 96턴 실행했습니다. 위 수치는 여러 세대에 걸쳐 규칙과 작품을 함께 전한 결과입니다. [실험 해석과 한계](civilization.md)를 함께 읽어 주세요.
+
+| 시험 | 확인한 결과 |
+| --- | --- |
+| PostgreSQL 18.7과 SQLite 대조 | 시드 1의 고정 조건 8개 세계에서 59,892건, 시드 42의 반전 조건 8개 세계에서 59,214건이 일치했습니다. 총 119,106건의 순서와 내용, 요약, 세대별 유산과 보고서를 대조했습니다. |
+| 중단과 연장 | 별도의 80턴 실험에서 2세대 12턴 뒤에 종료 신호를 보냈습니다. 재개 후 4세대까지의 사건 48,387건이 연속 실행과 일치했습니다. 5세대까지 연장해도 기존 결과 파일 32개의 내용과 수정 시각이 유지됐습니다. |
+| 잘못된 계승 방지 | 가상 관측을 증거로 넣거나 제안자가 직접 검증하는 경우, 12건 중 9건과 10건의 경계, 독립 계보와 기호의 부족을 시험했습니다. 파일 누락은 저장 상태에서 복구하고 변경된 유산·요약·사건과 원본 세계 누락은 거절했습니다. |
+| 이전 실험 호환성 | 시드 1의 기존 세 조건에서 0.3.0과 같은 요약과 순서로 사건 21,346건을 재현했습니다. |
+| 부하 시험 | [초기 128개체와 1,024개체](scaling.md)의 PostgreSQL 문명에서 각각 2세대까지 진행했습니다. |
+
+2027년 1월 1일 Linux 한 대에서 Python 3.14.4와 별도 시험용 PostgreSQL 18.7로 확인했습니다. [대조 도구](verification.md)는 실행마다 다른 식별자와 소요 시간을 구분합니다. 파일 비교는 운영자가 원본 데이터베이스까지 함께 바꾼 상황의 진본성을 보장하지 않습니다.
+
+### 직접 검증하기
+
+```bash
+python3 -m unittest discover -v
+NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest discover -v
+```
+
+첫 명령에서 시험용 접속 정보를 설정하지 않으면 PostgreSQL 테스트 5개를 건너뜁니다. 두 번째 명령은 [시험용 데이터베이스](postgres.md)를 준비한 환경에서 사용하세요. PostgreSQL을 포함한 자동 테스트 **145개**가 통과했습니다.
+
+[공동 꿈](../tests/test_inquiry.py) · [작품 계승](../tests/test_culture.py) · [복구와 계승](../tests/test_civilization.py) · [연대기](../tests/test_chronicle.py) · [여러 시드](../tests/test_study_civilizations.py) · [저장소 대조](../tests/test_verify_civilizations.py)
+
+## 이전 버전 0.3.0의 단일 세계 실험
 
 **같은 조건으로 다시 실행하면 같은 일이 일어날까요?** 시드 20개와 조건 세 가지를 조합해 SQLite와 PostgreSQL에서 각각 60회 실행했습니다. 두 결과의 **요약 60개와 사건 456,997건**이 순서와 내용까지 일치했습니다. 이전 버전의 SQLite 기록과 이번 버전의 결과도 같은 방법으로 대조했습니다.
 
 검증일은 2027년 1월 1일입니다. Linux 한 대에서 Python 3.14.4와 시험용 PostgreSQL 18.7을 사용했습니다. 별도 장비 사이의 전송, 서버 장애 조치 시간, 최대 동시 접속 수는 측정하지 않았습니다.
 
-## 먼저 직접 확인하기
+### 당시의 실행 조건
 
 ```bash
 python3 -m unittest discover -v
 python3 -m nodera t18 --store sqlite
 ```
 
-[PostgreSQL 시험 환경](postgres.md)을 포함한 전체 자동 테스트 **99개**가 통과했습니다. 시험용 연결을 설정하지 않으면 PostgreSQL 테스트 4개가 건너뛰어집니다. 전체를 실행하려면 아래처럼 시험용 서비스를 지정하세요.
+0.3.0에서는 [PostgreSQL 시험 환경](postgres.md)을 포함한 당시의 자동 테스트 **99개**가 통과했습니다. 아래 명령은 시험용 서비스를 사용합니다.
 
 ```bash
 NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest discover -v
@@ -28,7 +61,7 @@ NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest discover -v
 | 사용 안내의 행동을 실제로 재현할 수 있는가 | 13개 서비스의 JSON 행동 예시 21개를 승인된 T18 행동과 대조 |
 | 규모를 늘리면 어떻게 되는가 | [초기 1,024개체 실험](scaling.md)과 [합성 결과 3만 건 병합](merging.md)을 따로 측정 |
 
-## T18에서 따라간 사건
+### T18에서 따라간 사건
 
 T18은 [정해진 행동과 일부 관측](../nodera/scenario.py)을 사용합니다. 모든 기능을 한 실행 ID에서 추적하기 위한 인수 시험입니다. AI가 자유롭게 행동을 고른 결과는 아래의 별도 실험에서 확인할 수 있습니다.
 
@@ -61,7 +94,7 @@ T18은 [정해진 행동과 일부 관측](../nodera/scenario.py)을 사용합�
 
 </details>
 
-## 중단과 장애를 재현한 결과
+### 중단과 장애를 재현한 결과
 
 - **묶음 일시 정지** · SQLite에서 여섯 세계 중 하나가 끝난 시점에 SIGTERM을 보냈습니다. 진행 중이던 두 세계의 체크포인트는 183턴과 0턴이었습니다. 두 작업에서 네 작업으로 동시 실행 수를 바꿔 재개했습니다. 먼저 끝난 요약 파일의 내용과 수정 시각이 그대로였고, 여섯 세계의 사건과 보고서가 연속 실행과 일치했습니다.
 - **실행 관리자 강제 종료** · 단일 세계에서 510개 사건이 저장된 시점에 관리자만 SIGKILL로 종료했습니다. 작업 프로세스가 살아 있는 동안 중복 재개를 거절했습니다. 최종 턴이 저장된 뒤 `resume`으로 누락된 결과 파일을 만들었고, 사건 4,905건이 정상 실행과 일치했습니다.
@@ -70,7 +103,7 @@ T18은 [정해진 행동과 일부 관측](../nodera/scenario.py)을 사용합�
 
 [묶음과 중단 테스트](../tests/test_experiments.py) · [개체 수 테스트](../tests/test_population.py) · [PostgreSQL 테스트](../tests/test_postgres.py) · [문서 테스트](../tests/test_docs.py)
 
-## 자유 선택 실험 재현하기
+### 자유 선택 실험 재현하기
 
 아래 실험은 초기 8개체, 최대 500턴으로 진행했습니다. PostgreSQL 연결을 준비하고, 이미 존재하는 출력 폴더가 있다면 새 이름을 쓰세요. `--jobs`는 장비의 여유에 맞게 줄일 수 있습니다.
 
@@ -98,6 +131,6 @@ diff runs/reference/report.md runs/pg-merged/report.md
 
 [실험 보고서](../reports/reference/report.md) · [실행별 CSV](../reports/reference/comparison.csv) · [같은 시드의 차이](../reports/reference/deltas.csv) · [계산 방법](metrics.md)
 
-### 이전 버전의 기록
+#### 이전 버전의 기록
 
 0.2.0의 PostgreSQL 17.6 시험에서는 125턴까지 저장한 T18을 복구한 뒤 SQLite 연속 실행과 사건 3,534건을 대조했습니다. 시드 1의 세 조건을 동시에 60턴씩 실행한 시험에서도 사건 6,930건과 잔액이 일치했습니다. 이번 버전의 대규모 시험은 별도 PostgreSQL 18.7 환경에서 진행했습니다.

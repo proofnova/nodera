@@ -86,6 +86,12 @@ def export(engine, peak=0):
     if summary["spent"] + summary["remaining"] != engine.config.agents * engine.config.budget:
         raise RuntimeError("ledger and checkpoint disagree")
     temp.replace(directory / "events.jsonl")
+    if engine.community and run["status"] == "completed":
+        from .civilization import GENERATION, _digest, _file_digest, public_record
+
+        _save(directory, GENERATION, public_record(engine))
+        run["summary_digest"] = _digest(summary)
+        run["events_digest"] = _file_digest(directory / "events.jsonl")
     _save(directory, "run.json", run)
     _save(directory, "summary.json", summary)
     return summary
@@ -106,6 +112,9 @@ def _supervise(directory, cancel, pause_on_cancel, lock):
             if not (directory / "summary.json").exists():
                 return export(engine)
             raise ValueError("run is already closed")
+        is_community = bool(engine.community)
+        if is_community and not pause_on_cancel:
+            raise ValueError("use resume-civilization on the parent directory")
         limit = engine.config.memory_mib * 1024**2
         deadline = time.monotonic() + engine.config.seconds - engine.state["elapsed"]
     peak = 0
@@ -143,6 +152,8 @@ def _supervise(directory, cancel, pause_on_cancel, lock):
             reason = "memory_limit"
         else:
             target = f"resume-batch {directory.parent}" if pause_on_cancel else f"resume {directory}"
+            if is_community:
+                target = f"resume-civilization {directory.parent}"
             raise RuntimeError(f"interrupted worker, resume with python -m nodera {target}")
     with Engine.resume(directory) as engine:
         if reason == "safety_stop" and pause_on_cancel and engine.active:

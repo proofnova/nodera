@@ -2,6 +2,38 @@
 
 # 큰 실험을 나누고 이어서 실행하기
 
+## 세대가 이어지는 문명 실험
+
+한 문명은 앞 세대가 검증을 마쳐야 다음 세대가 시작됩니다. 병렬로 진행할 단위는 서로 독립된 **시작 시드**입니다. 아래 명령 하나당 시작 시드 8개 × 4세대 × 2조건으로 64개 세계를 실행하며, 한 번에 최대 3개 문명을 진행합니다.
+
+```bash
+python3 tools/study_civilizations.py --seeds 8 --generations 4 --agents 12 --turns 96 --jobs 3 --store sqlite --out runs/stable
+python3 tools/study_civilizations.py --seeds 8 --generations 4 --agents 12 --turns 96 --jobs 3 --store sqlite --shift-at 3 --out runs/shift
+```
+
+- [뜻 유지 실험](../reports/civilization/stable/study.md)과 [뜻 반전 실험](../reports/civilization/shift/study.md)은 위 조건으로 실행했습니다. 두 실험은 의도적으로 같은 시작 시드 집합을 사용합니다. 서로 다른 환경 16개를 독립적으로 뽑은 것으로 해석하면 안 됩니다.
+- 시작 시드는 1부터 `max(10000, 세대 수)` 간격으로 배정합니다. 세대별 환경 시드는 1씩 늘어납니다. `study.md`에는 시드별 평균과 세대별 변화가, `study.csv`에는 시드별 집계가 남습니다. `pairs.csv`에는 세대별로 계승·초기화 양쪽의 적중 건수와 채점 건수를 나란히 기록합니다. 개별 문명의 전체 기록은 `founders/<시드>/` 아래에 있습니다.
+- 공유 저장소는 [PostgreSQL](postgres.md)을 준비한 뒤 `--store postgres`로 지정합니다. 각 문명의 초기 개체 수 범위는 8~1,024입니다. 아래의 단일 세계 부하 측정값은 문명 모드의 처리량을 보장하지 않습니다.
+- 여러 시드를 돌리는 도구는 전체 시드가 성공한 뒤에만 보고서를 만듭니다. 중단된 개별 문명은 `resume-civilization`으로 이어 갈 수 있습니다. 묶음 전체를 재개하거나 `merge`로 합치는 기능은 현재 `experiment` 전용입니다.
+
+### PostgreSQL에서 두 세대를 실행한 결과
+
+Linux 한 대의 시험용 PostgreSQL 18.7에서 시작 시드 42로 두 문명을 실행했습니다. 세대 사이의 전달과 저장을 확인하기 위해 비교 세계를 껐습니다. 시간 제한은 세계당 600초, 메모리 상한은 1,024 MiB였습니다.
+
+| 세대별 시작 개체 수 | 세대당 턴 | 1·2세대 합계 사건 | 2세대가 받은 규칙 / 작품 | 계승 작품에 쓴 답가 | 두 실행기 중 높은 최대 RSS |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 | 40 | 53,333 | 2 / 8 | 15 | 76.3 MiB |
+| 1,024 | 12 | 102,360 | 0 / 8 | 15 | 109.8 MiB |
+
+12턴은 공동 꿈을 꾼 뒤 서로 다른 미래 시점 12개를 검증하기에 짧습니다. 이 조건에서는 전달할 규칙이 없었습니다. 메모리는 감독자가 관찰한 세계별 실행기와 행동 선택기 합계로, PostgreSQL 서버와 연대기 작성에 쓴 메모리는 제외했습니다. 이 측정으로 장기 실행 때의 자원 사용량을 예측하기는 어렵습니다.
+
+```bash
+python3 -m nodera civilization --seed 42 --agents 128 --turns 40 --generations 2 --no-control --store postgres --out runs/civ-scale-128
+python3 -m nodera civilization --seed 42 --agents 1024 --turns 12 --generations 2 --no-control --store postgres --out runs/civ-scale-1024
+```
+
+## 독립적인 단일 세계 비교
+
 **한 세계에서 만나는 AI 수**와 **서로 독립된 세계 수**를 따로 정할 수 있습니다. 예를 들어 128개체가 서로 교류하는 모습을 보려면 `--agents 128`을 씁니다. 서로 다른 환경 1,000개에서 교류의 효과를 비교하려면 `--seeds 1000`을 씁니다. 시드마다 세 조건을 실행하므로 총 3,000개 세계가 생깁니다.
 
 | 바꾸려는 것 | 옵션과 기본값 | 적용 범위 |

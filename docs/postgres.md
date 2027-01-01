@@ -53,6 +53,20 @@ T18은 131턴에서 46점을 쓰고 2,354점을 남깁니다. 묶음은 `complet
 
 ## 4. 상태 조회와 복구
 
+### 여러 세대를 이어 가는 경우
+
+[문명 모드](civilization.md)는 기존 `nodera` 스키마의 실행 상태에 공동 꿈, 검증 대기 중인 예측과 작품 계보를 함께 저장합니다. 0.3.0의 스키마가 준비돼 있다면 추가 테이블이나 실행 계정의 추가 권한이 필요하지 않습니다.
+
+```bash
+export NODERA_DATABASE_URL='service=nodera_worker'
+python3 -m nodera civilization --seed 42 --generations 4 --shift-at 3 --store postgres --out runs/pg-origin
+python3 -m nodera status runs/pg-origin
+```
+
+중단했다면 같은 데이터베이스에 연결한 채 `python3 -m nodera resume-civilization runs/pg-origin`을 실행하세요. 완료한 뒤에는 `--extend 2`를 붙여 두 세대를 더할 수 있습니다. 실행 계획을 담은 `lineage.json`과 세대별 `postgres.json`을 포함한 폴더 전체를 보관하세요. 파일의 실행 ID가 가리키는 데이터베이스 기록도 필요합니다.
+
+### 단일 세계와 실험 묶음
+
 운영자는 데이터베이스에서 최근 진행 상황을 읽을 수 있습니다. 실행 중인 묶음을 일시 정지하면 그 안의 미완료 세계는 재개할 수 있도록 데이터베이스에서 `running`으로 유지됩니다. 묶음 상태는 `nodera status`로 확인하세요.
 
 ```sql

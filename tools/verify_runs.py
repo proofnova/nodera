@@ -1,9 +1,10 @@
-"""Check NODERA event and summary parity across experiment directories, offline."""
+"""Check NODERA experiments or civilization lineages using only offline exports."""
 
 import argparse
 import json
 import math
 import os
+import re
 import sqlite3
 import sys
 from contextlib import closing
@@ -178,18 +179,99 @@ def verify(reference, candidates, seeds):
     return runs, events
 
 
+def _lineage(directory):
+    info = _read(directory / "lineage.json")
+    if (
+        not re.fullmatch(r"[0-9a-f]{32}", info["lineage_id"])
+        or type(info["paired"]) is not bool
+        or any(type(info[k]) is not int for k in ("generations", "seed", "completed", "total"))
+        or info["generations"] < 1
+        or info["status"] != "completed"
+        or info["completed"] != info["total"]
+        or info["total"] != info["generations"] * (2 if info["paired"] else 1)
+    ):
+        raise ValueError(f"{directory}: invalid or incomplete lineage")
+    with os.scandir(directory) as entries:
+        count = sum(
+            entry.is_dir() and (entry.name.startswith("g") or (Path(entry.path) / "run.json").exists())
+            for entry in entries
+        )
+    if count != info["total"]:
+        raise ValueError(f"{directory}: missing or extra generation directories")
+    return info
+
+
+def _generation(directory, info, number, mode):
+    path = directory / f"g{number:04}-{mode}-{info['lineage_id']}"
+    run = _read(path / "run.json")
+    record = _read(path / "generation.json")
+    row = record["row"]
+    seed = info["seed"] + number - 1
+    if (
+        run["run_id"] != path.name
+        or run["status"] != "completed"
+        or run["reason"] not in ("turn_limit", "budget_exhausted")
+        or run["engine_version"] != info["engine_version"]
+        or run["backend"] != info["backend"]
+        or _canonical([row["generation"], row["condition"], row["seed"], row["last_turn"], row["agents"]])
+        != _canonical([number, mode, seed, run["last_turn"], info["agents"]])
+        or _canonical([run["seed"], run["config"]["seed"]]) != _canonical([seed, seed])
+        or any(_canonical(run["config"][k]) != _canonical(info[k]) for k in ("agents", "turns"))
+    ):
+        raise ValueError(f"{path}: incomplete world or wrong generation, mode or plan")
+    return (path, run), _canonical(record)
+
+
+def verify_civilizations(reference, candidate):
+    """Compare complete lineages in plan order, allowing distinct IDs and storage backends."""
+    left, right = _lineage(reference), _lineage(candidate)
+    for key in (left.keys() | right.keys()) - {"lineage_id", "backend"}:
+        if _canonical(left[key]) != _canonical(right[key]):
+            raise ValueError(f"lineage.json: plans differ on {key}")
+    events = 0
+    modes = ("inherit", "reset") if left["paired"] else ("inherit",)
+    for number in range(1, left["generations"] + 1):
+        for mode in modes:
+            a, first = _generation(reference, left, number, mode)
+            b, second = _generation(candidate, right, number, mode)
+            if first != second:
+                raise ValueError(f"generation {number}/{mode}: generation.json differs")
+            events += _pair(a, b)
+    for name in ("generations.csv", "civilization.json", "chronicle.md"):
+        with (reference / name).open("rb") as a, (candidate / name).open("rb") as b:
+            if not a.peek(1):
+                raise ValueError(f"{name} is empty")
+            while True:
+                block = a.read(65536)
+                if block != b.read(65536):
+                    raise ValueError(f"{name} differs")
+                if not block:
+                    break
+    return left["total"], events
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, required=True, help="complete reference experiment")
-    parser.add_argument("--seeds", type=int, default=20, help="check seeds 1 through N (default 20)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--seeds", type=int, help="check seeds 1 through N (default 20)")
+    mode.add_argument("--civilization", action="store_true", help="compare two complete lineages")
     parser.add_argument("candidates", type=Path, nargs="+", help="combined candidate experiment folders")
     args = parser.parse_args(argv)
     try:
-        runs, events = verify(args.reference, args.candidates, args.seeds)
+        if args.civilization:
+            if len(args.candidates) != 1:
+                parser.error("--civilization requires exactly one candidate lineage")
+            runs, events = verify_civilizations(args.reference, args.candidates[0])
+            scope = "two lineages and their reports"
+        else:
+            seeds = 20 if args.seeds is None else args.seeds
+            runs, events = verify(args.reference, args.candidates, seeds)
+            scope = f"{seeds:,} seeds"
     except (KeyError, OSError, ValueError, TypeError, OverflowError, sqlite3.Error) as error:
         print(f"Verification failed: {error}", file=sys.stderr)
         return 1
-    print(f"Verified {runs:,} runs, {runs:,} summaries and {events:,} events ({args.seeds:,} seeds).")
+    print(f"Verified {runs:,} runs, {runs:,} summaries and {events:,} events ({scope}).")
     return 0
 
 

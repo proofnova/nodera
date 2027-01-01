@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nodera-sim"
-version = "0.3.0"
-description = "A virtual world where AI agents form memories, develop their own signals, and create art together."
+version = "0.4.0"
+description = "A simulation where AI agents dream together, test discoveries and pass knowledge and art across generations."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

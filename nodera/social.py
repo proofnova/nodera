@@ -242,7 +242,8 @@ def _listen(c, action):
     total = own.setdefault("gains", {}).setdefault(author, [0.0, 0])
     total[0] += gain / 2  # prediction improvement per point spent listening
     total[1] += 1
-    c.deliver(author, "feedback", "S11", {"work_id": key, "gain": gain}, origin="derived")
+    if author in c.peers:
+        c.deliver(author, "feedback", "S11", {"work_id": key, "gain": gain}, origin="derived")
     return {
         "work_id": key,
         "author": author,

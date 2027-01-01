@@ -9,7 +9,7 @@ from threading import Event
 from unittest.mock import patch
 from uuid import uuid4
 
-from nodera import postgres, scenario
+from nodera import civilization, postgres, scenario
 from nodera.core import Config
 from nodera.engine import Engine
 from nodera.experiments import experiment, resume_batch, status
@@ -99,6 +99,25 @@ class PostgresTests(unittest.TestCase):
                     json.loads((directory / "postgres.json").read_text()), {"run_id": directory.name}
                 )
         self.assertTrue(all(URL not in f.read_text() for f in path.rglob("*.json")))
+
+    def test_civilization_reopens_completed_postgres_parent_and_matches_sqlite(self):
+        lineage = self.root / "lineage"
+        other = self.root / "sqlite"
+        token = uuid4()
+        self.run_ids.extend(f"g{n:04}-inherit-{token.hex}" for n in (1, 2))
+        with patch.object(civilization, "uuid4", return_value=token):
+            civilization.start(lineage, generations=1, turns=40, paired=False, backend="postgres")
+        civilization.resume(lineage, extend=1)
+        civilization.start(other, generations=2, turns=40, paired=False, backend="sqlite")
+        for name in ("chronicle.md", "generations.csv", "civilization.json"):
+            self.assertEqual((lineage / name).read_bytes(), (other / name).read_bytes())
+        for n in (1, 2):
+
+            def record(folder):
+                return next(folder.glob(f"g{n:04}-inherit-*/generation.json")).read_bytes()
+
+            self.assertEqual(record(lineage), record(other))
+        self.assertTrue(all(URL not in f.read_text() for f in lineage.rglob("*.json")))
 
     def test_invalid_dsn_is_not_echoed(self):
         with patch.dict(os.environ, NODERA_DATABASE_URL="invalid_option_private_value=redacted"):
