@@ -1,0 +1,119 @@
+{
+  "protocol_commit": "5137f3d2dba64cc7dc1d1990585b907da3a5a629",
+  "source_commit": "83ef59f157465abdc6f858233ec796bdc485f676",
+  "source_sha256": "d13f1a05580285a04f6bba4dafefdc4fd81a45014c134f6625d1ab625d7deea5",
+  "generalization_sha256": "e53e9424ab4de2570db4d76e883936c462399c76a1fc32adb09acce822907480",
+  "workshop_sha256": "09366b6bc8adb3fbf0517a8744a0583afed5b50ec78816a982a0e16380470805",
+  "source_rows": 4681,
+  "all_visits": {
+    "fixed": {
+      "training": {
+        "eligible": 197,
+        "matched": 72,
+        "missing": 111,
+        "partial": 14,
+        "queries": 83,
+        "attempts": 690,
+        "lower": "5915/10368",
+        "upper": "7955/10368",
+        "first": "5/144",
+        "comparison": "below"
+      },
+      "evaluation": {
+        "eligible": 87,
+        "matched": 83,
+        "missing": 4,
+        "partial": 0,
+        "queries": 115,
+        "attempts": 906,
+        "lower": "2869859/6646640",
+        "upper": "6848119/9969960",
+        "first": "0",
+        "comparison": "below"
+      }
+    },
+    "adaptive": {
+      "training": {
+        "eligible": 9,
+        "matched": 0,
+        "missing": 9,
+        "partial": 0,
+        "queries": 0,
+        "attempts": 0,
+        "lower": null,
+        "upper": null,
+        "first": null,
+        "comparison": null
+      },
+      "evaluation": {
+        "eligible": 9,
+        "matched": 9,
+        "missing": 0,
+        "partial": 0,
+        "queries": 13,
+        "attempts": 96,
+        "lower": "4591/11340",
+        "upper": "16307/22680",
+        "first": "1",
+        "comparison": "above"
+      }
+    }
+  },
+  "submitted": {
+    "fixed": {
+      "training": {
+        "eligible": 197,
+        "matched": 72,
+        "missing": 111,
+        "partial": 14,
+        "queries": 83,
+        "attempts": 602,
+        "lower": "232009/362880",
+        "upper": "22333/25920",
+        "first": "5/144",
+        "comparison": "below"
+      },
+      "evaluation": {
+        "eligible": 87,
+        "matched": 83,
+        "missing": 4,
+        "partial": 0,
+        "queries": 115,
+        "attempts": 759,
+        "lower": "50189/102960",
+        "upper": "46639169/59819760",
+        "first": "0",
+        "comparison": "below"
+      }
+    },
+    "adaptive": {
+      "training": {
+        "eligible": 9,
+        "matched": 0,
+        "missing": 9,
+        "partial": 0,
+        "queries": 0,
+        "attempts": 0,
+        "lower": null,
+        "upper": null,
+        "first": null,
+        "comparison": null
+      },
+      "evaluation": {
+        "eligible": 9,
+        "matched": 9,
+        "missing": 0,
+        "partial": 0,
+        "queries": 13,
+        "attempts": 89,
+        "lower": "559/1296",
+        "upper": "34723/45360",
+        "first": "1",
+        "comparison": "above"
+      }
+    }
+  },
+  "criterion_met": false,
+  "scope": "Equal-weight query means within tasks, then equal-weight complete tasks. Bounds from unknown submission order. No live NODERA observations.",
+  "trials_sha256": "acf3b380cc09e7e9c9665f9bc24c251c3b8232899d62504702cc12b301b5dfeb"
+}

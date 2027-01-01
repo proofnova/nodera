@@ -1,0 +1,76 @@
+{
+  "protocol_commit": "ace82445aad5dbebdec9f6de62e46ff5f18f215a",
+  "programs_commit": "40e4e0798a647bd0e479590b6462c4ebe7744124",
+  "sources_sha256": {
+    "tools/study_generalization.py": "1798073bce4c8d86cc5dc5766288b37058b3e7407c98bdd828ea6cd7c1a5020c",
+    "nodera/workshop_a.py": "a4b84e4d3548ad4934c8bf55108b964ec74e3f9f558b6a427a22691a8fa47ccd",
+    "nodera/workshop_b.py": "215fc3894fc746be1d158886d7893316066d608c3277bc77e120ea0a2e0252ea",
+    "nodera/workshop_c.py": "b89dd4b8456f76fe13617a6f0e73a6dfdc711e77399798d7b2382c8700b51a8e"
+  },
+  "packets_sha256": {
+    "a": "9a9ec4ca34233ca0156296dd9bd9b20ac6b397fd0138f37b4f0ea7f638c52e48",
+    "b": "7a2c970dbbd0abfe61070212ff2f610a7899e18078ccff3e5eb3a9f18800ced5",
+    "c": "b4d21eb6f8d3a7cb4b821ca6bd962d246c4a4516b1dcec28707a15bfff1d41b3"
+  },
+  "prior_trials_sha256": "e53e9424ab4de2570db4d76e883936c462399c76a1fc32adb09acce822907480",
+  "criterion_met": true,
+  "training": {
+    "tasks": 9,
+    "inputs": 9,
+    "fit": 9,
+    "covered": 9,
+    "first": 9,
+    "fixed": 1,
+    "won": 8,
+    "lost": 0,
+    "tied": 1
+  },
+  "evaluation": {
+    "tasks": 9,
+    "inputs": 13,
+    "fit": 9,
+    "covered": 9,
+    "first": 9,
+    "fixed": 0,
+    "won": 9,
+    "lost": 0,
+    "tied": 0
+  },
+  "authors": {
+    "a": {
+      "tasks": 6,
+      "inputs": 8,
+      "fit": 6,
+      "covered": 6,
+      "first": 6,
+      "fixed": 1,
+      "won": 5,
+      "lost": 0,
+      "tied": 1
+    },
+    "b": {
+      "tasks": 6,
+      "inputs": 7,
+      "fit": 6,
+      "covered": 6,
+      "first": 6,
+      "fixed": 0,
+      "won": 6,
+      "lost": 0,
+      "tied": 0
+    },
+    "c": {
+      "tasks": 6,
+      "inputs": 7,
+      "fit": 6,
+      "covered": 6,
+      "first": 6,
+      "fixed": 0,
+      "won": 6,
+      "lost": 0,
+      "tied": 0
+    }
+  },
+  "scope": "18 preselected public tasks with demonstrations and unlabeled test inputs exposed to AI authors. New code per task. No inference about unsampled tasks or human superiority.",
+  "trials_sha256": "09366b6bc8adb3fbf0517a8744a0583afed5b50ec78816a982a0e16380470805"
+}
