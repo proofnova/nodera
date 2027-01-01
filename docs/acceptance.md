@@ -50,3 +50,19 @@ python3 -m nodera experiment --store sqlite --seeds 20 --jobs 6 --out runs/refer
 기본 조건에서 284개 작품이 등록됐고 원작자가 답가를 들은 횟수는 63회였다. 같은 수신 시점에서 기호 값을 섞었을 때와 원래 값의 적중 건수는 한 건 차이였다. 이 결과만으로 기호가 공통 의미를 얻었다고 결론 내릴 수 없다.
 
 [실험 결과](../reports/reference/report.md) · [시드별 원시 집계](../reports/reference/comparison.csv) · [조건 간 차이](../reports/reference/deltas.csv)
+
+## 전체 사건 대조
+
+동일한 시드 20개를 PostgreSQL 18.7에서 두 묶음으로 나눠 묶음당 3개 실행기를 동시에 돌렸다. SQLite로 얻은 최초 60개 결과와 시드·조건별로 대응시켰다. 사건 안의 실행 ID와 이를 포함한 요청 ID만 정규화했을 때 456,997건이 한 줄씩 순서대로 일치했다. 실행별 요약은 실행 ID와 소요 시간을 제외한 모든 필드가 같았고 병합한 Markdown 보고서도 동일했다.
+
+```bash
+python3 -m nodera experiment --store postgres --seeds 20 --jobs 3 --shards 2 --shard 0 --out runs/pg-a &
+worker_a=$!
+python3 -m nodera experiment --store postgres --seeds 20 --jobs 3 --shards 2 --shard 1 --out runs/pg-b &
+worker_b=$!
+wait "$worker_a" && wait "$worker_b"
+python3 -m nodera merge runs/pg-a runs/pg-b --seeds 20 --out runs/pg-merged
+diff runs/reference/report.md runs/pg-merged/report.md
+```
+
+두 묶음을 한 장비에서 실행했다. 이 결과는 서로 다른 저장소에서의 재현성과 실험 병합을 검증한다. 여러 물리 서버의 최대 처리량은 측정하지 않았다.

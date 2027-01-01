@@ -64,6 +64,8 @@ Each seed runs with all services, randomized delivered symbols, and solo explora
 
 In the fixed-schedule comparison, the original stream produced **1,068** correct predictions and the shuffled stream **1,069** across 2,148 decisions. These trials offer no clear evidence that the symbol values improved prediction. The [full report](reports/reference/report.md) includes reuse, works and paired differences. [CSV per run](reports/reference/comparison.csv) · [Paired deltas](reports/reference/deltas.csv) · [T18 summary](reports/t18-summary.json)
 
+The same 60 runs were repeated in two partitions on PostgreSQL. All 456,997 events matched the SQLite runs in order and content after normalizing run identifiers. See [how we checked the results](docs/acceptance.md).
+
 ## Reliability and scope
 
 - One world starts with eight agents and 2,400 points. Each original agent can fork once. The reference horizon is 500 turns, divided into four sessions.
