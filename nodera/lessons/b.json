@@ -1,0 +1,42 @@
+{
+  "02": {
+    "title": "Straighten the winding multicolored path",
+    "rule": "Use the most frequent color as background. All other cells together form a single path, with neighbors counted only up, down, left and right regardless of color. Find the two endpoints, each having just one path neighbor. Start at the upper endpoint, breaking a tie by choosing the leftmost. Follow the path to the other end by stepping to the unvisited neighbor each time. Return a single column with one row per visited cell, listing its original color from top to bottom in traversal order. Include both endpoints and every repetition of a color."
+  },
+  "05": {
+    "title": "Preserve the two most frequent colors",
+    "rule": "Count the occurrences of each color in the entire input, including zero. Keep the two colors with the largest counts wherever they appear, even when those two counts are equal. Change every cell of every other color to 7. Keep the original dimensions."
+  },
+  "08": {
+    "title": "Move the contents of each arrow beyond its tip",
+    "rule": "Begin with a copy of the grid. Zero is background. Find separate groups of equal nonzero color connected by edges or corners. An arrow is a chevron or pointed arch spanning at least three rows and three columns whose tight bounding rectangle contains cells of a different nonzero color. Use the original grid to analyze each arrow. Its tip is the lone arrow cell on an outer side of its rectangle, pointing outward perpendicular to that side. If several sides have just one arrow cell, choose the one whose lone cell is closest to the midpoint of that side, measuring distance as a fraction of the side's span between corners. This favors the apex over the ends of the arms. Gather all nonzero cells of a different color within the rectangle, including its boundary, in reading order. Set their original positions to zero. Starting one step beyond the tip, place the gathered colors consecutively along a straight line in the pointing direction, one cell per step. Discard any that pass the grid edge. Keep the arrow itself and unrelated cells, including stray dots outside its rectangle."
+  },
+  "11": {
+    "title": "Repeat the bottom strip upward",
+    "rule": "Treat the most frequent color as background. Find the first row from the top that contains any other color. The strip from that row through the bottom, including all its columns and background cells, is one complete repeating unit. Leave it in place and stack identical copies immediately above it until the grid is full. Keep the bottom rows of the highest copy if it extends beyond the top. Do not flip or shift any copy sideways."
+  },
+  "14": {
+    "title": "Turn the gates upright and roll the balls down",
+    "rule": "Keep the dimensions. Color 8 is empty space, 0 is solid, and 3 marks balls starting at the left and right ends of horizontal lanes. Record the balls and clear them to 8. In each floor, replace each horizontal triple of 7s with 8s, then place a vertical triple of 6s centered on the old middle cell, extending one row above and below it. This leaves an opening on each side. Process balls from lower lanes to higher ones, right before left within a lane. Start each ball at its original cell heading horizontally toward the interior. At every position, first check whether the cell immediately below and the landing cell two rows below are both in bounds and empty. If so, drop two rows in the same column, reverse horizontal direction, and continue. Otherwise move one step horizontally in the current direction if that cell is in bounds and empty. If horizontal motion is blocked and the ball has already dropped at least once, stop there. If blocked before any drop, roll back toward the starting edge until blocked and stop. Mark each resting ball as 3. Walls, upright gates, grid edges and previously settled balls all block motion."
+  },
+  "17": {
+    "title": "Fill diamond rings with a repeating color cycle",
+    "rule": "Find the unique cell whose color differs from 7. Keep it as the center. Use the repeating circular sequence of colors 3, 4, 0, 5, 2, 8, 9, 6, 1, wrapping from 1 back to 3. For each cell, add the absolute row difference and the absolute column difference from the center. Starting at the center's original color in the cycle, advance by that many positions and write the resulting color. Fill the entire original grid this way."
+  },
+  "20": {
+    "title": "Tile the gaps in the large board with the loose pieces",
+    "rule": "Treat the most common color as empty space, even if it is not zero. The large board is the tight bounding rectangle of the dominant nonempty color, the second most frequent color overall. It spans the full height or full width at one edge. Crop this rectangle for the output, keeping all its solid cells fixed. Outside it, find each group of nonempty cells connected through sides regardless of color. Each group is a loose rectangular tile, possibly multicolored. Preserve all its colors and orientation. Translate every tile exactly once into the board so that together they cover all empty cells, without overlapping, covering solid cells, or crossing the board boundary. Use backtracking if necessary. Choose the first remaining empty cell in row order from left to right and try each unused tile with its upper left corner there, undoing any placement that prevents a complete tiling. Return only the filled board."
+  },
+  "23": {
+    "title": "Rotate corners and edge centers in opposite directions",
+    "rule": "Find each three by three square with a 7 in the center and eight non-7 cells around it. Transform each square in place using the original colors. Move each corner to the next corner counterclockwise by a quarter turn around the center, so the upper left corner moves to the lower left. Move each side midpoint clockwise by a quarter turn, so the top midpoint moves to the right midpoint. Leave all 7s and all cells outside these rings unchanged."
+  },
+  "26": {
+    "title": "Place matching stencils at the frame coordinates",
+    "rule": "Keep the grid size and use 0 as background. A solid vertical stripe separates the small colored shapes on the left from the large rectangular frame immediately to its right. Keep the stripe and the frame intact. For each nonzero color in the left area, take its cells as a stencil centered on the midpoint of their tight bounding rectangle, ignoring blank cells. Read the matching pairs of markers of this color on the top and bottom edges of the frame to obtain column positions, and on the left and right edges to obtain row positions. If both sets are nonempty, erase the original stencil to 0 and place a copy at every combination of those rows and columns, with its center at their intersection. Translate the colored cells without changing orientation. If copies overlap, give priority to the stencil that was higher in the left area. Leave shapes with no matching coordinates where they are. A marker color with no corresponding shape has no effect."
+  },
+  "29": {
+    "title": "Recolor each separate shape by its geometry",
+    "rule": "Keep the grid dimensions and the background of 7s. Separate the 6s into groups connected horizontally or vertically, treating diagonal contacts as separate. Give each group one uniform color according to its shape. Paint a two-cell domino 9. For groups of three cells, paint a straight line 2 and a bent L shape 4. Paint the four-cell zigzag made of two offset pairs 8. Paint the five-cell plus sign 3 and the solid two by three rectangle 5. Treat rotated or reflected versions of each shape the same way."
+  }
+}

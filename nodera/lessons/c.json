@@ -1,0 +1,42 @@
+{
+  "03": {
+    "title": "Invert each row in its own signal color",
+    "rule": "Keep the grid dimensions. Work on each row independently. Identify its signal color as the one of 4, 6 and 8 occurring in that row. If necessary, choose the most common nonzero color other than 7. Replace every cell of the signal color with 0 and every other cell in the row with the signal color. This includes both 0 and stray colors such as 2 or 7."
+  },
+  "06": {
+    "title": "Reassemble a framed rectangle at the yellow corner",
+    "rule": "Use an output of the original size filled with 8. The three cells of color 4 form an L in a two by two box. The missing cell of that box marks one corner of the completed picture. The picture extends away from the two arms of the L, leaving the 4s outside it. Erase the 4s. Treat each side-connected component of cells other than 8 and 4 as a rectangular tile, retaining all pixels including 0. The tile covering the marked corner stays fixed. Translate all other tiles without rotation or reflection to tile a single solid rectangle at that corner, using every tile once without overlap or gaps. Require a solid outer border in the color of the marked corner. Try factor pairs of the total tile area as rectangle dimensions and fit tiles into the first unfilled cell in reading order. If ambiguous, favor arrangements with the most matching colors across touching tile edges. Copy the assembled tiles onto the blank output."
+  },
+  "09": {
+    "title": "Pack the ones toward the edge marker and add a trail",
+    "rule": "Keep the size and locate the single 8 on an edge. Pack the 1s toward that edge, independently in each row if the edge is left or right, or each column if it is top or bottom. Start from a grid of 0s and preserve the 8. In each line count its input 1s and write that many consecutive 1s from the chosen edge inward, starting just after the 8 if present. Only in the line containing the 8, immediately after the packed 1s write an equally long run of 9s farther inward. Stop at the boundary. All remaining cells are 0."
+  },
+  "12": {
+    "title": "Select bars by height using the top markers",
+    "rule": "Copy the grid. The background is 0. Each short vertical run of a single nonzero color starting at the top edge is a selector. Its length is a one-based rank for its color. The bars are vertical nonzero runs rising from the bottom edge, with matching top and bottom cap colors and a different interior. Group bars by cap color, irrespective of their horizontal positions. Within each group order the bars from tallest to shortest, counting both caps, with the leftmost first in a tie. For each selector, fill the entire bar at its rank in the matching group with the cap color. Preserve all selectors, other bars and background."
+  },
+  "15": {
+    "title": "Stamp diagonal copies of the small L shapes",
+    "rule": "Copy the input on its background of 7. Find each three-cell L of 5 or 2 occupying three corners of a two by two square. The elbow is the cell touching both others by a side. For a 5 shape, draw a copy in 4 translated by one row and one column in the diagonal direction from its elbow toward the missing corner. For a 2 shape, draw a copy in 3 translated by one row and one column in the opposite direction, from its missing corner toward the elbow. Preserve the orientation and original cells of each shape. Clip copies to the grid and paint only where the original grid was 7. Give 3 priority over 4 where the copies overlap."
+  },
+  "18": {
+    "title": "Sort bar heights while retaining column colors",
+    "rule": "The middle row is a horizontal axis of 6 on background 8. Each column crossing it in a different color is a vertical bar. Record every such column from left to right, its color at the axis and its full height including the central cell. Sort just the list of heights into increasing order, keeping repeated heights. Assign them in that order to the existing bar columns from left to right. Clear the old bars to 8, then draw each bar in its original column and original color, centered vertically on the axis with equal lengths above and below it. Preserve the rest of the grid including all other axis cells."
+  },
+  "21": {
+    "title": "Draw a blue path through the isolated marker",
+    "rule": "Copy the square grid. Locate the one cell differing from the uniform background. Paint the whole column containing that marker with 1, preserving the marker itself. Extend the line horizontally along the top edge to one corner and along the bottom edge to the opposite corner. Choose the direction by the number of rows strictly above the marker. If that number is odd, extend to the top left and bottom right. If even, extend to the top right and bottom left. Include both corners and leave all other cells unchanged."
+  },
+  "24": {
+    "title": "Slide each block toward its stop using gray cells as fuel",
+    "rule": "Copy the grid on background 6. Each moving block is a rectangle with a core of 5 and 7, a one-cell rim of 0 and a strip of 9 along the outside of one full side. A parallel strip of 9 of matching length lies straight ahead of this attached strip, possibly immediately adjacent. Move the entire block, including the zeros and attached strip, toward that separate strip, which stays fixed. The distance is the smaller of the number of 5s in the core and the distance between the strips in rows or columns. Thus the moving strip can coincide with the fixed one. Clear vacated space to 6. For every step moved, change one 5 to 7. To choose the cells, mentally rotate the block so it is moving upward, then scan its core from top row to bottom row and from left to right within a row, skipping existing 7s. Change the first required number of 5s and restore the original orientation. Treat the blocks independently and preserve the grid dimensions."
+  },
+  "27": {
+    "title": "Alternate region colors across the red staircases",
+    "rule": "Keep the original dimensions and all cells of color 2. They form continuous staircase walls separating regions of 7. Find regions by side connectivity only. Color the region at the bottom left 5. Each time a wall is crossed the region color alternates between 5 and 3. To propagate the colors, join two regions when a horizontal or vertical scan passes directly from one region through a contiguous run of 2s into the other. Ignore a crossing back into the same region. Treat a whole run of 2s as a single crossing even along a long stair step. Fill every region uniformly with its assigned color."
+  },
+  "30": {
+    "title": "Pass colors along arrows and rotate at the maroon mark",
+    "rule": "Find arrows drawn with 1 inside larger solid regions. Each has a center with three of its four side neighbors colored 1. Two are opposite wings and the third is the tip. The two cells immediately beside the tip in the wing directions must share the same non-1 color, the host region color. The arrow points from the center through the tip to the cell immediately beyond it. Its paint is the host color if the center is 1, otherwise the center color, including 0 or 9. Record all arrows and replace their centers, wings and tips with their host colors. Also find any separate five-cell L of 9 with arms of length three along the top and one side of its bounding square. Restore those cells to the surrounding region color, found diagonally inside the elbow. In this restored grid find side-connected regions of equal color. Each arrow recolors the entire region containing the cell immediately beyond its tip with its recorded paint. Apply all transfers simultaneously using original regions, leaving untargeted regions unchanged. Finally, if there was a separate L of 9, rotate the entire painted grid a quarter turn clockwise for an elbow at the upper left of its square or counterclockwise for one at the upper right, swapping height and width. Without that L keep the orientation."
+  }
+}
