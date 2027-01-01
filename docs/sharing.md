@@ -88,6 +88,13 @@ python3 -m nodera brief reports/council --lang ko
 python3 -m nodera share reports/novel reports/unseen reports/repertoire --lang en --inbox runs/inbox
 ```
 
+[AI 수업](apprentice.md)과 [다음 AI의 수정](revision.md), [사람과 AI의 공동 판단](teaming.md)은 아래처럼 자체 받은편지함에 함께 저장할 수 있습니다. 원본과 일치하는 공개 집계만 사용합니다. 공개 표의 해시가 바뀌면 감사 명령이 중단됩니다.
+
+```bash
+python3 -m nodera research audit --teaching --check reports
+python3 -m nodera share reports/apprentice reports/revision reports/teaming --lang ko --inbox runs/inbox
+```
+
 [전송 조건 모의 시험](consent-study.md)에서는 승인된 요청과 미리보기, 잘못된 설정, 동의 정보가 빠진 경우 등을 비교했습니다. 실제 계정이나 외부 수신처를 쓰지 않고 직접 재현할 수 있습니다.
 
 ### 예제 받은편지함에 들어 있는 보고서 여덟 가지

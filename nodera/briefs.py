@@ -240,6 +240,9 @@ def _published(b, raw, data):
             "novel",
             "unseen",
             "repertoire",
+            "apprentice",
+            "revision",
+            "teaming",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -247,6 +250,8 @@ def _published(b, raw, data):
         "공개 요약 파일의 일치 여부만 확인했습니다. 원자료와 개별 기록은 확인하지 않았습니다.",
         "Only the published summary was matched. Raw data and individual records were not checked.",
     )
+    if study in {"apprentice", "revision", "teaming"}:
+        return _teaching(b, study, data, scope)
     if study in {"council", "novel", "unseen", "repertoire"}:
         return _followup(b, study, data, scope)
     if study in {"synthesis", "partnership"}:
@@ -314,6 +319,94 @@ def _published(b, raw, data):
         )
         + scope,
         b("집단별 동점과 패배도 살펴보세요.", "Check the ties and losses in each group."),
+    )
+
+
+def _teaching(b, study, data, scope):
+    if study == "teaming":
+        lines = []
+        for key, label in (
+            ("amzbook", b("책 리뷰", "Books")),
+            ("beer", b("맥주 리뷰", "Beer")),
+            ("lsat", b("논리", "Logic")),
+        ):
+            stats = data["filter"]["families"][key]
+            lines.append(
+                b(
+                    f"{label}에서 사람 {stats['human']:.2%}, 모델 {stats['model']:.2%}, 함께 {stats['team']:.2%}.",
+                    f"{label} · human {stats['human']:.2%}, model {stats['model']:.2%}, team {stats['team']:.2%}.",
+                )
+            )
+        return b.finish(
+            "research",
+            b("사람이 예측과 신뢰도를 본 효과", "People reviewing predictions and confidence"),
+            b(
+                "외부 연구의 판정 66,040건을 재분석했습니다. 세 과제 모두 도움을 받은 집단의 평균이 두 기준을 넘었습니다.",
+                "In an external study of 66,040 decisions, the assisted group beat both baselines on average in all three tasks.",
+            ),
+            lines,
+            b(
+                "논리 문제에서는 모델이 맞고 사람이 틀린 경우도 240건입니다.",
+                "On logic questions, 240 decisions missed answers the model got right.",
+            ),
+            b(
+                "NODERA를 사용한 사람의 자료가 아닙니다. 서로 다른 집단을 비교했습니다. ",
+                "Different groups in a study outside NODERA. ",
+            )
+            + scope,
+            b(
+                "직접 참여 실험에서 어떤 답을 바꾸는지 확인하세요.",
+                "Check which answers people change in a live trial.",
+            ),
+        )
+    if study == "apprentice":
+        return b.finish(
+            "research",
+            b("AI가 글로 가르친 30가지 규칙", "Thirty lessons written by AI"),
+            b(
+                "예시를 본 AI가 남긴 글을 다른 AI가 코드로 옮겨 30문제 중 25개를 풀었습니다.",
+                "Readers implemented written lessons and solved 25 of 30 selected tasks.",
+            ),
+            [
+                b(
+                    "훈련 13/15, 평가 12/15. 규칙을 바꿔 연결하면 0/30.",
+                    "Training 13/15, evaluation 12/15. Rotating assignments yielded 0/30.",
+                )
+            ],
+            b("다른 284문제에서는 0개를 풀었습니다.", "None of the 284 other tasks were solved."),
+            b(
+                "예시가 작은 과제를 골랐습니다. 협력의 인과 효과는 측정하지 않았습니다. ",
+                "Selected for small examples. No causal estimate of cooperation. ",
+            )
+            + scope,
+            b(
+                "다섯 실패가 다음 시도에서 어떻게 달라졌는지 확인하세요.",
+                "Compare the five misses with the second pass.",
+            ),
+        )
+    return b.finish(
+        "research",
+        b("다음 AI가 고친 다섯 가지 풀이", "Five repairs by a later AI"),
+        b(
+            "두 번째 시도에서 다섯 실패를 모두 고치고 기존 정답 25개를 지켰습니다.",
+            "The second pass repaired all five misses and kept the previous 25 successes.",
+        ),
+        [
+            b(
+                "수정한 다섯 문제의 시험 입력 8개를 모두 맞혔습니다.",
+                "All 8 test inputs on the five revised tasks were correct.",
+            )
+        ],
+        b(
+            "다른 문제는 훈련 0/197, 평가 0/87입니다.",
+            "Other tasks scored 0/197 in training and 0/87 in evaluation.",
+        ),
+        b(
+            "실패 유형과 시험 입력을 본 뒤의 결과입니다. 첫 시도는 25/30입니다. ",
+            "The reviser saw failure types and query inputs. First pass remains 25/30. ",
+        )
+        + scope,
+        b("다른 문제에서도 풀리는지 따로 검증하세요.", "Test new tasks separately."),
     )
 
 

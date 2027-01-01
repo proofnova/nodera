@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@style_hash@'; script-src 'sha256-@script_hash@'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AI 수업 탐색기 · NODERA</title>
+<style>
+:root {
+  --ink:#132f31; --sub:#506567; --line:#d7e2df; --muted:#f4f8f7;
+  --green:#006951; --mint:#dcf5ea; --red:#953816; --cream:#ffede2;
+  font: 16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  color:var(--ink); background:#f2f6f5; word-break:keep-all; overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums; letter-spacing:-.012em;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,figure,pre {margin:0}
+button,summary {cursor:pointer}
+button {font:inherit; color:inherit; background:white; border:1px solid var(--line); border-radius:9px}
+button:disabled {opacity:.47; cursor:default}
+button:enabled:hover {background:#e9f4f0}
+a {color:var(--green); text-underline-offset:.2em}
+:focus-visible {outline:3px solid #087ca4; outline-offset:3px}
+[hidden] {display:none!important}
+.sr {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.skip:focus {display:block; inset:5px auto auto 5px; width:auto; height:auto; padding:8px; clip-path:none; background:white; z-index:5}
+.wrap {width:min(1360px,94%); margin:auto}
+.mast {background:#102f31; color:white}
+.mast .wrap,.line,.group,.pager,.stage-title,.navbutton {display:flex; align-items:center}
+.mast .wrap,.line,.stage-title {justify-content:space-between; gap:12px}
+.mast .wrap {min-height:70px}
+.group {gap:12px}
+.brand {font-size:1.2rem; letter-spacing:.115em; font-weight:850}
+.brand svg {display:block}
+.subtitle {border-left:1px solid #537072; padding-left:17px; margin-left:4px; color:#dcecea; font-weight:550}
+.source {font-size:.85rem; text-decoration:none; color:#cbefdf}
+.source:hover {text-decoration:underline}
+.workspace {display:grid; grid-template-columns:clamp(270px,24vw,325px) minmax(0,1fr); align-items:start; gap:clamp(22px,3vw,50px); padding:26px 0 36px}
+aside,.panel {background:white; border:1px solid var(--line); border-radius:17px}
+aside {position:sticky; top:18px; overflow:hidden; display:flex; flex-direction:column; max-height:calc(100vh - 36px); max-height:calc(100dvh - 36px)}
+.menu-head {padding:18px 17px 14px; border-bottom:1px solid var(--line)}
+h2 {font-size:1.06rem; letter-spacing:-.035em}
+.small {font-size:.82rem; color:var(--sub)}
+#filters {display:flex; padding:4px; gap:2px; border-radius:11px; background:#edf3f1; margin-top:13px}
+#filters button {border:0; background:none; font-size:.85rem; font-weight:630; padding:8px 0; flex:1; color:var(--sub); border-radius:8px}
+#filters button:hover {color:var(--ink); background:#e2ebe8}
+#filters button[aria-pressed=true] {background:white; color:var(--green); box-shadow:0 1px 4px #143a3224}
+#lesson-list {padding:7px; overflow:auto; scrollbar-width:thin; scrollbar-color:#c0d2ce transparent; scroll-padding:10px}
+#lesson-list button {display:grid; grid-template-columns:22px minmax(0,1fr) 19px; gap:8px; align-items:center; width:100%; border:1px solid transparent; text-align:left; padding:12px 10px; font-size:.89rem; line-height:1.46}
+#lesson-list button[aria-current=true] {background:var(--mint); border-color:#aee2cf; color:#005742; font-weight:750}
+.index {font:600 .8rem/1.4 ui-monospace,monospace; color:var(--sub)}
+.result {font-size:.81rem; display:inline-flex; align-items:center; gap:5px; border-radius:18px; background:var(--mint); color:var(--green); font-weight:700; line-height:1.4; padding:5px 10px; white-space:nowrap}
+.mark {display:inline-grid; place-content:center; flex:none; width:19px; height:19px; border-radius:50%; font-size:.77rem; background:var(--mint); color:var(--green); font-weight:800}
+.failed {color:var(--red); background:var(--cream)}
+#lesson-list button[aria-current=true] .mark:not(.failed) {background:var(--green); color:white}
+#menu {display:none}
+main {min-width:0; scroll-margin-top:16px}
+.pager {gap:7px}
+.navbutton,#menu,#reveal {font-size:.88rem; font-weight:660; padding:8px 14px; gap:9px; justify-content:center; min-height:40px}
+.meta {gap:10px; color:var(--sub); font-size:.85rem; flex-wrap:wrap}
+#number {color:var(--green); font-weight:760; letter-spacing:.035em}
+#task {font: .81rem/1.3 ui-monospace,monospace}
+h1 {font-size:clamp(1.56rem,2.25vw,2.03rem); line-height:1.32; letter-spacing:-.045em; margin:13px 0 9px}
+#brief {color:#344f51; line-height:1.68; max-width:65em}
+details {min-width:0}
+summary {font-size:.87rem; color:var(--green); font-weight:670; width:fit-content}
+summary:hover {text-decoration:underline; text-underline-offset:4px}
+#rule {margin:10px 0 20px}
+#rule div {border-left:3px solid #92c9b8; padding:6px 0 6px 15px; line-height:1.65; margin:12px 0; font-size:.94rem; word-break:normal}
+#original {margin-top:4px; color:var(--sub)}
+.panel {padding:20px 23px; margin-top:16px}
+.stage-title {margin-bottom:15px; flex-wrap:wrap}
+.stage-title h2 {display:flex; gap:9px; align-items:center}
+.step {display:inline-grid; width:26px; height:26px; place-content:center; color:var(--green); background:var(--mint); border-radius:8px; font-size:.85rem}
+.pair,.trio {display:grid; gap:14px; align-items:start; position:relative; grid-template-columns:repeat(3,minmax(0,1fr))}
+.pair {grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px}
+.pair::after {content:"→"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:1.4rem; color:#547774}
+figure {min-width:0; text-align:center}
+figcaption {display:flex; justify-content:center; align-items:baseline; flex-wrap:wrap; gap:3px 9px; min-height:28px; color:#284647; font-size:.91rem; font-weight:700}
+.size {font-size:.77rem; color:var(--sub); font-weight:450}
+.board {display:grid; place-items:center; height:clamp(168px,20vh,225px); border:1px solid #e4ece9; border-radius:11px; background:#f5f8f7; padding:12px}
+.board svg {display:block; width:100%; height:100%; min-width:0; min-height:0}
+.board {grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr)}
+.trio .board {height:clamp(190px,25vh,280px)}
+figure details {margin-top:6px}
+figure summary {font-size:.77rem; margin:auto; color:var(--sub); font-weight:500}
+figure pre {font: .84rem/1.5 ui-monospace,monospace; overflow:auto; text-align:left; background:#f4f7f7; padding:8px; border-radius:6px; margin-top:6px}
+#reveal {background:#0c5448; color:white; border-color:transparent; display:flex}
+#reveal:hover {background:#143c38}
+#reveal[aria-pressed=true] {background:#e1f4ec; color:#075946}
+.masked {background:repeating-linear-gradient(-45deg,#f4f9f7 0 6px,#ebf3f0 6px 7px); color:#527c72; font-size:2rem; font-weight:650}
+.empty {font-size:.88rem; color:var(--sub); background:#f5f6f6}
+.query+.query {padding-top:20px; margin-top:20px; border-top:1px solid var(--line)}
+.query h3 {font-size:.87rem; color:var(--sub); margin:0 0 8px}
+.query-report,.revision-report {text-align:center; color:var(--green); margin-top:10px; font-size:.89rem; font-weight:650}
+.query-report.wrong,.revision-report.wrong {color:var(--red)}
+.revision {display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:20px; align-items:center; margin-top:16px; padding:16px; border-radius:12px; background:#eef8f4}
+.revision h3 {font-size:1rem; color:var(--ink)}
+.revision .board {background:white}
+.revision-report {text-align:left}
+#explanation {margin-top:5px}
+.condition {display:grid; grid-template-columns:110px minmax(0,1fr) auto; align-items:center; gap:14px; border-top:1px solid #e3ebe8; padding:13px 0}
+.condition.revision-note {margin-top:5px; padding:13px 14px; border:0; border-radius:10px; background:#eef8f4}
+.condition h3 {font-size:.91rem}
+.condition p {color:var(--sub); font-size:.87rem}
+#sources {border-top:1px solid var(--line); padding:26px 0 44px; scroll-margin-top:1rem; font-size:.86rem; color:var(--sub)}
+#sources p {margin:5px 0}
+#sources h2 {color:var(--ink)}
+#license {margin-top:10px}
+#license pre {margin-top:12px; white-space:pre-wrap; word-break:normal; font: .81rem/1.55 ui-monospace,monospace}
+@media (max-width:940px) {
+  .workspace {display:block; padding-top:16px}
+  .wrap {width:min(94%,790px)}
+  aside {position:static; max-height:65vh; margin-bottom:16px; border-radius:13px}
+  #menu {display:flex}
+  .menu-head {padding:10px 15px; border:0}
+  aside[data-collapsed=true] #lesson-list,aside[data-collapsed=true] #filters {display:none}
+  .panel {padding:18px}
+  .trio .board {height:clamp(130px,25vw,230px)}
+  .pair .board {height:clamp(135px,25vw,205px)}
+}
+@media (max-width:600px) {
+  .mast .wrap {min-height:58px}
+  .brand {font-size:.97rem; gap:8px}
+  .brand svg {width:23px}
+  .subtitle {font-size:.81rem; margin-left:0; padding-left:10px}
+  .source {font-size:.77rem}
+  .meta {gap:4px 8px; font-size:.8rem}
+  #task {width:100%; font-size:.74rem}
+  .navbutton {padding:8px 11px; gap:4px}
+  .pager {flex-shrink:0}
+  .panel {padding:15px 12px; border-radius:13px}
+  .stage-title {gap:8px; margin-bottom:12px}
+  .stage-title h2 {font-size:.98rem}
+  .pair {gap:23px}
+  .pair::after {font-size:1rem}
+  .trio {grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px}
+  .trio figure:first-child {grid-column:1/-1}
+  .revision {grid-template-columns:1fr; padding:13px; gap:14px}
+  .trio .board,.pair .board {height:clamp(128px,40vw,219px)}
+  .board {padding:6px}
+  figcaption {font-size:.83rem; gap:0 5px}
+  .size {font-size:.72rem}
+  #reveal {padding:8px 11px; font-size:.82rem}
+  .condition {grid-template-columns:1fr auto; gap:4px 10px}
+  .condition p {grid-column:1/-1; grid-row:2}
+  .condition .result {grid-column:2; grid-row:1}
+  #brief {font-size:.95rem}
+}
+@media (max-width:370px) {
+  .subtitle {display:none}
+  .navbutton {padding:6px}
+  .pair,.trio {grid-template-columns:1fr; gap:12px}
+  .pair::after {display:none}
+  .pair .board,.trio .board {height:195px}
+}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#lesson">현재 수업으로 건너뛰기</a>
+<header class="mast">
+  <div class="wrap">
+    <div class="group">
+      <div class="brand group">
+        <svg width="29" height="33" color="#91f5dc" viewBox="0 0 34 38" fill="currentColor" aria-hidden="true"><path d="M17 3 31 11V27L17 35 3 27V11Z M3 11 31 27 M3 27 31 11 M17 3V35" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="17" cy="3" r="2.7"/><circle cx="31" cy="11" r="2.7"/><circle cx="31" cy="27" r="2.7"/><circle cx="17" cy="35" r="2.7"/><circle cx="3" cy="27" r="2.7"/><circle cx="3" cy="11" r="2.7"/><circle cx="17" cy="19" r="4.2"/></svg>NODERA
+      </div>
+      <span class="subtitle">AI 수업 탐색기</span>
+    </div>
+    <a class="source" href="#sources">데이터와 출처 ↓</a>
+  </div>
+</header>
+<div class="wrap workspace">
+  <aside aria-label="수업 탐색" data-collapsed="true">
+    <div class="menu-head">
+      <div class="line">
+        <h2>수업 목록 <span id="count" class="small"></span></h2>
+        <button id="menu" aria-expanded="false" aria-controls="filters lesson-list">목록 열기</button>
+      </div>
+      <div id="filters" role="group" aria-label="첫 시도에서 배운 규칙의 성공 여부로 필터">
+        <button data-filter="all" aria-pressed="true">전체</button>
+        <button data-filter="solved" aria-pressed="false">성공</button>
+        <button data-filter="failed" aria-pressed="false">실패</button>
+      </div>
+    </div>
+    <nav id="lesson-list" aria-label="수업 선택"></nav>
+  </aside>
+  <main id="lesson" tabindex="-1" aria-labelledby="title">
+    <div class="line">
+      <div class="group meta">
+        <span id="number"></span>
+        <span id="split"></span>
+        <span id="task"></span>
+      </div>
+      <div class="pager">
+        <button id="prev" class="navbutton" aria-label="이전 수업" aria-keyshortcuts="ArrowLeft"><span aria-hidden="true">←</span> 이전</button>
+        <button id="next" class="navbutton" aria-label="다음 수업" aria-keyshortcuts="ArrowRight">다음 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <h1 id="title"></h1>
+    <p id="brief"></p>
+    <details id="rule">
+      <summary>선생님 AI의 규칙 원문 보기 (영어)</summary>
+      <div lang="en"><strong id="english"></strong><p id="original"></p></div>
+    </details>
+    <section class="panel" aria-labelledby="example-title">
+      <div class="stage-title">
+        <h2 id="example-title"><span class="step">1</span>규칙을 배울 때 본 예시</h2>
+        <span class="small">여러 예시 중 한 쌍</span>
+      </div>
+      <div id="demo" class="pair"></div>
+    </section>
+    <section class="panel" aria-labelledby="test-title">
+      <div class="stage-title">
+        <h2 id="test-title"><span class="step">2</span>학생 AI의 첫 답</h2>
+        <button id="reveal" aria-pressed="false" aria-controls="queries">정답 보기</button>
+      </div>
+      <div id="queries"></div>
+    </section>
+    <section class="panel" aria-labelledby="comparison-title">
+      <div class="stage-title">
+        <div>
+          <h2 id="comparison-title"><span class="step">3</span>규칙 선택 방식에 따른 결과</h2>
+          <p class="small" id="explanation">첫 시도에서 모든 예시를 재현하고 새 문제를 모두 맞혀야 성공입니다. 목록은 첫 시도의 ‘배운 규칙’ 결과를 기준으로 합니다.</p>
+        </div>
+      </div>
+      <div class="condition"><h3>배운 규칙</h3><p id="reason"></p><span id="assigned"></span></div>
+      <div class="condition"><h3>자동 선택</h3><p>새 입력마다 모든 예시를 재현하고 답을 낸 규칙 중 번호가 가장 작은 규칙을 고릅니다.</p><span id="automatic"></span></div>
+      <div class="condition"><h3>다른 규칙 대입</h3><p>같은 세트의 다음 수업 규칙을 대입합니다. 마지막 수업은 첫 수업으로 돌아갑니다.</p><span id="control"></span></div>
+      <div class="condition revision-note"><h3>별도 후속 실험</h3><p id="revision-summary"></p><span id="revised"></span></div>
+    </section>
+    <p class="sr" role="status" id="announce"></p>
+  </main>
+</div>
+<footer id="sources" class="wrap">
+  <h2>데이터와 출처</h2>
+  <p>선생님 AI가 작성한 규칙을 학생 AI가 적용한 기록입니다. 선택한 <span id="total"></span>개 수업만 담았으며, 전체 데이터셋의 성능을 나타내지 않습니다.</p>
+  <p>이 화면에 포함되지 않은 나머지 284개 문제에서는 첫 시도와 후속 실험 모두 0개를 해결했습니다.</p>
+  <p>원본 데이터 <a href="https://github.com/arcprize/ARC-AGI-2/tree/f3283f727488ad98fe575ea6a5ac981e4a188e49" rel="noreferrer">ARC-AGI-2 · ARC Prize Foundation</a> · Apache License 2.0 · 버전 <code>f3283f727488ad98fe575ea6a5ac981e4a188e49</code></p>
+  <p>원본에서 문제별 예시 한 쌍과 시험 입력·정답을 발췌해 격자로 다시 그렸습니다. 한국어 제목과 요약, 학생 AI의 예측과 판정은 별도로 추가했습니다.</p>
+  <details id="license"><summary>Apache License 2.0 전문 (영어)</summary><pre lang="en">@license@</pre></details>
+</footer>
+<template id="data">@cards@</template>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const cards = JSON.parse($("data").content.textContent);
+const filters = Array.from($("filters").children);
+const aside = document.querySelector("aside");
+const narrow = matchMedia("(max-width:940px)");
+const colors = ["#080a0c","#0074d9","#ef3837","#28ba55","#ffdc00","#999","#ef28bd","#ff851b","#72e4fa","#8b1c39"];
+const solved = card => card.status === "solved";
+let selection = cards, current = cards[0], revealed = false;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function gridFigure(label, grid, hidden = false) {
+  const figure = element("figure");
+  const caption = element("figcaption", label);
+  const board = element("div", undefined, "board");
+  figure.append(caption, board);
+  if (hidden || !grid) {
+    board.classList.add(hidden ? "masked" : "empty");
+    board.textContent = hidden ? "?" : "제출한 답 없음";
+    if (hidden) board.append(element("span", "정답 숨김", "sr"));
+    return figure;
+  }
+  const rows = grid.length, cols = grid[0].length;
+  const size = rows + "행 × " + cols + "열";
+  caption.append(element("span", size, "size"));
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 " + cols + " " + rows);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", label + " 격자, " + size + ". 숫자로 보기에서 각 칸의 값을 확인할 수 있습니다.");
+  const paths = colors.map(() => "");
+  grid.forEach((row, y) => row.forEach((value, x) => {
+    paths[value] += "M" + x + " " + y + "h1v1h-1z";
+  }));
+  paths.forEach((d, i) => {
+    if (!d) return;
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", d);
+    path.setAttribute("fill", colors[i]);
+    path.setAttribute("stroke", "#455558");
+    path.setAttribute("stroke-width", ".037");
+    svg.append(path);
+  });
+  board.append(svg);
+  const raw = element("details");
+  const numbers = element("pre", grid.map(row => row.join(" ")).join("\n"));
+  numbers.tabIndex = 0;
+  numbers.setAttribute("aria-label", label + " 숫자");
+  raw.append(element("summary", "숫자로 보기"), numbers);
+  figure.append(raw);
+  return figure;
+}
+
+function compare(answer, guess) {
+  if (!guess) return "학생 AI가 답을 제출하지 않았습니다.";
+  if (answer.length !== guess.length || answer[0].length !== guess[0].length) {
+    return "예측과 정답의 격자 크기가 다릅니다.";
+  }
+  let wrong = 0;
+  answer.forEach((row, y) => row.forEach((n, x) => { if (n !== guess[y][x]) wrong++; }));
+  return wrong ? wrong + "칸의 색이 다릅니다." : "";
+}
+
+function revisionPanel(test) {
+  const section = element("section", undefined, "revision");
+  const copy = element("div");
+  const diff = compare(test.output, test.revised);
+  copy.append(
+    element("h3", "별도 후속 실험 · 규칙 수정 후 자동 선택"),
+    element("p", "새 AI는 예시와 첫 시도의 실패 유형, 새 문제의 입력을 받아 규칙을 수정했습니다. 새 문제의 공식 정답은 제공하지 않았습니다. 첫 시도 점수는 그대로 유지합니다.", "small"),
+    element("p", diff || "두 번째 예측의 모든 칸이 정답과 일치합니다.", "revision-report" + (diff ? " wrong" : ""))
+  );
+  section.append(copy, gridFigure("두 번째 예측", test.revised));
+  return section;
+}
+
+function drawQueries() {
+  $("reveal").textContent = revealed ? "정답 숨기기" : "정답 보기";
+  $("reveal").setAttribute("aria-pressed", String(revealed));
+  $("queries").replaceChildren();
+  current.tests.forEach((test, i) => {
+    const query = element("div", undefined, "query");
+    if (current.tests.length > 1) query.append(element("h3", "새 문제 " + (i + 1)));
+    const trio = element("div", undefined, "trio");
+    trio.append(gridFigure("새 입력", test.input), gridFigure("학생 예측", test.prediction),
+                gridFigure("정답", test.output, !revealed));
+    query.append(trio);
+    if (revealed) {
+      const diff = compare(test.output, test.prediction);
+      query.append(element("p", diff || "모든 칸이 정답과 일치합니다.", "query-report" + (diff ? " wrong" : "")));
+      if (!solved(current)) query.append(revisionPanel(test));
+    }
+    $("queries").append(query);
+  });
+}
+
+function verdict(id, value) {
+  const node = $(id);
+  node.className = value ? "result" : "result failed";
+  node.textContent = value ? "✓ 성공" : "× 실패";
+}
+
+function selectLesson(card, move = true) {
+  current = card;
+  revealed = false;
+  const index = selection.indexOf(card);
+  $("prev").disabled = index === 0;
+  $("next").disabled = index === selection.length - 1;
+  $("number").textContent = "수업 " + card.label;
+  $("split").textContent = card.split === "training" ? "학습 세트" : "평가 세트";
+  $("task").textContent = card.name;
+  $("title").textContent = card.koTitle;
+  $("brief").textContent = card.brief;
+  $("rule").open = false;
+  $("english").textContent = card.title;
+  $("original").textContent = card.rule;
+  $("demo").replaceChildren(gridFigure("예시 입력", card.demo.input), gridFigure("예시 출력", card.demo.output));
+  drawQueries();
+  const reasons = {
+    solved: "지정된 규칙으로 모든 예시를 재현하고 새 문제를 모두 맞혔습니다.",
+    demo_wrong: "지정된 규칙으로 만든 결과가 예시 출력과 달랐습니다.",
+    demo_abstain: "지정된 규칙으로 일부 예시의 답을 내지 못했습니다.",
+    query_wrong: "예시는 모두 재현했지만 새 문제에서 오답이 나왔습니다.",
+    query_abstain: "예시는 모두 재현했지만 일부 새 입력에서 답을 내지 못했습니다."
+  };
+  $("reason").textContent = reasons[card.status] || "지정된 규칙으로 문제를 해결하지 못했습니다.";
+  verdict("assigned", solved(card));
+  verdict("automatic", card.automatic);
+  verdict("control", card.control);
+  const matches = card.tests.filter(test => !compare(test.output, test.revised)).length;
+  $("revision-summary").textContent = "규칙 수정 후 자동 선택으로 새 문제 " + card.tests.length + "개 중 " + matches + "개를 맞혔습니다. 첫 시도 점수는 그대로입니다.";
+  verdict("revised", matches === card.tests.length);
+  const list = $("lesson-list");
+  for (const item of list.children) {
+    if (item.dataset.label !== card.label) {
+      item.removeAttribute("aria-current");
+    } else {
+      item.setAttribute("aria-current", "true");
+      const box = item.getBoundingClientRect(), bounds = list.getBoundingClientRect();
+      if (box.top < bounds.top) list.scrollTop += box.top - bounds.top - 6;
+      if (box.bottom > bounds.bottom) list.scrollTop += box.bottom - bounds.bottom + 6;
+    }
+  }
+  $("announce").textContent = "수업 " + card.label + ". " + card.koTitle + ". 선택한 목록의 " + selection.length + "개 중 " + (index + 1) + "번째.";
+  if (move && $("lesson").getBoundingClientRect().top < 0) $("lesson").scrollIntoView();
+}
+
+function setMenu(open) {
+  aside.dataset.collapsed = String(!open);
+  $("menu").setAttribute("aria-expanded", String(open));
+  $("menu").textContent = open ? "목록 닫기" : "목록 열기";
+}
+function filterCards(type, move = true) {
+  filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === type)));
+  selection = cards.filter(card => type === "all" || (type === "solved") === solved(card));
+  $("count").textContent = selection.length + "개";
+  $("lesson-list").replaceChildren();
+  for (const card of selection) {
+    const button = element("button");
+    button.dataset.label = card.label;
+    button.append(element("span", card.label, "index"), element("span", card.koTitle));
+    const mark = element("span", solved(card) ? "✓" : "×", solved(card) ? "mark" : "mark failed");
+    mark.setAttribute("aria-hidden", "true");
+    button.append(mark, element("span", solved(card) ? "성공" : "실패", "sr"));
+    button.addEventListener("click", () => {
+      selectLesson(card);
+      if (narrow.matches) {
+        setMenu(false);
+        $("lesson").focus({preventScroll:true});
+        $("lesson").scrollIntoView();
+      }
+    });
+    $("lesson-list").append(button);
+  }
+  selectLesson(selection.includes(current) ? current : selection[0], move && !narrow.matches);
+}
+
+const totalSolved = cards.filter(solved).length;
+const counts = {all:cards.length, solved:totalSolved, failed:cards.length-totalSolved};
+for (const button of filters) {
+  const type = button.dataset.filter;
+  button.textContent += " " + counts[type];
+  button.disabled = !counts[type];
+  button.addEventListener("click", () => filterCards(type));
+}
+$("total").textContent = cards.length;
+$("menu").addEventListener("click", () => setMenu(aside.dataset.collapsed === "true"));
+$("prev").addEventListener("click", () => selectLesson(selection[selection.indexOf(current)-1]));
+$("next").addEventListener("click", () => selectLesson(selection[selection.indexOf(current)+1]));
+$("reveal").addEventListener("click", () => {
+  revealed = !revealed;
+  drawQueries();
+  $("announce").textContent = revealed ? "정답을 표시했습니다." : "정답을 숨겼습니다.";
+});
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.shiftKey || event.metaKey || event.target.closest("pre,details")) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    $(event.key === "ArrowLeft" ? "prev" : "next").click();
+  }
+});
+filterCards("all", false);
+</script>
+</body>
+</html>

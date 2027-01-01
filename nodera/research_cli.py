@@ -17,6 +17,7 @@ def arguments(commands):
     for key, help_text in [
         ("live", "export the offline review pilot, check the page or summarize local sessions"),
         ("council", "protect a strict human majority on an unlabeled grid"),
+        ("lessons", "read the 30 plain-language AI lessons offline"),
         ("induce", "propose transformations for an unlabeled grid from example pairs"),
         ("audit", "recount the registered first-answer partnership and transfer tests"),
         ("compare", "verify the three published comparisons with archived human answers"),
@@ -79,13 +80,21 @@ def arguments(commands):
             cmd.add_argument("--answers", type=Path, required=True, help="JSON array of human first grids")
         if key == "induce":
             mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument("--apprentice", action="store_true", help="use the 30 taught rules")
+            mode.add_argument(
+                "--revised", action="store_true", help="try the five revisions before the 30 taught rules"
+            )
             mode.add_argument("--repertoire", action="store_true", help="also try external follow-up rules")
             mode.add_argument("--extended", action="store_true", help="try spatial rules on abstention")
             mode.add_argument(
                 "--human-answer", type=Path, help="replay the original selector with a local grid"
             )
         if key == "audit":
-            cmd.add_argument(
+            audit = cmd.add_mutually_exclusive_group()
+            audit.add_argument(
+                "--teaching", action="store_true", help="check teaching, repairs and external human decisions"
+            )
+            audit.add_argument(
                 "--followups", action="store_true", help="check the four later independent decisions"
             )
         if key in ("compare", "audit"):
@@ -102,6 +111,10 @@ def arguments(commands):
 
 def execute(args):
     key = args.action
+    if key == "lessons":
+        from .apprentice import lessons
+
+        return lessons()
     if key == "live":
         from . import live
 
@@ -137,7 +150,15 @@ def execute(args):
                 keep_individual_answers=selection.action != "override",
                 graded=False,
             )
-        if args.repertoire:
+        if args.apprentice:
+            from . import apprentice
+
+            items = apprentice.proposals(demos, task["query"])
+        elif args.revised:
+            from . import revision
+
+            items = revision.proposals(demos, task["query"])
+        elif args.repertoire:
             from . import repertoire
 
             items = repertoire.proposals(demos, task["query"])
@@ -161,6 +182,10 @@ def execute(args):
             )
         return dict(status="proposed" if items else "abstained", proposals=items)
     if key == "audit":
+        if args.teaching:
+            from . import teaching_audit
+
+            return teaching_audit.verify(args.check)
         if args.followups:
             from .progress import verify_all
 

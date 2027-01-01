@@ -170,7 +170,7 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rpc.request("tools/call", dict(name="list_studies", arguments={"path": "file"}))
         data = {r["id"]: r for r in result["items"]}
-        self.assertEqual(len(result["items"]), 17)
+        self.assertEqual(len(result["items"]), 20)
         self.assertEqual(
             set(data),
             {
@@ -191,6 +191,9 @@ class ResearchTests(unittest.TestCase):
                 "novel",
                 "unseen",
                 "repertoire",
+                "teaming",
+                "apprentice",
+                "revision",
             },
         )
         self.assertEqual(data["ledger"]["follows"], "learning")
@@ -205,6 +208,9 @@ class ResearchTests(unittest.TestCase):
                 "council",
                 "novel",
                 "repertoire",
+                "teaming",
+                "apprentice",
+                "revision",
             ],
         )
         self.assertEqual(data["relay"]["follows"], "ledger")
@@ -217,6 +223,9 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(data["partnership"]["follows"], "induction")
         self.assertEqual(data["council"]["follows"], "partnership")
         self.assertEqual(data["repertoire"]["follows"], "unseen")
+        self.assertEqual(data["teaming"]["follows"], "council")
+        self.assertEqual(data["apprentice"]["follows"], "repertoire")
+        self.assertEqual(data["revision"]["follows"], "apprentice")
         base = "https://github.com/proofnova/nodera/blob/"
         for name, entry in data.items():
             self.assertTrue(entry["limits"] and entry["next_question"])

@@ -1,0 +1,747 @@
+{
+  "protocol_commit": "51f2d6d4e48a1ff82716ecb8801e7f80ff01c4ca",
+  "source_commit": "6cebab4ffd2b332ebec5e27e7632e7bf1c36ba5f",
+  "source_sha256": {
+    "filter": "0cc48875d451e095db8307e7b2cf616d5ad2277e200c8d2579e07db174c1f9f0",
+    "prefilter": "1074a05e0a4f113a1f8b8bfe8a887f455ad57dec5a4838fbe5357c85e3e84af6"
+  },
+  "criterion_met": true,
+  "human_met": true,
+  "trials_sha256": "0e3ebaca2636db59df4f6dacbdd030c81e5bf503cb83303a12816752af13fe2a",
+  "filter": {
+    "families": {
+      "amzbook": {
+        "items": 50,
+        "model": 0.84,
+        "model_exact": "21/25",
+        "human": 0.8769230769230769,
+        "team": 0.9065217391304348,
+        "over_human": 0.029598662207357858,
+        "over_model": 0.06652173913043478,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 92,
+            "rows": 4600,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4170",
+            "rate_exact": "417/460",
+            "rate": 0.9065217391304348,
+            "on_model_errors": "12/115",
+            "missed_model_hits": "87/2300"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 93,
+            "rows": 4650,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4265",
+            "rate_exact": "853/930",
+            "rate": 0.9172043010752688,
+            "on_model_errors": "18/155",
+            "missed_model_hits": "181/4650"
+          },
+          "Conf.+Adaptive (Expert)": {
+            "assignments": 95,
+            "rows": 4750,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4322",
+            "rate_exact": "2161/2375",
+            "rate": 0.9098947368421053,
+            "on_model_errors": "107/950",
+            "missed_model_hits": "203/4750"
+          },
+          "Conf.+Double": {
+            "assignments": 90,
+            "rows": 4500,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4093",
+            "rate_exact": "4093/4500",
+            "rate": 0.9095555555555556,
+            "on_model_errors": "26/225",
+            "missed_model_hits": "23/500"
+          },
+          "Conf.+Single": {
+            "assignments": 91,
+            "rows": 4550,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4177",
+            "rate_exact": "4177/4550",
+            "rate": 0.918021978021978,
+            "on_model_errors": "254/2275",
+            "missed_model_hits": "153/4550"
+          },
+          "Human": {
+            "assignments": 91,
+            "rows": 4550,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "3990",
+            "rate_exact": "57/65",
+            "rate": 0.8769230769230769,
+            "on_model_errors": "589/4550",
+            "missed_model_hits": "421/4550"
+          }
+        },
+        "intervals": {
+          "over_human": [
+            0.0006139512661251791,
+            0.05874581939799331
+          ],
+          "over_model": [
+            0.05173913043478261,
+            0.08
+          ]
+        }
+      },
+      "beer": {
+        "items": 50,
+        "model": 0.84,
+        "model_exact": "21/25",
+        "human": 0.8156521739130435,
+        "team": 0.8955434782608696,
+        "over_human": 0.07989130434782608,
+        "over_model": 0.05554347826086956,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 92,
+            "rows": 4650,
+            "items": 50,
+            "repeated_ids": 1,
+            "correct": "8239/2",
+            "rate_exact": "8239/9200",
+            "rate": 0.8955434782608696,
+            "on_model_errors": "271/2300",
+            "missed_model_hits": "573/9200"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 98,
+            "rows": 4900,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4346",
+            "rate_exact": "2173/2450",
+            "rate": 0.8869387755102041,
+            "on_model_errors": "579/4900",
+            "missed_model_hits": "349/4900"
+          },
+          "Conf.+Adaptive (Expert)": {
+            "assignments": 100,
+            "rows": 5050,
+            "items": 50,
+            "repeated_ids": 1,
+            "correct": "8977/2",
+            "rate_exact": "8977/10000",
+            "rate": 0.8977,
+            "on_model_errors": "629/5000",
+            "missed_model_hits": "681/10000"
+          },
+          "Conf.+Double": {
+            "assignments": 92,
+            "rows": 4650,
+            "items": 50,
+            "repeated_ids": 1,
+            "correct": "8083/2",
+            "rate_exact": "8083/9200",
+            "rate": 0.8785869565217391,
+            "on_model_errors": "1069/9200",
+            "missed_model_hits": "357/4600"
+          },
+          "Conf.+Single": {
+            "assignments": 88,
+            "rows": 4400,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "3895",
+            "rate_exact": "779/880",
+            "rate": 0.8852272727272728,
+            "on_model_errors": "239/2200",
+            "missed_model_hits": "279/4400"
+          },
+          "Human": {
+            "assignments": 92,
+            "rows": 4650,
+            "items": 50,
+            "repeated_ids": 1,
+            "correct": "3752",
+            "rate_exact": "469/575",
+            "rate": 0.8156521739130435,
+            "on_model_errors": "51/368",
+            "missed_model_hits": "1499/9200"
+          }
+        },
+        "intervals": {
+          "over_human": [
+            0.059347826086956525,
+            0.10195652173913043
+          ],
+          "over_model": [
+            0.04565217391304348,
+            0.06478260869565218
+          ]
+        }
+      },
+      "lsat": {
+        "items": 20,
+        "model": 0.65,
+        "model_exact": "13/20",
+        "human": 0.5815,
+        "team": 0.6980392156862745,
+        "over_human": 0.11653921568627451,
+        "over_model": 0.04803921568627451,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 102,
+            "rows": 2040,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1424",
+            "rate_exact": "178/255",
+            "rate": 0.6980392156862745,
+            "on_model_errors": "169/1020",
+            "missed_model_hits": "2/17"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 101,
+            "rows": 2020,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1416",
+            "rate_exact": "354/505",
+            "rate": 0.700990099009901,
+            "on_model_errors": "79/505",
+            "missed_model_hits": "213/2020"
+          },
+          "Conf.+Double": {
+            "assignments": 103,
+            "rows": 2060,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1404",
+            "rate_exact": "351/515",
+            "rate": 0.6815533980582524,
+            "on_model_errors": "307/2060",
+            "missed_model_hits": "121/1030"
+          },
+          "Conf.+Single": {
+            "assignments": 101,
+            "rows": 2020,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1394",
+            "rate_exact": "697/1010",
+            "rate": 0.69009900990099,
+            "on_model_errors": "15/101",
+            "missed_model_hits": "219/2020"
+          },
+          "Human": {
+            "assignments": 100,
+            "rows": 2000,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1163",
+            "rate_exact": "1163/2000",
+            "rate": 0.5815,
+            "on_model_errors": "409/2000",
+            "missed_model_hits": "273/1000"
+          }
+        },
+        "intervals": {
+          "over_human": [
+            0.0733921568627451,
+            0.15795098039215685
+          ],
+          "over_model": [
+            0.020098039215686276,
+            0.07401960784313726
+          ]
+        }
+      }
+    },
+    "rows": 66040,
+    "assignments": 1621,
+    "repeated_ids": 4,
+    "criterion_met": true,
+    "human_met": true
+  },
+  "without_repeats": {
+    "families": {
+      "amzbook": {
+        "items": 50,
+        "model": 0.84,
+        "model_exact": "21/25",
+        "human": 0.8769230769230769,
+        "team": 0.9065217391304348,
+        "over_human": 0.029598662207357858,
+        "over_model": 0.06652173913043478,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 92,
+            "rows": 4600,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4170",
+            "rate_exact": "417/460",
+            "rate": 0.9065217391304348,
+            "on_model_errors": "12/115",
+            "missed_model_hits": "87/2300"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 93,
+            "rows": 4650,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4265",
+            "rate_exact": "853/930",
+            "rate": 0.9172043010752688,
+            "on_model_errors": "18/155",
+            "missed_model_hits": "181/4650"
+          },
+          "Conf.+Adaptive (Expert)": {
+            "assignments": 95,
+            "rows": 4750,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4322",
+            "rate_exact": "2161/2375",
+            "rate": 0.9098947368421053,
+            "on_model_errors": "107/950",
+            "missed_model_hits": "203/4750"
+          },
+          "Conf.+Double": {
+            "assignments": 90,
+            "rows": 4500,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4093",
+            "rate_exact": "4093/4500",
+            "rate": 0.9095555555555556,
+            "on_model_errors": "26/225",
+            "missed_model_hits": "23/500"
+          },
+          "Conf.+Single": {
+            "assignments": 91,
+            "rows": 4550,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4177",
+            "rate_exact": "4177/4550",
+            "rate": 0.918021978021978,
+            "on_model_errors": "254/2275",
+            "missed_model_hits": "153/4550"
+          },
+          "Human": {
+            "assignments": 91,
+            "rows": 4550,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "3990",
+            "rate_exact": "57/65",
+            "rate": 0.8769230769230769,
+            "on_model_errors": "589/4550",
+            "missed_model_hits": "421/4550"
+          }
+        }
+      },
+      "beer": {
+        "items": 50,
+        "model": 0.84,
+        "model_exact": "21/25",
+        "human": 0.8156043956043956,
+        "team": 0.8964835164835164,
+        "over_human": 0.08087912087912089,
+        "over_model": 0.05648351648351648,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 91,
+            "rows": 4550,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4079",
+            "rate_exact": "4079/4550",
+            "rate": 0.8964835164835164,
+            "on_model_errors": "269/2275",
+            "missed_model_hits": "281/4550"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 98,
+            "rows": 4900,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4346",
+            "rate_exact": "2173/2450",
+            "rate": 0.8869387755102041,
+            "on_model_errors": "579/4900",
+            "missed_model_hits": "349/4900"
+          },
+          "Conf.+Adaptive (Expert)": {
+            "assignments": 99,
+            "rows": 4950,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4445",
+            "rate_exact": "889/990",
+            "rate": 0.897979797979798,
+            "on_model_errors": "104/825",
+            "missed_model_hits": "337/4950"
+          },
+          "Conf.+Double": {
+            "assignments": 91,
+            "rows": 4550,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4010",
+            "rate_exact": "401/455",
+            "rate": 0.8813186813186813,
+            "on_model_errors": "529/4550",
+            "missed_model_hits": "341/4550"
+          },
+          "Conf.+Single": {
+            "assignments": 88,
+            "rows": 4400,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "3895",
+            "rate_exact": "779/880",
+            "rate": 0.8852272727272728,
+            "on_model_errors": "239/2200",
+            "missed_model_hits": "279/4400"
+          },
+          "Human": {
+            "assignments": 91,
+            "rows": 4550,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "3711",
+            "rate_exact": "3711/4550",
+            "rate": 0.8156043956043956,
+            "on_model_errors": "9/65",
+            "missed_model_hits": "57/350"
+          }
+        }
+      },
+      "lsat": {
+        "items": 20,
+        "model": 0.65,
+        "model_exact": "13/20",
+        "human": 0.5815,
+        "team": 0.6980392156862745,
+        "over_human": 0.11653921568627451,
+        "over_model": 0.04803921568627451,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 102,
+            "rows": 2040,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1424",
+            "rate_exact": "178/255",
+            "rate": 0.6980392156862745,
+            "on_model_errors": "169/1020",
+            "missed_model_hits": "2/17"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 101,
+            "rows": 2020,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1416",
+            "rate_exact": "354/505",
+            "rate": 0.700990099009901,
+            "on_model_errors": "79/505",
+            "missed_model_hits": "213/2020"
+          },
+          "Conf.+Double": {
+            "assignments": 103,
+            "rows": 2060,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1404",
+            "rate_exact": "351/515",
+            "rate": 0.6815533980582524,
+            "on_model_errors": "307/2060",
+            "missed_model_hits": "121/1030"
+          },
+          "Conf.+Single": {
+            "assignments": 101,
+            "rows": 2020,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1394",
+            "rate_exact": "697/1010",
+            "rate": 0.69009900990099,
+            "on_model_errors": "15/101",
+            "missed_model_hits": "219/2020"
+          },
+          "Human": {
+            "assignments": 100,
+            "rows": 2000,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1163",
+            "rate_exact": "1163/2000",
+            "rate": 0.5815,
+            "on_model_errors": "409/2000",
+            "missed_model_hits": "273/1000"
+          }
+        }
+      }
+    },
+    "rows": 65640,
+    "assignments": 1617,
+    "repeated_ids": 0,
+    "criterion_met": true,
+    "human_met": true
+  },
+  "prefilter": {
+    "families": {
+      "amzbook": {
+        "items": 50,
+        "model": 0.84,
+        "model_exact": "21/25",
+        "human": 0.8674468085106383,
+        "team": 0.9044210526315789,
+        "over_human": 0.03697424412094065,
+        "over_model": 0.06442105263157895,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 95,
+            "rows": 4750,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4296",
+            "rate_exact": "2148/2375",
+            "rate": 0.9044210526315789,
+            "on_model_errors": "483/4750",
+            "missed_model_hits": "177/4750"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 96,
+            "rows": 4800,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4384",
+            "rate_exact": "137/150",
+            "rate": 0.9133333333333333,
+            "on_model_errors": "17/150",
+            "missed_model_hits": "1/25"
+          },
+          "Conf.+Adaptive (Expert)": {
+            "assignments": 96,
+            "rows": 4800,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4361",
+            "rate_exact": "4361/4800",
+            "rate": 0.9085416666666667,
+            "on_model_errors": "269/2400",
+            "missed_model_hits": "209/4800"
+          },
+          "Conf.+Double": {
+            "assignments": 93,
+            "rows": 4650,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4201",
+            "rate_exact": "4201/4650",
+            "rate": 0.9034408602150538,
+            "on_model_errors": "7/62",
+            "missed_model_hits": "23/465"
+          },
+          "Conf.+Single": {
+            "assignments": 94,
+            "rows": 4700,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4286",
+            "rate_exact": "2143/2350",
+            "rate": 0.9119148936170213,
+            "on_model_errors": "11/100",
+            "missed_model_hits": "179/4700"
+          },
+          "Human": {
+            "assignments": 94,
+            "rows": 4700,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4077",
+            "rate_exact": "4077/4700",
+            "rate": 0.8674468085106383,
+            "on_model_errors": "301/2350",
+            "missed_model_hits": "473/4700"
+          }
+        }
+      },
+      "beer": {
+        "items": 50,
+        "model": 0.84,
+        "model_exact": "21/25",
+        "human": 0.8064583333333334,
+        "team": 0.8893,
+        "over_human": 0.08284166666666666,
+        "over_model": 0.0493,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 100,
+            "rows": 5050,
+            "items": 50,
+            "repeated_ids": 1,
+            "correct": "8893/2",
+            "rate_exact": "8893/10000",
+            "rate": 0.8893,
+            "on_model_errors": "559/5000",
+            "missed_model_hits": "1/16"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 102,
+            "rows": 5100,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4506",
+            "rate_exact": "751/850",
+            "rate": 0.8835294117647059,
+            "on_model_errors": "99/850",
+            "missed_model_hits": "31/425"
+          },
+          "Conf.+Adaptive (Expert)": {
+            "assignments": 101,
+            "rows": 5100,
+            "items": 50,
+            "repeated_ids": 1,
+            "correct": "9061/2",
+            "rate_exact": "9061/10100",
+            "rate": 0.8971287128712871,
+            "on_model_errors": "63/505",
+            "missed_model_hits": "683/10100"
+          },
+          "Conf.+Double": {
+            "assignments": 98,
+            "rows": 4950,
+            "items": 50,
+            "repeated_ids": 1,
+            "correct": "8487/2",
+            "rate_exact": "8487/9800",
+            "rate": 0.8660204081632653,
+            "on_model_errors": "219/1960",
+            "missed_model_hits": "3/35"
+          },
+          "Conf.+Single": {
+            "assignments": 96,
+            "rows": 4800,
+            "items": 50,
+            "repeated_ids": 0,
+            "correct": "4241",
+            "rate_exact": "4241/4800",
+            "rate": 0.8835416666666667,
+            "on_model_errors": "499/4800",
+            "missed_model_hits": "29/480"
+          },
+          "Human": {
+            "assignments": 96,
+            "rows": 4850,
+            "items": 50,
+            "repeated_ids": 1,
+            "correct": "3871",
+            "rate_exact": "3871/4800",
+            "rate": 0.8064583333333334,
+            "on_model_errors": "1297/9600",
+            "missed_model_hits": "1619/9600"
+          }
+        }
+      },
+      "lsat": {
+        "items": 20,
+        "model": 0.65,
+        "model_exact": "13/20",
+        "human": 0.5721698113207547,
+        "team": 0.6851851851851852,
+        "over_human": 0.11301537386443047,
+        "over_model": 0.03518518518518519,
+        "beats_human": true,
+        "beats_both": true,
+        "conditions": {
+          "Conf.": {
+            "assignments": 108,
+            "rows": 2160,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1480",
+            "rate_exact": "37/54",
+            "rate": 0.6851851851851852,
+            "on_model_errors": "17/108",
+            "missed_model_hits": "11/90"
+          },
+          "Conf.+Adaptive": {
+            "assignments": 105,
+            "rows": 2100,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1460",
+            "rate_exact": "73/105",
+            "rate": 0.6952380952380952,
+            "on_model_errors": "317/2100",
+            "missed_model_hits": "37/350"
+          },
+          "Conf.+Double": {
+            "assignments": 103,
+            "rows": 2060,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1404",
+            "rate_exact": "351/515",
+            "rate": 0.6815533980582524,
+            "on_model_errors": "307/2060",
+            "missed_model_hits": "121/1030"
+          },
+          "Conf.+Single": {
+            "assignments": 106,
+            "rows": 2120,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1436",
+            "rate_exact": "359/530",
+            "rate": 0.6773584905660377,
+            "on_model_errors": "153/1060",
+            "missed_model_hits": "31/265"
+          },
+          "Human": {
+            "assignments": 106,
+            "rows": 2120,
+            "items": 20,
+            "repeated_ids": 0,
+            "correct": "1213",
+            "rate_exact": "1213/2120",
+            "rate": 0.5721698113207547,
+            "on_model_errors": "213/1060",
+            "missed_model_hits": "591/2120"
+          }
+        }
+      }
+    },
+    "rows": 68810,
+    "assignments": 1689,
+    "repeated_ids": 4,
+    "criterion_met": true,
+    "human_met": true
+  },
+  "scope": "Published decisions by different groups. No NODERA pilot observations. Intervals condition on the original item sets."
+}

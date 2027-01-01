@@ -1,0 +1,69 @@
+{
+  "protocol_commit": "9c273b2e5f3dab328bcf8f542ddc68ffebaa5eb9",
+  "programs_commit": "4976cfa61a412753bc1eef500b240219fb7cd631",
+  "prior_trials_sha256": "391c78ec2f6a37e5783ed2fbbdd80a8cf1628618e9ac09b3fe2f5b4609782f05",
+  "packet_sha256": "026fdd73eb32772bf0eab488d24ea275a05d73427a51c189598096ea65b595f6",
+  "sources_sha256": {
+    "tools/study_apprentice.py": "48f8b602acd853ab848c36eabdb0ae429650b8b659d0eafffda5410fb03f9dcf",
+    "nodera/revision.py": "a700b8e350381f870dd33abd995878eedea5f048590ebffd85be4862c32ab4d3",
+    "nodera/revised_rules.py": "612110d0b32b54b3103985d2b44348dd934b45daaea7f2510dd27095cb70e22d"
+  },
+  "trials_sha256": "d647acff9c78eb4fc49a5b72c2348ef20fa494200886429ef0d82cf599385403",
+  "criterion_met": true,
+  "transfer_met": false,
+  "missed": {
+    "tasks": 5,
+    "previous": 0,
+    "inputs": 8,
+    "covered": 5,
+    "first": 5,
+    "three": 5,
+    "errors": 0,
+    "invalid": 0,
+    "abstentions": 132
+  },
+  "retained": {
+    "tasks": 25,
+    "previous": 25,
+    "inputs": 29,
+    "covered": 25,
+    "first": 25,
+    "three": 25,
+    "errors": 0,
+    "invalid": 0,
+    "abstentions": 684
+  },
+  "other": {
+    "training": {
+      "tasks": 197,
+      "previous": 0,
+      "inputs": 230,
+      "covered": 0,
+      "first": 0,
+      "three": 0,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 5579
+    },
+    "evaluation": {
+      "tasks": 87,
+      "previous": 0,
+      "inputs": 120,
+      "covered": 0,
+      "first": 0,
+      "three": 0,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 2441
+    }
+  },
+  "gained": [
+    "7ec998c9.json",
+    "84551f4c.json",
+    "21897d95.json",
+    "31f7f899.json",
+    "446ef5d2.json"
+  ],
+  "lost": [],
+  "scope": "A second pass exposed demonstrations, failure categories and test inputs for five misses, without their targets. The original registered first-pass score is unchanged."
+}

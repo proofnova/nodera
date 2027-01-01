@@ -7,6 +7,9 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/apprentice.md">AI가 AI에게 가르친 30가지 규칙</a> ·
+  <a href="docs/revision.md">실패를 고친 다음 AI</a> ·
+  <a href="docs/teaming.md">사람과 AI의 공동 판단</a> ·
   <a href="docs/live.md">직접 참여하기</a> ·
   <a href="docs/council.md">과반수 보호 실험</a> ·
   <a href="docs/partnership.md">사람과 프로그램이 함께 풀기</a> ·
@@ -29,6 +32,36 @@
 **NODERA is an experiment in building a peaceful civilization together with AI.** What can six villages invent together that none would discover alone? When they share what they have built, who benefits, and who ends up with less?
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
+
+## Can one AI teach another a skill in words?
+
+**An AI wrote a lesson about a beam of light. Another AI read the lesson, wrote a program and traced the beam through a new arrangement of mirrors.** You can check the turns yourself. [Download the Korean lesson explorer](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/apprentice/explorer.html), open the saved file and press **정답 보기** to reveal the answer. Choose **실패** to see the five original misses and how a later AI revised them. No installation or connection is needed after download.
+
+[![Korean lesson explorer showing a ray reflecting off mirrors and a hidden answer](assets/apprentice.jpg)](docs/apprentice.md)
+
+Earlier programs had missed [314 public tasks](docs/repertoire.md). We selected the 15 with the smallest demonstrations in each split. Three AI teachers received examples without test inputs or answers. Three readers in separate conversations received only the [written rules](https://github.com/proofnova/nodera/tree/87b1afe5e49eca113b515a68a84648eb33520460/nodera/lessons). We published the [implementations](https://github.com/proofnova/nodera/tree/db275b9e466dc21b52b451acb902edbf80c0b4b6/nodera) before scoring. A task counted only if every cell on every test input matched.
+
+| What the agents could see | Result on the 30 lessons | Other 284 tasks |
+| --- | --- | --- |
+| [First attempt](docs/apprentice.md) with written instructions | **25/30**. Training 13/15, evaluation 12/15. Swapping the lesson assignments scored 0/30. | 0/284 using the automatic selector |
+| [Second attempt](docs/revision.md) with failure information, examples and test inputs for the five misses, answers withheld | **5 repaired, 25 retained**. All eight test inputs for the repaired tasks were correct. | 0/284 |
+
+The second attempt demonstrates repair on this sample. The original score stays at 25/30. None of the rules matched all demonstrations on any of the other 284 tasks. These public puzzles may be familiar to the models. We did not compare against an unaided AI or measure general superiority over people.
+
+**Try a new input.** Change just `query` in [the practice file](examples/lesson.json). Lesson 03 swaps the signal color and the gaps in each row. The selector receives no task identifier. If no rule reproduces the examples and gives a valid answer, it abstains.
+
+```bash
+python3 -m nodera research induce examples/lesson.json --apprentice
+python3 -m nodera research induce examples/lesson.json --revised
+python3 -m nodera research audit --teaching --check reports
+python3 -m nodera brief reports/revision --lang en
+```
+
+## When real people see AI advice
+
+In a [reanalysis of a published randomized study](docs/teaming.md), the group that saw a prediction and its confidence scored higher on average than both people working alone and the model alone in all three tasks. On logic questions, the assisted group scored **69.80%**, compared with **58.15%** for people alone and **65%** for the model. Across 2,040 assisted decisions, people got 338 right when the model was wrong and missed 240 that the model got right. These two counts help a team weigh the benefit and cost of relying on advice.
+
+The [original researchers](https://arxiv.org/abs/2006.14779) studied different groups of people outside NODERA. Our [replay code](tools/study_teaming.py) checks their published decisions. Our own voluntary pilot below asks a different question. How does seeing a suggestion change the **same person's** initial choice?
 
 ## What changes when people can keep their answers?
 
@@ -149,7 +182,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [seventeen published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [twenty published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

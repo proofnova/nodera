@@ -6,6 +6,8 @@
 
 세 실험에는 서로 다른 전용 프로그램을 사용했습니다. 기존 [AI 공동체 시뮬레이션](relay.md)에서 지식 전달이 빨라진 것이 이 세 과제를 더 잘 풀게 했는지는 측정하지 않았습니다. 사람 전반을 뛰어넘는 지능을 입증할 근거는 없습니다.
 
+[실제 사람이 AI 조언을 받은 외부 연구](teaming.md)와 [AI끼리 글로 풀이를 전달한 실험](apprentice.md)도 공개했습니다. 각각 집단 간 판단 차이와 풀이의 전달을 측정했습니다.
+
 이 결과에서 두 질문이 이어졌습니다. [사람의 첫 답을 프로그램으로 바꾸면](partnership.md) 별도 400문제에서 5.02%포인트 올랐지만 여러 사람의 최빈 답은 그대로였습니다. [양쪽이 모두 놓친 네 문제](synthesis.md)는 예시를 연구한 뒤 모두 풀었습니다. 두 후속 실험의 결과를 아래 세 가지 원래 평가와 구분해 읽어 주세요.
 
 **[비교 탐색기 내려받기](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/comparison/explorer.html)** · [그림 문제별 집계 400행](../reports/induction/trials.csv)
