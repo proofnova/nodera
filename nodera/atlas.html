@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'sha256-__STYLE_HASH__'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>분야를 잇는 연구 도서관 · NODERA</title>
+<style>
+:root{
+ --ink:#193a44;--dim:#566c74;--line:#dce4e4;--teal:#08695e;--mint:#e5f5ee;
+ --paper:#f3f5f3;--night:#102d3b;--blue:#345985;
+ font:15px/1.65 "Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+ letter-spacing:-.022em;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,figure{margin:0}
+body{word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{color:inherit;font:inherit;letter-spacing:inherit;min-width:0;max-width:100%}
+button,select,summary{cursor:pointer}
+button{padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:left;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled),a:hover{color:var(--teal)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid #199884;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:720;line-height:1.38;letter-spacing:-.045em}
+h2{font-size:24px}
+h3{font-size:16px}
+small,.muted{color:var(--dim);font-size:13px}
+strong{font-weight:700}
+svg{display:block}
+.icon{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.sprite,.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.wrap{width:min(92vw,1480px);margin:auto}
+.row,.between,.chip,.primary,.light,.tag,.brand,.search,.field-name,.identity,.meta,.chips,.controls,.counter{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+header{background:var(--night);color:white}
+.topbar{min-height:64px;border-bottom:1px solid #94b2b22e}
+.brand{font:700 19px/1 Arial,sans-serif;letter-spacing:.21em;gap:12px}
+.brand svg{color:#8ce4c9;width:31px;height:35px}
+.brand span{font:600 11px/1.2 system-ui;letter-spacing:.18em;color:#a0c3c6;padding:3px 0 3px 16px;border-left:1px solid #45606b}
+.topbar .row{gap:20px}
+.topbar .help{color:#cbe0e0;font-size:14px}
+.topbar .help:hover{color:white}
+.primary,.light,.quiet{font-size:14px;border-radius:10px;min-height:41px;padding:8px 15px;line-height:1.4}
+.primary{color:white;background:var(--teal)}
+.primary:hover:not(:disabled){color:white;background:#09544c}
+.light{color:#133c3b;background:#abedcf}
+.light:hover:not(:disabled){background:#d0f9e4;color:#133c3b}
+.quiet{border:1px solid #cfdcda;background:white}
+.quiet:hover:not(:disabled){background:#e9f5ed}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:center;position:relative;min-height:227px}
+.intro{position:relative;z-index:1;padding:22px 0 29px}
+h1{font-size:clamp(29px,2.6vw,42px);font-weight:770;letter-spacing:-.053em}
+.intro p{color:#bcd4d7;font-size:15px;margin:7px 0 19px}
+.search{width:min(536px,100%);background:#fefefb;border:1px solid #fcfdf9;border-radius:12px;padding:0 14px;gap:11px;height:49px;color:var(--ink)}
+.search:focus-within{outline:3px solid #77d6bd;outline-offset:3px}
+.search input{background:none;border:0;outline:none;width:100%;height:100%;padding:0;appearance:none;font-size:15px}
+.search input::placeholder{color:#62777c}
+.search input::-webkit-search-cancel-button{display:none}
+.search .icon{color:#4b6a70;width:21px;height:21px}
+kbd{font:500 13px/1 system-ui;display:inline-grid;place-items:center;min-width:24px;height:24px;border:1px solid #d1dcdc;border-radius:5px;color:#66787a}
+#cover{position:absolute;inset:0 0 0 auto;height:100%;width:49%;overflow:visible}
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:20px 0}
+.filter{min-height:40px;border-radius:10px;background:#fff;border:1px solid #dce4e1;padding:7px clamp(10px,1vw,16px);color:#304e55;font-size:14px;gap:7px}
+.filter .icon{color:var(--tone,var(--dim));width:18px;height:18px}
+.filter small{font-size:12px;color:#64777b;font-weight:500;font-variant-numeric:tabular-nums}
+.filter[aria-pressed=true]{background:#193f49;color:#fff;border-color:#193f49}
+.filter[aria-pressed=true] .icon,.filter[aria-pressed=true] small{color:#b4e8d8}
+.filter:hover:not(:disabled){border-color:#699e98}
+.filter[aria-pressed=true]:hover{color:#fff}
+.natural{--tone:#08745d;--wash:#e1f5e9}.engineering{--tone:#325d9d;--wash:#eaf0ff}
+.health{--tone:#a54159;--wash:#fce8eb}.agriculture{--tone:#716322;--wash:#faf1d5}
+.social{--tone:#735299;--wash:#f1ebfc}.humanities{--tone:#9e5127;--wash:#fcecdc}
+.desk{display:grid;grid-template-columns:minmax(250px,25%) minmax(0,1fr) minmax(265px,26%);border:1px solid #d6e0df;box-shadow:0 4px 16px #182d3010;background:white;border-radius:19px;overflow:hidden;min-height:560px}
+.desk>*{min-width:0}
+.library{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.list-head{padding:19px 18px 15px}
+.list-head h2{font-size:17px}
+#matches{font-weight:600;font-size:13px;color:var(--teal)}
+#results{padding:0 9px 12px;overflow-y:auto;overscroll-behavior:contain;max-height:clamp(510px,63vh,860px);scrollbar-width:thin;scrollbar-color:#c6d7d1 transparent}
+#results button{width:100%;align-items:flex-start;flex-direction:column;border-radius:11px;gap:3px;padding:12px 13px;border:1px solid transparent;color:var(--ink)}
+#results button+button{margin-top:2px}
+#results button:hover{background:#f4f7f5}
+#results button[aria-pressed=true]{background:var(--wash);border-color:var(--tone)}
+.field-name{color:var(--tone);font-size:12px;font-weight:650;gap:6px}
+.field-name .icon{width:16px;height:16px}
+#results .subject{font-size:16px;line-height:1.55;letter-spacing:-.035em}
+#results .source{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 12px/1.55 system-ui;color:var(--dim);letter-spacing:0}
+article{padding:27px clamp(21px,2.1vw,35px) 24px}
+article .field-name{display:inline-flex;background:var(--wash);border-radius:8px;padding:4px 10px;font-size:13px}
+article .field-name .icon{width:17px;height:17px}
+#topic{font-size:clamp(24px,2.05vw,32px);margin:13px 0 10px}
+#topic:focus{outline:none}
+#topic:focus-visible{outline:2px solid #168e79;outline-offset:3px}
+.icon-btn{width:33px;height:33px;border:1px solid var(--line);border-radius:50%;background:white;flex:none}
+.icon-btn:hover:not(:disabled){background:#f2f6f3}
+.icon-btn .icon{width:17px}
+.counter{font:500 12px/1.4 system-ui;color:var(--dim)}
+.tag{border-radius:7px;background:#eff3f2;font-size:12px;font-weight:550;padding:4px 8px;line-height:1.4;letter-spacing:0;word-break:break-word}
+.tag:hover:not(:disabled),.tag.active{background:#d2eee2;color:#075b50}
+.chips{flex-wrap:wrap;gap:5px}
+.source-card{border:1px solid #dce5e5;padding:14px 16px 13px;border-radius:12px;margin-top:22px}
+.source-card .muted{display:flex;align-items:center;gap:6px;font-size:12px}
+.source-card .icon{width:16px;height:16px}
+#source-title{font:600 16px/1.5 system-ui, sans-serif;letter-spacing:-.015em;margin:6px 0;word-break:normal;overflow-wrap:anywhere}
+#source-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650}
+#domain{font:400 12px/1.5 system-ui;color:var(--dim);letter-spacing:0;word-break:break-all}
+.insight{margin:22px 0 20px}
+.insight h3,.question h3{display:flex;gap:8px;align-items:center;font-size:15px;letter-spacing:-.02em}
+.insight p,.question p{font-size:15px;line-height:1.85;margin-top:7px}
+.insight .icon{color:var(--teal)}
+.question{border-radius:13px;background:#edf6f1;padding:16px 18px 17px}
+.question h3{color:#0a6657}
+.question p{color:#17483f;font-weight:550}
+.question small{display:block;font-size:12px;margin-top:7px;color:#4b6b65}
+#metadata-only{margin-top:25px;padding:16px 18px;border-radius:10px;background:#f5f7f6;color:var(--dim);font-size:14px}
+.neighbours{background:#fafbf9;border-left:1px solid var(--line);padding:25px clamp(16px,1.55vw,26px) 22px}
+.neighbours h2{display:flex;align-items:center;gap:8px;font-size:18px}
+.neighbours h2 .icon{color:var(--teal)}
+#why{margin:7px 0 14px}
+#related{max-height:590px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c6d7d1 transparent}
+.match .imported{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;letter-spacing:0;color:var(--dim);margin-bottom:4px}
+.match{background:white;border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+.match+.match{margin-top:10px}
+.match h3{margin:7px 0 5px;font-size:16px}
+.match h3 button{font-weight:700;line-height:1.45}
+.match .shared{font-size:12px;letter-spacing:0;color:var(--dim);line-height:1.55;margin-bottom:7px}
+.pair{font-size:13px;gap:6px;color:var(--teal);line-height:1.65}
+.pair:hover{text-decoration:underline;text-underline-offset:3px}
+.pair .icon{width:16px;height:16px}
+#browse-all{margin-top:14px;width:100%}
+#empty{background:white;border:1px solid var(--line);border-radius:16px;padding:45px 20px;text-align:center}
+#empty p{margin:9px 0 18px;color:var(--dim)}
+#clear-all{margin:auto}
+footer{padding:19px 0 32px;color:var(--dim);font-size:12px;flex-wrap:wrap}
+dialog{border:none;border-radius:19px;padding:0;color:var(--ink);max-height:92dvh;width:min(705px,95vw);box-shadow:0 25px 100px #0b27354f}
+dialog::backdrop{background:#0b2532a3}
+dialog .inner{padding:23px 26px}
+dialog h2{font-size:23px}
+dialog h3{font-size:16px;margin:17px 0 4px}
+dialog p,dialog label,dialog summary{font-size:14px}
+dialog label{display:block;font-weight:650}
+dialog .intro-text{font-size:13px;color:var(--dim);margin:8px 0 16px}
+dialog select,dialog textarea{width:100%;display:block;padding:8px 10px;background:white;border:1px solid #b9cbcb;border-radius:9px;font-size:14px}
+dialog textarea{line-height:1.55;resize:vertical;min-height:68px;margin:5px 0 0}
+dialog textarea::placeholder{color:#64777c}
+dialog .counter{white-space:nowrap;font-size:12px}
+.pair-edit{padding:14px;background:#f2f6f4;border-radius:13px}
+.pair-edit .fixed{font-weight:650;font-size:15px}
+.pair-edit label{margin:10px 0 4px;font-size:13px}
+.pair-edit .muted{font-size:12px}
+#common{font-size:13px;color:#135d51;margin-top:8px}
+.form-line{margin-top:13px}
+dialog .controls{justify-content:flex-end;flex-wrap:wrap;margin:13px 0 0}
+dialog summary{font-size:13px;font-weight:600;color:var(--teal)}
+dialog details{margin-top:14px}
+dialog code{font:13px/1.55 ui-monospace,monospace;display:block;border-radius:8px;background:#edf3f1;padding:9px 10px;margin:8px 0}
+.message{font-size:13px;color:var(--teal);margin-top:9px}
+.error{color:#a4422e}
+.warn{background:#fff2df;border-radius:9px;font-size:13px;color:#854519;padding:9px 12px;margin-top:10px}
+#guide{width:min(536px,94vw)}
+#guide p{color:var(--dim);line-height:1.75}
+@media(max-width:1140px){
+ .wrap{width:95vw}.filters{padding:16px 0;gap:6px}.filter{padding:7px 10px;font-size:13px}.hero{min-height:216px}.desk{grid-template-columns:minmax(236px,25%) minmax(0,1fr) minmax(252px,26%)}.intro p{font-size:14px}
+}
+@media(max-width:950px){
+ .desk{grid-template-columns:minmax(220px,33%) minmax(0,1fr)}
+ .neighbours{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+ #related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.match+.match{margin:0}
+ #browse-all{width:auto}.hero{grid-template-columns:minmax(0,62%) 1fr;min-height:200px}.intro p{font-size:13px}
+ #cover{width:39%}.intro{padding:20px 0 23px}.search{height:44px}
+ .filter{padding:7px 10px;min-height:36px}.filter .icon{display:none}
+}
+@media(max-width:700px){
+ :root{font-size:14px}.wrap{width:calc(100% - 30px)}.topbar{min-height:58px}
+ .brand{font-size:15px;gap:7px;letter-spacing:.16em}.brand span{display:none}.brand svg{width:25px;height:29px}
+ .topbar .row{gap:12px}.topbar .help{font-size:12px}.help .icon{display:none}
+ .light,.primary,.quiet{font-size:13px;padding:8px 11px;min-height:37px}.light .icon{width:16px}
+ .hero{display:block;min-height:0}.intro{padding:21px 0 18px}.intro h1{font-size:clamp(22px,5.6vw,32px);max-width:72%}
+ .intro p{max-width:62%;font-size:12px;margin:6px 0 13px}.search{height:43px;padding:0 10px}.search input{font-size:14px}
+ #cover{width:39%;height:105px;top:2px;right:0}kbd{display:none!important}
+ .filters{display:flex;gap:5px;flex-wrap:wrap;padding:12px 0}
+ .filter{font-size:12px;padding:6px 9px;border-radius:8px;min-height:32px;gap:4px}.filter small{font-size:11px}
+ .desk{display:flex;flex-direction:column;border-radius:15px;min-height:0}
+ .library{border:0;border-bottom:1px solid var(--line)}.list-head{padding:12px 15px 9px}
+ .list-head h2{font-size:15px}
+ #results{display:flex;gap:8px;padding:0 11px 12px;max-height:none;overflow-x:auto;scroll-snap-type:x proximity}
+ #results button{min-width:min(66vw,240px);max-width:min(66vw,240px);scroll-snap-align:start;background:#f5f7f6;padding:10px;justify-content:flex-start}
+ #results button+button{margin:0}#results .source{font-size:11px}#results .subject{font-size:14px}
+ #results .field-name{font-size:11px}.field-name .icon{width:15px;height:15px}
+ article{padding:18px 16px 20px}#topic{font-size:23px;margin:10px 0}.source-card{margin-top:16px;padding:12px}
+ #source-title{font-size:15px}.insight{margin:18px 0}.insight p,.question p{font-size:14px}
+ .question{padding:13px}.question small{font-size:11px}
+ .neighbours{padding:18px 16px}#related{display:block}.match+.match{margin-top:9px}
+ #browse-all{width:100%}footer{font-size:11px}
+ dialog .inner{padding:17px 15px}dialog h2{font-size:20px}
+ dialog textarea,dialog select{font-size:15px}dialog .controls{gap:8px}
+}
+@media(max-width:370px){.topbar .help{font-size:0;gap:0}.topbar .help .icon{display:block}.filter{font-size:11px;padding:5px 7px}.intro h1{max-width:65%;font-size:23px}.intro p{font-size:12px}.intro #cover{top:14px}.light .icon{display:none}}
+@media print{header,.filters,.library,.controls,.neighbours,.icon-btn,.counter,dialog{display:none}.desk{display:block;border:none;box-shadow:none}#source-link::after{content:attr(href);display:block}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+ <defs>
+  <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0ZM12 6v14"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15m1-10H4v15h15v-6"/></symbol>
+  <symbol id="i-join" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l4-4a4.5 4.5 0 0 0-6-6l-2.5 2.5M14 10a4 4 0 0 0-6 0l-4 4a4.5 4.5 0 0 0 6 6l2.5-2.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-write" viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8m-12 4 1-5L18 2l4 4-9 9Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3q0 8-8 9 8 1 8 9 1-8 8-9-8-1-8-9ZM20 2v6M17 5h6"/></symbol>
+  <symbol id="i-natural" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="4.2" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.2" transform="rotate(-35 12 12)"/><circle fill="currentColor" cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-engineering" viewBox="0 0 24 24"><path d="M3 20V7m18 13V7M3 8q9 13 18 0M2 17h20M6 11v6m12-6v6m-6-3v3"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M3 12Q-1 3 8 4q3 .6 4 4 2-5 6-4 6 2 3 8l-9 9ZM3 12h5l2-3 3 6 2-3h6"/></symbol>
+  <symbol id="i-agriculture" viewBox="0 0 24 24"><path d="M12 21v-7Q2 14 3 5q8 0 9 9M12 11q0-9 10-9-1 9-10 9ZM5 21h14"/></symbol>
+  <symbol id="i-social" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 6 0 0 1 14 0v2M15 4q6 3 1 6m2 3q4 1 4 7"/></symbol>
+  <symbol id="i-humanities" viewBox="0 0 24 24"><path d="M2 8 12 3l10 5ZM3 21h18M6 10v8m6-8v8m6-8v8"/></symbol>
+ </defs>
+</svg>
+<header>
+  <div class="wrap topbar between">
+    <div class="brand"><svg viewBox="0 0 34 38" fill="currentColor" aria-hidden="true"><path d="M17 3 31 11V27L17 35 3 27V11Z M3 11 31 27 M3 27 31 11 M17 3V35" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="17" cy="3" r="2.7"/><circle cx="31" cy="11" r="2.7"/><circle cx="31" cy="27" r="2.7"/><circle cx="17" cy="35" r="2.7"/><circle cx="3" cy="27" r="2.7"/><circle cx="3" cy="11" r="2.7"/><circle cx="17" cy="19" r="4.2"/></svg>NODERA <span>ATLAS</span></div>
+    <div class="row"><button class="help" id="help" aria-label="이용 안내"><svg class="icon"><use href="#i-info"/></svg>이용 안내</button><button class="light" id="draft"><svg class="icon"><use href="#i-write"/></svg>연구 노트</button></div>
+  </div>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>분야를 잇는 연구 도서관</h1>
+      <p>서로 다른 분야에서 공통점을 찾고, AI와 검증할 질문을 기록해 보세요.</p>
+      <div class="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input type="search" id="query" aria-label="주제, 자료 제목, 키워드 검색" placeholder="주제, 자료 제목, 키워드로 검색" autocomplete="off" spellcheck="false">
+        <kbd id="shortcut" aria-hidden="true">/</kbd>
+        <button id="clear" aria-label="검색어 지우기" hidden><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <svg id="cover" viewBox="0 0 620 236" aria-hidden="true">
+      <defs>
+        <linearGradient id="page-a" x2=".85" y2=".3"><stop stop-color="#f9e4b3"/><stop offset=".6" stop-color="#fff5d7"/><stop offset="1" stop-color="#d9cda7"/></linearGradient>
+        <linearGradient id="page-b" x2="1" y2=".1"><stop stop-color="#eed5a1"/><stop offset=".17" stop-color="#fff3cf"/><stop offset="1" stop-color="#fff7df"/></linearGradient>
+        <radialGradient id="glow"><stop stop-color="#3d877d" stop-opacity=".65"/><stop offset="1" stop-color="#1b5664" stop-opacity="0"/></radialGradient>
+        <path id="star" d="M0-7 1.5-1.5 7 0 1.5 1.5 0 7-1.5 1.5-7 0-1.5-1.5Z" fill="#ffedbb"/>
+        <g id="sail"><path d="M2 0V-22L14-3Z" fill="#f2a969"/><path d="M0-15V0L-12-2Z" fill="#fff4bd"/><path d="m-15 1 31 1-6 5H-8Z" fill="#8dd2c2"/></g>
+      </defs>
+      <ellipse cx="314" cy="116" rx="305" ry="135" fill="url(#glow)"/>
+      <g fill="none" stroke="#6aa3a1">
+        <ellipse cx="311" cy="130" rx="273" ry="74" stroke-dasharray="2 6"/>
+        <ellipse cx="325" cy="123" rx="221" ry="87" stroke-opacity=".47" transform="rotate(-15 325 123)"/>
+        <path d="M67 174Q173-18 366 37T578 131M70 141Q102 194 310 145T527 43" stroke-dasharray="4 6" opacity=".8"/>
+      </g>
+      <use href="#star" x="51" y="81"/><use href="#star" x="178" y="85"/><use href="#star" x="267" y="32"/><use href="#star" x="552" y="63"/><use href="#star" x="470" y="161"/><use href="#star" x="388" y="85"/>
+      <g fill="#b1e3ce"><circle cx="154" cy="49" r="3"/><circle cx="228" cy="93" r="2.3"/><circle cx="218" cy="20" r="2"/><circle cx="361" cy="28" r="3"/><circle cx="530" cy="129" r="3"/><circle cx="85" cy="170" r="2"/><circle cx="573" cy="157" r="2"/><circle cx="327" cy="85" r="2"/></g>
+      <g transform="translate(92 123) rotate(-18)">
+        <circle r="25" fill="#e09356"/><path d="M-24-9Q-4-16 21-13M-25 0Q-6-6 24-5M-21 12Q0 5 24 7" fill="none" stroke="#f4bc74" stroke-width="5"/>
+        <path d="M-21-11C-81 1-16 18 31 5Q69-7 20-12" fill="none" stroke="#ffdfa1" stroke-width="4"/>
+        <circle cx="49" cy="-17" r="5" fill="#bce7c7"/>
+      </g>
+      <g transform="translate(221 50)" fill="none" stroke-width="2.2">
+        <ellipse rx="32" ry="12" transform="rotate(14)" stroke="#9be3cd"/><ellipse rx="33" ry="12" transform="rotate(74)" stroke="#96cbc6"/><ellipse rx="33" ry="12" transform="rotate(134)" stroke="#8fd6db"/>
+        <circle r="7" fill="#fad486"/><circle cx="-27" cy="-12" r="3.7" fill="#f99668"/><circle cx="4" cy="29" r="3.7" fill="#b4ecc5"/>
+      </g>
+      <g transform="translate(305 50)">
+        <path d="M-22 0 1-13 26-1 4 12Z" fill="#96ddcf"/><path d="M-22 0 4 12V38L-22 25Z" fill="#528d99"/><path d="M4 12 26-1V24L4 38Z" fill="#3c727d"/>
+        <path d="M-20 10 3 22 25 9M-20 18 3 31 25 17M-14-4 10 8V33M-5-9 18 3V28M14-7-9 6V31" fill="none" stroke="#bddfce" stroke-width="1.4"/>
+      </g>
+      <g transform="translate(437 54) rotate(18)">
+        <path d="M-14-29Q21-14-1 2T-12 35M10-32Q-17-13 2 3T11 31" stroke="#9fe4ce" stroke-width="4" fill="none"/>
+        <path d="M-8-25 6-27M-3-17 5-18M-4-8 6-9M-4 11H7M-7 19H9M-8 27H10" stroke="#f5b971" stroke-width="2"/>
+      </g>
+      <g transform="translate(503 99)" stroke-linejoin="round">
+        <path d="m-28-6 28-17 29 17Z" fill="#ffde9d"/><path d="m-18-9 18-10 19 10Z" fill="#d28c5f"/>
+        <path d="M-25-2H25M-26 31H26M-30 37H30" stroke="#ffefc2" stroke-width="4"/>
+        <path d="M-18 2V27M-6 2V27M6 2V27M18 2V27" stroke="#f0c387" stroke-width="7"/>
+        <path d="M-20 2V27M-8 2V27M4 2V27M16 2V27" stroke="#ffe6b0" stroke-width="2"/>
+      </g>
+      <g transform="translate(158 158) rotate(-19)">
+        <path d="M2 15Q1-6-19-44M-8-11 9-32" fill="none" stroke="#b3dea4" stroke-width="2.5"/>
+        <path d="M-8-17Q-48-12-47-40Q-17-43-8-17M-16-36Q-37-52-29-68Q-10-63-16-36M-7-11Q22-16 16-48Q-11-31-7-11" fill="#76c595"/>
+        <path d="M-8-17-39-35M-16-36-26-58M-7-11 10-38" stroke="#b2de9a" stroke-width="1.7"/>
+      </g>
+      <ellipse cx="316" cy="205" rx="193" ry="18" fill="#0a222f" opacity=".75"/>
+      <path d="M136 182 210 130 312 151 422 129 498 183 329 215H298Z" fill="#ce7349" stroke="#f0b070" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M146 181 151 167 295 189 314 201 418 163 480 171 484 182 332 209H295Z" fill="#d2af7b"/>
+      <path d="M146 170Q258 173 314 200 365 173 483 172L484 178Q354 188 327 207H299Q266 190 146 177Z" fill="#f5e3b8"/>
+      <path d="M152 174 213 111Q265 110 314 146V205Q259 171 152 174" fill="url(#page-a)" stroke="#eace97" stroke-width="1.5"/>
+      <path d="M314 145Q371 103 420 112L480 174Q364 174 314 205Z" fill="url(#page-b)" stroke="#eace97" stroke-width="1.5"/>
+      <g stroke="#b09f7b" stroke-width="1.5" fill="none" opacity=".85">
+        <path d="M219 125Q264 125 303 151M213 132Q262 131 297 155M207 138Q246 135 270 150M202 145Q255 143 299 168M195 152Q243 148 286 170M189 158Q231 156 260 166"/>
+        <path d="M326 150Q370 120 411 125M333 153Q379 129 418 131M329 162Q374 136 422 137M328 169Q353 153 382 149M331 181Q362 161 403 158"/>
+      </g>
+      <path d="M355 182 379 213 388 202 406 209 378 175Z" fill="#ca6749"/>
+      <g transform="translate(401 153)"><use href="#sail" transform="scale(.78)"/><path d="M-22 9Q-16 5-9 9T5 9T19 9M-14 14Q-8 10-1 14T12 14" stroke="#518d92" fill="none" stroke-width="1.6"/></g>
+      <path d="M284 126Q251 91 272 77M337 121Q357 94 380 101" stroke="#93dfc3" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+      <use href="#star" x="304" y="110"/>
+    </svg>
+  </div>
+</header>
+<main class="wrap">
+ <nav class="filters" id="filters" aria-label="연구 분야 선택"></nav>
+ <section id="empty" role="status" hidden>
+   <h2>조건에 맞는 자료가 없습니다</h2>
+   <p>다른 분야를 선택하거나 검색어를 줄여 보세요.</p>
+   <button class="primary" id="clear-all">모든 자료 보기</button>
+ </section>
+ <div class="desk" id="desk">
+   <section class="library" aria-labelledby="list-title">
+     <div class="between list-head"><h2 id="list-title">자료 목록</h2><span id="matches" role="status"></span></div>
+     <div id="results" role="group" aria-label="자료 목록. 방향키로 앞뒤 자료를 선택하세요."></div>
+   </section>
+   <article aria-labelledby="topic">
+     <div class="between">
+       <div id="field"></div>
+       <div class="counter">
+         <span id="position"></span>
+         <button id="prev" class="icon-btn" aria-label="이전 자료"><svg class="icon"><use href="#i-prev"/></svg></button>
+         <button id="next" class="icon-btn" aria-label="다음 자료"><svg class="icon"><use href="#i-next"/></svg></button>
+       </div>
+     </div>
+     <h2 id="topic" tabindex="-1" aria-live="polite"></h2>
+     <div class="chips" id="tags" role="group" aria-label="같은 키워드로 검색"></div>
+     <section class="source-card" aria-label="원자료">
+       <div class="between">
+         <span class="muted"><svg class="icon"><use href="#i-book"/></svg>원자료</span><span id="domain"></span>
+       </div>
+       <h3 id="source-title"></h3>
+       <a id="source-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">원문 열기<svg class="icon"><use href="#i-open"/></svg><span class="sr">외부 웹사이트, 새 탭</span></a>
+     </section>
+     <section id="insight" class="insight">
+       <h3><svg class="icon"><use href="#i-book"/></svg>NODERA의 해석</h3>
+       <p id="lesson"></p>
+     </section>
+     <section id="idea" class="question">
+       <h3><svg class="icon"><use href="#i-spark"/></svg>다음 연구 질문</h3>
+       <p id="question"></p><small>NODERA가 제안한 질문입니다. 이 가설은 여기서 검증하지 않았습니다.</small>
+     </section>
+     <p id="metadata-only" hidden>이 항목에는 서지 정보와 키워드만 있습니다. 연구 방법과 결과는 연결된 원문에서 확인하세요.</p>
+   </article>
+   <aside class="neighbours" aria-labelledby="related-title">
+     <h2 id="related-title"><svg class="icon"><use href="#i-join"/></svg>다른 분야와 연결하기</h2>
+     <p class="muted" id="why"></p>
+     <div id="related"></div>
+     <button class="quiet" id="browse-all"></button>
+   </aside>
+ </div>
+ <footer class="between"><span id="scope"></span><span>검색과 노트 작성은 오프라인에서 진행됩니다. 원문을 열 때만 외부 사이트로 이동합니다.</span></footer>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="inner">
+   <div class="between"><h2 id="guide-title">연구 도서관 이용 안내</h2><button class="icon-btn" id="guide-close" aria-label="이용 안내 닫기"><svg class="icon"><use href="#i-close"/></svg></button></div>
+   <h3>자료 찾기</h3>
+   <p>분야를 고르거나 검색창에 단어를 입력하세요. 여러 단어를 띄어 쓰면 모두 포함한 자료를 찾습니다. 키워드 버튼을 누르면 해당 키워드를 붙인 자료만 모아 볼 수 있습니다. 검색창으로 바로 가려면 <kbd>/</kbd> 키를 누르세요.</p>
+   <h3>원자료와 해석 구분하기</h3>
+   <p>제목 아래 원문 링크로 출처를 확인하세요. ‘NODERA의 해석’은 자료에서 배울 점을 정리한 해석입니다. ‘다음 연구 질문’은 새로 제안한 실험 아이디어입니다.</p>
+   <h3>다른 분야의 방법 빌려오기</h3>
+   <p>같은 키워드가 많이 겹치는 다른 분야의 자료부터 보여 줍니다. 키워드가 겹쳐도 그 방법이 다른 분야에서 같은 효과를 낸다고 볼 수는 없습니다. 비교할 대상, 측정값, 가설을 기각할 기준을 연구 노트에 적어 보세요.</p>
+   <h3>기록 남기기</h3>
+   <p>이 화면에서는 AI 모델을 호출하거나 실험을 실행하지 않습니다. 연구 노트는 이 탭에만 임시로 남습니다. 새로고침하거나 탭을 닫기 전에 JSON 파일로 저장하세요.</p>
+ </div>
+</dialog>
+<dialog id="notebook" aria-labelledby="book-title">
+ <div class="inner">
+   <div class="between"><h2 id="book-title">두 분야를 잇는 연구 노트</h2><button class="icon-btn" id="book-close" aria-label="연구 노트 닫기"><svg class="icon"><use href="#i-close"/></svg></button></div>
+   <p class="intro-text">두 자료에서 아이디어를 얻어 검증할 가설을 적어 보세요. 초안은 이 탭에만 남으며, 저장해도 실험은 실행되지 않습니다.</p>
+   <div class="pair-edit">
+     <div class="muted" id="left-field"></div><div class="fixed" id="left-title"></div>
+     <label for="other">연결할 다른 분야의 자료</label><select id="other"></select>
+     <div id="common"></div>
+     <details><summary>두 원자료의 제목과 연구 질문 보기</summary><div id="references"></div></details>
+   </div>
+   <div class="form-line">
+     <div class="between"><label for="proposal">무엇이 달라질 것으로 예상하나요?</label><span id="proposal-count" class="counter"></span></div>
+     <textarea required id="proposal" rows="2" aria-describedby="proposal-count" placeholder="예상하는 변화와 측정할 값을 적어 주세요."></textarea>
+   </div>
+   <div class="form-line">
+     <div class="between"><label for="method">어떻게 비교할까요?</label><span id="method-count" class="counter"></span></div>
+     <textarea required id="method" rows="2" aria-describedby="method-count" placeholder="어떤 조건을 같게 두고, 무엇을 바꿔서 측정할지 적어 주세요."></textarea>
+   </div>
+   <div class="form-line">
+     <div class="between"><label for="falsifier">어떤 결과가 나오면 가설을 기각할까요?</label><span id="falsifier-count" class="counter"></span></div>
+     <textarea required id="falsifier" rows="2" aria-describedby="falsifier-count" placeholder="예상과 다른 결과를 판단할 구체적인 기준을 적어 주세요."></textarea>
+   </div>
+   <details><summary>저장한 노트와 출처를 다시 확인하려면</summary>
+     <code>python3 -m nodera research review notebook.json</code>
+     <p class="muted">내 자료를 추가했다면 같은 명령에 <b>--library file.json</b>을 붙여 원래 사용한 자료 파일을 지정하세요. 명령은 자료 ID와 노트 형식을 확인합니다.</p>
+   </details>
+   <p id="notice" class="message" role="status"></p>
+   <div class="controls"><button id="later" class="quiet">잠시 닫기</button><button class="primary" id="download" disabled><svg class="icon"><use href="#i-write"/></svg>notebook.json 저장</button></div>
+ </div>
+</dialog>
+<script id="records" type="application/json">__RECORDS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const records=JSON.parse($("records").textContent);
+const fields={natural:"자연과학",engineering:"공학·기술",health:"의학·보건",agriculture:"농업과학",social:"사회과학",humanities:"인문·예술"};
+const tagsKO={measurement:"측정",data:"데이터",standards:"표준",water:"물",calibration:"보정",climate:"기후",observation:"관찰",uncertainty:"불확실성",ecology:"생태",evidence:"근거",mapping:"지도 제작",sampling:"표본 추출",verification:"검증",design:"설계",access:"접근성",participation:"참여",provenance:"출처",cooperation:"협력",governance:"공동 의사결정",consent:"동의",ethics:"윤리",transparency:"투명성",review:"검토",care:"돌봄",resilience:"회복력",memory:"기억",recovery:"복구",learning:"학습",interpretation:"해석",language:"언어",art:"예술"};
+const tagName=tag=>Object.hasOwn(tagsKO,tag)?tagsKO[tag]:tag;
+const byId=new Map(records.map(r=>[r.id,r]));
+const areas=new Set(records.map(r=>r.field));
+const index=records.map(r=>[r.id,r.topic,r.title,r.field,fields[r.field],r.lesson,r.question,...r.tags,...r.tags.map(tagName)].join(" ").toLowerCase());
+function create(tag,cls,txt){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  if(txt!==undefined)el.textContent=txt;
+  return el;
+}
+function icon(id){
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("class","icon");svg.setAttribute("aria-hidden","true");
+  const use=document.createElementNS(ns,"use");
+  use.setAttribute("href","#i-"+id);svg.append(use);return svg;
+}
+function fieldBadge(key){
+  const el=create("span","field-name "+key);
+  el.append(icon(key),document.createTextNode(fields[key]));return el;
+}
+function text(id,value){$(id).textContent=value}
+function sourceURL(raw){
+  try{
+    const url=new URL(raw);
+    if(url.protocol==="https:"&&!url.username&&!url.password&&!url.port)return url;
+  }catch{}
+  return null;
+}
+function shared(a,b){return a.tags.filter(tag=>b.tags.includes(tag)).sort()}
+function neighbours(record){
+  return records.filter(r=>r.field!==record.field)
+    .map(r=>({record:r,shared:shared(record,r)}))
+    .sort((a,b)=>b.shared.length-a.shared.length||(a.record.id<b.record.id?-1:1));
+}
+const wide=matchMedia("(min-width:701px)");
+let current=byId.get("usgs-streamflow")||records[0],area="all",found=[],related=[],expanded=false;
+const filters=new Map();
+for(const key of ["all",...Object.keys(fields)]){
+  const button=create("button","filter "+key);
+  button.append(icon(key),document.createTextNode(key==="all"?"전체":fields[key]),create("small"));
+  button.addEventListener("click",()=>{area=key;filter()});
+  filters.set(key,button);$("filters").append(button);
+}
+function filter(){
+  const query=$("query").value.trim().toLowerCase();
+  const terms=query.split(/\s+/).filter(Boolean);
+  const matches=records.filter((record,i)=>terms.every(word=>word.startsWith("#")?record.tags.includes(word.slice(1)):index[i].includes(word)));
+  for(const [key,button] of filters){
+    const n=key==="all"?matches.length:matches.filter(r=>r.field===key).length;
+    button.querySelector("small").textContent=n;
+    button.setAttribute("aria-pressed",area===key);
+    button.disabled=key!=="all"&&!areas.has(key);
+  }
+  found=area==="all"?matches:matches.filter(r=>r.field===area);
+  $("desk").hidden=!found.length;$("empty").hidden=!!found.length;
+  $("clear").hidden=!$("query").value;$("shortcut").hidden=!!$("query").value;
+  $("draft").disabled=!found.length||areas.size<2;
+  $("draft").title=areas.size<2?"분야가 다른 자료를 추가하면 연구 노트를 만들 수 있습니다.":"서로 다른 분야의 자료 두 건으로 연구 노트 만들기";
+  text("matches",found.length+"건");
+  const frag=document.createDocumentFragment();
+  for(const r of found){
+    const button=create("button",r.field);button.tabIndex=-1;button.setAttribute("aria-pressed","false");
+    button.append(fieldBadge(r.field),create("span","subject",r.topic),create("span","source",r.title));
+    button.addEventListener("click",()=>select(r));frag.append(button);
+  }
+  $("results").replaceChildren(frag);
+  if(found.length)select(found.includes(current)?current:found[0]);
+}
+function keepInView(button){
+  const list=$("results"),a=list.getBoundingClientRect(),b=button.getBoundingClientRect();
+  if(wide.matches){
+    if(b.top<a.top)list.scrollTop+=b.top-a.top-4;
+    else if(b.bottom>a.bottom)list.scrollTop+=b.bottom-a.bottom+6;
+  }else{
+    if(b.left<a.left||b.right>a.right)list.scrollLeft+=b.left-a.left-11;
+  }
+}
+function select(record){
+  current=record;expanded=false;
+  const pos=found.indexOf(record);
+  const buttons=$("results").children;
+  for(const prev of $("results").querySelectorAll('[aria-pressed="true"]')){prev.setAttribute("aria-pressed","false");prev.tabIndex=-1}
+  buttons[pos].tabIndex=0;
+  buttons[pos].setAttribute("aria-pressed","true");keepInView(buttons[pos]);
+  $("prev").disabled=pos===0;$("next").disabled=pos===found.length-1;
+  text("position",(pos+1)+" / "+found.length);
+  $("field").replaceChildren(fieldBadge(record.field));
+  text("topic",record.topic);text("source-title",record.title);
+  $("tags").replaceChildren();
+  for(const tag of record.tags){
+    const b=create("button","tag","#"+tag);
+    b.title=tagName(tag)+" 키워드로 검색";b.setAttribute("aria-label",b.title);
+    b.classList.toggle("active",$("query").value==="#"+tag);
+    b.onclick=()=>{
+      area="all";$("query").value=$("query").value==="#"+tag?"":"#"+tag;filter();
+      $("query").focus({preventScroll:true});
+    };
+    $("tags").append(b);
+  }
+  const url=sourceURL(record.url);
+  $("source-link").hidden=!url;
+  if(url)$("source-link").href=url.href;
+  else $("source-link").removeAttribute("href");
+  text("domain",url?url.hostname:"원문 주소를 확인하세요");
+  text("lesson",record.lesson);text("question",record.question);
+  $("insight").hidden=!record.lesson.trim();$("idea").hidden=!record.question.trim();
+  $("metadata-only").hidden=!!(record.lesson.trim()||record.question.trim());
+  related=neighbours(record);
+  displayConnections();
+}
+function openRelated(record){
+  current=record;area="all";$("query").value="";filter();
+  $("topic").focus();
+}
+function displayConnections(){
+  const connections=related.filter(item=>item.shared.length);
+  text("why",connections.length?"키워드가 겹치는 다른 분야의 자료 "+connections.length+"건입니다. 제목을 눌러 읽거나 두 자료를 함께 기록하세요.":
+    related.length?"같은 키워드가 있는 다른 분야의 자료가 없습니다. 직접 두 자료를 골라 비교할 수 있습니다.":"연결할 다른 분야의 자료가 없습니다.");
+  const box=$("related");box.replaceChildren();box.scrollTop=0;
+  for(const {record,shared} of connections.slice(0,expanded?connections.length:3)){
+    const card=create("div","match"),heading=create("h3"),read=create("button","",record.topic);
+    read.onclick=()=>openRelated(record);read.title=record.title;
+    const pair=create("button","pair");pair.append(icon("write"),document.createTextNode("함께 연구하기"));
+    pair.setAttribute("aria-label",record.topic+" 자료와 함께 연구하기");
+    pair.onclick=()=>openNote(record);
+    heading.append(read);
+    const common=create("p","shared","공통 키워드 · "+shared.map(tagName).join(", "));common.title=shared.join(", ");
+    card.append(fieldBadge(record.field),heading);
+    if(!record.lesson&&!record.question)card.append(create("span","imported",record.title));
+    card.append(common,pair);box.append(card);
+  }
+  $("browse-all").hidden=!related.length||(connections.length>0&&connections.length<=3);
+  text("browse-all",!connections.length?"다른 분야 직접 선택":expanded?"간단히 보기":"연결된 "+connections.length+"건 모두 보기");
+  $("browse-all").onclick=()=>{
+    if(!connections.length){openNote();return}
+    expanded=!expanded;displayConnections();
+    if(!expanded)$("related-title").scrollIntoView({block:"nearest"});
+    else $("related").children[3].querySelector("button").focus();
+  };
+}
+function reset(){
+  $("query").value="";area="all";filter();$("query").focus();
+}
+$("results").addEventListener("keydown",e=>{
+  const i=found.indexOf(current);
+  const positions={ArrowUp:i-1,ArrowLeft:i-1,ArrowDown:i+1,ArrowRight:i+1,Home:0,End:found.length-1};
+  if(!Object.hasOwn(positions,e.key))return;
+  e.preventDefault();
+  const next=positions[e.key];
+  if(found[next]){select(found[next]);$("results").children[next].focus({preventScroll:true})}
+});
+$("query").addEventListener("input",filter);
+$("prev").onclick=()=>select(found[found.indexOf(current)-1]);
+$("next").onclick=()=>select(found[found.indexOf(current)+1]);
+$("clear").onclick=()=>{$("query").value="";filter();$("query").focus()};
+$("clear-all").onclick=reset;
+$("help").onclick=()=>$("guide").showModal();
+$("guide-close").onclick=()=>$("guide").close();
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!document.querySelector("dialog[open]")&&document.activeElement!==$("query")){
+    e.preventDefault();$("query").focus();$("query").select();
+  }
+});
+const limits={proposal:500,method:1000,falsifier:1000};
+const drafts=new Map(),lastPartner=new Map();
+let partner;
+function draftKey(){return current.id+"|"+partner.id}
+function remember(){
+  const values={};
+  for(const key of Object.keys(limits))values[key]=$(key).value;
+  drafts.set(draftKey(),values);
+}
+function cleanText(raw,limit){
+  if(/[\p{Cc}\p{Cf}\p{Cs}]/u.test(raw.replaceAll("\n","")))return null;
+  const value=raw.trim();
+  return value&&Array.from(value).length<=limit?value:null;
+}
+function validate(){
+  const result={schema_version:1,sources:[current.id,partner.id]};
+  let complete=partner.field!==current.field,invalid=false;
+  for(const [key,limit] of Object.entries(limits)){
+    const raw=$(key).value,n=Array.from(raw.trim()).length,value=cleanText(raw,limit);
+    const bad=!!n&&!value;
+    text(key+"-count",n+" / "+limit);
+    $(key+"-count").classList.toggle("error",bad);$(key).setAttribute("aria-invalid",bad);
+    if(!value)complete=false;
+    if(bad)invalid=true;
+    result[key==="proposal"?"question":key]=value;
+  }
+  $("download").disabled=!complete;$("notice").classList.toggle("error",invalid);
+  text("notice",invalid?"글자 수를 확인하고 줄바꿈 이외의 제어 문자나 숨은 서식 문자를 지워 주세요.":
+    complete?"두 자료의 ID와 작성한 세 항목을 JSON으로 저장합니다.":"가설, 비교 방법, 기각 기준을 모두 적어 주세요.");
+  return complete?result:null;
+}
+function changePartner(r){
+  partner=r;lastPartner.set(current.id,r);
+  const common=shared(current,partner);
+  text("common",common.length?"공통 키워드 · "+common.map(tagName).join(", "):"겹치는 키워드가 없습니다. 비교하려는 두 방법의 관계를 직접 설명해 주세요.");
+  const refs=$("references");refs.replaceChildren();
+  for(const record of [current,partner]){
+    refs.append(create("h3","",record.title),create("p","muted",record.question.trim()?"제안된 질문 · "+record.question:"서지 정보만 등록된 자료입니다."));
+  }
+  const draft=drafts.get(draftKey());
+  for(const key of Object.keys(limits))$(key).value=draft?.[key]||"";
+  validate();
+}
+function openNote(target){
+  if(!related.length)return;
+  const other=target||lastPartner.get(current.id)||related[0].record;
+  text("left-field","기준 자료 · "+fields[current.field]);text("left-title",current.topic);
+  $("other").replaceChildren(...related.map(({record})=>{
+    const label=fields[record.field]+" · "+record.topic+" — "+record.title;
+    return new Option(label,record.id,false,other.id===record.id);
+  }));
+  changePartner(other);$("notebook").showModal();
+}
+$("draft").onclick=()=>openNote();
+$("other").onchange=()=>{remember();changePartner(byId.get($("other").value))};
+for(const key of Object.keys(limits))$(key).oninput=()=>{remember();validate()};
+$("later").onclick=$("book-close").onclick=()=>$("notebook").close();
+$("download").onclick=()=>{
+  const note=validate();if(!note)return;
+  const file=new Blob([JSON.stringify(note,null,2)+"\n"],{type:"application/json"});
+  const link=create("a");link.href=URL.createObjectURL(file);link.download="notebook.json";
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  text("notice","다운로드를 요청했습니다. 저장한 파일을 확인하세요.");
+};
+text("scope",areas.size+"개 분야 · 자료 "+records.length+"건 · NODERA ATLAS");
+filter();
+</script>
+</body>
+</html>

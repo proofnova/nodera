@@ -92,6 +92,24 @@ def _tool(name, description, properties, required):
 
 TOOLS = [
     _tool(
+        "list_studies",
+        "Read bundled study outcomes including failed criteria, limitations and follow-up questions.",
+        {},
+        [],
+    ),
+    _tool(
+        "search_research",
+        "Find curated public source records. Lessons are interpretations and questions are untested.",
+        {"query": {"type": "string", "maxLength": 300}},
+        ["query"],
+    ),
+    _tool(
+        "connect_research",
+        "Find sources from other disciplines with shared tags. No network access.",
+        {"id": {"type": "string", "maxLength": 60}},
+        ["id"],
+    ),
+    _tool(
         "list_briefs", "List published NODERA summaries, newest first. Pass next_before as before.", PAGE, []
     ),
     _tool(
@@ -123,7 +141,22 @@ class _MCP:
         self.calls += 1
         if self.calls > 60:
             raise _RPCError(-32000, "Tool request limit reached. Retry shortly.")
-        if params.get("name") == "list_briefs":
+        if params.get("name") == "list_studies" and not args:
+            from . import academy
+
+            result = academy.findings()
+        elif params.get("name") in ("search_research", "connect_research"):
+            from . import academy
+
+            catalog = academy.catalog()
+            if params["name"] == "search_research" and set(args) == {"query"}:
+                items = academy.search(catalog, args["query"])
+            elif params["name"] == "connect_research" and set(args) == {"id"}:
+                items = academy.connect(catalog, args["id"])
+            else:
+                raise ValueError
+            result = dict(items=items, scope="bundled references only")
+        elif params.get("name") == "list_briefs":
             result = _list(*_page(self.inbox, args))
         elif params.get("name") == "get_brief" and set(args) == {"id"}:
             event = self.inbox.get_event(_id(args["id"]))

@@ -150,6 +150,48 @@ nav{font-size:14px;gap:29px!important;color:var(--dim);font-weight:550}
 #allDesigns{padding:0;font-size:13px;color:var(--leaf);margin-top:8px}
 .note{padding:13px 2px 0;display:flex;align-items:flex-start;gap:8px;color:var(--dim);font-size:13px}
 .note .icon{width:16px;height:16px;margin-top:3px}
+.evidence{margin-top:20px;background:#123f39;border-color:#123f39;color:#fff}
+.evidence-head{padding:23px 26px 20px;display:grid;grid-template-columns:minmax(300px,.86fr) minmax(0,1.65fr);align-items:center;gap:20px}
+.evidence-title{display:flex;align-items:center;gap:17px}
+.evidence-title svg{flex:none;width:100px}
+.evidence-title h2{font-size:22px;margin:3px 0 5px}
+.evidence-title p,.evidence-facts p{font-size:13px;color:#d1e6dc}
+.evidence-title .eyebrow{color:#a6eec5;letter-spacing:.04em;font-size:12px}
+.evidence-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.evidence-facts>div{border-left:1px solid #ffffff36;padding-left:clamp(15px,1.65vw,26px);padding-right:10px}
+.evidence-facts dt{font-size:14px;font-weight:550;color:#e4f4eb}
+.evidence-facts dd{font:700 32px/1.2 Arial,sans-serif;letter-spacing:-.03em;color:#aff3cd;white-space:nowrap;margin:6px 0 5px}
+.evidence-facts dd.problem,.evidence-info .problem{color:#ffc99a}
+.evidence-facts dd small{font:500 15px/1.2 system-ui;letter-spacing:0;color:#dcece1;margin-left:6px}
+.evidence-facts dt small{display:block;color:#bbd8cb;font-size:12px;font-weight:400}
+.evidence-info{margin:0 26px;padding:14px 0 16px;border-top:1px solid #ffffff26;display:flex;align-items:baseline;gap:6px 15px;flex-wrap:wrap;font-size:13px;color:#d1e6dc}
+.evidence-info strong{color:#b9f1d2}
+.evidence-info button{margin-left:auto;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.evidence-info button:hover:not(:disabled){color:#aff3cd}
+#breakdown{background:#f6faf6;color:var(--ink);padding:13px 25px 20px}
+#breakdown .scroll{margin:0}
+#breakdown th{background:#f6faf6}
+#breakdown th[scope=row]{font-weight:500;position:static}
+#breakdown td.problem{color:var(--terra)}
+#breakdown td{font-weight:600}
+#breakdown p{margin-top:8px}
+@media(max-width:1100px){
+  .evidence-head{grid-template-columns:1fr;gap:18px}
+  .evidence-title svg{width:84px}
+  .evidence-facts>div:first-child{border-left:0;padding-left:0}
+  .evidence-info button{margin-left:0}
+}
+@media(max-width:650px){
+  .evidence{margin-top:14px}.evidence-head{padding:18px 16px 9px;gap:12px}
+  .evidence-title{gap:12px}.evidence-title h2{font-size:19px}
+  .evidence-title svg{width:69px}.evidence-title p{font-size:12px}
+  .evidence-facts{grid-template-columns:1fr}
+  .evidence-facts>div{display:flex;align-items:center;gap:6px;padding:9px 0;border-left:0;border-top:1px solid #ffffff20}
+  .evidence-facts dt{font-size:13px}.evidence-facts dd{font-size:24px;margin:0 0 0 auto}
+  .evidence-facts dd small{font-size:12px}
+  .evidence-info{margin:0 16px;font-size:12px;flex-direction:column}
+  #breakdown{padding:12px 16px}
+}
 .plots{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin:24px 0 20px}
 .plots .sheet,.policy{padding:23px 25px}
 .plots .between,.policy .between{flex-wrap:wrap}
@@ -426,6 +468,42 @@ legend{padding:0;font-weight:650}
     </aside>
   </section>
   <div class="note"><svg class="icon"><use href="#i-info"/></svg><span id="context"></span></div>
+  <section class="sheet evidence" id="evidence" aria-labelledby="evidence-title" hidden>
+    <div class="evidence-head">
+      <div class="evidence-title">
+        <svg viewBox="0 0 118 104" aria-hidden="true">
+          <ellipse cx="59" cy="90" rx="56" ry="10" fill="#0a332f"/>
+          <path d="M15 66V88M65 66V88M17 87 62 68M17 68 62 87" stroke="#d6b071" stroke-width="5"/>
+          <path d="M8 21V67Q40 83 72 67V21Z" fill="#f4d59b" stroke="#f8efd0" stroke-width="2"/>
+          <path d="M12 22V64Q40 78 68 64V22" fill="#3a9da6"/>
+          <path d="M12 36Q25 32 38 37T68 36V65Q40 78 12 64Z" fill="#267d89"/>
+          <ellipse cx="40" cy="21" rx="32" ry="9" fill="#8de4db" stroke="#ffebba" stroke-width="3"/>
+          <path d="M17 43h7m-7 8h4m-4 8h7" stroke="#a0eada" stroke-width="2" stroke-linecap="round"/>
+          <text x="44" y="57" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="bold">24</text>
+          <path d="M66 24h13q16 0 16 14v5" stroke="#edd09a" stroke-width="13" fill="none"/>
+          <path d="M63 21h14q18 0 18 18v11" stroke="#8de4db" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M95 57q-13 14-5 18a8 8 0 0 0 10 0q8-4-5-18" fill="#91eadd"/>
+          <path d="M81 82q14 6 28 0m-22 7q8 3 16 0" stroke="#64bdba" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div><div id="period" class="eyebrow"></div><h2 id="evidence-title" data-t="넘치는 물만 나눈 결과|Sharing only the overflow"></h2>
+          <p data-t="주민에게 먼저 공급하고, 물탱크에 24단위를 채운 뒤 남은 물만 보냅니다.|Villages meet local needs, fill a 24-unit tank and send only the excess."></p>
+        </div>
+      </div>
+      <dl class="evidence-facts">
+        <div><dt><span data-t="누적 공급량 차이|Change in supply"></span><small data-t="설계만 공유할 때와 비교|vs. designs only"></small></dt><dd id="benefit"></dd></div>
+        <div><dt><span data-t="물을 덜 받은 경우|Cases with less water"></span><small data-t="설계만 공유할 때와 비교|vs. designs only"></small></dt><dd id="harms"></dd></div>
+        <div><dt><span data-t="누적 공급량 차이|Change in supply"></span><small data-t="일반 공유와 비교|vs. standard sharing"></small></dt><dd id="tradeoff"></dd></div>
+      </dl>
+    </div>
+    <div class="evidence-info">
+      <strong id="stocks"></strong><span id="scope"></span>
+      <button id="show-breakdown" aria-expanded="false" aria-controls="breakdown" data-t="마을별 비교|Compare villages"></button>
+    </div>
+    <div id="breakdown" hidden>
+      <div class="scroll" tabindex="0"><table id="by-village" aria-labelledby="evidence-title"></table></div>
+      <p class="muted" data-t="세 조건의 강우와 빗물받이 설계는 같습니다. 일반 공유는 헌장의 비축량을 남기고, 설계만 공유하면 물은 보내지 않습니다. 공급량은 주민에게 전달된 물의 합계입니다.|The three conditions use identical rainfall and collection designs. Standard sharing keeps the charter reserve. Designs only sends no water. Supply is the total delivered to residents."></p>
+    </div>
+  </section>
   <div class="plots" id="compare">
     <section class="sheet">
       <div class="between"><h2 data-t="세대별 실험 비교|Across generations"></h2><select id="measure"></select></div>
@@ -499,8 +577,16 @@ const helpers=[
   "다른 마을의 이전 설계를 그대로 쓰거나 조합한 마을 수입니다.|Villages using an earlier design from another village directly or in a new design."
 ];
 const names=["솔여울|Pine Bend","달고개|Moon Hill","들꽃|Wildflower","돌다리|Stonebridge","새봄|Spring","갈대숲|Reedbank","이슬|Dewdrop","안개골|Mist Vale","너른들|Meadow","물빛|Bluewater","소담|Sodam","버들|Willow"];
-const colours=["#167865","#99602b","#5366af","#984770"];
-let en=false, mode=0, metric=0, gen=count, selected=1, timer=0, draftSource;
+const colours=["#167865","#99602b","#5366af","#984770","#086d99"];
+const hasProtection=timeline.length>0&&timeline.every(r=>r.protected);
+if(hasProtection){
+  modes.push("protected");
+  labels[0]="일반 공유|Standard sharing";
+  labels.push("넘치는 물만 공유|Overflow only");
+  descriptions.push("설계를 나누고, 각 마을에서 물탱크를 가득 채운 뒤 넘치는 물만 보냅니다.|Villages share designs and donate only after filling their tanks.");
+  $("evidence").hidden=false;
+}
+let en=false, mode=hasProtection?modes.indexOf("protected"):0, metric=0, gen=count, selected=1, timer=0, draftSource;
 const tr=s=>s.split("|")[en?1:0];
 const title=id=>tr(names[id-1]);
 const village=id=>id+" · "+title(id);
@@ -712,6 +798,59 @@ function switchPane(designs){
   $("balance-tab").setAttribute("aria-pressed",!designs);$("design-tab").setAttribute("aria-pressed",designs);
   $("balance").hidden=designs;$("designs").hidden=!designs;
 }
+// One paired observation is one village in one generation. Never cancel a loss
+// against the same village's later gain or a gain somewhere else.
+function compareSupply(rows){
+  const villages=rows[0].local.villages.map(v=>({id:v.id,local:0,standard:0,overflow:0,less:0,more:0,stockChanges:0}));
+  for(const r of rows){
+    for(const v of villages){
+      const k=v.id-1,base=r.local.villages[k],safe=r.protected.villages[k];
+      v.local+=base.served;
+      v.standard+=r.commons.villages[k].served;
+      v.overflow+=safe.served;
+      v.less+=Number(safe.served<base.served);
+      v.more+=Number(safe.served>base.served);
+      v.stockChanges+=Number(safe.stored!==base.stored);
+    }
+  }
+  const sum=key=>villages.reduce((n,v)=>n+v[key],0);
+  return {villages,pairs:villages.length*rows.length,benefit:sum("overflow")-sum("local"),
+    tradeoff:sum("overflow")-sum("standard"),less:sum("less"),more:sum("more"),stockChanges:sum("stockChanges")};
+}
+function fairness(){
+  if(!hasProtection)return;
+  const stats=compareSupply(timeline.slice(0,gen));
+  const delta=n=>(n>0?"+":n<0?"−":"")+format(Math.abs(n));
+  text("period",(en?"CUMULATIVE · ":"누적 비교 · ")+(gen===1?generation(1):en?"GENERATIONS 1–"+gen:"1~"+gen+"세대"));
+  for(const key of ["benefit","tradeoff"]){
+    const amount=stats[key];
+    $(key).replaceChildren(document.createTextNode(delta(amount)),element("small",tr("단위|units")));
+    $(key).classList.toggle("problem",amount<0);
+  }
+  $("harms").replaceChildren(document.createTextNode(format(stats.less)),element("small","/ "+format(stats.pairs)+tr("건| cases")));
+  $("harms").classList.toggle("problem",stats.less>0);
+  $("stocks").classList.toggle("problem",stats.stockChanges>0);
+  text("stocks",stats.stockChanges?
+    (en?"Closing reserves differed from designs only in "+format(stats.stockChanges)+" cases.":"설계만 공유할 때와 세대 말 저장량이 다른 경우가 "+format(stats.stockChanges)+"건입니다."):
+    tr("세대 말 저장량은 모든 마을에서 매번 설계만 공유할 때와 같았습니다.|Every village ended each generation with the same reserve as under designs only."));
+  const unchanged=stats.pairs-stats.more-stats.less;
+  text("scope",en?"In this run, comparing each village each generation with designs only, "+format(stats.more)+" cases gained water and "+format(unchanged)+" were unchanged.":
+    "이 실험에서 설계만 공유할 때와 마을별로 매 세대를 비교하면 "+format(stats.more)+"건은 공급량이 늘고 "+format(unchanged)+"건은 같았습니다.");
+  const table=$("by-village");table.replaceChildren();
+  const head=table.createTHead().insertRow();
+  for(const title of ["마을|Village","설계만 공유|Designs only","일반 공유|Standard sharing","넘치는 물만 공유|Overflow only","덜 받은 횟수¹|Cases with less¹","저장량 차이 횟수¹|Reserve mismatches¹"]){
+    const th=element("th",tr(title));th.scope="col";head.append(th);
+  }
+  const body=table.createTBody();
+  for(const v of stats.villages){
+    const line=body.insertRow(),name=element("th",village(v.id));name.scope="row";line.append(name);
+    for(const key of ["local","standard","overflow","less","stockChanges"]){
+      const diff=key==="less"||key==="stockChanges";
+      line.append(element("td",format(v[key])+(diff?" / "+gen:""),diff&&v[key]?"problem":""));
+    }
+  }
+  table.createCaption().textContent=tr("¹ 넘치는 물만 공유한 결과를 설계만 공유한 결과와 비교합니다.|¹ Overflow only compared with designs only.");
+}
 function rank(){
   const totals=arm().villages.map(v=>({id:v.id,short:0,units:0}));
   for(let i=0;i<gen;i++)for(const v of timeline[i][modes[mode]].villages){
@@ -770,9 +909,9 @@ function plot(){
   }
   svg(graph,"path",{d:"M"+x(gen-1)+" "+top+"V"+bottom,stroke:"#698178","stroke-width":1.4});
   const key=$("lines");key.replaceChildren();
-  for(const i of [0,1,2,3].sort((i,j)=>(i===mode)-(j===mode))){
+  for(const i of [...modes.keys()].sort((i,j)=>(i===mode)-(j===mode))){
     const active=mode===i,s=series[i];
-    svg(graph,"polyline",{points:s.map((v,k)=>x(k)+","+y(v)).join(" "),fill:"none",stroke:colours[i],"stroke-linejoin":"round","stroke-width":active?3.3:1.9,"stroke-dasharray":active?"none":["7 3","5 3","2 2","10 3 2 3"][i],opacity:active?1:.78});
+    svg(graph,"polyline",{points:s.map((v,k)=>x(k)+","+y(v)).join(" "),fill:"none",stroke:colours[i],"stroke-linejoin":"round","stroke-width":active?3.3:1.9,"stroke-dasharray":active?"none":["7 3","5 3","2 2","10 3 2 3","12 4"][i],opacity:active?1:.78});
     svg(graph,"circle",{cx:x(gen-1),cy:y(s[gen-1]),r:active?5.3:3.4,fill:colours[i],stroke:"white","stroke-width":1.3});
   }
   labels.forEach((label,i)=>{
@@ -809,6 +948,7 @@ function charterSummary(){
   $("policy").replaceChildren(...items.map(s=>element("span",s)));
   const start=config.charters.filter(c=>c.generation<=gen).at(-1).generation;
   text("policy-info",(en?"In force since generation "+start+". ":start+"세대부터 시행 중입니다. ")+tr("공통 목표는 물이 충분한 경우에만 달성할 수 있습니다. 물 나눔을 꺼도 설계의 공유 여부는 실험 조건을 따릅니다.|The initial target depends on available water. The transfer veto does not determine whether designs are shared."));
+  if(hasProtection)$("policy-info").append(document.createTextNode(tr(" 넘치는 물만 공유할 때는 비축량 설정과 무관하게 24단위를 먼저 채웁니다.| Overflow only always fills 24 units before giving, regardless of the reserve setting.")));
 }
 function render(){
   const a=arm(),short=a.villages.filter(v=>v.served<v.need).length;
@@ -823,7 +963,7 @@ function render(){
   text("position",generation(gen));text("end",en?count+" total":"전체 "+count+"세대");
   $("prev").disabled=gen<=1;$("next").disabled=gen>=count;$("play").disabled=count===1;
   text("context",tr(descriptions[mode])+" "+(!row().rules.sharing?tr("헌장에 따라 이번 세대에는 물을 나누지 않습니다.|The charter blocks water transfers this generation."):tr("마을을 선택하면 그 마을이 주고받은 물이 진하게 표시됩니다.|Choose a village to highlight its transfers.")));
-  updateMap();account();rank();plot();charterSummary();
+  updateMap();account();rank();plot();charterSummary();fairness();
 }
 function pause(){
   clearInterval(timer);timer=0;$("play-icon").setAttribute("href","#i-play");label("play","세대별 재생|Play generations");
@@ -846,7 +986,11 @@ function language(){
   }))label(id,name);
   text("lead",en?N+" AI villages test rain collectors and share water through drought.":N+"개 AI 마을이 빗물 모으는 법을 시험하고 가뭄에 물을 나눕니다.");
   text("meta",(en?"Seed ":"시드 ")+config.seed+"  ·  "+count+tr("세대| generations")+"  ·  "+tr("오프라인 보고서|Offline report"));
-  text("method",en?"Each village has "+config.trials+" trials per generation. AI agents combine layouts for 24 collectors on an 8×8 grid. A peer tests the candidate under three separate rainfall scenarios. At least a quarter of rainfall stays in the watershed. All four conditions face the same rain and use the same trial budget, storage and charter.":"각 마을은 세대마다 "+config.trials+"회 시도하며 8×8 격자에 빗물받이 24개를 배치하는 설계를 조합합니다. 이웃 마을이 별도의 강우 조건 세 가지에서 후보를 검토합니다. 빗물의 4분의 1 이상은 유역에 남깁니다. 네 조건은 같은 강우와 시도 횟수, 저장 용량, 헌장으로 비교합니다.");
+  text("method",en?"Each village has "+config.trials+" trials per generation. AI agents combine layouts for 24 collectors on an 8×8 grid. A peer tests the candidate under three separate rainfall scenarios. At least a quarter of rainfall stays in the watershed. All conditions face the same rain and use the same trial budget, storage and charter.":"각 마을은 세대마다 "+config.trials+"회 시도하며 8×8 격자에 빗물받이 24개를 배치하는 설계를 조합합니다. 이웃 마을이 별도의 강우 조건 세 가지에서 후보를 검토합니다. 빗물의 4분의 1 이상은 유역에 남깁니다. 모든 조건은 같은 강우와 시도 횟수, 저장 용량, 헌장으로 비교합니다.");
+  if(hasProtection){
+    const note=tr(" 넘치는 물만 공유할 때는 비축량 설정과 관계없이 24단위를 남긴 뒤 물을 보냅니다. 나눔 중단과 마을별 기부 제외는 그대로 적용됩니다.| Overflow only always keeps 24 units before donating, regardless of the reserve setting. Transfer vetoes and village opt-outs still apply.");
+    $("method").append(document.createTextNode(note));
+  }
   choices("mode",labels.map(tr),mode);choices("measure",metrics.map(tr),metric);
   buildMap();table();render();
 }
@@ -882,8 +1026,9 @@ function edit(){
   text("draft-intro",generation(gen)+" · "+tr("이 세대의 헌장을 바탕으로 초안을 만듭니다. 저장해도 현재 보고서나 실험은 바뀌지 않습니다.|Start from the rules for this generation. Saving does not change this report or run the simulation."));
   const extend=Math.min(4,128-count);
   const resume=extend>0?"python3 -m nodera resume-commons runs/basin --extend "+extend+" --charter charter.json":"";
-  const create="python3 -m nodera commons --villages "+N+" --charter charter.json --out runs/new-basin";
+  const create="python3 -m nodera commons "+(hasProtection?"--protect ":"")+"--villages "+N+" --charter charter.json --out runs/new-basin";
   text("apply-help",tr("저장한 파일을 프로젝트 폴더로 옮기고, 터미널에서 아래 예시의 경로를 내 경로로 바꿔 실행하세요. |Move the file to the project folder and adapt the example path in your terminal. ")+(extend?tr("완료된 내 실험을 연장하면 다음 세대부터 적용됩니다.|Extend your completed run to apply the rules from the next generation."):tr("128세대에 도달했습니다. 새 실험을 시작하세요.|The 128-generation limit is reached. Start a new run.")));
+  if(hasProtection)$("draft-intro").append(document.createTextNode(tr(" 넘치는 물만 공유하는 조건에서는 비축량을 바꿔도 탱크 24단위를 먼저 채웁니다.| Overflow only still fills the 24-unit tank first, regardless of the reserve setting.")));
   text("command",resume||create);text("new-run",create);
   resetDraft();$("editor").showModal();
 }
@@ -903,6 +1048,10 @@ $("prev").onclick=()=>go(gen-1);$("next").onclick=()=>go(gen+1);
 $("older").onclick=()=>stepTown(-1);$("newer").onclick=()=>stepTown(1);
 $("design-tab").onclick=()=>switchPane(true);$("balance-tab").onclick=()=>switchPane(false);
 $("play").onclick=play;$("language").onclick=()=>{en=!en;language()};
+$("show-breakdown").onclick=()=>{
+  pause();$("breakdown").hidden=!$("breakdown").hidden;
+  $("show-breakdown").setAttribute("aria-expanded",!$("breakdown").hidden);
+};
 document.querySelectorAll(".edit").forEach(b=>b.addEventListener("click",edit));
 $("close").onclick=()=>$("editor").close();
 $("editor").oninput=validateDraft;$("reset").onclick=resetDraft;$("save").onclick=download;
@@ -910,7 +1059,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 narrow.addEventListener("change",()=>{buildMap();updateMap()});
 new ResizeObserver(()=>plot()).observe($("plot"));
 makeLand();
-gen=timeline.find(t=>t.drought)?.generation||count;
+gen=hasProtection?count:(timeline.find(t=>t.drought)?.generation||count);
 selected=[...arm().villages].sort((a,b)=>(b.need-b.served)-(a.need-a.served)||b.received-a.received)[0].id;
 language();
 </script>

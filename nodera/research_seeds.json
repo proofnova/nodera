@@ -1,0 +1,509 @@
+[
+  {
+    "id": "bipm-si",
+    "field": "natural",
+    "topic": "국제단위계",
+    "title": "SI Brochure: The International System of Units (SI)",
+    "url": "https://www.bipm.org/en/publications/si-brochure",
+    "lesson": "서로 다른 기관의 측정값을 비교하려면 수치에 단위와 접두어를 함께 기록해야 한다.",
+    "question": "길이 단위가 섞인 합성 표에서 단위를 명시하고 환산한 뒤 합산 오류가 몇 건 줄어드는가?",
+    "tags": [
+      "measurement",
+      "data",
+      "standards"
+    ]
+  },
+  {
+    "id": "usgs-streamflow",
+    "field": "natural",
+    "topic": "하천 유량 측정",
+    "title": "How Streamflow is Measured",
+    "url": "https://www.usgs.gov/water-science-school/science/how-streamflow-measured",
+    "lesson": "같은 수위라도 하천 단면이 달라지면 유량이 달라질 수 있다. 현장 측정으로 수위와 유량의 관계를 갱신한다.",
+    "question": "하천 단면을 바꾼 모형에서 기존 환산표와 새 환산표의 유량 오차는 얼마나 다른가?",
+    "tags": [
+      "water",
+      "measurement",
+      "calibration"
+    ]
+  },
+  {
+    "id": "nasa-gistemp",
+    "field": "natural",
+    "topic": "기후 기준 기간",
+    "title": "GISS Surface Temperature Analysis (v4)",
+    "url": "https://data.giss.nasa.gov/gistemp/data_v4.html",
+    "lesson": "기온 편차는 어떤 기간의 평균을 뺐는지에 따라 달라진다. 자료를 합치기 전에 기준 기간을 확인한다.",
+    "question": "같은 기온 기록을 서로 다른 기준으로 나눠 저장했다가 합칠 때 기준을 맞추면 경계 시점의 오차가 얼마나 줄어드는가?",
+    "tags": [
+      "climate",
+      "measurement",
+      "data"
+    ]
+  },
+  {
+    "id": "esa-gaia",
+    "field": "natural",
+    "topic": "항성의 움직임",
+    "title": "Gaia",
+    "url": "https://www.esa.int/missions/about-us/directorates/science/gaia",
+    "lesson": "유럽우주국의 가이아 임무는 천체를 여러 차례 관측해 위치와 운동 등 다양한 특성을 기록했다.",
+    "question": "같은 횟수로 가상의 별을 관측할 때 관측 기간을 늘리면 이동 속도의 추정 오차가 어떻게 달라지는가?",
+    "tags": [
+      "observation",
+      "measurement",
+      "uncertainty"
+    ]
+  },
+  {
+    "id": "gbif-quality",
+    "field": "natural",
+    "topic": "생물다양성 기록",
+    "title": "Principles of Data Quality",
+    "url": "https://www.gbif.org/document/80509/principles-of-data-quality",
+    "lesson": "생물 종의 출현 기록을 다시 사용할 때는 조사 목적에 맞는 정확도와 기록의 한계를 살펴야 한다.",
+    "question": "가상의 관찰 지도에서 위치 오차가 큰 기록을 따로 표시하면 서식 범위를 과대평가한 구역이 줄어드는가?",
+    "tags": [
+      "ecology",
+      "evidence",
+      "mapping"
+    ]
+  },
+  {
+    "id": "nist-bootstrap",
+    "field": "natural",
+    "topic": "통계와 재표집",
+    "title": "1.3.3.4. Bootstrap Plot",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/bootplot.htm",
+    "lesson": "관측 표본에서 복원 추출을 반복하면 관심 통계량이 표본에 따라 얼마나 달라지는지 살필 수 있다.",
+    "question": "같은 시드에 속한 마을을 함께 뽑을 때와 따로 뽑을 때 평균 공급 차이의 추정 구간 폭은 얼마나 다른가?",
+    "tags": [
+      "sampling",
+      "uncertainty",
+      "measurement"
+    ]
+  },
+  {
+    "id": "nasa-validation",
+    "field": "engineering",
+    "topic": "시스템 타당성 확인",
+    "title": "5.4 Product Validation",
+    "url": "https://www.nasa.gov/reference/5-4-product-validation/",
+    "lesson": "명세 충족 여부와 실제 사용 환경에서 사용자의 목적을 이룰 수 있는지는 별도로 확인한다.",
+    "question": "자동 검사에 통과한 설계 중 새로운 사용 상황에서 목표를 달성하지 못하는 비율은 얼마인가?",
+    "tags": [
+      "verification",
+      "design",
+      "evidence"
+    ]
+  },
+  {
+    "id": "nist-uncertainty",
+    "field": "engineering",
+    "topic": "측정 불확도",
+    "title": "Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results 1994 Edition",
+    "url": "https://www.nist.gov/publications/guidelines-evaluating-and-expressing-uncertainty-nist-measurement-results-1994-edition",
+    "lesson": "측정 결과에 불확도의 원인과 합산 방법을 함께 제시하면 다른 사람이 값의 의미를 검토할 수 있다.",
+    "question": "모의 계측 기록에서 교정 오차를 누락하면 기준값을 포함하는 불확도 구간의 비율이 얼마나 달라지는가?",
+    "tags": [
+      "measurement",
+      "calibration",
+      "uncertainty"
+    ]
+  },
+  {
+    "id": "w3c-accessibility",
+    "field": "engineering",
+    "topic": "웹 접근성",
+    "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "lesson": "키보드만으로 기능을 실행하고 현재 선택한 요소에서 빠져나올 수 있어야 한다.",
+    "question": "결과 표와 검색창을 키보드만으로 오갈 때 초점을 잃거나 같은 곳에 갇히는 단계는 몇 곳인가?",
+    "tags": [
+      "access",
+      "participation",
+      "standards"
+    ]
+  },
+  {
+    "id": "w3c-data",
+    "field": "engineering",
+    "topic": "공개 데이터 설계",
+    "title": "Data on the Web Best Practices",
+    "url": "https://www.w3.org/TR/dwbp/",
+    "lesson": "데이터를 배포할 때 출처, 이용 조건, 버전과 식별자를 함께 제공하면 후속 이용자가 변경 이력을 확인할 수 있다.",
+    "question": "같은 이름의 자료를 여러 차례 갱신할 때 버전별 식별자를 두면 잘못된 판본을 인용하는 횟수가 줄어드는가?",
+    "tags": [
+      "data",
+      "provenance",
+      "access"
+    ]
+  },
+  {
+    "id": "hot-mapping",
+    "field": "engineering",
+    "topic": "협업 지도 제작",
+    "title": "Tasking Manager",
+    "url": "https://www.hotosm.org/en/tools-resources/tech-product-suite/tasking-manager/",
+    "lesson": "인도주의 오픈스트리트맵 팀은 지도를 구역별로 나누고 숙련된 참여자가 작업을 검토해 수정할 부분을 돌려준다.",
+    "question": "같은 노동 시간에 독립 검토를 배정하면 모의 지도에서 중복되거나 빠진 시설 수가 어떻게 바뀌는가?",
+    "tags": [
+      "mapping",
+      "cooperation",
+      "verification"
+    ]
+  },
+  {
+    "id": "ietf-consensus",
+    "field": "engineering",
+    "topic": "기술 표준 합의",
+    "title": "On Consensus and Humming in the IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc7282.html",
+    "lesson": "기술 표준 토론에서 표면적인 지지 인원과 실질적인 반론이 검토됐는지를 구별한다.",
+    "question": "같은 의견을 내는 모의 참여자를 늘려도 한 명이 제기한 재현 가능한 오류가 해결 전까지 검토 목록에 남는가?",
+    "tags": [
+      "governance",
+      "participation",
+      "evidence"
+    ]
+  },
+  {
+    "id": "belmont-ethics",
+    "field": "health",
+    "topic": "사람 대상 연구 윤리",
+    "title": "The Belmont Report: Ethical Principles and Guidelines for the Protection of Human Subjects of Research",
+    "url": "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html",
+    "lesson": "이 보고서는 인간 존중, 선행, 정의의 관점에서 참여 동의와 위험·편익, 참여자 선정의 공정성을 살핀다.",
+    "question": "가상 참여자가 동의를 거절하거나 철회하면 이후 자료 이용이 중단되고 기존 서비스 접근은 유지되는가?",
+    "tags": [
+      "consent",
+      "ethics",
+      "participation"
+    ]
+  },
+  {
+    "id": "consort-reporting",
+    "field": "health",
+    "topic": "무작위 시험 보고",
+    "title": "CONSORT 2025 statement: updated guideline for reporting randomised trials",
+    "url": "https://www.bmj.com/content/389/bmj-2024-081123",
+    "lesson": "모집부터 분석까지 각 단계의 인원과 제외 이유를 기록해야 독자가 결과가 누구를 반영하는지 판단할 수 있다.",
+    "question": "가상의 비교 연구 보고서에 집단별 흐름도를 추가하면 분석에서 누락된 참여자를 더 정확히 찾아내는가?",
+    "tags": [
+      "evidence",
+      "transparency",
+      "verification"
+    ]
+  },
+  {
+    "id": "prisma-review",
+    "field": "health",
+    "topic": "체계적 문헌고찰",
+    "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+    "url": "https://www.bmj.com/content/372/bmj.n71",
+    "lesson": "문헌 검색, 선별, 제외 과정을 공개해 검토 대상의 범위와 누락 가능성을 추적하게 한다.",
+    "question": "같은 공개 문헌 목록에서 검색식과 제외 근거를 제공하면 두 검토자의 최종 문헌 집합이 얼마나 더 일치하는가?",
+    "tags": [
+      "evidence",
+      "review",
+      "transparency"
+    ]
+  },
+  {
+    "id": "who-functioning",
+    "field": "health",
+    "topic": "기능과 환경",
+    "title": "International Classification of Functioning, Disability and Health (ICF)",
+    "url": "https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health",
+    "lesson": "사람이 수행할 수 있는 활동을 이해하려면 주변 환경이 참여를 돕거나 막는 조건도 살펴야 한다.",
+    "question": "가상의 공공시설 이용 사례에서 환경 장벽을 따로 기록하면 놓치던 접근성 문제가 몇 건 드러나는가?",
+    "tags": [
+      "access",
+      "participation",
+      "care"
+    ]
+  },
+  {
+    "id": "who-safety",
+    "field": "health",
+    "topic": "환자 안전과 참여",
+    "title": "Global Patient Safety Action Plan 2021-2030",
+    "url": "https://www.who.int/publications/i/item/9789240032705",
+    "lesson": "세계보건기구의 행동계획은 환자와 가족을 안전 개선에 참여시키는 일을 강조한다.",
+    "question": "가상의 안전 점검표에 이용자와 가족의 관점을 추가하면 기존 검토에서 빠진 의사소통 문제가 얼마나 드러나는가?",
+    "tags": [
+      "care",
+      "participation",
+      "review"
+    ]
+  },
+  {
+    "id": "kerala-care",
+    "field": "health",
+    "topic": "지역사회 돌봄",
+    "title": "Collective Compassion",
+    "url": "https://keralacalling.kerala.gov.in/collective-compassion/",
+    "lesson": "인도 케랄라의 재택 돌봄에는 지방정부, 보건 인력과 지역 자원봉사자가 함께 참여한다.",
+    "question": "가상의 방문 일정에서 대체 인력을 배정하면 미방문 가구 수와 가장 바쁜 담당자의 연속 근무일이 함께 줄어드는가?",
+    "tags": [
+      "care",
+      "cooperation",
+      "resilience"
+    ]
+  },
+  {
+    "id": "fao-tank-villages",
+    "field": "agriculture",
+    "topic": "연쇄 저수지와 농촌",
+    "title": "The Cascaded Tank-Village System in the Dry Zone of Sri Lanka",
+    "url": "https://www.fao.org/giahs/around-the-world/detail/sri-lanka-dry-zone/en",
+    "lesson": "스리랑카 건조 지대에서는 같은 유역의 저수지들이 계절에 따라 흐르는 물을 모아 농업과 생활 등 여러 용도에 공급한다.",
+    "question": "가상의 저수지 한 곳이 고장 나면 하류의 농업용수와 생활용수 부족 기간은 각각 얼마나 늘어나는가?",
+    "tags": [
+      "water",
+      "resilience",
+      "cooperation"
+    ]
+  },
+  {
+    "id": "fao-aquastat",
+    "field": "agriculture",
+    "topic": "농업용수 통계",
+    "title": "Water use",
+    "url": "https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html",
+    "lesson": "유엔 식량농업기구는 물을 끌어 쓰는 양을 용도별로 구분하며 일부 자료의 빈칸은 모형 추정치로 보완한다.",
+    "question": "농업용수 기록에서 추정치를 포함하거나 제외하면 지역별 취수량 변화의 방향이 뒤집히는 곳은 몇 곳인가?",
+    "tags": [
+      "water",
+      "data",
+      "uncertainty"
+    ]
+  },
+  {
+    "id": "fao-forest-survey",
+    "field": "agriculture",
+    "topic": "산림 원격탐사",
+    "title": "Methodology | Global Forest Resources Assessment",
+    "url": "https://www.fao.org/forest-resources-assessment/remote-sensing-survey/methodology/en",
+    "lesson": "세계 산림자원평가는 지역 전문가의 위성영상 판독과 층화 표본 추출을 활용해 산림 변화를 추정한다.",
+    "question": "합성 지도에서 표본 수가 같을 때 토지 유형별로 나눠 구역을 뽑으면 산림 면적 추정 오차가 줄어드는가?",
+    "tags": [
+      "sampling",
+      "mapping",
+      "observation"
+    ]
+  },
+  {
+    "id": "fao-agroecology",
+    "field": "agriculture",
+    "topic": "농업생태 평가",
+    "title": "Community of Practice for the Tool for Agroecology Performance Evaluation (TAPE)",
+    "url": "https://www.fao.org/agroecology/tape-performance-evaluation/en",
+    "lesson": "생태농업의 성과에는 환경, 사회, 경제, 의사결정 구조와 영양 등 서로 다른 차원이 있다.",
+    "question": "가상의 농장 계획을 평가할 때 수확량이 증가한 계획 중 물 사용량이나 노동 부담도 증가한 비율은 얼마인가?",
+    "tags": [
+      "ecology",
+      "measurement",
+      "participation"
+    ]
+  },
+  {
+    "id": "fao-chinampas",
+    "field": "agriculture",
+    "topic": "도시 농업과 습지",
+    "title": "Chinampas system in Mexico",
+    "url": "https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/en",
+    "lesson": "멕시코시티의 치남파 농업에서는 경작지와 수로, 나무가 한 경관을 이루며 관련 지식이 구전되어 왔다.",
+    "question": "모의 도시 농지에서 경작 면적을 늘릴 때 수로 연결성과 습지 면적이 함께 감소하는 구간은 어디인가?",
+    "tags": [
+      "ecology",
+      "water",
+      "memory"
+    ]
+  },
+  {
+    "id": "icarda-seed-vault",
+    "field": "agriculture",
+    "topic": "보존 자료의 복구",
+    "title": "ICARDA seeds safe back in Lebanon and Morocco",
+    "url": "https://www.seedvault.no/2017/10/27/icarda-seeds-safe-back-in-lebanon-and-morocco/",
+    "lesson": "시리아 내전으로 피해를 본 연구센터의 종자 보존 사업은 저장고에서 인출한 자료를 레바논과 모로코에서 복구하고 일부를 다시 맡겼다.",
+    "question": "가상 자료 보관소가 중단된 뒤 예비 사본을 실제로 복원하고 재보관하기까지 걸린 시간과 복구 누락률은 얼마인가?",
+    "tags": [
+      "memory",
+      "recovery",
+      "resilience"
+    ]
+  },
+  {
+    "id": "ostrom-commons",
+    "field": "social",
+    "topic": "공동자원 관리",
+    "title": "Beyond Markets and States: Polycentric Governance of Complex Economic Systems",
+    "url": "https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf",
+    "lesson": "엘리너 오스트롬은 여러 수준의 의사결정 주체가 공동자원과 공공재를 관리하는 제도들을 비교했다.",
+    "question": "같은 강우와 수요에서 마을별 협의와 유역 전체 규칙을 함께 두면 단일 규칙을 둘 때보다 물 부족이 집중되는 마을 수가 줄어드는가?",
+    "tags": [
+      "water",
+      "cooperation",
+      "governance"
+    ]
+  },
+  {
+    "id": "oecd-pisa",
+    "field": "social",
+    "topic": "비교 교육평가",
+    "title": "PISA 2022 Technical Report",
+    "url": "https://www.oecd.org/en/publications/pisa-2022-technical-report_01820d6d-en.html",
+    "lesson": "여러 교육 환경의 결과를 비교하려면 표집과 평가 시행, 점수 산출 절차가 어떻게 맞춰졌는지 공개해야 한다.",
+    "question": "같은 모의 학습 집단에 평가 문항의 구성 비율을 달리 적용하면 집단 간 점수 차이가 얼마나 변하는가?",
+    "tags": [
+      "learning",
+      "sampling",
+      "measurement"
+    ]
+  },
+  {
+    "id": "national-academies-replication",
+    "field": "social",
+    "topic": "연구 결과 재검증",
+    "title": "Reproducibility and Replicability in Science",
+    "url": "https://www.nationalacademies.org/read/25303/chapter/4",
+    "lesson": "같은 자료와 분석 절차로 계산 결과를 재현하는 일과 새로운 자료로 기존 결론을 재검증하는 일은 서로 다른 질문에 답한다.",
+    "question": "기존 시드에서 재현한 정책 간 차이가 미리 분리한 새 시드에서도 같은 방향으로 나타나는가?",
+    "tags": [
+      "evidence",
+      "verification",
+      "data"
+    ]
+  },
+  {
+    "id": "unesco-open-science",
+    "field": "social",
+    "topic": "열린 과학 정책",
+    "title": "Recommendation on Open Science",
+    "url": "https://www.unesco.org/en/legal-affairs/recommendation-open-science",
+    "lesson": "유네스코 권고는 연구 지식과 기반 시설에 대한 접근, 사회 주체의 참여, 다양한 지식 체계 간 대화를 함께 다룬다.",
+    "question": "접근이 허용된 연구 자료에 쉬운 설명과 재사용 조건을 추가하면 처음 참여한 사람이 올바른 자료를 선택하는 비율이 높아지는가?",
+    "tags": [
+      "access",
+      "cooperation",
+      "learning",
+      "transparency"
+    ]
+  },
+  {
+    "id": "ilo-care-work",
+    "field": "social",
+    "topic": "돌봄 노동과 분배",
+    "title": "Care work and care jobs for the future of decent work",
+    "url": "https://www.ilo.org/publications/major-publications/care-work-and-care-jobs-future-decent-work",
+    "lesson": "국제노동기구는 유급 일자리와 무급 돌봄의 분담을 함께 조사해 돌봄에 투입되는 노동을 살폈다.",
+    "question": "모의 공동체의 노동 장부에 무급 돌봄 시간을 포함하면 가장 오래 일한 가구와 중간 가구의 시간 차이가 어떻게 바뀌는가?",
+    "tags": [
+      "care",
+      "measurement",
+      "participation"
+    ]
+  },
+  {
+    "id": "oha-interviews",
+    "field": "social",
+    "topic": "면담 자료 이용 동의",
+    "title": "OHA Core Principles",
+    "url": "https://oralhistory.org/oha-core-principles/",
+    "lesson": "구술사 면담의 보존과 후속 사용에는 면담자와 구술자의 권한, 당초 동의한 이용 범위가 중요하다.",
+    "question": "모의 면담 기록을 열람·인용·재배포로 구분해 허가하면 한 번 받은 동의를 모든 용도로 잘못 적용한 건수가 줄어드는가?",
+    "tags": [
+      "consent",
+      "ethics",
+      "memory"
+    ]
+  },
+  {
+    "id": "caral-plazas",
+    "field": "humanities",
+    "topic": "고고학과 공간 해석",
+    "title": "Sacred City of Caral-Supe",
+    "url": "https://whc.unesco.org/en/list/1269/",
+    "lesson": "페루 카랄의 단과 원형 광장은 대규모 건축의 흔적이다. 그 규모만으로 노동 참여가 자발적이었는지 판단할 수 없다.",
+    "question": "유적 설명에서 관찰과 추론을 따로 표시하면 근거 없이 자발적 참여를 단정하는 답변이 얼마나 줄어드는가?",
+    "tags": [
+      "evidence",
+      "observation",
+      "interpretation"
+    ]
+  },
+  {
+    "id": "cairo-alms-list",
+    "field": "humanities",
+    "topic": "중세 구호 기록",
+    "title": "List or table: T-S Misc.8.25",
+    "url": "https://geniza.princeton.edu/en/documents/4643/",
+    "lesson": "프린스턴대 카이로 게니자 프로젝트는 두 명부에서 겹치는 수혜자를 근거로 한 구호 기록의 연대를 1107년 무렵으로 추정한다.",
+    "question": "가상의 명부에 동명이인을 늘리면 이름 일치만으로 연결한 기록의 오판율은 얼마나 높아지는가?",
+    "tags": [
+      "evidence",
+      "uncertainty",
+      "memory"
+    ]
+  },
+  {
+    "id": "glottolog-identifiers",
+    "field": "humanities",
+    "topic": "언어와 방언의 식별",
+    "title": "About Languoids",
+    "url": "https://glottolog.org/glottolog/glottologinformation",
+    "lesson": "글로톨로그는 어족, 언어와 방언을 구분해 가리키도록 이름과 별도로 지속적인 식별자를 부여한다.",
+    "question": "다른 표기로 적은 언어 이름을 합칠 때 식별자까지 확인하면 서로 다른 언어를 잘못 합친 건수가 줄어드는가?",
+    "tags": [
+      "language",
+      "data",
+      "provenance"
+    ]
+  },
+  {
+    "id": "met-water-lilies",
+    "field": "humanities",
+    "topic": "미술사와 작품 해석",
+    "title": "Water Lilies",
+    "url": "https://www.metmuseum.org/art/collection/search/438008",
+    "lesson": "메트로폴리탄 미술관의 모네 작품 기록에는 제작 정보와 비평가의 묘사, 작가가 화상에게 남긴 말이 서로 다른 근거로 등장한다.",
+    "question": "작품 해설에 발언자와 자료 유형을 표시하면 감상자의 해석을 작가의 의도로 잘못 옮기는 비율이 낮아지는가?",
+    "tags": [
+      "art",
+      "observation",
+      "provenance",
+      "interpretation"
+    ]
+  },
+  {
+    "id": "passamaquoddy-labels",
+    "field": "humanities",
+    "topic": "전통지식과 기록 권한",
+    "title": "Rights and Access | About this Collection | Ancestral Voices",
+    "url": "https://www.loc.gov/collections/ancestral-voices/about-this-collection/rights-and-access/",
+    "lesson": "미국 의회도서관은 파사마쿼디 공동체 등과 협력해 1890~1891년 음성 기록에 전통지식 표지를 적용했다. 공개 열람과 재사용 허가는 별도로 확인한다.",
+    "question": "합성 자료를 요약하거나 번역할 때 원자료에 붙인 사용 조건과 권리 보유자 정보가 계속 남는가?",
+    "tags": [
+      "memory",
+      "consent",
+      "provenance",
+      "access"
+    ]
+  },
+  {
+    "id": "compagnonnage-training",
+    "field": "humanities",
+    "topic": "장인의 순회 수련",
+    "title": "Compagnonnage, network for on-the-job transmission of knowledge and identities",
+    "url": "https://ich.unesco.org/en/RL/compagnonnage-network-for-on-the-job-transmission-of-knowledge-and-identities-00441",
+    "lesson": "프랑스 장인의 수련망에서는 여러 도시를 옮겨 다니며 다양한 작업법과 지식을 전하는 방식을 접한다.",
+    "question": "같은 훈련 시간에 한 작업장에 머문 모의 학습자와 여러 곳을 거친 학습자가 낯선 과제를 해결하는 비율은 얼마나 다른가?",
+    "tags": [
+      "learning",
+      "cooperation",
+      "memory"
+    ]
+  }
+]

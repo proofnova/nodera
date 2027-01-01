@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "policy": "overflow-v1",
+  "solver": {
+    "distribution": "z3-solver",
+    "version": "5.5.0.0",
+    "engine": "5.5.0",
+    "logic": "QF_LIA"
+  },
+  "scope": "One village, one transition over mathematical integers. Each result concerns the negated claim.",
+  "assumptions": [
+    "Capacity and demand are positive. Opening stock lies between zero and capacity.",
+    "Capture and both proposed transfer amounts are nonnegative.",
+    "Both policies start with the same stock, capture, demand and capacity.",
+    "Consent gates exports. The transfer rule clips accepted quantities to surplus beyond full capacity and unserved demand."
+  ],
+  "limits": "The model does not prove the Python implementation, route selection, weather or real-world safety. Cross-village gains require matched transfers.",
+  "obligations": {
+    "no_service_loss": "unsat",
+    "unchanged_closing_stock": "unsat",
+    "service_gain_equals_receipt": "unsat",
+    "spill_reduction_equals_export": "unsat",
+    "outgoing_only_from_overflow": "unsat",
+    "incoming_only_for_unmet_need": "unsat",
+    "withheld_village_cannot_be_charged": "unsat",
+    "sharing_pause_blocks_transfers": "unsat",
+    "physical_limits": "unsat",
+    "local_conservation": "unsat"
+  },
+  "witnesses": {
+    "consenting_donor": {
+      "result": "sat",
+      "inputs": {
+        "capacity": 24,
+        "opening": 4,
+        "captured": 95,
+        "demand": 70,
+        "requested": 5,
+        "offered": 0,
+        "sharing": true,
+        "withheld": false
+      },
+      "local": {
+        "served": 70,
+        "stored": 24,
+        "spill": 5
+      },
+      "protected": {
+        "served": 70,
+        "stored": 24,
+        "spill": 0,
+        "sent": 5,
+        "received": 0
+      }
+    },
+    "exempt_recipient": {
+      "result": "sat",
+      "inputs": {
+        "capacity": 24,
+        "opening": 4,
+        "captured": 61,
+        "demand": 70,
+        "requested": 0,
+        "offered": 5,
+        "sharing": true,
+        "withheld": true
+      },
+      "local": {
+        "served": 65,
+        "stored": 0,
+        "spill": 0
+      },
+      "protected": {
+        "served": 70,
+        "stored": 0,
+        "spill": 0,
+        "sent": 0,
+        "received": 5
+      }
+    },
+    "exempt_donor": {
+      "result": "sat",
+      "inputs": {
+        "capacity": 24,
+        "opening": 4,
+        "captured": 95,
+        "demand": 70,
+        "requested": 5,
+        "offered": 0,
+        "sharing": true,
+        "withheld": true
+      },
+      "local": {
+        "served": 70,
+        "stored": 24,
+        "spill": 5
+      },
+      "protected": {
+        "served": 70,
+        "stored": 24,
+        "spill": 5,
+        "sent": 0,
+        "received": 0
+      }
+    },
+    "sharing_paused": {
+      "result": "sat",
+      "inputs": {
+        "capacity": 24,
+        "opening": 4,
+        "captured": 61,
+        "demand": 70,
+        "requested": 0,
+        "offered": 5,
+        "sharing": false,
+        "withheld": true
+      },
+      "local": {
+        "served": 65,
+        "stored": 0,
+        "spill": 0
+      },
+      "protected": {
+        "served": 65,
+        "stored": 0,
+        "spill": 0,
+        "sent": 0,
+        "received": 0
+      }
+    }
+  },
+  "lower_reserve_counterexample": {
+    "result": "sat",
+    "reserve": 8,
+    "first": {
+      "inputs": {
+        "capacity": 24,
+        "opening": 0,
+        "captured": 94,
+        "demand": 70,
+        "requested": 16,
+        "offered": 0,
+        "sharing": true,
+        "withheld": false
+      },
+      "local": {
+        "served": 70,
+        "stored": 24,
+        "spill": 0
+      },
+      "lower_reserve": {
+        "served": 70,
+        "stored": 8,
+        "spill": 0,
+        "sent": 16,
+        "received": 0
+      }
+    },
+    "second": {
+      "captured": 46,
+      "demand": 70,
+      "requested": 0,
+      "offered": 0,
+      "local": {
+        "served": 70,
+        "stored": 0,
+        "spill": 0
+      },
+      "lower_reserve": {
+        "served": 54,
+        "stored": 0,
+        "spill": 0,
+        "sent": 0,
+        "received": 0
+      }
+    }
+  }
+}

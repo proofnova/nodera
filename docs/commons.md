@@ -6,6 +6,20 @@
 
 노데라의 목표는 사람과 AI가 함께 평화롭게 살아가며 한 세대가 풀 수 없는 문제를 다음 세대와 함께 푸는 것입니다. 언젠가 인류가 지금까지 쌓은 지식과 문제 해결 능력을 뛰어넘겠다는 목표를 두고, 그 발전이 누구의 삶을 어떻게 나아지게 하는지도 함께 측정합니다. 이 실험은 그중 하나인 **공동 자원 관리**를 다룹니다.
 
+## 다음 세대의 비축을 모두 지키고 싶다면
+
+**[다섯 조건이 있는 지도 내려받기](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/evidence/example/council.html)**를 누르고 브라우저에서 여세요. 12세대의 **넘치는 물만** 조건에서 물을 전혀 옮기지 않을 때보다 총 187단위를 더 공급했습니다. 일반 나눔보다 49단위를 덜 공급했습니다. 6세대로 돌아가면 부족량이 각각 48단위와 14단위입니다. 미래의 비축을 지키면서 오늘 얼마나 덜 도울 수 있는지 함께 살펴보세요.
+
+```bash
+python3 -m nodera verify-commons reports/evidence/example --require-protection
+python3 -m nodera commons --protect --store sqlite --out runs/protected
+python3 -m nodera council runs/protected
+```
+
+`--protect`로 시작하면 기본 네 조건과 함께 물을 이전하지 않는 마을과 같은 설계를 쓰는 다섯 번째 조건을 계산합니다. 주민이 쓸 물과 저장고 24단위를 확보한 뒤 흘러갈 물만 보냅니다. 나눔 중단, 제공 거절, 우선 마을, 우선 지원 기준은 계속 적용됩니다. 헌장의 일반 비축 기준을 바꾸더라도 다섯 번째 조건에서는 저장고 전체를 보호합니다. 이어서 실행할 때도 보호가 유지됩니다.
+
+[128회 비교](../reports/evidence/study.md) · [수식과 반례](overflow-proof.md) · [집수기 방문 경로 계산](evidence.md) · [발명 장부에서 설계를 가져오는 법](research.md)
+
 ## 설치 없이 6세대부터 살펴보기
 
 **[한국어·영어 지도 내려받기](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/commons/example/council.html)**를 누르고 저장한 `council.html`을 브라우저에서 여세요. 소스가 보이면 페이지를 파일로 저장하세요. 지도, 마을 이름, 날씨와 물의 단위는 모두 가상입니다. 지도를 열거나 헌장을 작성할 때 네트워크 연결은 필요 없습니다.

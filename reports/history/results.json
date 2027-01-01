@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "protocol_commit": "8413123f822b1e104c82d8d4abd8e19c3b1493d5",
+  "protocol_url": "https://github.com/proofnova/nodera/blob/8413123f822b1e104c82d8d4abd8e19c3b1493d5/docs/history-protocol.md",
+  "source": {
+    "name": "NASA GISTEMP v4 global land-ocean temperature anomaly",
+    "url": "https://data.giss.nasa.gov/gistemp/data_v4.html",
+    "download": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts%2BdSST.csv",
+    "sha256": "ce80db83cf8cb6ecd1c4eb64bade7d5c50f0e27436cba01f3c8cbce64fbbb342",
+    "column": "J-D",
+    "unit": "degrees Celsius",
+    "reference_period": [
+      1951,
+      1980
+    ],
+    "first_year": 1880,
+    "last_year": 2020,
+    "observations": 141,
+    "annual_sha256": "967742515b257dd96c22c94dc9ae59348347154c9d77884f611c208daec7b261"
+  },
+  "forecasts_sha256": "9b2b4bd8697ccd33502ae01daa8c1827b8f9447be92bcf90e9fe683ac227f075",
+  "selection": {
+    "windows_years": [
+      1,
+      5,
+      10,
+      30
+    ],
+    "previous_completed_years": 10,
+    "score": "mean absolute error",
+    "tie_break": "shorter window",
+    "arithmetic": "exact fractions; CSV decimal forecasts rounded to 12 places at most"
+  },
+  "criterion": "Coordinator MAE strictly below both 1- and 30-year MAE in each block",
+  "criterion_met": false,
+  "blocks": [
+    {
+      "first_year": 1921,
+      "last_year": 1970,
+      "years": 50,
+      "coordinator_mae_c": 0.08648666666666667,
+      "coordinator_mae_c_exact": "12973/150000",
+      "fixed_windows": {
+        "1": {
+          "mae_c": 0.082,
+          "mae_c_exact": "41/500",
+          "years_selected": 25,
+          "coordinator_smaller": 11,
+          "equal": 25,
+          "coordinator_larger": 14,
+          "coordinator_lower_mae": false
+        },
+        "5": {
+          "mae_c": 0.08728,
+          "mae_c_exact": "1091/12500",
+          "years_selected": 17,
+          "coordinator_smaller": 16,
+          "equal": 18,
+          "coordinator_larger": 16,
+          "coordinator_lower_mae": true
+        },
+        "10": {
+          "mae_c": 0.09964,
+          "mae_c_exact": "2491/25000",
+          "years_selected": 1,
+          "coordinator_smaller": 27,
+          "equal": 1,
+          "coordinator_larger": 22,
+          "coordinator_lower_mae": true
+        },
+        "30": {
+          "mae_c": 0.11858666666666667,
+          "mae_c_exact": "4447/37500",
+          "years_selected": 7,
+          "coordinator_smaller": 29,
+          "equal": 7,
+          "coordinator_larger": 14,
+          "coordinator_lower_mae": true
+        }
+      },
+      "criterion_met": false
+    },
+    {
+      "first_year": 1971,
+      "last_year": 2020,
+      "years": 50,
+      "coordinator_mae_c": 0.10332,
+      "coordinator_mae_c_exact": "2583/25000",
+      "fixed_windows": {
+        "1": {
+          "mae_c": 0.1054,
+          "mae_c_exact": "527/5000",
+          "years_selected": 9,
+          "coordinator_smaller": 23,
+          "equal": 9,
+          "coordinator_larger": 18,
+          "coordinator_lower_mae": true
+        },
+        "5": {
+          "mae_c": 0.1002,
+          "mae_c_exact": "501/5000",
+          "years_selected": 19,
+          "coordinator_smaller": 12,
+          "equal": 20,
+          "coordinator_larger": 18,
+          "coordinator_lower_mae": false
+        },
+        "10": {
+          "mae_c": 0.11658,
+          "mae_c_exact": "5829/50000",
+          "years_selected": 15,
+          "coordinator_smaller": 21,
+          "equal": 15,
+          "coordinator_larger": 14,
+          "coordinator_lower_mae": true
+        },
+        "30": {
+          "mae_c": 0.24024,
+          "mae_c_exact": "3003/12500",
+          "years_selected": 7,
+          "coordinator_smaller": 41,
+          "equal": 7,
+          "coordinator_larger": 2,
+          "coordinator_lower_mae": true
+        }
+      },
+      "criterion_met": true
+    }
+  ],
+  "scope": "Retrospective replay of one revised series, not real-time forecast vintages. The consecutive blocks and annual observations are dependent. No inference about future forecast reliability or climate mechanisms."
+}

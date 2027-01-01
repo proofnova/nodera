@@ -1,0 +1,133 @@
+"""Explicit commands for public sources, local study plans and reproducible experiments."""
+
+import argparse
+import csv
+import http.client
+import json
+from pathlib import Path
+
+from . import academy, ledger, research
+
+
+def arguments(commands):
+    parser = commands.add_parser(
+        "research", help="explore disciplines, register tests and measure discovery speed"
+    )
+    actions = parser.add_subparsers(dest="action", required=True)
+    for key, help_text in [
+        ("findings", "read the published outcomes, limits and open questions offline"),
+        ("search", "find sources by title, topic or method"),
+        ("connect", "find methods in other disciplines with matching tags"),
+        ("atlas", "export an offline library and notebook editor"),
+        ("import", "add bibliographic records from a local CSL-JSON array with DOIs"),
+        ("crossref", "send an explicit bibliographic query to Crossref for DOI metadata"),
+        ("review", "check a two-source notebook, without endorsing its hypothesis"),
+        ("register", "freeze the notebook, metric and required pair count"),
+        ("record", "append observations with new pair IDs to a new file"),
+        ("verify", "recompute the plan ID, comparisons and replication status offline"),
+        ("invent", "build a reusable invention library with the set of tried pairs"),
+        ("ledger", "evaluate the two registered coordination cohorts"),
+        ("speed", "run or reproduce both registered invention cohorts"),
+    ]:
+        cmd = actions.add_parser(key, help=help_text)
+        if key in ("search", "connect", "atlas", "review", "register"):
+            cmd.add_argument("--library", type=Path, help="additional reference array")
+        if key in ("atlas", "crossref", "import", "register", "record"):
+            cmd.add_argument("--out", type=Path, required=True)
+        if key == "search":
+            cmd.add_argument("query", nargs="?", default="")
+            cmd.add_argument("--field", choices=academy.FIELDS)
+        if key == "connect":
+            cmd.add_argument("id")
+        if key in ("crossref", "import"):
+            if key == "crossref":
+                cmd.add_argument("query")
+                cmd.add_argument("--limit", type=int, default=10)
+            else:
+                cmd.add_argument("file", type=Path)
+            cmd.add_argument("--field", choices=academy.FIELDS, required=True)
+            cmd.add_argument("--topic", required=True)
+            cmd.add_argument("--tag", action="append", required=True, help="repeat for multiple tags")
+        if key in ("review", "register"):
+            cmd.add_argument("notebook", type=Path)
+        if key == "register":
+            cmd.add_argument("--metric", required=True)
+            cmd.add_argument("--goal", choices=("higher", "lower"), required=True)
+            cmd.add_argument("--pairs", type=int, required=True)
+            cmd.add_argument(
+                "--comparisons", type=int, default=1, help="family size for a 0.05 Bonferroni correction"
+            )
+        if key in ("record", "verify"):
+            cmd.add_argument("plan", type=Path)
+        if key == "record":
+            cmd.add_argument("csv", type=Path)
+        if key == "invent":
+            cmd.add_argument("--seed", type=int, default=42)
+            cmd.add_argument("--out", type=Path, required=True)
+        if key in ("speed", "ledger"):
+            cmd.add_argument("--jobs", type=int, default=4)
+            outputs = cmd.add_mutually_exclusive_group(required=True)
+            outputs.add_argument("--out", type=Path)
+            outputs.add_argument("--check", type=Path)
+
+
+def execute(args):
+    key = args.action
+    if key == "findings":
+        return academy.findings()
+    if key == "invent":
+        data = ledger.simulate(args.seed, export=True)
+        academy.save(args.out, data)
+        return dict(tested=len(data["attempts"]), tools=len(data["tools"]))
+    if key in ("speed", "ledger"):
+        data = research.learning(args.jobs) if key == "speed" else ledger.study(args.jobs)
+        if args.check:
+            academy.require(
+                research.digest(data) == research.digest(academy.read(args.check)),
+                "study differs from a fresh simulation",
+            )
+        else:
+            academy.save(args.out, data)
+        return dict(
+            criterion_met=data["criterion_met"],
+            cohorts=[{k: v for k, v in c.items() if k != "observations"} for c in data["cohorts"]],
+        )
+    if key == "verify":
+        return research.status(academy.read(args.plan))
+    if key == "record":
+        data = research.record_evidence(academy.read(args.plan), args.csv)
+        academy.save(args.out, data)
+        return research.status(data)
+    if key in ("crossref", "import"):
+        items = academy.crossref(args.query, args.limit) if key == "crossref" else academy.read(args.file)
+        sources = academy.import_doi(items, args.field, args.topic, args.tag)
+        academy.validate(academy.catalog() + sources)
+        academy.save(args.out, sources)
+        return dict(records=len(sources), status="metadata_only")
+    sources = academy.catalog(args.library)
+    if key == "search":
+        return academy.search(sources, args.query, args.field)
+    if key == "connect":
+        return academy.connect(sources, args.id)
+    if key == "atlas":
+        html = academy.render(sources)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        with args.out.open("x", encoding="utf-8") as out:
+            out.write(html)
+        return dict(records=len(sources), fields=len({s["field"] for s in sources}))
+    proposal = academy.review(academy.read(args.notebook), sources)
+    if key == "review":
+        return proposal
+    plan = research.register(proposal, args.metric, args.goal, args.pairs, args.comparisons)
+    academy.save(args.out, plan)
+    return research.status(plan)
+
+
+def main(args, parser: argparse.ArgumentParser):
+    try:
+        print(json.dumps(execute(args), ensure_ascii=False, indent=2, allow_nan=False))
+        return 0
+    except KeyboardInterrupt:
+        return 130
+    except (ValueError, OSError, csv.Error, http.client.HTTPException) as exc:
+        parser.error(str(exc))

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "learning",
+      "kind": "simulation",
+      "question": "이웃의 성공한 설계를 물려받으면 목표한 32개 과제를 더 일찍 풀까?",
+      "criterion_met": false,
+      "observation": "두 묶음 모두 평균 대기가 줄었으나 두 번째 묶음의 양측 부호 검정은 사전 기준을 통과하지 못했다.",
+      "limits": "세대 수는 실제 소요 시간과 다르다. 결과는 64개 모자이크 과제에 한정된다.",
+      "next_question": "실패한 조합까지 함께 기록하고 다음 실험을 나눠 맡으면 중복이 줄고 목표에 더 빨리 도달할까?",
+      "source_ids": [],
+      "follows": null,
+      "protocol": "https://github.com/proofnova/nodera/blob/a576ab4df71a917e58fa98929160cec151cff8d4/docs/learning-protocol.md",
+      "protocol_sha256": "e103937b7d89bc8d5c85e0137b884311b6802224a0842e668e0c3650c905a8f1",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/evidence/learning.json",
+      "evidence_sha256": "a3a3b05fc5498c658393657570d56562e1b88c68078f0e35e3d46fa7fff6fc42"
+    },
+    {
+      "id": "ledger",
+      "kind": "simulation",
+      "question": "실패도 기록하고 다음 시도를 분담하면 발견이 빨라질까?",
+      "criterion_met": false,
+      "observation": "같은 순위로 따로 기록할 때보다 128쌍 중 29쌍에서 빠르고 99쌍에서 같았다. 기존 성공 공유 방식과 비교한 두 검정은 모두 기준을 통과하지 못했다.",
+      "limits": "과제 생성 구조가 길이가 비슷한 설계에 유리할 수 있다. 공동 기록과 공동 배정의 효과는 분리하지 않았다.",
+      "next_question": "다른 깊이의 설계를 섞어 만든 과제에서도 효과가 유지될까?",
+      "source_ids": [
+        "compagnonnage-training",
+        "unesco-open-science"
+      ],
+      "follows": "learning",
+      "protocol": "https://github.com/proofnova/nodera/blob/6b3006197d5fa9983ff9d93b8cb3b0ab36b159ab/docs/ledger-protocol.md",
+      "protocol_sha256": "89dc29920e666a27540fee8f02ac1d7eb97a5fa624823f35c12c99606db82c8d",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/evidence/ledger-study.json",
+      "evidence_sha256": "f26a16dccce8e003f36b4331df5fb2e1e7beac395b8ea620cd57c791c838a366"
+    },
+    {
+      "id": "history",
+      "kind": "historical_replay",
+      "question": "직전 10년의 예측 오차로 방법을 고르면 두 기간 모두 전년도 값과 30년 평균보다 오차가 작을까?",
+      "criterion_met": false,
+      "observation": "두 기간 모두 30년 평균보다 오차가 작았으나 1921~1970년에는 전년도 값을 쓸 때보다 컸다.",
+      "limits": "한 판본의 수정된 연간 관측 자료를 되짚었다. 연도와 기간이 서로 독립적이지 않다.",
+      "next_question": "새 자료에서 예측법을 바꾸는 비용까지 반영하면 선택 결과는 어떻게 달라질까?",
+      "source_ids": [
+        "nasa-gistemp",
+        "nasa-validation"
+      ],
+      "follows": null,
+      "protocol": "https://github.com/proofnova/nodera/blob/8413123f822b1e104c82d8d4abd8e19c3b1493d5/docs/history-protocol.md",
+      "protocol_sha256": "683679811082c962d5f569e8eddcbf1726286fffa7b6913ad06002dd111458e3",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/history/results.json",
+      "evidence_sha256": "d4db01d781e379c4bc1bacff3c4dc3d17bb15146b5699f8bf2b250155a8b8f10"
+    },
+    {
+      "id": "route",
+      "kind": "archive_comparison",
+      "question": "같은 지점들을 방문할 때 경로 도구가 기록된 방문 순서보다 이동 거리를 줄일까?",
+      "criterion_met": true,
+      "observation": "16,013건 중 14,582건에서 짧았고 292건은 같았으며 1,139건에서는 길었다. 경로별 평균 단축률은 17.59%였다.",
+      "limits": "원래 게임은 시간도 평가했다. 여기서는 격자 위 거리만 비교했다. 한 식별자가 여러 번 참여한 자료다.",
+      "next_question": "실제 점검에서 이동 시간과 접근 제한을 함께 고려해도 개선될까?",
+      "source_ids": [],
+      "follows": null,
+      "protocol": "https://github.com/proofnova/nodera/blob/ec10756ae5ee22aa94da79b1f29c3ec19bdc67f0/docs/route-protocol.md",
+      "protocol_sha256": "559f129f8a2b1f08b7ff81208f492aa45ad61410693ccb0bd67a8387ecc707b2",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/evidence/routes.json",
+      "evidence_sha256": "d856165434d02d9c210835c692fb09806e0f450eb3ed54bb773bb05f41f9e419"
+    }
+  ]
+}

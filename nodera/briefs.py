@@ -11,7 +11,9 @@ from pathlib import Path
 
 from . import loom, metrics
 
+_RESEARCH = {"learning-record.json", "research-record.json"}
 _FILES = {
+    *_RESEARCH,
     "commons.json",
     "commons-study.csv",
     "frontier.json",
@@ -179,6 +181,10 @@ def _read(path, b):
     if path.name in ("summary.json", "t18-summary.json"):
         return _world(b, data)
     _check(_int(data["schema_version"]) == 1)
+    if path.name in _RESEARCH:
+        from . import research
+
+        return _research(b, research.status(data))
     return _frontier(b, data) if path.name == "frontier.json" else _civilization(b, data)
 
 
@@ -206,6 +212,63 @@ def explain(path: Path, language="ko") -> dict:
                 "Choose one supported aggregate report and check its format and size.",
             )
         ) from None
+
+
+def _research(b, status):
+    """Share recomputed counts only, never source metadata, measurements, IDs or the notebook."""
+    studies = status["studies"]
+    _check(studies and status["outcome"] != "planned")
+    pairs, wins, ties, losses = (
+        sum(s[key] for s in studies) for key in ("pairs", "improved", "tied", "worse")
+    )
+    _check(wins + ties + losses == pairs)
+    results = Counter(s["result"] for s in studies)
+    support, opposition, uncertain = (results[key] for key in ("supports", "opposes", "inconclusive"))
+    _check(support + opposition + uncertain == len(studies))
+    b.detail(
+        b("한 쌍을 비교하는 방법", "How pairs were scored"),
+        b(
+            "계획에서 정한 방향으로 후보 조건의 값이 달라지면 1승, 같으면 동점, 반대 방향이면 1패로 셌습니다.",
+            "A win means the candidate moved in the planned direction relative to its matched control. Equal values tied. A change in the opposite direction counted as a loss.",
+        ),
+    )
+    b.detail(
+        b("회차별 판정 기준", "How each batch was assessed"),
+        b(
+            "전체 횟수에는 동점을 포함했습니다. 각 회차에서는 동점을 뺀 양측 부호 검정이 보정된 기준을 통과하고 평균 차이의 방향도 일치해야 우세로 판정했습니다.",
+            "The totals include ties. Each batch excluded ties from its two-sided sign test. A decision required both the adjusted threshold and a mean difference in the same direction.",
+        ),
+    )
+    return b.finish(
+        "research",
+        b("두 조건을 짝지어 비교한 연구 결과", "How did the candidate compare with the control?"),
+        b(
+            f"총 {len(studies)}회에 걸쳐 {pairs:,}쌍을 비교했습니다. 후보 조건을 기준으로 {wins:,}승, {ties:,}동점, {losses:,}패입니다.",
+            f"Across {_plural(len(studies), 'batch', 'batches')} and {_plural(pairs, 'pair')}, the candidate recorded {_plural(wins, 'win')}, {_plural(ties, 'tie')} and {_plural(losses, 'loss', 'losses')}.",
+        ),
+        [
+            b(
+                f"회차별 판정은 후보 조건 우세 {support}회, 대조 조건 우세 {opposition}회, 판단 보류 {uncertain}회였습니다.",
+                f"The candidate was favoured in {_plural(support, 'batch', 'batches')}, the control in {opposition}, and {uncertain} remained inconclusive.",
+            ),
+            b(
+                "승패는 미리 정한 개선 방향을 따릅니다. 동점은 전체 비교 횟수에 포함했습니다.",
+                "Wins follow the planned direction of improvement. Ties count towards the total.",
+            ),
+        ],
+        b(
+            "전체 승패와 회차별 판정을 함께 보면 반복한 결과가 엇갈리는지 확인할 수 있습니다.",
+            "Compare the totals with the batch decisions to see whether repeated tests agree.",
+        ),
+        b(
+            "등록한 두 조건의 차이만 평가했습니다. 계산이 기록과 일치해도 관측값이 정확한지, 다른 환경에서도 같은 결과가 나올지는 알 수 없습니다.",
+            "Only the registered contrast was evaluated. Matching the recorded calculations cannot establish that the observations are accurate or that the findings generalize to other settings.",
+        ),
+        b(
+            "새 관측값으로 같은 비교를 반복하고 불리하거나 불분명한 결과도 남겨 주세요.",
+            "Repeat with new observations and retain adverse and inconclusive results.",
+        ),
+    )
 
 
 # Reuse the same budget, continuity and count checks for a single frontier and a study.
@@ -1004,6 +1067,8 @@ _WATER_ARMS = {
 
 
 def _commons(b, report):
+    if "protection" in report["config"]:
+        return _overflow(b, report)
     config, rows = report["config"], report["timeline"]
     villages, gens = config["villages"], report["generations"]
     total = {arm: sum(r[arm]["unmet"] for r in rows) for arm in _WATER_ARMS}
@@ -1228,5 +1293,64 @@ def _commons_study(b, rows, headers):
         b(
             "개별 실험에서 물을 보낸 뒤 비축량과 다음 세대의 부족량을 확인하세요.",
             "Open a single run to check reserves after a transfer and shortfalls in the next generation.",
+        ),
+    )
+
+
+def _overflow(b, report):
+    from .protection import summary
+
+    stats = summary(report)
+    n, better, loss = stats["comparisons"], stats["improvements"], stats["losses"]
+    moved, delta = stats["gain_vs_local"], stats["difference_vs_commons"]
+    rows = report["timeline"]
+    for i in range(report["config"]["villages"]):
+        gain = sum(r["protected"]["villages"][i]["received"] for r in rows)
+        sent = sum(r["protected"]["villages"][i]["sent"] for r in rows)
+        b.detail(
+            b(f"{i + 1}번 마을", f"Village {i + 1}"),
+            b(
+                f"넘칠 물 {sent}단위를 보냈고 부족할 때 {gain}단위를 받았습니다.",
+                f"Sent {sent} units of overflow and received {gain} units when short.",
+            ),
+        )
+    for r in rows:
+        g = r["generation"]
+        p, c, local = (r[key]["unmet"] for key in ("protected", "commons", "local"))
+        b.detail(
+            b(f"{g}세대", f"Generation {g}"),
+            b(
+                f"부족량은 넘치는 물만 나눌 때 {p}, 일반 나눔 {c}, 물 이전 없음 {local}단위였습니다.",
+                f"Shortage was {p} units with overflow only, {c} under ordinary sharing and {local} without transfers.",
+            ),
+        )
+    return b.finish(
+        "commons",
+        b("넘치는 물만 나누면 어떻게 될까요?", "What if villages share only overflow?"),
+        b(
+            f"같은 설계로 물을 나누지 않을 때보다 총 {moved}단위를 더 공급했습니다.",
+            f"Sharing only overflow supplied {moved} additional units compared with no transfers under the same designs.",
+        ),
+        [
+            b(
+                f"마을과 세대를 짝지은 {n}건에서 공급 증가 {better}건, 감소 {loss}건, 비축량 차이 {stats['stock_changes']}건입니다.",
+                f"In {n} village-generation comparisons, supply rose in {better}, fell in {loss} and closing stocks differed in {stats['stock_changes']}.",
+            ),
+            b(
+                f"일반 나눔과 비교한 총공급 차이는 {delta:+}단위입니다.",
+                f"Total supply changed by {delta:+} units versus ordinary sharing.",
+            ),
+        ],
+        b(
+            "현재의 지원과 다음 세대의 비축을 함께 검토하세요.",
+            "Consider present relief alongside future storage.",
+        ),
+        b(
+            "같은 집수량과 수요를 가정한 모의실험입니다. 마을 안의 분배는 다루지 않습니다.",
+            "This simulation holds collection and demand fixed and omits distribution within each village.",
+        ),
+        b(
+            "가뭄 동안 일반 나눔으로 더 많은 사람을 도울 수 있었는지 비교해 보세요.",
+            "Compare shortages under ordinary sharing during the drought.",
         ),
     )

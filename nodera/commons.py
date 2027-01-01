@@ -177,7 +177,8 @@ def _run(directory, journal, info, cancel):
             journal.append(n, state, row)
             info["completed"] = n
             runner._save(directory, MANIFEST, info)
-            print(f"G{n} / {info['total']}  commons unmet {row['commons']['unmet']}", flush=True)
+            arm = "protected" if "protected" in row else "commons"
+            print(f"G{n} / {info['total']}  {arm} unmet {row[arm]['unmet']}", flush=True)
         else:
             _publish(directory, _report(info["config"], list(journal.rows())))
             info["status"] = "completed"
@@ -200,6 +201,8 @@ def start(
     drought_at=6,
     charter=None,
     from_frontier=None,
+    from_ledger=None,
+    protect=False,
     backend="sqlite",
     cancel=None,
 ):
@@ -215,7 +218,20 @@ def start(
         heritage=None,
         charters=[dict(generation=1, rules=basin.charter(charter, villages))],
     )
+    if type(protect) is not bool:
+        raise ValueError("protect must be boolean")
+    if protect:
+        from .protection import POLICY
+
+        config["protection"] = POLICY
     basin.validate(config, generations)
+    if from_ledger is not None:
+        if from_frontier is not None:
+            raise ValueError("choose one invention archive")
+        from . import ledger
+
+        config["heritage"] = ledger.heritage(from_ledger)
+        basin.validate(config, generations)
     if from_frontier is not None:
         config["heritage"] = basin.heritage(from_frontier)
         basin.validate(config, generations)

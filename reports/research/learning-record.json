@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "proposal": {
+      "status": "proposal",
+      "notebook": {
+        "schema_version": 1,
+        "sources": [
+          "compagnonnage-training",
+          "unesco-open-science"
+        ],
+        "question": "다른 공동체가 시험한 설계를 기록하고 다음 시도를 분담하면 개별 실험 기록만 사용했을 때보다 같은 발명 목표에 더 빨리 도달할까?",
+        "method": "4개 공동체가 세대마다 각 96회 시도한다. 같은 시드에서 성공한 설계를 모두 공유한다. 시도 기록은 각자 보관하거나 함께 관리하며, 후자는 다음 시도를 나눠 맡는다. 64개 과제 중 32개를 풀기 전에 지난 세대 수를 12로 제한해 비교한다.",
+        "falsifier": "새로운 두 시드 묶음 중 하나라도 공동 기록의 평균 대기 단축이 양수가 아니거나 개선 수가 악화 수 이하이거나 양측 부호 검정 p값이 0.0125를 넘으면 이 비교에서 반복 확인됐다고 보지 않는다."
+      },
+      "sources": [
+        {
+          "id": "compagnonnage-training",
+          "field": "humanities",
+          "topic": "장인의 순회 수련",
+          "title": "Compagnonnage, network for on-the-job transmission of knowledge and identities",
+          "url": "https://ich.unesco.org/en/RL/compagnonnage-network-for-on-the-job-transmission-of-knowledge-and-identities-00441",
+          "lesson": "프랑스 장인의 수련망에서는 여러 도시를 옮겨 다니며 다양한 작업법과 지식을 전하는 방식을 접한다.",
+          "question": "같은 훈련 시간에 한 작업장에 머문 모의 학습자와 여러 곳을 거친 학습자가 낯선 과제를 해결하는 비율은 얼마나 다른가?",
+          "tags": [
+            "learning",
+            "cooperation",
+            "memory"
+          ]
+        },
+        {
+          "id": "unesco-open-science",
+          "field": "social",
+          "topic": "열린 과학 정책",
+          "title": "Recommendation on Open Science",
+          "url": "https://www.unesco.org/en/legal-affairs/recommendation-open-science",
+          "lesson": "유네스코 권고는 연구 지식과 기반 시설에 대한 접근, 사회 주체의 참여, 다양한 지식 체계 간 대화를 함께 다룬다.",
+          "question": "접근이 허용된 연구 자료에 쉬운 설명과 재사용 조건을 추가하면 처음 참여한 사람이 올바른 자료를 선택하는 비율이 높아지는가?",
+          "tags": [
+            "access",
+            "cooperation",
+            "learning",
+            "transparency"
+          ]
+        }
+      ],
+      "shared_tags": [
+        "cooperation",
+        "learning"
+      ]
+    },
+    "metric": "32개 해결 전 대기 세대 수, 최대 12",
+    "goal": "lower",
+    "pairs": 64,
+    "comparisons": 4
+  },
+  "plan_id": "caa86d05078f8d93a4ee1768ae154af19f2c9031fe46802f54b9273f5ecd5cd0",
+  "studies": [
+    {
+      "observations": [
+        {
+          "pair": "40001",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "40002",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40003",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40004",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40005",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40006",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "40007",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40008",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40009",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40010",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40011",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40012",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40013",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40014",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40015",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40016",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40017",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40018",
+          "control": "5",
+          "candidate": "3"
+        },
+        {
+          "pair": "40019",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "40020",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40021",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40022",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40023",
+          "control": "7",
+          "candidate": "2"
+        },
+        {
+          "pair": "40024",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "40025",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40026",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40027",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40028",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40029",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40030",
+          "control": "7",
+          "candidate": "3"
+        },
+        {
+          "pair": "40031",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40032",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40033",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40034",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40035",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40036",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40037",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40038",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40039",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40040",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40041",
+          "control": "7",
+          "candidate": "3"
+        },
+        {
+          "pair": "40042",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40043",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40044",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40045",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40046",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40047",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "40048",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40049",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40050",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40051",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40052",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40053",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40054",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40055",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40056",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40057",
+          "control": "3",
+          "candidate": "2"
+        },
+        {
+          "pair": "40058",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40059",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "40060",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "40061",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "40062",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "40063",
+          "control": "4",
+          "candidate": "4"
+        },
+        {
+          "pair": "40064",
+          "control": "12",
+          "candidate": "4"
+        }
+      ],
+      "observations_id": "6d504bfeb2aa9f178568fca40f60a4c404d95fe8777ae7a6da623a2038e58989",
+      "pairs": 64,
+      "improved": 13,
+      "tied": 51,
+      "worse": 0,
+      "mean_gain": 0.484375,
+      "sign_p": 0.000244140625,
+      "result": "supports"
+    },
+    {
+      "observations": [
+        {
+          "pair": "50001",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50002",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50003",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50004",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50005",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50006",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50007",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50008",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "50009",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50010",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50011",
+          "control": "5",
+          "candidate": "3"
+        },
+        {
+          "pair": "50012",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50013",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50014",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50015",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50016",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50017",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50018",
+          "control": "6",
+          "candidate": "3"
+        },
+        {
+          "pair": "50019",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50020",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50021",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50022",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "50023",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50024",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50025",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50026",
+          "control": "6",
+          "candidate": "3"
+        },
+        {
+          "pair": "50027",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50028",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50029",
+          "control": "5",
+          "candidate": "2"
+        },
+        {
+          "pair": "50030",
+          "control": "5",
+          "candidate": "3"
+        },
+        {
+          "pair": "50031",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "50032",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50033",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50034",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50035",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50036",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50037",
+          "control": "5",
+          "candidate": "3"
+        },
+        {
+          "pair": "50038",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50039",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50040",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "50041",
+          "control": "6",
+          "candidate": "3"
+        },
+        {
+          "pair": "50042",
+          "control": "5",
+          "candidate": "3"
+        },
+        {
+          "pair": "50043",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50044",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50045",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50046",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50047",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50048",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50049",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50050",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50051",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50052",
+          "control": "6",
+          "candidate": "2"
+        },
+        {
+          "pair": "50053",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50054",
+          "control": "4",
+          "candidate": "3"
+        },
+        {
+          "pair": "50055",
+          "control": "6",
+          "candidate": "3"
+        },
+        {
+          "pair": "50056",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50057",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50058",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50059",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50060",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50061",
+          "control": "2",
+          "candidate": "2"
+        },
+        {
+          "pair": "50062",
+          "control": "5",
+          "candidate": "3"
+        },
+        {
+          "pair": "50063",
+          "control": "3",
+          "candidate": "3"
+        },
+        {
+          "pair": "50064",
+          "control": "3",
+          "candidate": "3"
+        }
+      ],
+      "observations_id": "9a06e2532ee7fdc00e27f07e68f33fbe7a1d6fbe5f068738cf1ce0c472ab14b5",
+      "pairs": 64,
+      "improved": 16,
+      "tied": 48,
+      "worse": 0,
+      "mean_gain": 0.53125,
+      "sign_p": 3.0517578125e-05,
+      "result": "supports"
+    }
+  ]
+}

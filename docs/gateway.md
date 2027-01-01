@@ -38,6 +38,9 @@ python3 -m nodera mcp --inbox runs/inbox
 
 앱을 다시 시작하고 “NODERA의 최근 브리핑 두 건을 보여 줘. 가장 최근 실험에서 어떤 근거로 결론을 내렸는지, 해석할 때 주의할 점은 무엇인지 알려 줘”라고 요청해 보세요. 앱이 브리핑을 외부 모델에 보낼 수 있으므로 연결 전에 앱의 데이터 처리 설정을 확인하세요.
 
+- `list_studies`에 `{}`를 넘기면 [공개 연구 네 건](../nodera/findings.json)의 사전 기준 충족 여부, 관찰 결과, 한계와 후속 질문을 받습니다. `follows`로 선행 연구를, `source_ids`로 연구 도서관과의 연결을 찾을 수 있습니다. 출처 URL과 해시는 공개본 대조에 씁니다. 이 명령 자체는 네트워크를 사용하지 않습니다.
+- `search_research`에 `{"query":"water"}`를 넘기면 [연구 도서관](research.md)의 기본 자료를 원제, 한국어 설명, 태그로 검색합니다.
+- `connect_research`에 `{"id":"usgs-streamflow"}`를 넘기면 하천 유량 측정과 공통 태그가 있는 다른 분야의 자료를 찾습니다. 두 도구 모두 기본 36건만 사용합니다. 개인 연구 노트나 추가한 자료를 읽지 않고 외부 검색도 하지 않습니다. 해석과 후속 질문은 원문에서 검증된 결론과 구분하세요.
 - `list_briefs`에 `{"limit": 2}`를 넘기면 `items`에 최신순으로 제목, 요약, 언어, 종류, 시각과 ID가 담깁니다. `next_before`가 있으면 다음 요청의 `before`에 그대로 넣습니다.
 - `get_brief`는 `{"id": "목록에서 받은 64자리 ID"}`로 한 건을 엽니다. `text`는 짧은 요약이고, `evidence`, `caution`, `next_step`, `details`에 근거와 주의점, 다음 단계, 세부 결과가 있습니다.
 - 리소스 선택기를 지원하는 앱에서는 `resources/list`로 제목을 찾고 `resources/read`로 `nodera://briefs/{id}`를 엽니다. 목록의 `nextCursor`는 다음 요청의 `cursor`로 사용합니다.

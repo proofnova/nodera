@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from . import loom
+from . import loom, water_audit
 from .batch import _read
 from .core import stream
 
@@ -98,7 +98,9 @@ def _roots(legacy):
 def validate(config, generations):
     _check(
         isinstance(config, dict)
-        and set(config) == {"seed", "villages", "trials", "drought_at", "heritage", "charters"}
+        and set(config) - {"protection"}
+        == {"seed", "villages", "trials", "drought_at", "heritage", "charters"}
+        and config.get("protection", "overflow-v1") == "overflow-v1"
     )
     _check(_int(config["seed"], 1 - 2**53, 2**53 - 1) and _int(generations, 1, 128))
     _check(
@@ -398,8 +400,13 @@ def advance(config, generation, state):
             transfers=transfers,
         )
         audit(row[arm], rules, arm != "local")
+        water_audit.check(row[arm], rules, g, allow_transfers=arm != "local")
         next_state[arm] = {
             "books": [[p.record() for p in book] for book in books],
             "stock": [t["stored"] for t in towns],
         }
+    if "protection" in config:
+        from . import protection
+
+        next_state["protected"] = protection.advance(row, state)
     return next_state, row

@@ -40,7 +40,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install the package and PostgreSQL driver
-        run: python -m pip install '.[postgres]'
+        run: python -m pip install '.[postgres,proof]'
+      - name: Recheck symbolic water guarantees and negative controls
+        run: python tools/prove_overflow.py --check reports/evidence/proof.json
       - name: Test storage, recovery, services and documentation
         env:
           NODERA_TEST_DATABASE_URL: >-

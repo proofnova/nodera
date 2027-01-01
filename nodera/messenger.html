@@ -173,7 +173,7 @@ const languages=[...new Set(events.map(e=>e.data.language))].sort().reverse();
 if(!languages.length)languages.push("ko");
 let lang=languages[0], current=null, onlySaved=false, timer;
 const memory=new Map(),shortDate=e=> e.time.slice(0,10).replaceAll("-","."), tr=(a,b)=>lang==="ko"?a:b;
-const names={commons:["물 공동체","Water commons"],commons_study:["공동체 연구","Commons study"],world:["단일 세계","Single world"],civilization:["문명 계승","Civilization"],frontier:["도구 발명","Inventions"],experiment:["교류 비교","Communication"],frontier_study:["발명 연구","Invention study"],civilization_study:["계승 연구","Inheritance study"]};
+const names={research:["연구 기록","Research record"],commons:["물 공동체","Water commons"],commons_study:["공동체 연구","Commons study"],world:["단일 세계","Single world"],civilization:["문명 계승","Civilization"],frontier:["도구 발명","Inventions"],experiment:["교류 비교","Communication"],frontier_study:["발명 연구","Invention study"],civilization_study:["계승 연구","Inheritance study"]};
 const saved=new Set();
 try{const stored=JSON.parse(localStorage.getItem("nodera.readLater")||"[]"); for(const id of stored)if(events.some(e=>e.id===id))saved.add(id)}catch{}
 function node(type,cls,text){const n=document.createElement(type);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}

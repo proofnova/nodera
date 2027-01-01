@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V6S/uaxNDBKnPdki6htSw0dawdkVNmcM0G0PZQWnCWQ='; style-src 'sha256-jTtyQ/6yG28+EdoIWIKVnoUh7KLIXOsj1cliM4m3Y8k='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강을 나누는 마을들 · NODERA</title>
+<style>
+:root{
+  --paper:#f6f7f2;--white:#fff;--ink:#183833;--dim:#586e69;--deep:#124b42;--leaf:#146e5e;
+  --soft:#e6f3eb;--line:#dde5de;--terra:#ad472a;--sun:#ffedd8;--blue:#237797;
+  font:15px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;
+  letter-spacing:-.023em;-webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd,figure{margin:0}
+body{word-break:keep-all;overflow-wrap:anywhere}
+:lang(en){letter-spacing:0;word-break:normal}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35;letter-spacing:-.04em}
+h1{font-size:clamp(28px,2.45vw,39px);font-weight:780}
+h2{font-size:21px}
+h3{font-size:16px}
+button,select,input{font:inherit;letter-spacing:inherit;color:inherit;min-width:0;max-width:100%;cursor:pointer}
+button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600}
+button:disabled{opacity:.38;cursor:default}
+button:hover:not(:disabled),a:hover{color:var(--leaf)}
+:focus-visible{outline:3px solid #058873;outline-offset:3px}
+[hidden]{display:none!important}
+small,.muted{color:var(--dim);font-size:13px}
+strong,b{font-weight:700}
+svg{display:block}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sprite,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.row,.between,.logo,.actions,.key,.score,.kpis,.tabs,.scrub,.pair,.pills,.line{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{width:min(92vw,1480px);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{min-height:68px}
+.logo{font:bold 19px/1 Arial,sans-serif;letter-spacing:.2em;color:#153e38;gap:12px}
+.logo svg{color:#18846e;width:31px;height:35px}
+.logo span{font:600 11px/1.2 system-ui;letter-spacing:.18em;color:#60736b;padding:3px 0 3px 16px;border-left:1px solid #c3d1c9}
+nav{font-size:14px;gap:29px!important;color:var(--dim);font-weight:550}
+.actions{gap:20px}
+.primary,.neutral,.tiny,.round{border-radius:10px;min-height:40px;padding:8px 15px;font-size:14px;font-weight:650}
+.primary,.primary:hover:not(:disabled){color:white;background:var(--deep)}
+.primary:hover:not(:disabled){background:#076454}
+.neutral,.tiny,.round{border:1px solid #d9e1db;background:white}
+.neutral:hover:not(:disabled),.tiny:hover:not(:disabled),.round:hover:not(:disabled){background:#edf5ef}
+.tiny{min-height:34px;padding:5px 10px;font-size:13px}
+.round{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%}
+#language{font-size:13px;color:var(--dim);min-height:36px}
+#language .icon{width:17px}
+.intro{gap:18px;padding:25px 0 24px}
+.intro p{font-size:14px;color:var(--dim);margin-top:7px}
+.kpis{gap:0;flex:none}
+.kpis>div{padding:2px clamp(18px,2vw,34px);border-left:1px solid #d8e1d9;min-width:118px}
+.kpis>div:first-child{border:none;padding-left:0}
+.kpis>div:last-child{padding-right:0}
+.kpis dt{color:var(--dim);font-size:13px;display:flex;align-items:center;gap:5px}
+.kpis dt .icon{width:16px;height:16px;color:var(--leaf)}
+.kpis dd{font:bold 31px/1.2 Arial,sans-serif;letter-spacing:-.04em;margin-top:6px}
+.kpis dd small{font:500 15px/1.2 system-ui;letter-spacing:0;margin-left:5px}
+.kpis>div:first-child dd{color:var(--leaf)}
+.kpis .problem dd{color:var(--terra)}
+.sheet{border:1px solid #d9e2da;border-radius:20px;background:white;min-width:0;overflow:hidden;box-shadow:0 3px 12px #273a2510}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,406px)}
+.scene,.side,.plots>*{min-width:0}
+.scene{display:flex;flex-direction:column}
+.map{position:relative;isolation:isolate;display:flex;flex:1;background:#ceddac;overflow:hidden;min-height:550px}
+#basin{width:100%;height:auto;display:block;flex:none;overflow:visible;align-self:center}
+#terrain,#paths{pointer-events:none}
+.map-tools,.legend,.compass{position:absolute;z-index:1}
+.map-tools{top:18px;left:19px;gap:8px;align-items:stretch}
+.picker,.weather,.legend{background:#fffffaf2;color:#204339;border:1px solid #ffffffc4;box-shadow:0 2px 6px #27453121,0 6px 16px #4b562711;border-radius:10px}
+.picker{display:flex;align-items:center;position:relative}
+.picker .icon{position:absolute;pointer-events:none;left:13px}
+.picker .icon:last-child{left:auto;right:10px;width:17px}
+.picker select{background:transparent;appearance:none;border:none;font-size:14px;font-weight:700;padding:9px 35px 9px 39px;border-radius:10px}
+.weather{padding:6px 11px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650}
+.weather.dry{background:#fff2d8;color:#91401f;border-color:#fff4db}
+.compass{right:22px;top:16px;width:38px;opacity:.82;filter:drop-shadow(0 1px 1px #fff)}
+.legend{bottom:16px;left:19px;gap:15px;display:flex;padding:8px 13px;font-size:12px;font-weight:550;line-height:1.4}
+.key{gap:6px}
+.key i,.mark,.square{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--leaf);flex:none}
+.key i.problem,.mark.problem{background:#d46539;border-radius:2px;transform:rotate(45deg)}
+.key svg{width:25px;height:12px}
+.town{cursor:pointer;outline:none}
+.town .sign{stroke:#fafbf1;stroke-width:1;fill:#fffef5;filter:drop-shadow(0 2px 2px #21492a47)}
+.town text{fill:#223d34;font-weight:700}
+.town.selected .sign{fill:#154a40;stroke:#fffbeb;stroke-width:2}
+.town.selected text{fill:white}
+.town:hover .sign,.town:focus-visible .sign{stroke:#00614c;stroke-width:3}
+.town:focus-visible .sign{stroke:#7730cb;stroke-width:4}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:#115b73;stroke-width:3.6}
+.route.edge{stroke:#fff9dd;stroke-width:7.5;opacity:.95}
+.route.move{stroke:#fff;stroke-width:1.6;stroke-dasharray:2 11}
+#terrain.dry{filter:sepia(.13) saturate(.92)}
+@media(prefers-reduced-motion:no-preference){
+  .route.move{animation:flow 1s linear 5}
+  @keyframes flow{to{stroke-dashoffset:-26}}
+}
+.scrub{min-height:78px;padding:16px 22px;gap:9px}
+.scrub button{border-radius:50%;width:32px;height:36px;flex:none}
+.scrub #play{height:40px;width:40px;background:var(--deep);color:white}
+.scrub #play:hover{background:var(--leaf)}
+#play .icon{width:17px;height:17px}
+#position{font-size:16px;font-weight:700;white-space:nowrap;min-width:92px;text-align:center}
+#position small{font-size:13px;font-weight:500}
+.track{position:relative;flex:1;margin:0 5px}
+#slider{display:block;position:relative;margin:0;width:100%;height:30px;accent-color:var(--leaf);background:none}
+.scrub .line{gap:2px}
+#end{white-space:nowrap;font-size:12px;color:var(--dim)}
+.side{padding:23px 23px 17px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.eyebrow{font:650 11px/1.4 system-ui;letter-spacing:.1em;color:var(--leaf)}
+.side h2{font-size:26px;margin:3px 0 0}
+.side .between{gap:7px}
+.side .row{gap:6px}
+.small-note{font-size:12px;line-height:1.55;color:var(--dim)}
+.badge{display:inline-flex;border-radius:8px;padding:4px 9px;align-items:center;gap:5px;color:#106753;background:var(--soft);font-size:13px;font-weight:650}
+.badge.problem{background:var(--sun);color:var(--terra)}
+.reading{padding:18px 0 16px}
+.score{line-height:1.25;gap:5px;align-items:baseline}
+.score strong{font:700 30px/1.2 Arial,sans-serif;letter-spacing:-.04em}
+.score span{font-size:16px;font-weight:500;color:var(--dim)}
+.reading .between{align-items:flex-end;margin:3px 0 10px}
+.bar{width:100%;height:10px;border-radius:8px;overflow:hidden}
+.tabs{border-bottom:1px solid var(--line);gap:18px}
+.tabs button{border-bottom:2px solid transparent;color:var(--dim);padding:8px 1px 9px;line-height:1.4;font-size:14px;margin-bottom:-1px}
+.tabs button[aria-pressed=true]{border-color:var(--leaf);color:var(--leaf);font-weight:750}
+.pane{flex:1;padding-top:13px}
+.ledger{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:6px;row-gap:5px;font-size:14px}
+.ledger dt{color:var(--dim)}
+.ledger dd{text-align:right;font-weight:650;font-family:Arial,system-ui,sans-serif;font-size:15px}
+.ledger dd.pos{color:var(--leaf)}
+.ledger .sum{padding-top:9px;margin-top:5px;border-top:1px dashed #d2ddd5;font-weight:700;color:var(--ink)}
+#exchanges{border-radius:12px;background:#f1f5ef;margin-top:15px;padding:12px 14px;font-size:13px;line-height:1.6}
+#exchanges h3{font-size:14px;margin-bottom:4px;display:flex;gap:7px;align-items:center}
+#exchanges .icon{color:var(--leaf);width:17px}
+#flows{max-height:95px;overflow:auto}
+#flows button{color:var(--leaf);font-size:13px;gap:5px;text-align:left;padding:2px 0}
+#flows button:hover{text-decoration:underline}
+#flows .amount{font-weight:700}
+#designs p{font-size:13px;color:var(--dim);margin-top:7px}
+#designs h3{margin:3px 0}
+#designs ol{list-style:none;margin:8px 0 0;padding:0;max-height:160px;overflow-y:auto}
+#designs li{font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
+#designs li button{color:var(--leaf);font-size:13px;margin-right:8px}
+#allDesigns{padding:0;font-size:13px;color:var(--leaf);margin-top:8px}
+.note{padding:13px 2px 0;display:flex;align-items:flex-start;gap:8px;color:var(--dim);font-size:13px}
+.note .icon{width:16px;height:16px;margin-top:3px}
+.evidence{margin-top:20px;background:#123f39;border-color:#123f39;color:#fff}
+.evidence-head{padding:23px 26px 20px;display:grid;grid-template-columns:minmax(300px,.86fr) minmax(0,1.65fr);align-items:center;gap:20px}
+.evidence-title{display:flex;align-items:center;gap:17px}
+.evidence-title svg{flex:none;width:100px}
+.evidence-title h2{font-size:22px;margin:3px 0 5px}
+.evidence-title p,.evidence-facts p{font-size:13px;color:#d1e6dc}
+.evidence-title .eyebrow{color:#a6eec5;letter-spacing:.04em;font-size:12px}
+.evidence-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.evidence-facts>div{border-left:1px solid #ffffff36;padding-left:clamp(15px,1.65vw,26px);padding-right:10px}
+.evidence-facts dt{font-size:14px;font-weight:550;color:#e4f4eb}
+.evidence-facts dd{font:700 32px/1.2 Arial,sans-serif;letter-spacing:-.03em;color:#aff3cd;white-space:nowrap;margin:6px 0 5px}
+.evidence-facts dd.problem,.evidence-info .problem{color:#ffc99a}
+.evidence-facts dd small{font:500 15px/1.2 system-ui;letter-spacing:0;color:#dcece1;margin-left:6px}
+.evidence-facts dt small{display:block;color:#bbd8cb;font-size:12px;font-weight:400}
+.evidence-info{margin:0 26px;padding:14px 0 16px;border-top:1px solid #ffffff26;display:flex;align-items:baseline;gap:6px 15px;flex-wrap:wrap;font-size:13px;color:#d1e6dc}
+.evidence-info strong{color:#b9f1d2}
+.evidence-info button{margin-left:auto;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.evidence-info button:hover:not(:disabled){color:#aff3cd}
+#breakdown{background:#f6faf6;color:var(--ink);padding:13px 25px 20px}
+#breakdown .scroll{margin:0}
+#breakdown th{background:#f6faf6}
+#breakdown th[scope=row]{font-weight:500;position:static}
+#breakdown td.problem{color:var(--terra)}
+#breakdown td{font-weight:600}
+#breakdown p{margin-top:8px}
+@media(max-width:1100px){
+  .evidence-head{grid-template-columns:1fr;gap:18px}
+  .evidence-title svg{width:84px}
+  .evidence-facts>div:first-child{border-left:0;padding-left:0}
+  .evidence-info button{margin-left:0}
+}
+@media(max-width:650px){
+  .evidence{margin-top:14px}.evidence-head{padding:18px 16px 9px;gap:12px}
+  .evidence-title{gap:12px}.evidence-title h2{font-size:19px}
+  .evidence-title svg{width:69px}.evidence-title p{font-size:12px}
+  .evidence-facts{grid-template-columns:1fr}
+  .evidence-facts>div{display:flex;align-items:center;gap:6px;padding:9px 0;border-left:0;border-top:1px solid #ffffff20}
+  .evidence-facts dt{font-size:13px}.evidence-facts dd{font-size:24px;margin:0 0 0 auto}
+  .evidence-facts dd small{font-size:12px}
+  .evidence-info{margin:0 16px;font-size:12px;flex-direction:column}
+  #breakdown{padding:12px 16px}
+}
+.plots{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin:24px 0 20px}
+.plots .sheet,.policy{padding:23px 25px}
+.plots .between,.policy .between{flex-wrap:wrap}
+.plots .muted,.policy .muted{margin-top:6px}
+.plots .between>select,select.field{border:1px solid #d2ded6;border-radius:9px;background:#fff;font-size:14px;padding:6px 9px}
+#plot{width:100%;height:213px;margin:15px 0 10px;touch-action:pan-y;cursor:crosshair;overflow:visible}
+#lines{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}
+#lines button{font-size:13px;justify-content:flex-start;text-align:left;line-height:1.45;border-radius:8px;padding:7px}
+#lines button[aria-pressed=true]{background:#eff4ec}
+#lines button strong{margin-left:auto}
+#ranking{display:grid;gap:3px;margin-top:14px}
+.rank{display:grid;grid-template-columns:100px 1fr 76px;gap:12px;width:100%;font-size:13px;line-height:1.35;padding:8px;border-radius:9px;text-align:left;align-items:center}
+.rank[aria-pressed=true]{background:#eef4ef}
+.rank b{text-align:right}#loss{font-size:13px;padding:10px 12px;border-radius:9px;background:#eff5ee;margin-top:10px}#loss.problem{background:#fff1df;color:#823b21}#lines strong{white-space:nowrap}
+.rank svg{width:100%;height:15px;border-radius:4px}
+.rank strong{font-weight:600}
+.rank span{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.wide{margin:12px 0 0}
+details{font-size:13px}
+summary{cursor:pointer;color:var(--leaf);font-weight:600}
+.scroll{overflow:auto;max-height:300px;border-radius:8px;margin-top:8px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:7px}
+th{background:#f3f6f2;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}
+.policy{padding:24px 27px}
+.policy h2{display:flex;align-items:center;gap:9px}
+.policy h2 .icon{color:var(--leaf);width:23px;height:23px}
+.policy .pills{margin:15px 0 7px;flex-wrap:wrap;gap:7px}
+.pills span{padding:6px 12px;background:#eff4ee;border-radius:8px;font-size:13px}
+footer{padding:22px 0 34px;color:var(--dim);font-size:12px}
+dialog{border:none;border-radius:20px;width:min(630px,94vw);color:var(--ink);padding:0;max-height:91dvh;box-shadow:0 30px 100px #0e252864}
+dialog::backdrop{background:#112c2b88}
+dialog>div{padding:22px 26px}
+dialog h2{font-size:24px}
+dialog p,dialog label,dialog legend{font-size:14px}
+dialog p{margin:8px 0 14px}
+dialog .field,dialog input[type=number]{font-size:15px;padding:6px 10px;border:1px solid #acbdb2;border-radius:8px}
+dialog input[type=number]{width:90px}
+dialog input[type=checkbox]{accent-color:var(--deep);width:17px;height:17px;flex:none;margin:0}
+.form-line{margin:10px 0;gap:10px}
+.form-line label{font-weight:650}
+.form-line small{display:block;font-weight:400;font-size:12px}
+fieldset{padding:10px 0 13px;margin:14px 0;border:none;border-bottom:1px solid var(--line)}
+legend{padding:0;font-weight:650}
+#optouts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+#optouts label,.check{display:flex;align-items:center;gap:6px}
+#command,pre{display:block;background:#eef4ee;color:#163833;font:13px/1.5 ui-monospace,monospace;border-radius:9px;padding:10px;overflow-wrap:anywhere;white-space:pre-wrap}
+#command{margin:8px 0}
+#status{font-size:13px;color:var(--leaf);min-height:20px;margin:8px 0}
+#status.error{color:var(--terra)}
+@media(max-width:1170px){
+  .wrap{width:94vw}.side{padding:19px}.map{min-height:550px}.kpis>div{min-width:98px}
+  .intro p{max-width:520px}.intro{padding:20px 0}.tabs{gap:15px}
+  .scrub{padding:13px 15px}.plots .sheet{padding:19px}.plots{gap:14px}
+  .rank{grid-template-columns:90px 1fr 67px;gap:8px}
+}
+@media(max-width:960px){
+  .atlas{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 25px}
+  .side .identity{grid-column:1;grid-row:1}.readings{grid-column:1;grid-row:2}
+  .side .account{grid-column:2;grid-row:1/4}.map{min-height:0}
+  .intro{align-items:flex-start;flex-direction:column}.kpis{width:100%}.kpis>div{flex:1;padding:0 22px}
+  .kpis dd{font-size:26px}.kpis dt{font-size:13px}
+  .intro p{max-width:none}.plots{grid-template-columns:1fr}.plots .sheet{padding:21px}
+  nav{display:none!important}.side h2{font-size:24px}.policy{padding:21px}
+}
+@media(max-width:650px){
+  :root{font-size:14px}.wrap{width:calc(100% - 28px)}header .wrap{min-height:57px}
+  .logo{font-size:15px;gap:7px;letter-spacing:.16em}.logo span{display:none}.logo svg{width:25px;height:28px}
+  .actions{gap:13px}.actions .primary{font-size:12px;min-height:35px;padding:6px 10px}.actions .icon{width:16px}
+  #language{font-size:12px}#language .icon{display:none}
+  .intro{gap:14px;padding:19px 0 16px}.intro p{font-size:13px;margin-top:6px}
+  .kpis{justify-content:space-between}.kpis>div{padding:0 12px;min-width:0;flex:auto}
+  .kpis dt{font-size:12px}.kpis dd{font-size:24px;margin-top:4px}.kpis dd small{font-size:12px;margin-left:3px}
+  .sheet{border-radius:15px}.map-tools{left:10px;top:10px;gap:6px}.picker select{font-size:12px;padding:7px 25px 7px 29px}
+  .picker .icon{left:8px;width:15px}.picker .icon:last-child{right:6px;width:14px}
+  .weather{font-size:12px;padding:4px 8px;gap:4px}.weather .icon{width:16px}.compass{width:28px;right:12px;top:11px}
+  .legend{bottom:8px;left:9px;font-size:11px;gap:10px;padding:5px 8px}
+  .scrub{min-height:58px;gap:4px;padding:9px 12px}.scrub #play{width:35px;height:35px}
+  .scrub button{width:27px;height:33px}.scrub .line{gap:0}#position{font-size:14px;min-width:56px}
+  #position small{font-size:12px}#end{display:none}.track{margin:0 0 0 3px}
+  .side{display:block;padding:17px}.side h2{font-size:22px}
+  .reading{padding:11px 0}.score strong{font-size:26px}
+  .plots{margin:18px 0 14px}.plots .sheet,.policy{padding:17px}
+  .plots h2,.policy h2{font-size:19px}#lines{gap:5px}#lines button{font-size:12px;padding:6px}
+  .rank{grid-template-columns:80px 1fr 62px;padding:6px 3px;gap:7px}
+  .note{font-size:12px}footer{flex-wrap:wrap}
+  dialog>div{padding:18px}#optouts{grid-template-columns:repeat(2,1fr)}
+  .form-line small{font-size:11px}.form-line label,.form-line input,.form-line select{font-size:13px}
+}
+@media(max-width:395px){#lines{grid-template-columns:1fr}.kpis dt .icon,.actions .primary .icon{display:none}.kpis>div{padding:0 8px}h1{font-size:26px}.compass{display:none}.actions{gap:9px}.primary{font-size:13px}}
+@media print{header,.scrub,.actions,.neutral,.tiny,.round,dialog{display:none}.wrap{width:100%}body{background:white}.atlas,.plots,.policy{break-inside:avoid}.route.move{animation:none}}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 4 14 0M5 17.5q7-4 14 0"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8ZM14 3v6h5M9 13h6M9 17h5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10q0 5-7 11-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2C9 7 5 11 5 15a7 7 0 1 0 14 0c0-4-4-8-7-13ZM8.5 15q.5 3 3.5 3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m4 4-4 4M21 16H4l4-4m-4 4 4 4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7M5 9v11h14V9M10 20v-6h4v6"/></symbol>
+  <symbol id="i-layer" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm1 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 1-8 6 6 0 0 1 11 1 4 4 0 1 1 2 7M8 13l-2 5m7-5-3 8m8-8-2 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3h5v18H5zM14 3h5v18h-5z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+</defs></svg>
+<header><div class="wrap between">
+  <div class="logo"><svg viewBox="0 0 34 38" aria-hidden="true" fill="currentColor"><path d="M17 3 31 11V27L17 35 3 27V11Z M3 11 31 27 M3 27 31 11 M17 3V35" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="17" cy="3" r="2.7"/><circle cx="31" cy="11" r="2.7"/><circle cx="31" cy="27" r="2.7"/><circle cx="17" cy="35" r="2.7"/><circle cx="3" cy="27" r="2.7"/><circle cx="3" cy="11" r="2.7"/><circle cx="17" cy="19" r="4.2"/></svg>NODERA <span>COMMONS</span></div>
+  <nav class="row"><a href="#atlas" data-t="지도|River map"></a><a href="#compare" data-t="세대 비교|Generations"></a><a href="#charter" data-t="적용된 헌장|Current charter"></a></nav>
+  <div class="actions"><button id="language"><svg class="icon"><use href="#i-globe"/></svg><span>English</span></button>
+  <button class="primary edit"><svg class="icon"><use href="#i-doc"/></svg><span data-t="헌장 만들기|Draft charter"></span></button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro between" id="atlas">
+    <div><h1 data-t="강을 나누는 마을들|The villages of one river"></h1><p id="lead"></p></div>
+    <dl class="kpis">
+      <div><dt><svg class="icon"><use href="#i-water"/></svg><span data-t="필요량 충족률|Needs met"></span></dt><dd id="coverage"></dd></div>
+      <div id="short-stat"><dt><svg class="icon"><use href="#i-home"/></svg><span data-t="물 부족 마을|Underserved"></span></dt><dd id="short-count"></dd></div>
+      <div><dt><svg class="icon"><use href="#i-share"/></svg><span data-t="나눈 물|Water shared"></span></dt><dd id="shared"></dd></div>
+    </dl>
+  </div>
+  <section class="sheet atlas" aria-labelledby="map-title">
+    <div class="scene">
+      <div class="map">
+        <h2 class="sr" id="map-title" data-t="강 유역 마을 지도|River basin map"></h2>
+        <svg id="basin" viewBox="0 0 940 540" role="group" aria-labelledby="map-title">
+          <defs>
+            <linearGradient id="grass" x1=".1" y1="0" x2=".65" y2="1">
+              <stop stop-color="#99bf9b"/><stop offset=".34" stop-color="#d9dfa5"/><stop offset=".7" stop-color="#e8dda0"/><stop offset="1" stop-color="#aad4a0"/>
+            </linearGradient>
+            <linearGradient id="water" x1="0" y1=".04" x2=".65" y2="1">
+              <stop stop-color="#6fc0c1"/><stop offset=".58" stop-color="#56adb8"/><stop offset="1" stop-color="#72bcc6"/>
+            </linearGradient>
+            <linearGradient id="ridge" x2=".2" y2="1">
+              <stop stop-color="#608e72"/><stop offset="1" stop-color="#a6c58d"/>
+            </linearGradient>
+            <linearGradient id="cloud" x2=".2" y2="1"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#f4f4dd"/></linearGradient>
+            <pattern id="grain" width="37" height="32" patternUnits="userSpaceOnUse">
+              <path d="M3 9h1m16 5h1m12 12h2M9 26h1m15-23h1" stroke="#5f774d" stroke-width="1.6" stroke-linecap="round" opacity=".17"/>
+              <path d="M9 4h1m6 18h2m9-4h1M2 18h2m24 12h1" stroke="#fff8d1" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+            </pattern>
+            <pattern id="field" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+              <rect width="7" height="9" fill="#abc77d"/><path d="M1 0v9" stroke="#dfdf98" stroke-width="3"/>
+            </pattern>
+            <pattern id="gold" width="6" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+              <rect width="6" height="7" fill="#ddb973"/><path d="M1 0v7" stroke="#f3d893" stroke-width="2"/>
+            </pattern>
+            <g id="peak">
+              <path d="M-84 7-57-12-22-61-10-69 1-88 19-64 37-38 72 0 89 8 51 18-42 18Z" fill="#9cba8b"/>
+              <path d="M-81 6-52-11-20-58-11-66 1-87-2-49-28-27-35-10-62 5Z" fill="#c2cf9b"/>
+              <path d="M1-88 19-64 37-38 72 0 44-9 25-25 28-11 1-33-11-40-2-50Z" fill="#678e78"/>
+              <path d="M1-88 19-64 12-67 17-54 0-65-8-55-11-61-24-50-12-68Z" fill="#fff8da"/>
+              <path d="m0-65-12 27 5-16-13 9 11-14 2 4Z" fill="#dbe2bb"/>
+              <path d="m-39-19 18-17-13 20M17-31l21 23-10-15" fill="none" stroke="#749a79" stroke-width="2"/>
+            </g>
+            <g id="fir">
+              <ellipse cx="3" cy="1" rx="9" ry="3.3" fill="#466b4a" opacity=".23"/>
+              <path d="M0-12V1" stroke="#74543a" stroke-width="2"/>
+              <path d="M0-26-6-13-3-14-9-6-4-7-10-2Q0 1 10-3L5-7 8-7 3-15 6-14Z" fill="#3e7756"/>
+              <path d="M0-26-6-13-3-14-9-6-4-7-10-2-1-5 2-13-1-11Z" fill="#71a26a"/>
+            </g>
+            <g id="oak">
+              <ellipse cx="4" cy="1" rx="10" ry="3.5" fill="#53683e" opacity=".23"/>
+              <path d="M0-10V1" stroke="#835b32" stroke-width="2"/>
+              <path d="M-9-9Q-12-15-6-17Q-3-27 4-21Q10-20 9-14Q16-5 2-4Q-5-3-9-9" fill="#558b4c"/>
+              <path d="M-9-9Q-12-15-6-17Q-3-27 4-21Q8-18 3-14Q1-9-9-9Z" fill="#93b95b"/>
+              <path d="M-5-16Q-3-22 1-20" stroke="#cccf69" fill="none" stroke-width="2"/>
+            </g>
+            <g id="hut" stroke="#79523c" stroke-width=".85" stroke-linejoin="round">
+              <path d="m-15-2 17-5 15 5L0 4Z" fill="#5a7039" opacity=".34" stroke="none"/>
+              <path d="M-11-15 1-19 12-15V-4L0 1-11-3Z" fill="#cfab76"/>
+              <path d="M-11-13-6-23 1-12V1L-11-3Z" fill="#fff4c9"/>
+              <path d="M-13-12-6-24 7-27l8 10-14 6-7-11-6 12Z" fill="#aa4e30"/>
+              <path d="M-6-24 7-27l8 10-14 5Z" fill="currentColor"/>
+              <path d="M-3-23 3-14M2-24l6 8" stroke="#fbbe76" opacity=".7"/>
+              <path d="M-8-2v-7l4 1v7M5-6v-4l3-1v4Z" fill="#644434"/>
+              <path d="M-6-14v1" stroke-width="2.3"/>
+            </g>
+            <g id="tower">
+              <path d="M-7 0-4-23H4L7 0M-6-2 5-19M6-2-5-19" fill="none" stroke="#815c37" stroke-width="2.1"/>
+              <path d="M-9-29V-17Q0-12 9-17V-29Z" fill="#c18452" stroke="#855635"/>
+              <ellipse cy="-29" rx="9" ry="3.5" fill="#97d4da" stroke="#ffe4a3" stroke-width="2"/>
+              <path d="M-8-24Q0-21 8-24M-8-19Q0-16 8-19" fill="none" stroke="#765236" stroke-width="1.5"/>
+            </g>
+            <g id="mist">
+              <path d="M-52 2Q-64-8-41-11Q-38-24-25-20Q-11-38 6-24Q24-27 31-14Q55-12 53 1Q28 10-2 7Q-33 10-52 2" fill="url(#cloud)"/>
+              <path d="M-49 9q22 4 38 1m10 2q37 2 49-4" fill="none" stroke="#fcffe9" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path id="river" d="M353-325Q438-181 338-25C316 47 492 50 473 105S335 164 384 221S653 229 584 300S346 330 410 397S698 398 661 570S593 688 673 855"/>
+            <path id="brook" d="M960 132Q877 117 830 168C777 223 665 174 577 255M-15 270C30 343 72 298 163 345S289 375 392 371"/>
+            <path id="tracks" d="M-12 149Q91 121 175 144T388 144M159 142Q231 193 205 243T315 286Q376 301 432 270M195 246Q123 277 183 360L143 433Q189 481 289 473T487 428M638 73Q594 152 715 147T940 100M727 154Q733 220 686 241T731 303Q835 345 741 392L656 436Q618 470 561 468M731 305Q639 311 613 269"/>
+          </defs>
+          <g id="terrain" aria-hidden="true">
+            <rect x="-80" y="-330" width="1100" height="1250" fill="url(#grass)"/>
+            <path d="M-30-335H990V77Q872 141 727 99Q586 24 522 91Q489 128 290 95Q155 70 32 134L-30 138" fill="url(#ridge)"/>
+            <path d="M-20 130Q30 205 121 173T256 166Q313 205 265 257T165 321Q48 349-20 321M950 184Q855 232 823 275T765 341Q704 388 782 448T962 445" fill="#abc987" opacity=".68"/>
+            <path d="M-28 371C72 365 88 426 186 415S395 499 375 576L417 807H-28ZM681 811V581Q722 479 828 450T970 428V811Z" fill="#86b27e"/>
+            <g fill="none" stroke="#f7f1ba" stroke-width="2" opacity=".65">
+              <path d="M-10 195Q44 235 139 191T263 196M-25 204Q63 248 143 199T270 208M-20 215Q78 257 152 206T266 216"/>
+              <path d="M698 545Q765 436 954 452M714 550Q778 444 953 465M727 556Q805 452 963 478M746 559Q840 459 965 493"/>
+              <path d="M-30 397Q5 357 106 408T230 436M-30 406Q8 371 100 416T226 448M-30 415Q12 385 103 427T213 456"/>
+            </g>
+            <g id="farms"></g>
+            <rect y="-300" width="940" height="1200" fill="url(#grain)"/>
+            <g fill="none" stroke-linecap="round">
+              <use href="#tracks" stroke="#b09255" stroke-width="7" opacity=".3"/><use href="#tracks" stroke="#f9e8b5" stroke-width="5"/>
+              <use href="#brook" stroke="#87a674" stroke-width="24"/><use href="#brook" stroke="#f8ebba" stroke-width="19"/><use href="#brook" stroke="#85c9c6" stroke-width="13"/><use href="#brook" stroke="#def6e4" stroke-width="2.2" stroke-dasharray="22 5 5 42"/>
+              <use href="#river" stroke="#6a9b72" stroke-width="67"/><use href="#river" stroke="#eadba2" stroke-width="63"/><use href="#river" stroke="#fff2c8" stroke-width="55"/><use href="#river" stroke="#8bd7cc" stroke-width="51"/><use href="#river" stroke="url(#water)" stroke-width="41"/>
+              <use href="#river" stroke="#419aae" stroke-width="22" opacity=".35"/>
+              <use href="#river" stroke="#b5e9dc" stroke-width="1.6" stroke-dasharray="30 9 6 30 52 11" transform="translate(0 11)"/>
+              <use href="#river" stroke="#c1efe1" stroke-width="2" stroke-dasharray="15 12 28 70 64 16" transform="translate(0 -10)"/>
+              <use href="#river" stroke="#aadfda" stroke-width="1.6" stroke-dasharray="35 10 3 42 10 61"/>
+            </g>
+            <g id="hills"></g>
+            <g id="groves"></g>
+            <g id="bridges"></g>
+            <g fill="none" stroke="#436350" stroke-linecap="round" stroke-width="1.7">
+              <path d="M497 47q6-1 9 4 4-7 11-7M527 60q4-1 7 3 3-5 8-5M544 37q4-1 7 3 3-5 8-5"/>
+              <path d="M838 399q6-1 9 4 4-7 11-7M869 413q4-1 7 3 3-5 8-5"/>
+            </g>
+            <g opacity=".82"><use href="#mist" transform="translate(11 96) scale(1.4)"/><use href="#mist" transform="translate(839 53) scale(.85)"/><use href="#mist" transform="translate(910 491) scale(1.5)"/><use href="#mist" transform="translate(804 518) scale(.72)"/><use href="#mist" transform="translate(369 511) scale(.65)"/></g>
+          </g>
+          <g id="paths" aria-hidden="true"></g><g id="towns"></g>
+        </svg>
+        <div class="map-tools row">
+          <label class="picker"><svg class="icon"><use href="#i-layer"/></svg><span class="sr" data-t="실험 조건|Condition"></span>
+            <select id="mode"></select><svg class="icon"><use href="#i-down"/></svg>
+          </label>
+          <div class="weather" id="weather"><svg class="icon"><use id="sky" href="#i-rain"/></svg><span id="climate"></span></div>
+        </div>
+        <svg class="compass" viewBox="0 0 42 57" aria-hidden="true"><text x="21" y="12" text-anchor="middle" font-size="12" fill="#203c31" font-weight="800">N</text><circle cx="21" cy="35" r="13" fill="#fffceb" stroke="#62826d" stroke-width="1"/><path d="M21 16 26 36 21 34 16 36Z" fill="#234c41"/><path d="M21 54 26 34 21 36 16 34Z" fill="#c68445"/><path d="M1 35 16 33V37ZM41 35 26 33V37Z" fill="#335649"/></svg>
+        <div class="legend">
+          <span class="key"><i></i><span data-t="충족|Met"></span></span>
+          <span class="key"><i class="problem"></i><span data-t="부족량|Shortfall"></span></span>
+          <span class="key"><svg viewBox="0 0 25 12"><path d="M1 6H18" stroke="#115b73" stroke-width="2.5" stroke-dasharray="5 2"/><path d="M15 1 25 6 15 11Z" fill="#115b73"/></svg><span data-t="물 이동|Transfer"></span></span>
+        </div>
+      </div>
+      <div class="scrub">
+        <button id="play"><svg class="icon"><use id="play-icon" href="#i-play"/></svg></button>
+        <div class="line"><button id="prev"><svg class="icon"><use href="#i-back"/></svg></button><output id="position" for="slider"></output><button id="next"><svg class="icon"><use href="#i-next"/></svg></button></div>
+        <label class="track"><span class="sr" data-t="세대 선택|Generation"></span><input type="range" id="slider" min="1" step="1"></label>
+        <span id="end"></span>
+      </div>
+    </div>
+    <aside class="side" aria-labelledby="town-name">
+      <div class="identity between"><div><div class="eyebrow" id="number"></div><h2 id="town-name" aria-live="polite"></h2></div>
+        <div class="row"><button class="round" id="older"><svg class="icon"><use href="#i-back"/></svg></button><button class="round" id="newer"><svg class="icon"><use href="#i-next"/></svg></button></div>
+      </div>
+      <div class="readings">
+        <div class="reading">
+          <div class="muted" data-t="주민에게 공급한 물 / 필요량|Supplied to residents / need"></div>
+          <div class="between"><div class="score"><strong id="served"></strong><span id="need"></span></div><span class="badge" id="gap"></span></div>
+          <svg class="bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" fill="#f1c2a0"/><rect id="fill" height="8" fill="#23836e"/></svg>
+        </div>
+      </div>
+      <div class="account">
+        <div class="tabs"><button id="balance-tab" aria-controls="balance" aria-pressed="true" data-t="물 수지|Water balance"></button><button id="design-tab" aria-controls="designs" aria-pressed="false" data-t="발명 일지|Inventions"></button></div>
+        <section id="balance" class="pane" aria-labelledby="balance-tab">
+          <dl class="ledger" id="ledger"></dl>
+          <div id="exchanges"><h3><svg class="icon"><use href="#i-share"/></svg><span data-t="이웃과 나눈 물|Transfers with neighbours"></span></h3><div id="flows"></div></div>
+        </section>
+        <section id="designs" hidden class="pane" aria-labelledby="design-tab"><div id="current-design"></div>
+          <h3 data-t="이 마을의 설계 기록|Village design history"></h3><ol id="history"></ol>
+        </section>
+      </div>
+    </aside>
+  </section>
+  <div class="note"><svg class="icon"><use href="#i-info"/></svg><span id="context"></span></div>
+  <section class="sheet evidence" id="evidence" aria-labelledby="evidence-title" hidden>
+    <div class="evidence-head">
+      <div class="evidence-title">
+        <svg viewBox="0 0 118 104" aria-hidden="true">
+          <ellipse cx="59" cy="90" rx="56" ry="10" fill="#0a332f"/>
+          <path d="M15 66V88M65 66V88M17 87 62 68M17 68 62 87" stroke="#d6b071" stroke-width="5"/>
+          <path d="M8 21V67Q40 83 72 67V21Z" fill="#f4d59b" stroke="#f8efd0" stroke-width="2"/>
+          <path d="M12 22V64Q40 78 68 64V22" fill="#3a9da6"/>
+          <path d="M12 36Q25 32 38 37T68 36V65Q40 78 12 64Z" fill="#267d89"/>
+          <ellipse cx="40" cy="21" rx="32" ry="9" fill="#8de4db" stroke="#ffebba" stroke-width="3"/>
+          <path d="M17 43h7m-7 8h4m-4 8h7" stroke="#a0eada" stroke-width="2" stroke-linecap="round"/>
+          <text x="44" y="57" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="bold">24</text>
+          <path d="M66 24h13q16 0 16 14v5" stroke="#edd09a" stroke-width="13" fill="none"/>
+          <path d="M63 21h14q18 0 18 18v11" stroke="#8de4db" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M95 57q-13 14-5 18a8 8 0 0 0 10 0q8-4-5-18" fill="#91eadd"/>
+          <path d="M81 82q14 6 28 0m-22 7q8 3 16 0" stroke="#64bdba" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div><div id="period" class="eyebrow"></div><h2 id="evidence-title" data-t="넘치는 물만 나눈 결과|Sharing only the overflow"></h2>
+          <p data-t="주민에게 먼저 공급하고, 물탱크에 24단위를 채운 뒤 남은 물만 보냅니다.|Villages meet local needs, fill a 24-unit tank and send only the excess."></p>
+        </div>
+      </div>
+      <dl class="evidence-facts">
+        <div><dt><span data-t="누적 공급량 차이|Change in supply"></span><small data-t="설계만 공유할 때와 비교|vs. designs only"></small></dt><dd id="benefit"></dd></div>
+        <div><dt><span data-t="물을 덜 받은 경우|Cases with less water"></span><small data-t="설계만 공유할 때와 비교|vs. designs only"></small></dt><dd id="harms"></dd></div>
+        <div><dt><span data-t="누적 공급량 차이|Change in supply"></span><small data-t="일반 공유와 비교|vs. standard sharing"></small></dt><dd id="tradeoff"></dd></div>
+      </dl>
+    </div>
+    <div class="evidence-info">
+      <strong id="stocks"></strong><span id="scope"></span>
+      <button id="show-breakdown" aria-expanded="false" aria-controls="breakdown" data-t="마을별 비교|Compare villages"></button>
+    </div>
+    <div id="breakdown" hidden>
+      <div class="scroll" tabindex="0"><table id="by-village" aria-labelledby="evidence-title"></table></div>
+      <p class="muted" data-t="세 조건의 강우와 빗물받이 설계는 같습니다. 일반 공유는 헌장의 비축량을 남기고, 설계만 공유하면 물은 보내지 않습니다. 공급량은 주민에게 전달된 물의 합계입니다.|The three conditions use identical rainfall and collection designs. Standard sharing keeps the charter reserve. Designs only sends no water. Supply is the total delivered to residents."></p>
+    </div>
+  </section>
+  <div class="plots" id="compare">
+    <section class="sheet">
+      <div class="between"><h2 data-t="세대별 실험 비교|Across generations"></h2><select id="measure"></select></div>
+      <p class="muted" id="metric-help"></p>
+      <svg id="plot" role="img"></svg>
+      <div id="lines"></div>
+      <details class="wide"><summary data-t="세대별 수치 보기|Read chart as a table"></summary><div class="scroll"><table id="numbers"></table></div></details>
+    </section>
+    <section class="sheet">
+      <h2 data-t="어느 마을이 물이 부족했나요?|Who still went without?"></h2>
+      <p class="muted" id="rank-help"></p>
+      <p id="loss"></p>
+      <div id="ranking"></div>
+      <p class="small-note wide" data-t="마을을 선택하면 지도에서 물이 오간 경로를 볼 수 있습니다.|Choose a village to trace its transfers on the map."></p>
+    </section>
+  </div>
+  <section class="sheet policy" id="charter">
+    <div class="between"><h2><svg class="icon"><use href="#i-doc"/></svg><span id="policy-title"></span></h2>
+      <button class="neutral edit" data-t="이 헌장으로 새 초안 만들기|Draft from these rules"></button></div>
+    <div class="pills" id="policy"></div>
+    <p class="muted" id="policy-info"></p>
+    <details class="wide"><summary data-t="실험 방법과 한계|How the experiment works"></summary>
+      <p class="muted" id="method"></p>
+      <p class="muted" data-t="지도와 마을 이름은 이해를 돕는 가상의 표현입니다. 물은 모형 안의 단위이며 실제 하천의 수량이나 정책 효과를 예측하지 않습니다.|The geography and village names are fictional. These water units belong to a model. They do not forecast real river flows or policy outcomes."></p>
+    </details>
+  </section>
+  <footer class="between"><span>NODERA · A civilization of intelligence</span><span id="meta"></span></footer>
+</main>
+<dialog id="editor" aria-labelledby="draft-title">
+  <div>
+    <div class="between"><h2 id="draft-title" data-t="우리 마을의 물 나눔 헌장|Draft a water charter"></h2><button id="close" class="round"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p id="draft-intro"></p>
+    <label class="check"><input id="sharing" type="checkbox"><strong data-t="마을 간 물 나눔 허용|Allow water transfers"></strong></label>
+    <div class="between form-line"><label for="reserve"><span data-t="마을마다 남겨 둘 물|Reserve per village"></span><small data-t="이웃에게 보내기 전 0~24단위를 남깁니다.|Keep 0–24 units before donating."></small></label><input id="reserve" type="number" required min="0" max="24" step="1"></div>
+    <div class="between form-line"><label for="minimum"><span data-t="모두에게 먼저 공급할 목표 비율 (%)|First target for everyone (%)"></span><small data-t="우선 지원 전에 시도하는 목표입니다. 물이 부족하면 달성할 수 없습니다.|A 0–100% target before priority aid. Water can still run short."></small></label><input id="minimum" type="number" required min="0" max="100" step="1"></div>
+    <div class="between form-line"><label for="priority" data-t="이후 우선 지원할 마을|Then give priority to"></label><select class="field" id="priority"></select></div>
+    <fieldset><legend data-t="물을 보내지 않기로 한 마을|Villages opting out of giving"></legend><small data-t="선택한 마을도 물을 받을 수 있습니다.|They can still receive water."></small><div id="optouts"></div></fieldset>
+    <details><summary data-t="저장될 JSON 미리보기|Preview charter JSON"></summary><pre id="preview"></pre></details>
+    <p id="apply-help"></p><code id="command"></code>
+    <details id="alternatives"><summary data-t="적용 전 비교하거나 새 실험을 시작하려면|Compare first or start a new run"></summary>
+      <p data-t="현재 헌장이 적용된 최근 기간을 새 초안으로 다시 계산합니다. 원본 기록은 그대로 남습니다.|Compare the draft over the most recent charter period without changing the original."></p>
+      <pre>python3 -m nodera council runs/basin --charter charter.json</pre>
+      <p data-t="완료한 실험 폴더가 없다면 새 실험에서 첫 세대부터 적용할 수 있습니다.|Without a completed run folder, start a new experiment with these rules from generation one."></p>
+      <pre id="new-run"></pre>
+    </details>
+    <div id="status" role="status"></div>
+    <div class="between"><button class="neutral" id="reset" data-t="처음 값으로|Reset"></button><button class="primary" id="save">charter.json <span data-t="저장|Download"></span></button></div>
+  </div>
+</dialog>
+<script id="public-report" type="application/json">{"schema_version":1,"config":{"seed":42,"villages":6,"trials":24,"drought_at":6,"heritage":null,"charters":[{"generation":1,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true}}],"protection":"overflow-v1"},"generations":12,"timeline":[{"generation":1,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":469,"unmet":0,"worst":100,"sent":37,"learned":4,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":158,"captured":73,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[15,23,25],"rejected":false,"reused":false,"received":16,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":231,"captured":95,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":5,"reviewer":3,"review_gains":[15,13,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":13,"spill":0},{"id":3,"need":78,"served":78,"rain":115,"captured":57,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":5,"reviewer":4,"review_gains":[1,8,7],"rejected":false,"reused":false,"received":21,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":233,"captured":95,"opening":0,"design":"G1-V4","origin":4,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":4,"reviewer":5,"review_gains":[9,10,20],"rejected":false,"reused":false,"received":0,"sent":0,"stored":15,"spill":0},{"id":5,"need":70,"served":70,"rain":292,"captured":126,"opening":0,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":true,"saved":22,"reviewer":6,"review_gains":[18,18,17],"rejected":false,"reused":false,"received":0,"sent":37,"stored":19,"spill":0},{"id":6,"need":70,"served":70,"rain":158,"captured":76,"opening":0,"design":"G1-V6","origin":6,"level":1,"parents":["P7","P4"],"reviewed":true,"saved":1,"reviewer":1,"review_gains":[-5,11,3],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0}],"transfers":[{"from":5,"to":1,"amount":16},{"from":5,"to":3,"amount":21}]},"local":{"need":469,"served":432,"unmet":37,"worst":73,"sent":0,"learned":4,"reused":0,"villages":[{"id":1,"need":89,"served":73,"rain":158,"captured":73,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[15,23,25],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":231,"captured":95,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":5,"reviewer":3,"review_gains":[15,13,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":13,"spill":0},{"id":3,"need":78,"served":57,"rain":115,"captured":57,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":5,"reviewer":4,"review_gains":[1,8,7],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":233,"captured":95,"opening":0,"design":"G1-V4","origin":4,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":4,"reviewer":5,"review_gains":[9,10,20],"rejected":false,"reused":false,"received":0,"sent":0,"stored":15,"spill":0},{"id":5,"need":70,"served":70,"rain":292,"captured":126,"opening":0,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":true,"saved":22,"reviewer":6,"review_gains":[18,18,17],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":32},{"id":6,"need":70,"served":70,"rain":158,"captured":76,"opening":0,"design":"G1-V6","origin":6,"level":1,"parents":["P7","P4"],"reviewed":true,"saved":1,"reviewer":1,"review_gains":[-5,11,3],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0}],"transfers":[]},"independent":{"need":469,"served":469,"unmet":0,"worst":100,"sent":37,"learned":4,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":158,"captured":73,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[15,23,25],"rejected":false,"reused":false,"received":16,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":231,"captured":95,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":5,"reviewer":3,"review_gains":[15,13,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":13,"spill":0},{"id":3,"need":78,"served":78,"rain":115,"captured":57,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":5,"reviewer":4,"review_gains":[1,8,7],"rejected":false,"reused":false,"received":21,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":233,"captured":95,"opening":0,"design":"G1-V4","origin":4,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":4,"reviewer":5,"review_gains":[9,10,20],"rejected":false,"reused":false,"received":0,"sent":0,"stored":15,"spill":0},{"id":5,"need":70,"served":70,"rain":292,"captured":126,"opening":0,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":true,"saved":22,"reviewer":6,"review_gains":[18,18,17],"rejected":false,"reused":false,"received":0,"sent":37,"stored":19,"spill":0},{"id":6,"need":70,"served":70,"rain":158,"captured":76,"opening":0,"design":"G1-V6","origin":6,"level":1,"parents":["P7","P4"],"reviewed":true,"saved":1,"reviewer":1,"review_gains":[-5,11,3],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0}],"transfers":[{"from":5,"to":1,"amount":16},{"from":5,"to":3,"amount":21}]},"fresh":{"need":469,"served":469,"unmet":0,"worst":100,"sent":37,"learned":4,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":158,"captured":73,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[15,23,25],"rejected":false,"reused":false,"received":16,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":231,"captured":95,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":5,"reviewer":3,"review_gains":[15,13,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":13,"spill":0},{"id":3,"need":78,"served":78,"rain":115,"captured":57,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":5,"reviewer":4,"review_gains":[1,8,7],"rejected":false,"reused":false,"received":21,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":233,"captured":95,"opening":0,"design":"G1-V4","origin":4,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":4,"reviewer":5,"review_gains":[9,10,20],"rejected":false,"reused":false,"received":0,"sent":0,"stored":15,"spill":0},{"id":5,"need":70,"served":70,"rain":292,"captured":126,"opening":0,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":true,"saved":22,"reviewer":6,"review_gains":[18,18,17],"rejected":false,"reused":false,"received":0,"sent":37,"stored":19,"spill":0},{"id":6,"need":70,"served":70,"rain":158,"captured":76,"opening":0,"design":"G1-V6","origin":6,"level":1,"parents":["P7","P4"],"reviewed":true,"saved":1,"reviewer":1,"review_gains":[-5,11,3],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0}],"transfers":[{"from":5,"to":1,"amount":16},{"from":5,"to":3,"amount":21}]},"protected":{"need":469,"served":464,"unmet":5,"worst":96,"sent":32,"learned":4,"reused":0,"villages":[{"id":1,"need":89,"served":86,"rain":158,"captured":73,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[15,23,25],"rejected":false,"reused":false,"received":13,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":231,"captured":95,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":5,"reviewer":3,"review_gains":[15,13,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":13,"spill":0},{"id":3,"need":78,"served":76,"rain":115,"captured":57,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":5,"reviewer":4,"review_gains":[1,8,7],"rejected":false,"reused":false,"received":19,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":233,"captured":95,"opening":0,"design":"G1-V4","origin":4,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":4,"reviewer":5,"review_gains":[9,10,20],"rejected":false,"reused":false,"received":0,"sent":0,"stored":15,"spill":0},{"id":5,"need":70,"served":70,"rain":292,"captured":126,"opening":0,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":true,"saved":22,"reviewer":6,"review_gains":[18,18,17],"rejected":false,"reused":false,"received":0,"sent":32,"stored":24,"spill":0},{"id":6,"need":70,"served":70,"rain":158,"captured":76,"opening":0,"design":"G1-V6","origin":6,"level":1,"parents":["P7","P4"],"reviewed":true,"saved":1,"reviewer":1,"review_gains":[-5,11,3],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0}],"transfers":[{"from":5,"to":1,"amount":13},{"from":5,"to":3,"amount":19}]}},{"generation":2,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":469,"unmet":0,"worst":100,"sent":26,"learned":0,"reused":1,"villages":[{"id":1,"need":89,"served":89,"rain":228,"captured":99,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":12,"reviewer":3,"review_gains":[14,0,21],"rejected":false,"reused":true,"received":0,"sent":0,"stored":10,"spill":0},{"id":2,"need":82,"served":82,"rain":106,"captured":43,"opening":13,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":10,"reviewer":4,"review_gains":[12,5,2],"rejected":false,"reused":false,"received":26,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":225,"captured":104,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":4,"reviewer":5,"review_gains":[4,9,6],"rejected":false,"reused":false,"received":0,"sent":8,"stored":18,"spill":0},{"id":4,"need":80,"served":80,"rain":163,"captured":66,"opening":15,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":6,"review_gains":[9,-2,0],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0},{"id":5,"need":70,"served":70,"rain":170,"captured":73,"opening":19,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":16,"reviewer":1,"review_gains":[22,11,16],"rejected":false,"reused":false,"received":0,"sent":4,"stored":18,"spill":0},{"id":6,"need":70,"served":70,"rain":235,"captured":97,"opening":6,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":14,"stored":19,"spill":0}],"transfers":[{"from":3,"to":2,"amount":8},{"from":5,"to":2,"amount":4},{"from":6,"to":2,"amount":14}]},"local":{"need":469,"served":443,"unmet":26,"worst":68,"sent":0,"learned":0,"reused":1,"villages":[{"id":1,"need":89,"served":89,"rain":228,"captured":99,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":12,"reviewer":3,"review_gains":[14,0,21],"rejected":false,"reused":true,"received":0,"sent":0,"stored":10,"spill":0},{"id":2,"need":82,"served":56,"rain":106,"captured":43,"opening":13,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":10,"reviewer":4,"review_gains":[12,5,2],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":225,"captured":104,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":4,"reviewer":5,"review_gains":[4,9,6],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":2},{"id":4,"need":80,"served":80,"rain":163,"captured":66,"opening":15,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":6,"review_gains":[9,-2,0],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0},{"id":5,"need":70,"served":70,"rain":170,"captured":73,"opening":24,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":16,"reviewer":1,"review_gains":[22,11,16],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":3},{"id":6,"need":70,"served":70,"rain":235,"captured":97,"opening":6,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":9}],"transfers":[]},"independent":{"need":469,"served":469,"unmet":0,"worst":100,"sent":26,"learned":0,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":228,"captured":98,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":11,"reviewer":3,"review_gains":[20,2,17],"rejected":false,"reused":false,"received":0,"sent":0,"stored":9,"spill":0},{"id":2,"need":82,"served":82,"rain":106,"captured":43,"opening":13,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":10,"reviewer":4,"review_gains":[12,5,2],"rejected":false,"reused":false,"received":26,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":225,"captured":104,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":4,"reviewer":5,"review_gains":[4,9,6],"rejected":false,"reused":false,"received":0,"sent":8,"stored":18,"spill":0},{"id":4,"need":80,"served":80,"rain":163,"captured":66,"opening":15,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":6,"review_gains":[9,-2,0],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0},{"id":5,"need":70,"served":70,"rain":170,"captured":73,"opening":19,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":16,"reviewer":1,"review_gains":[22,11,16],"rejected":false,"reused":false,"received":0,"sent":4,"stored":18,"spill":0},{"id":6,"need":70,"served":70,"rain":235,"captured":97,"opening":6,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":14,"stored":19,"spill":0}],"transfers":[{"from":3,"to":2,"amount":8},{"from":5,"to":2,"amount":4},{"from":6,"to":2,"amount":14}]},"fresh":{"need":469,"served":469,"unmet":0,"worst":100,"sent":27,"learned":2,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":228,"captured":98,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":11,"reviewer":3,"review_gains":[20,2,17],"rejected":false,"reused":false,"received":0,"sent":0,"stored":9,"spill":0},{"id":2,"need":82,"served":82,"rain":106,"captured":42,"opening":13,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":9,"reviewer":4,"review_gains":[9,7,3],"rejected":false,"reused":false,"received":27,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":225,"captured":104,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":4,"reviewer":5,"review_gains":[4,9,6],"rejected":false,"reused":false,"received":0,"sent":8,"stored":18,"spill":0},{"id":4,"need":80,"served":80,"rain":163,"captured":80,"opening":15,"design":"G2-V4","origin":4,"level":1,"parents":["P6","P6"],"reviewed":true,"saved":14,"reviewer":6,"review_gains":[18,13,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":15,"spill":0},{"id":5,"need":70,"served":70,"rain":170,"captured":73,"opening":19,"design":"G2-V5","origin":5,"level":1,"parents":["P3","P1"],"reviewed":true,"saved":16,"reviewer":1,"review_gains":[22,11,16],"rejected":false,"reused":false,"received":0,"sent":4,"stored":18,"spill":0},{"id":6,"need":70,"served":70,"rain":235,"captured":97,"opening":6,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":15,"stored":18,"spill":0}],"transfers":[{"from":3,"to":2,"amount":8},{"from":5,"to":2,"amount":4},{"from":6,"to":2,"amount":15}]},"protected":{"need":469,"served":457,"unmet":12,"worst":85,"sent":14,"learned":0,"reused":1,"villages":[{"id":1,"need":89,"served":89,"rain":228,"captured":99,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":12,"reviewer":3,"review_gains":[14,0,21],"rejected":false,"reused":true,"received":0,"sent":0,"stored":10,"spill":0},{"id":2,"need":82,"served":70,"rain":106,"captured":43,"opening":13,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":10,"reviewer":4,"review_gains":[12,5,2],"rejected":false,"reused":false,"received":14,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":225,"captured":104,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":4,"reviewer":5,"review_gains":[4,9,6],"rejected":false,"reused":false,"received":0,"sent":2,"stored":24,"spill":0},{"id":4,"need":80,"served":80,"rain":163,"captured":66,"opening":15,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":6,"review_gains":[9,-2,0],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0},{"id":5,"need":70,"served":70,"rain":170,"captured":73,"opening":24,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":16,"reviewer":1,"review_gains":[22,11,16],"rejected":false,"reused":false,"received":0,"sent":3,"stored":24,"spill":0},{"id":6,"need":70,"served":70,"rain":235,"captured":97,"opening":6,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":9,"stored":24,"spill":0}],"transfers":[{"from":3,"to":2,"amount":2},{"from":5,"to":2,"amount":3},{"from":6,"to":2,"amount":9}]}},{"generation":3,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":469,"unmet":0,"worst":100,"sent":22,"learned":3,"reused":1,"villages":[{"id":1,"need":89,"served":89,"rain":165,"captured":66,"opening":10,"design":"G3-V1","origin":1,"level":2,"parents":["P2","G1-V2"],"reviewed":true,"saved":7,"reviewer":4,"review_gains":[4,11,4],"rejected":false,"reused":true,"received":13,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":108,"opening":0,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":true,"saved":18,"reviewer":5,"review_gains":[17,18,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":2},{"id":3,"need":78,"served":78,"rain":102,"captured":54,"opening":18,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":6,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":183,"captured":76,"opening":1,"design":"G3-V4","origin":4,"level":2,"parents":["G1-V4","P6"],"reviewed":true,"saved":13,"reviewer":1,"review_gains":[23,8,9],"rejected":false,"reused":false,"received":3,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":242,"captured":102,"opening":18,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":15,"reviewer":2,"review_gains":[18,31,14],"rejected":false,"reused":false,"received":0,"sent":20,"stored":24,"spill":6},{"id":6,"need":70,"served":70,"rain":170,"captured":83,"opening":19,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":2,"stored":24,"spill":6}],"transfers":[{"from":5,"to":1,"amount":12},{"from":5,"to":3,"amount":5},{"from":5,"to":4,"amount":3},{"from":6,"to":1,"amount":1},{"from":6,"to":3,"amount":1}]},"local":{"need":469,"served":453,"unmet":16,"worst":85,"sent":0,"learned":3,"reused":1,"villages":[{"id":1,"need":89,"served":76,"rain":165,"captured":66,"opening":10,"design":"G3-V1","origin":1,"level":2,"parents":["P2","G1-V2"],"reviewed":true,"saved":7,"reviewer":4,"review_gains":[4,11,4],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":108,"opening":0,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":true,"saved":18,"reviewer":5,"review_gains":[17,18,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":2},{"id":3,"need":78,"served":78,"rain":102,"captured":54,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":77,"rain":183,"captured":76,"opening":1,"design":"G3-V4","origin":4,"level":2,"parents":["G1-V4","P6"],"reviewed":true,"saved":13,"reviewer":1,"review_gains":[23,8,9],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":242,"captured":102,"opening":24,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":15,"reviewer":2,"review_gains":[18,31,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":32},{"id":6,"need":70,"served":70,"rain":170,"captured":83,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":13}],"transfers":[]},"independent":{"need":469,"served":469,"unmet":0,"worst":100,"sent":13,"learned":2,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":165,"captured":76,"opening":9,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":17,"reviewer":4,"review_gains":[13,27,8],"rejected":false,"reused":false,"received":4,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":108,"opening":0,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":true,"saved":18,"reviewer":5,"review_gains":[17,18,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":2},{"id":3,"need":78,"served":78,"rain":102,"captured":54,"opening":18,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":6,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":183,"captured":76,"opening":1,"design":"G3-V4","origin":4,"level":2,"parents":["G1-V4","P6"],"reviewed":true,"saved":13,"reviewer":1,"review_gains":[23,8,9],"rejected":false,"reused":false,"received":3,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":242,"captured":102,"opening":18,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":15,"reviewer":2,"review_gains":[18,31,14],"rejected":false,"reused":false,"received":0,"sent":13,"stored":24,"spill":13},{"id":6,"need":70,"served":70,"rain":170,"captured":83,"opening":19,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":8}],"transfers":[{"from":5,"to":1,"amount":4},{"from":5,"to":3,"amount":6},{"from":5,"to":4,"amount":3}]},"fresh":{"need":469,"served":469,"unmet":0,"worst":100,"sent":10,"learned":2,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":165,"captured":76,"opening":9,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":17,"reviewer":4,"review_gains":[13,27,8],"rejected":false,"reused":false,"received":4,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":90,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":5,"review_gains":[7,0,-6],"rejected":true,"reused":false,"received":0,"sent":0,"stored":8,"spill":0},{"id":3,"need":78,"served":78,"rain":102,"captured":54,"opening":18,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":6,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":183,"captured":76,"opening":15,"design":"G3-V4","origin":4,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":13,"reviewer":1,"review_gains":[25,12,18],"rejected":false,"reused":false,"received":0,"sent":0,"stored":11,"spill":0},{"id":5,"need":70,"served":70,"rain":242,"captured":102,"opening":18,"design":"G3-V5","origin":5,"level":1,"parents":["P5","P1"],"reviewed":true,"saved":15,"reviewer":2,"review_gains":[18,31,14],"rejected":false,"reused":false,"received":0,"sent":10,"stored":24,"spill":16},{"id":6,"need":70,"served":70,"rain":170,"captured":83,"opening":18,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":7}],"transfers":[{"from":5,"to":1,"amount":4},{"from":5,"to":3,"amount":6}]},"protected":{"need":469,"served":469,"unmet":0,"worst":100,"sent":16,"learned":3,"reused":1,"villages":[{"id":1,"need":89,"served":89,"rain":165,"captured":66,"opening":10,"design":"G3-V1","origin":1,"level":2,"parents":["P2","G1-V2"],"reviewed":true,"saved":7,"reviewer":4,"review_gains":[4,11,4],"rejected":false,"reused":true,"received":13,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":108,"opening":0,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":true,"saved":18,"reviewer":5,"review_gains":[17,18,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":2},{"id":3,"need":78,"served":78,"rain":102,"captured":54,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":183,"captured":76,"opening":1,"design":"G3-V4","origin":4,"level":2,"parents":["G1-V4","P6"],"reviewed":true,"saved":13,"reviewer":1,"review_gains":[23,8,9],"rejected":false,"reused":false,"received":3,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":242,"captured":102,"opening":24,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":15,"reviewer":2,"review_gains":[18,31,14],"rejected":false,"reused":false,"received":0,"sent":16,"stored":24,"spill":16},{"id":6,"need":70,"served":70,"rain":170,"captured":83,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":13}],"transfers":[{"from":5,"to":1,"amount":13},{"from":5,"to":4,"amount":3}]}},{"generation":4,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":469,"unmet":0,"worst":100,"sent":29,"learned":3,"reused":2,"villages":[{"id":1,"need":89,"served":89,"rain":238,"captured":103,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":true,"saved":19,"reviewer":5,"review_gains":[12,27,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":2,"need":82,"served":82,"rain":234,"captured":103,"opening":24,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":17,"reviewer":6,"review_gains":[8,23,12],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":21},{"id":3,"need":78,"served":78,"rain":211,"captured":92,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":4,"need":80,"served":80,"rain":111,"captured":51,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":true,"saved":13,"reviewer":2,"review_gains":[16,5,25],"rejected":false,"reused":true,"received":29,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":285,"captured":124,"opening":24,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":true,"saved":22,"reviewer":3,"review_gains":[0,12,15],"rejected":false,"reused":true,"received":0,"sent":29,"stored":24,"spill":25},{"id":6,"need":70,"served":70,"rain":104,"captured":53,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[0,-2,-4],"rejected":true,"reused":false,"received":0,"sent":0,"stored":7,"spill":0}],"transfers":[{"from":5,"to":4,"amount":29}]},"local":{"need":469,"served":440,"unmet":29,"worst":63,"sent":0,"learned":3,"reused":2,"villages":[{"id":1,"need":89,"served":89,"rain":238,"captured":103,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":true,"saved":19,"reviewer":5,"review_gains":[12,27,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":2,"need":82,"served":82,"rain":234,"captured":103,"opening":24,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":17,"reviewer":6,"review_gains":[8,23,12],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":21},{"id":3,"need":78,"served":78,"rain":211,"captured":92,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":4,"need":80,"served":51,"rain":111,"captured":51,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":true,"saved":13,"reviewer":2,"review_gains":[16,5,25],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":285,"captured":124,"opening":24,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":true,"saved":22,"reviewer":3,"review_gains":[0,12,15],"rejected":false,"reused":true,"received":0,"sent":0,"stored":24,"spill":54},{"id":6,"need":70,"served":70,"rain":104,"captured":53,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[0,-2,-4],"rejected":true,"reused":false,"received":0,"sent":0,"stored":7,"spill":0}],"transfers":[]},"independent":{"need":469,"served":469,"unmet":0,"worst":100,"sent":28,"learned":2,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":238,"captured":103,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P1","P1"],"reviewed":true,"saved":19,"reviewer":5,"review_gains":[12,27,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":2,"need":82,"served":82,"rain":234,"captured":103,"opening":24,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":17,"reviewer":6,"review_gains":[8,23,12],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":21},{"id":3,"need":78,"served":78,"rain":211,"captured":98,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":6,"reviewer":1,"review_gains":[7,9,9],"rejected":false,"reused":false,"received":0,"sent":0,"stored":20,"spill":0},{"id":4,"need":80,"served":80,"rain":111,"captured":52,"opening":0,"design":"G4-V4","origin":4,"level":1,"parents":["P4","P6"],"reviewed":true,"saved":14,"reviewer":2,"review_gains":[9,-2,11],"rejected":false,"reused":false,"received":28,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":285,"captured":124,"opening":24,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":22,"reviewer":3,"review_gains":[8,14,14],"rejected":false,"reused":false,"received":0,"sent":28,"stored":24,"spill":26},{"id":6,"need":70,"served":70,"rain":104,"captured":53,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[0,-2,-4],"rejected":true,"reused":false,"received":0,"sent":0,"stored":7,"spill":0}],"transfers":[{"from":5,"to":4,"amount":28}]},"fresh":{"need":469,"served":469,"unmet":0,"worst":100,"sent":17,"learned":3,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":238,"captured":103,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P1","P1"],"reviewed":true,"saved":19,"reviewer":5,"review_gains":[12,27,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":2,"need":82,"served":82,"rain":234,"captured":95,"opening":8,"design":"G4-V2","origin":2,"level":1,"parents":["P6","P4"],"reviewed":true,"saved":9,"reviewer":6,"review_gains":[-5,5,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":21,"spill":0},{"id":3,"need":78,"served":78,"rain":211,"captured":98,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":6,"reviewer":1,"review_gains":[7,9,9],"rejected":false,"reused":false,"received":0,"sent":0,"stored":20,"spill":0},{"id":4,"need":80,"served":80,"rain":111,"captured":52,"opening":11,"design":"G4-V4","origin":4,"level":1,"parents":["P4","P6"],"reviewed":true,"saved":14,"reviewer":2,"review_gains":[9,-2,11],"rejected":false,"reused":false,"received":17,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":285,"captured":124,"opening":24,"design":"P1","origin":0,"level":0,"parents":[],"reviewed":false,"saved":22,"reviewer":3,"review_gains":[8,14,14],"rejected":false,"reused":false,"received":0,"sent":17,"stored":24,"spill":37},{"id":6,"need":70,"served":70,"rain":104,"captured":53,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[0,-2,-4],"rejected":true,"reused":false,"received":0,"sent":0,"stored":7,"spill":0}],"transfers":[{"from":5,"to":4,"amount":17}]},"protected":{"need":469,"served":469,"unmet":0,"worst":100,"sent":29,"learned":3,"reused":2,"villages":[{"id":1,"need":89,"served":89,"rain":238,"captured":103,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":true,"saved":19,"reviewer":5,"review_gains":[12,27,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":2,"need":82,"served":82,"rain":234,"captured":103,"opening":24,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":17,"reviewer":6,"review_gains":[8,23,12],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":21},{"id":3,"need":78,"served":78,"rain":211,"captured":92,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":4,"need":80,"served":80,"rain":111,"captured":51,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":true,"saved":13,"reviewer":2,"review_gains":[16,5,25],"rejected":false,"reused":true,"received":29,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":285,"captured":124,"opening":24,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":true,"saved":22,"reviewer":3,"review_gains":[0,12,15],"rejected":false,"reused":true,"received":0,"sent":29,"stored":24,"spill":25},{"id":6,"need":70,"served":70,"rain":104,"captured":53,"opening":24,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[0,-2,-4],"rejected":true,"reused":false,"received":0,"sent":0,"stored":7,"spill":0}],"transfers":[{"from":5,"to":4,"amount":29}]}},{"generation":5,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":469,"unmet":0,"worst":100,"sent":20,"learned":0,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":110,"captured":55,"opening":14,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":12,"reviewer":6,"review_gains":[7,9,22],"rejected":false,"reused":false,"received":20,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":165,"captured":72,"opening":24,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":15,"reviewer":1,"review_gains":[9,12,26],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":3,"need":78,"served":78,"rain":239,"captured":102,"opening":14,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":13,"stored":24,"spill":1},{"id":4,"need":80,"served":80,"rain":172,"captured":86,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":23,"reviewer":3,"review_gains":[23,13,23],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0},{"id":5,"need":70,"served":70,"rain":165,"captured":79,"opening":24,"design":"P1","origin":0,"level":0,"parents":[],"reviewed":false,"saved":25,"reviewer":4,"review_gains":[21,25,12],"rejected":false,"reused":false,"received":0,"sent":7,"stored":24,"spill":2},{"id":6,"need":70,"served":70,"rain":161,"captured":68,"opening":7,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":5,"review_gains":[0,4,-5],"rejected":true,"reused":false,"received":0,"sent":0,"stored":5,"spill":0}],"transfers":[{"from":3,"to":1,"amount":13},{"from":5,"to":1,"amount":7}]},"local":{"need":469,"served":449,"unmet":20,"worst":77,"sent":0,"learned":0,"reused":0,"villages":[{"id":1,"need":89,"served":69,"rain":110,"captured":55,"opening":14,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":12,"reviewer":6,"review_gains":[7,9,22],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":165,"captured":72,"opening":24,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":15,"reviewer":1,"review_gains":[9,12,26],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":3,"need":78,"served":78,"rain":239,"captured":102,"opening":14,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":14},{"id":4,"need":80,"served":80,"rain":172,"captured":86,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":23,"reviewer":3,"review_gains":[23,13,23],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0},{"id":5,"need":70,"served":70,"rain":165,"captured":79,"opening":24,"design":"P1","origin":0,"level":0,"parents":[],"reviewed":false,"saved":25,"reviewer":4,"review_gains":[21,25,12],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":9},{"id":6,"need":70,"served":70,"rain":161,"captured":68,"opening":7,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":5,"review_gains":[0,4,-5],"rejected":true,"reused":false,"received":0,"sent":0,"stored":5,"spill":0}],"transfers":[]},"independent":{"need":469,"served":469,"unmet":0,"worst":100,"sent":28,"learned":1,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":110,"captured":53,"opening":14,"design":"G5-V1","origin":1,"level":2,"parents":["G4-V1","P7"],"reviewed":true,"saved":10,"reviewer":6,"review_gains":[9,9,27],"rejected":false,"reused":false,"received":22,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":165,"captured":72,"opening":24,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":15,"reviewer":1,"review_gains":[9,12,26],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":3,"need":78,"served":78,"rain":239,"captured":102,"opening":20,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":2,"review_gains":[12,1,10],"rejected":true,"reused":false,"received":0,"sent":20,"stored":24,"spill":0},{"id":4,"need":80,"served":80,"rain":172,"captured":74,"opening":0,"design":"G1-V4","origin":4,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":11,"reviewer":3,"review_gains":[16,7,13],"rejected":false,"reused":false,"received":6,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":165,"captured":79,"opening":24,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":25,"reviewer":4,"review_gains":[21,25,12],"rejected":false,"reused":false,"received":0,"sent":8,"stored":24,"spill":1},{"id":6,"need":70,"served":70,"rain":161,"captured":68,"opening":7,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":5,"review_gains":[0,4,-5],"rejected":true,"reused":false,"received":0,"sent":0,"stored":5,"spill":0}],"transfers":[{"from":3,"to":1,"amount":20},{"from":5,"to":1,"amount":2},{"from":5,"to":4,"amount":6}]},"fresh":{"need":469,"served":469,"unmet":0,"worst":100,"sent":20,"learned":3,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":110,"captured":55,"opening":14,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":12,"reviewer":6,"review_gains":[7,9,22],"rejected":false,"reused":false,"received":20,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":165,"captured":63,"opening":21,"design":"G5-V2","origin":2,"level":1,"parents":["P6","P8"],"reviewed":true,"saved":6,"reviewer":1,"review_gains":[8,8,8],"rejected":false,"reused":false,"received":0,"sent":0,"stored":2,"spill":0},{"id":3,"need":78,"served":78,"rain":239,"captured":102,"opening":20,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":2,"review_gains":[12,1,10],"rejected":true,"reused":false,"received":0,"sent":16,"stored":24,"spill":4},{"id":4,"need":80,"served":80,"rain":172,"captured":84,"opening":0,"design":"G5-V4","origin":4,"level":1,"parents":["P6","P6"],"reviewed":true,"saved":21,"reviewer":3,"review_gains":[11,12,17],"rejected":false,"reused":false,"received":0,"sent":0,"stored":4,"spill":0},{"id":5,"need":70,"served":70,"rain":165,"captured":79,"opening":24,"design":"G5-V5","origin":5,"level":1,"parents":["P5","P1"],"reviewed":true,"saved":25,"reviewer":4,"review_gains":[21,25,12],"rejected":false,"reused":false,"received":0,"sent":4,"stored":24,"spill":5},{"id":6,"need":70,"served":70,"rain":161,"captured":68,"opening":7,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":5,"review_gains":[0,4,-5],"rejected":true,"reused":false,"received":0,"sent":0,"stored":5,"spill":0}],"transfers":[{"from":3,"to":1,"amount":16},{"from":5,"to":1,"amount":4}]},"protected":{"need":469,"served":469,"unmet":0,"worst":100,"sent":20,"learned":0,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":110,"captured":55,"opening":14,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":12,"reviewer":6,"review_gains":[7,9,22],"rejected":false,"reused":false,"received":20,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":165,"captured":72,"opening":24,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":15,"reviewer":1,"review_gains":[9,12,26],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":3,"need":78,"served":78,"rain":239,"captured":102,"opening":14,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":13,"stored":24,"spill":1},{"id":4,"need":80,"served":80,"rain":172,"captured":86,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":23,"reviewer":3,"review_gains":[23,13,23],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0},{"id":5,"need":70,"served":70,"rain":165,"captured":79,"opening":24,"design":"P1","origin":0,"level":0,"parents":[],"reviewed":false,"saved":25,"reviewer":4,"review_gains":[21,25,12],"rejected":false,"reused":false,"received":0,"sent":7,"stored":24,"spill":2},{"id":6,"need":70,"served":70,"rain":161,"captured":68,"opening":7,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":5,"review_gains":[0,4,-5],"rejected":true,"reused":false,"received":0,"sent":0,"stored":5,"spill":0}],"transfers":[{"from":3,"to":1,"amount":13},{"from":5,"to":1,"amount":7}]}},{"generation":6,"drought":true,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":455,"unmet":14,"worst":91,"sent":37,"learned":3,"reused":2,"villages":[{"id":1,"need":89,"served":82,"rain":116,"captured":56,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":26,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":184,"captured":82,"opening":14,"design":"G6-V2","origin":2,"level":3,"parents":["G3-V2","P2"],"reviewed":true,"saved":35,"reviewer":3,"review_gains":[33,44,30],"rejected":false,"reused":false,"received":0,"sent":6,"stored":8,"spill":0},{"id":3,"need":78,"served":78,"rain":122,"captured":65,"opening":24,"design":"G6-V3","origin":3,"level":2,"parents":["G4-V1","P6"],"reviewed":true,"saved":34,"reviewer":4,"review_gains":[45,37,36],"rejected":false,"reused":true,"received":0,"sent":3,"stored":8,"spill":0},{"id":4,"need":80,"served":73,"rain":114,"captured":56,"opening":6,"design":"G6-V4","origin":4,"level":4,"parents":["G4-V4","P2"],"reviewed":true,"saved":29,"reviewer":5,"review_gains":[33,26,33],"rejected":false,"reused":false,"received":11,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":110,"captured":73,"opening":24,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":48,"reviewer":6,"review_gains":[59,37,50],"rejected":false,"reused":false,"received":0,"sent":19,"stored":8,"spill":0},{"id":6,"need":70,"served":70,"rain":172,"captured":82,"opening":5,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":18,"reviewer":1,"review_gains":[17,2,11],"rejected":false,"reused":true,"received":0,"sent":9,"stored":8,"spill":0}],"transfers":[{"from":2,"to":1,"amount":4},{"from":2,"to":4,"amount":2},{"from":3,"to":1,"amount":1},{"from":3,"to":4,"amount":2},{"from":5,"to":1,"amount":17},{"from":5,"to":4,"amount":2},{"from":6,"to":1,"amount":4},{"from":6,"to":4,"amount":5}]},"local":{"need":469,"served":418,"unmet":51,"worst":62,"sent":0,"learned":3,"reused":2,"villages":[{"id":1,"need":89,"served":56,"rain":116,"captured":56,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":184,"captured":82,"opening":14,"design":"G6-V2","origin":2,"level":3,"parents":["G3-V2","P2"],"reviewed":true,"saved":35,"reviewer":3,"review_gains":[33,44,30],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":3,"need":78,"served":78,"rain":122,"captured":65,"opening":24,"design":"G6-V3","origin":3,"level":2,"parents":["G4-V1","P6"],"reviewed":true,"saved":34,"reviewer":4,"review_gains":[45,37,36],"rejected":false,"reused":true,"received":0,"sent":0,"stored":11,"spill":0},{"id":4,"need":80,"served":62,"rain":114,"captured":56,"opening":6,"design":"G6-V4","origin":4,"level":4,"parents":["G4-V4","P2"],"reviewed":true,"saved":29,"reviewer":5,"review_gains":[33,26,33],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":110,"captured":73,"opening":24,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":48,"reviewer":6,"review_gains":[59,37,50],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":3},{"id":6,"need":70,"served":70,"rain":172,"captured":82,"opening":5,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":18,"reviewer":1,"review_gains":[17,2,11],"rejected":false,"reused":true,"received":0,"sent":0,"stored":17,"spill":0}],"transfers":[]},"independent":{"need":469,"served":433,"unmet":36,"worst":78,"sent":30,"learned":5,"reused":0,"villages":[{"id":1,"need":89,"served":70,"rain":116,"captured":56,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":14,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":184,"captured":78,"opening":14,"design":"G6-V2","origin":2,"level":2,"parents":["P3","G1-V2"],"reviewed":true,"saved":31,"reviewer":3,"review_gains":[27,35,21],"rejected":false,"reused":false,"received":0,"sent":2,"stored":8,"spill":0},{"id":3,"need":78,"served":78,"rain":122,"captured":60,"opening":24,"design":"G6-V3","origin":3,"level":1,"parents":["P6","P2"],"reviewed":true,"saved":29,"reviewer":4,"review_gains":[42,35,33],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0},{"id":4,"need":80,"served":63,"rain":114,"captured":47,"opening":0,"design":"G6-V4","origin":4,"level":2,"parents":["G1-V4","P8"],"reviewed":true,"saved":20,"reviewer":5,"review_gains":[19,22,29],"rejected":false,"reused":false,"received":16,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":110,"captured":73,"opening":24,"design":"G6-V5","origin":5,"level":1,"parents":["P4","P2"],"reviewed":true,"saved":48,"reviewer":6,"review_gains":[59,37,50],"rejected":false,"reused":false,"received":0,"sent":19,"stored":8,"spill":0},{"id":6,"need":70,"served":70,"rain":172,"captured":82,"opening":5,"design":"G6-V6","origin":6,"level":1,"parents":["P1","P8"],"reviewed":true,"saved":18,"reviewer":1,"review_gains":[17,2,11],"rejected":false,"reused":false,"received":0,"sent":9,"stored":8,"spill":0}],"transfers":[{"from":2,"to":1,"amount":1},{"from":2,"to":4,"amount":1},{"from":5,"to":1,"amount":5},{"from":5,"to":4,"amount":14},{"from":6,"to":1,"amount":8},{"from":6,"to":4,"amount":1}]},"fresh":{"need":469,"served":466,"unmet":3,"worst":97,"sent":38,"learned":3,"reused":0,"villages":[{"id":1,"need":89,"served":87,"rain":116,"captured":56,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":31,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":184,"captured":98,"opening":2,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":51,"reviewer":3,"review_gains":[41,60,38],"rejected":false,"reused":false,"received":0,"sent":10,"stored":8,"spill":0},{"id":3,"need":78,"served":78,"rain":122,"captured":60,"opening":24,"design":"G6-V3","origin":3,"level":1,"parents":["P6","P2"],"reviewed":true,"saved":29,"reviewer":4,"review_gains":[42,35,33],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0},{"id":4,"need":80,"served":79,"rain":114,"captured":68,"opening":4,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":41,"reviewer":5,"review_gains":[42,40,46],"rejected":false,"reused":false,"received":7,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":110,"captured":73,"opening":24,"design":"G6-V5","origin":5,"level":1,"parents":["P4","P2"],"reviewed":true,"saved":48,"reviewer":6,"review_gains":[59,37,50],"rejected":false,"reused":false,"received":0,"sent":19,"stored":8,"spill":0},{"id":6,"need":70,"served":70,"rain":172,"captured":82,"opening":5,"design":"G6-V6","origin":6,"level":1,"parents":["P1","P8"],"reviewed":true,"saved":18,"reviewer":1,"review_gains":[17,2,11],"rejected":false,"reused":false,"received":0,"sent":9,"stored":8,"spill":0}],"transfers":[{"from":2,"to":1,"amount":8},{"from":2,"to":4,"amount":2},{"from":5,"to":1,"amount":17},{"from":5,"to":4,"amount":2},{"from":6,"to":1,"amount":6},{"from":6,"to":4,"amount":3}]},"protected":{"need":469,"served":421,"unmet":48,"worst":66,"sent":3,"learned":3,"reused":2,"villages":[{"id":1,"need":89,"served":59,"rain":116,"captured":56,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":3,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":184,"captured":82,"opening":14,"design":"G6-V2","origin":2,"level":3,"parents":["G3-V2","P2"],"reviewed":true,"saved":35,"reviewer":3,"review_gains":[33,44,30],"rejected":false,"reused":false,"received":0,"sent":0,"stored":14,"spill":0},{"id":3,"need":78,"served":78,"rain":122,"captured":65,"opening":24,"design":"G6-V3","origin":3,"level":2,"parents":["G4-V1","P6"],"reviewed":true,"saved":34,"reviewer":4,"review_gains":[45,37,36],"rejected":false,"reused":true,"received":0,"sent":0,"stored":11,"spill":0},{"id":4,"need":80,"served":62,"rain":114,"captured":56,"opening":6,"design":"G6-V4","origin":4,"level":4,"parents":["G4-V4","P2"],"reviewed":true,"saved":29,"reviewer":5,"review_gains":[33,26,33],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":110,"captured":73,"opening":24,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":48,"reviewer":6,"review_gains":[59,37,50],"rejected":false,"reused":false,"received":0,"sent":3,"stored":24,"spill":0},{"id":6,"need":70,"served":70,"rain":172,"captured":82,"opening":5,"design":"G1-V5","origin":5,"level":1,"parents":["P7","P1"],"reviewed":false,"saved":18,"reviewer":1,"review_gains":[17,2,11],"rejected":false,"reused":true,"received":0,"sent":0,"stored":17,"spill":0}],"transfers":[{"from":5,"to":1,"amount":3}]}},{"generation":7,"drought":true,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":316,"unmet":153,"worst":31,"sent":0,"learned":1,"reused":3,"villages":[{"id":1,"need":89,"served":28,"rain":65,"captured":28,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":71,"rain":106,"captured":63,"opening":8,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":40,"reviewer":4,"review_gains":[38,39,37],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":48,"rain":72,"captured":40,"opening":8,"design":"G6-V3","origin":3,"level":2,"parents":["G4-V1","P6"],"reviewed":false,"saved":27,"reviewer":5,"review_gains":[25,26,26],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":48,"rain":65,"captured":48,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":41,"reviewer":6,"review_gains":[39,34,50],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":108,"captured":63,"opening":8,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":40,"reviewer":1,"review_gains":[42,41,42],"rejected":false,"reused":true,"received":0,"sent":0,"stored":1,"spill":0},{"id":6,"need":70,"served":51,"rain":68,"captured":43,"opening":8,"design":"G7-V6","origin":6,"level":2,"parents":["G1-V6","P7"],"reviewed":true,"saved":14,"reviewer":2,"review_gains":[5,13,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"local":{"need":469,"served":334,"unmet":135,"worst":31,"sent":0,"learned":1,"reused":3,"villages":[{"id":1,"need":89,"served":28,"rain":65,"captured":28,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":77,"rain":106,"captured":63,"opening":14,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":40,"reviewer":4,"review_gains":[38,39,37],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":51,"rain":72,"captured":40,"opening":11,"design":"G6-V3","origin":3,"level":2,"parents":["G4-V1","P6"],"reviewed":false,"saved":27,"reviewer":5,"review_gains":[25,26,26],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":48,"rain":65,"captured":48,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":41,"reviewer":6,"review_gains":[39,34,50],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":108,"captured":63,"opening":24,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":40,"reviewer":1,"review_gains":[42,41,42],"rejected":false,"reused":true,"received":0,"sent":0,"stored":17,"spill":0},{"id":6,"need":70,"served":60,"rain":68,"captured":43,"opening":17,"design":"G7-V6","origin":6,"level":2,"parents":["G1-V6","P7"],"reviewed":true,"saved":14,"reviewer":2,"review_gains":[5,13,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"independent":{"need":469,"served":291,"unmet":178,"worst":31,"sent":0,"learned":2,"reused":0,"villages":[{"id":1,"need":89,"served":28,"rain":65,"captured":28,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":3,"review_gains":[4,0,-2],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":58,"rain":106,"captured":50,"opening":8,"design":"G7-V2","origin":2,"level":3,"parents":["G3-V2","P2"],"reviewed":true,"saved":27,"reviewer":4,"review_gains":[23,32,28],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":48,"rain":72,"captured":42,"opening":6,"design":"G6-V3","origin":3,"level":1,"parents":["P6","P2"],"reviewed":false,"saved":29,"reviewer":5,"review_gains":[26,28,27],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":39,"rain":65,"captured":39,"opening":0,"design":"G7-V4","origin":4,"level":3,"parents":["G1-V4","G3-V4"],"reviewed":true,"saved":32,"reviewer":6,"review_gains":[22,18,27],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":108,"captured":63,"opening":8,"design":"G6-V5","origin":5,"level":1,"parents":["P4","P2"],"reviewed":false,"saved":40,"reviewer":1,"review_gains":[42,41,42],"rejected":false,"reused":false,"received":0,"sent":0,"stored":1,"spill":0},{"id":6,"need":70,"served":48,"rain":68,"captured":40,"opening":8,"design":"G6-V6","origin":6,"level":1,"parents":["P1","P8"],"reviewed":false,"saved":11,"reviewer":2,"review_gains":[8,5,8],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"fresh":{"need":469,"served":292,"unmet":177,"worst":31,"sent":0,"learned":2,"reused":0,"villages":[{"id":1,"need":89,"served":28,"rain":65,"captured":28,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":3,"review_gains":[4,0,-2],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":71,"rain":106,"captured":63,"opening":8,"design":"G7-V2","origin":2,"level":1,"parents":["P8","P2"],"reviewed":true,"saved":40,"reviewer":4,"review_gains":[38,39,37],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":34,"rain":72,"captured":28,"opening":6,"design":"G7-V3","origin":3,"level":1,"parents":["P5","P3"],"reviewed":true,"saved":15,"reviewer":5,"review_gains":[19,19,20],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":48,"rain":65,"captured":48,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":41,"reviewer":6,"review_gains":[39,34,50],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":108,"captured":63,"opening":8,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":40,"reviewer":1,"review_gains":[42,41,42],"rejected":false,"reused":false,"received":0,"sent":0,"stored":1,"spill":0},{"id":6,"need":70,"served":41,"rain":68,"captured":33,"opening":8,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":4,"reviewer":2,"review_gains":[7,7,11],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"protected":{"need":469,"served":334,"unmet":135,"worst":31,"sent":0,"learned":1,"reused":3,"villages":[{"id":1,"need":89,"served":28,"rain":65,"captured":28,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":77,"rain":106,"captured":63,"opening":14,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":40,"reviewer":4,"review_gains":[38,39,37],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":51,"rain":72,"captured":40,"opening":11,"design":"G6-V3","origin":3,"level":2,"parents":["G4-V1","P6"],"reviewed":false,"saved":27,"reviewer":5,"review_gains":[25,26,26],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":48,"rain":65,"captured":48,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":41,"reviewer":6,"review_gains":[39,34,50],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":108,"captured":63,"opening":24,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":40,"reviewer":1,"review_gains":[42,41,42],"rejected":false,"reused":true,"received":0,"sent":0,"stored":17,"spill":0},{"id":6,"need":70,"served":60,"rain":68,"captured":43,"opening":17,"design":"G7-V6","origin":6,"level":2,"parents":["G1-V6","P7"],"reviewed":true,"saved":14,"reviewer":2,"review_gains":[5,13,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]}},{"generation":8,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":345,"unmet":124,"worst":51,"sent":0,"learned":1,"reused":2,"villages":[{"id":1,"need":89,"served":46,"rain":107,"captured":46,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":4,"reviewer":4,"review_gains":[12,18,11],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":74,"rain":156,"captured":74,"opening":0,"design":"G7-V6","origin":6,"level":2,"parents":["G1-V6","P7"],"reviewed":false,"saved":18,"reviewer":5,"review_gains":[17,26,16],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":53,"rain":105,"captured":53,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":6,"review_gains":[-2,-4,-8],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":53,"rain":94,"captured":53,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":19,"reviewer":1,"review_gains":[14,18,21],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":60,"rain":118,"captured":59,"opening":1,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[14,22,18],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":59,"rain":112,"captured":59,"opening":0,"design":"G8-V6","origin":6,"level":5,"parents":["G3-V2","G6-V4"],"reviewed":true,"saved":4,"reviewer":3,"review_gains":[3,0,3],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"local":{"need":469,"served":355,"unmet":114,"worst":51,"sent":0,"learned":1,"reused":2,"villages":[{"id":1,"need":89,"served":46,"rain":107,"captured":46,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":4,"reviewer":4,"review_gains":[12,18,11],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":74,"rain":156,"captured":74,"opening":0,"design":"G7-V6","origin":6,"level":2,"parents":["G1-V6","P7"],"reviewed":false,"saved":18,"reviewer":5,"review_gains":[17,26,16],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":53,"rain":105,"captured":53,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":6,"review_gains":[-2,-4,-8],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":53,"rain":94,"captured":53,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":19,"reviewer":1,"review_gains":[14,18,21],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":118,"captured":59,"opening":17,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[14,22,18],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0},{"id":6,"need":70,"served":59,"rain":112,"captured":59,"opening":0,"design":"G8-V6","origin":6,"level":5,"parents":["G3-V2","G6-V4"],"reviewed":true,"saved":4,"reviewer":3,"review_gains":[3,0,3],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"independent":{"need":469,"served":343,"unmet":126,"worst":57,"sent":0,"learned":1,"reused":0,"villages":[{"id":1,"need":89,"served":52,"rain":107,"captured":52,"opening":0,"design":"G5-V1","origin":1,"level":2,"parents":["G4-V1","P7"],"reviewed":false,"saved":10,"reviewer":4,"review_gains":[11,17,11],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":76,"rain":156,"captured":76,"opening":0,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":20,"reviewer":5,"review_gains":[16,32,22],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":53,"rain":105,"captured":53,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":46,"rain":94,"captured":46,"opening":0,"design":"G6-V4","origin":4,"level":2,"parents":["G1-V4","P8"],"reviewed":false,"saved":12,"reviewer":1,"review_gains":[9,12,14],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":61,"rain":118,"captured":60,"opening":1,"design":"G8-V5","origin":5,"level":1,"parents":["P6","P6"],"reviewed":true,"saved":21,"reviewer":2,"review_gains":[19,15,12],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":55,"rain":112,"captured":55,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"fresh":{"need":469,"served":329,"unmet":140,"worst":51,"sent":0,"learned":2,"reused":0,"villages":[{"id":1,"need":89,"served":46,"rain":107,"captured":46,"opening":0,"design":"P2","origin":0,"level":0,"parents":[],"reviewed":false,"saved":4,"reviewer":4,"review_gains":[12,18,11],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":74,"rain":156,"captured":74,"opening":0,"design":"G8-V2","origin":2,"level":1,"parents":["P7","P7"],"reviewed":true,"saved":18,"reviewer":5,"review_gains":[17,26,16],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":53,"rain":105,"captured":53,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":6,"review_gains":[-9,-1,-18],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":53,"rain":94,"captured":53,"opening":0,"design":"G8-V4","origin":4,"level":1,"parents":["P7","P7"],"reviewed":true,"saved":19,"reviewer":1,"review_gains":[14,9,18],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":48,"rain":118,"captured":47,"opening":1,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":8,"reviewer":2,"review_gains":[12,12,12],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":55,"rain":112,"captured":55,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"protected":{"need":469,"served":355,"unmet":114,"worst":51,"sent":0,"learned":1,"reused":2,"villages":[{"id":1,"need":89,"served":46,"rain":107,"captured":46,"opening":0,"design":"G4-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":false,"saved":4,"reviewer":4,"review_gains":[12,18,11],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":74,"rain":156,"captured":74,"opening":0,"design":"G7-V6","origin":6,"level":2,"parents":["G1-V6","P7"],"reviewed":false,"saved":18,"reviewer":5,"review_gains":[17,26,16],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":53,"rain":105,"captured":53,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":6,"review_gains":[-2,-4,-8],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":53,"rain":94,"captured":53,"opening":0,"design":"G4-V4","origin":4,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":19,"reviewer":1,"review_gains":[14,18,21],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":118,"captured":59,"opening":17,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[14,22,18],"rejected":false,"reused":false,"received":0,"sent":0,"stored":6,"spill":0},{"id":6,"need":70,"served":59,"rain":112,"captured":59,"opening":0,"design":"G8-V6","origin":6,"level":5,"parents":["G3-V2","G6-V4"],"reviewed":true,"saved":4,"reviewer":3,"review_gains":[3,0,3],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]}},{"generation":9,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":469,"unmet":0,"worst":100,"sent":21,"learned":4,"reused":3,"villages":[{"id":1,"need":89,"served":89,"rain":153,"captured":78,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":true,"saved":32,"reviewer":5,"review_gains":[18,12,18],"rejected":false,"reused":true,"received":11,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":223,"captured":98,"opening":0,"design":"G9-V2","origin":2,"level":4,"parents":["G4-V5","P8"],"reviewed":true,"saved":19,"reviewer":6,"review_gains":[12,15,14],"rejected":false,"reused":true,"received":0,"sent":5,"stored":11,"spill":0},{"id":3,"need":78,"served":78,"rain":121,"captured":68,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":true,"saved":13,"reviewer":1,"review_gains":[16,18,12],"rejected":false,"reused":true,"received":10,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":176,"captured":84,"opening":0,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":true,"saved":15,"reviewer":2,"review_gains":[10,20,24],"rejected":false,"reused":false,"received":0,"sent":0,"stored":4,"spill":0},{"id":5,"need":70,"served":70,"rain":235,"captured":96,"opening":0,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":8,"reviewer":3,"review_gains":[14,20,26],"rejected":false,"reused":false,"received":0,"sent":16,"stored":10,"spill":0},{"id":6,"need":70,"served":70,"rain":167,"captured":71,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[1,-5,2],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0}],"transfers":[{"from":2,"to":3,"amount":5},{"from":5,"to":1,"amount":11},{"from":5,"to":3,"amount":5}]},"local":{"need":469,"served":448,"unmet":21,"worst":87,"sent":0,"learned":4,"reused":3,"villages":[{"id":1,"need":89,"served":78,"rain":153,"captured":78,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":true,"saved":32,"reviewer":5,"review_gains":[18,12,18],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":223,"captured":98,"opening":0,"design":"G9-V2","origin":2,"level":4,"parents":["G4-V5","P8"],"reviewed":true,"saved":19,"reviewer":6,"review_gains":[12,15,14],"rejected":false,"reused":true,"received":0,"sent":0,"stored":16,"spill":0},{"id":3,"need":78,"served":68,"rain":121,"captured":68,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":true,"saved":13,"reviewer":1,"review_gains":[16,18,12],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":176,"captured":84,"opening":0,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":true,"saved":15,"reviewer":2,"review_gains":[10,20,24],"rejected":false,"reused":false,"received":0,"sent":0,"stored":4,"spill":0},{"id":5,"need":70,"served":70,"rain":235,"captured":96,"opening":6,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":8,"reviewer":3,"review_gains":[14,20,26],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":8},{"id":6,"need":70,"served":70,"rain":167,"captured":71,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[1,-5,2],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0}],"transfers":[]},"independent":{"need":469,"served":469,"unmet":0,"worst":100,"sent":30,"learned":1,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":153,"captured":78,"opening":0,"design":"G5-V1","origin":1,"level":2,"parents":["G4-V1","P7"],"reviewed":false,"saved":32,"reviewer":5,"review_gains":[18,12,18],"rejected":false,"reused":false,"received":11,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":223,"captured":98,"opening":0,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":19,"reviewer":6,"review_gains":[12,15,14],"rejected":false,"reused":false,"received":0,"sent":5,"stored":11,"spill":0},{"id":3,"need":78,"served":78,"rain":121,"captured":59,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":4,"reviewer":1,"review_gains":[8,11,2],"rejected":false,"reused":false,"received":19,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":176,"captured":81,"opening":0,"design":"G9-V4","origin":4,"level":2,"parents":["G4-V4","P6"],"reviewed":true,"saved":12,"reviewer":2,"review_gains":[14,18,15],"rejected":false,"reused":false,"received":0,"sent":0,"stored":1,"spill":0},{"id":5,"need":70,"served":70,"rain":235,"captured":105,"opening":0,"design":"G8-V5","origin":5,"level":1,"parents":["P6","P6"],"reviewed":false,"saved":17,"reviewer":3,"review_gains":[17,21,17],"rejected":false,"reused":false,"received":0,"sent":25,"stored":10,"spill":0},{"id":6,"need":70,"served":70,"rain":167,"captured":71,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[1,-5,2],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0}],"transfers":[{"from":2,"to":3,"amount":5},{"from":5,"to":1,"amount":11},{"from":5,"to":3,"amount":14}]},"fresh":{"need":469,"served":460,"unmet":9,"worst":96,"sent":28,"learned":5,"reused":0,"villages":[{"id":1,"need":89,"served":86,"rain":153,"captured":78,"opening":0,"design":"G9-V1","origin":1,"level":1,"parents":["P7","P2"],"reviewed":true,"saved":32,"reviewer":5,"review_gains":[18,12,18],"rejected":false,"reused":false,"received":8,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":223,"captured":91,"opening":0,"design":"G9-V2","origin":2,"level":1,"parents":["P6","P6"],"reviewed":true,"saved":12,"reviewer":6,"review_gains":[14,7,14],"rejected":false,"reused":false,"received":0,"sent":1,"stored":8,"spill":0},{"id":3,"need":78,"served":75,"rain":121,"captured":58,"opening":0,"design":"G9-V3","origin":3,"level":1,"parents":["P8","P6"],"reviewed":true,"saved":3,"reviewer":1,"review_gains":[3,6,2],"rejected":false,"reused":false,"received":17,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":77,"rain":176,"captured":74,"opening":0,"design":"G9-V4","origin":4,"level":1,"parents":["P4","P3"],"reviewed":true,"saved":5,"reviewer":2,"review_gains":[7,8,23],"rejected":false,"reused":false,"received":3,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":235,"captured":105,"opening":0,"design":"G9-V5","origin":5,"level":1,"parents":["P6","P6"],"reviewed":true,"saved":17,"reviewer":3,"review_gains":[17,21,17],"rejected":false,"reused":false,"received":0,"sent":27,"stored":8,"spill":0},{"id":6,"need":70,"served":70,"rain":167,"captured":71,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[1,1,2],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0}],"transfers":[{"from":2,"to":1,"amount":1},{"from":5,"to":1,"amount":7},{"from":5,"to":3,"amount":17},{"from":5,"to":4,"amount":3}]},"protected":{"need":469,"served":456,"unmet":13,"worst":92,"sent":8,"learned":4,"reused":3,"villages":[{"id":1,"need":89,"served":82,"rain":153,"captured":78,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":true,"saved":32,"reviewer":5,"review_gains":[18,12,18],"rejected":false,"reused":true,"received":4,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":223,"captured":98,"opening":0,"design":"G9-V2","origin":2,"level":4,"parents":["G4-V5","P8"],"reviewed":true,"saved":19,"reviewer":6,"review_gains":[12,15,14],"rejected":false,"reused":true,"received":0,"sent":0,"stored":16,"spill":0},{"id":3,"need":78,"served":72,"rain":121,"captured":68,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":true,"saved":13,"reviewer":1,"review_gains":[16,18,12],"rejected":false,"reused":true,"received":4,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":176,"captured":84,"opening":0,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":true,"saved":15,"reviewer":2,"review_gains":[10,20,24],"rejected":false,"reused":false,"received":0,"sent":0,"stored":4,"spill":0},{"id":5,"need":70,"served":70,"rain":235,"captured":96,"opening":6,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":8,"reviewer":3,"review_gains":[14,20,26],"rejected":false,"reused":false,"received":0,"sent":8,"stored":24,"spill":0},{"id":6,"need":70,"served":70,"rain":167,"captured":71,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":4,"review_gains":[1,-5,2],"rejected":true,"reused":false,"received":0,"sent":0,"stored":1,"spill":0}],"transfers":[{"from":5,"to":1,"amount":4},{"from":5,"to":3,"amount":4}]}},{"generation":10,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":447,"unmet":22,"worst":92,"sent":25,"learned":0,"reused":1,"villages":[{"id":1,"need":89,"served":83,"rain":173,"captured":83,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":19,"reviewer":6,"review_gains":[8,9,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":76,"rain":108,"captured":61,"opening":11,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":19,"reviewer":1,"review_gains":[8,15,18],"rejected":false,"reused":true,"received":4,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":73,"rain":102,"captured":65,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":17,"reviewer":2,"review_gains":[14,16,18],"rejected":false,"reused":false,"received":8,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":220,"captured":101,"opening":4,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":false,"saved":17,"reviewer":3,"review_gains":[12,10,18],"rejected":false,"reused":false,"received":0,"sent":17,"stored":8,"spill":0},{"id":5,"need":70,"served":65,"rain":100,"captured":42,"opening":10,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":8,"reviewer":4,"review_gains":[16,8,17],"rejected":false,"reused":false,"received":13,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":70,"rain":165,"captured":85,"opening":1,"design":"G8-V6","origin":6,"level":5,"parents":["G3-V2","G6-V4"],"reviewed":false,"saved":13,"reviewer":5,"review_gains":[6,2,4],"rejected":false,"reused":false,"received":0,"sent":8,"stored":8,"spill":0}],"transfers":[{"from":4,"to":2,"amount":2},{"from":4,"to":3,"amount":3},{"from":4,"to":5,"amount":12},{"from":6,"to":2,"amount":2},{"from":6,"to":3,"amount":5},{"from":6,"to":5,"amount":1}]},"local":{"need":469,"served":441,"unmet":28,"worst":83,"sent":0,"learned":0,"reused":1,"villages":[{"id":1,"need":89,"served":83,"rain":173,"captured":83,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":19,"reviewer":6,"review_gains":[8,9,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":77,"rain":108,"captured":61,"opening":16,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":19,"reviewer":1,"review_gains":[8,15,18],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":65,"rain":102,"captured":65,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":17,"reviewer":2,"review_gains":[14,16,18],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":220,"captured":101,"opening":4,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":false,"saved":17,"reviewer":3,"review_gains":[12,10,18],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":1},{"id":5,"need":70,"served":66,"rain":100,"captured":42,"opening":24,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":8,"reviewer":4,"review_gains":[16,8,17],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":70,"rain":165,"captured":85,"opening":1,"design":"G8-V6","origin":6,"level":5,"parents":["G3-V2","G6-V4"],"reviewed":false,"saved":13,"reviewer":5,"review_gains":[6,2,4],"rejected":false,"reused":false,"received":0,"sent":0,"stored":16,"spill":0}],"transfers":[]},"independent":{"need":469,"served":432,"unmet":37,"worst":85,"sent":21,"learned":0,"reused":0,"villages":[{"id":1,"need":89,"served":83,"rain":173,"captured":83,"opening":0,"design":"G5-V1","origin":1,"level":2,"parents":["G4-V1","P7"],"reviewed":false,"saved":19,"reviewer":6,"review_gains":[8,9,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":71,"rain":108,"captured":58,"opening":11,"design":"G3-V2","origin":2,"level":2,"parents":["P1","G1-V2"],"reviewed":false,"saved":16,"reviewer":1,"review_gains":[11,17,19],"rejected":false,"reused":false,"received":2,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":67,"rain":102,"captured":53,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":5,"reviewer":2,"review_gains":[-1,8,3],"rejected":false,"reused":false,"received":14,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":220,"captured":105,"opening":1,"design":"G9-V4","origin":4,"level":2,"parents":["G4-V4","P6"],"reviewed":false,"saved":21,"reviewer":3,"review_gains":[8,10,9],"rejected":false,"reused":false,"received":0,"sent":18,"stored":8,"spill":0},{"id":5,"need":70,"served":61,"rain":100,"captured":46,"opening":10,"design":"G8-V5","origin":5,"level":1,"parents":["P6","P6"],"reviewed":false,"saved":12,"reviewer":4,"review_gains":[17,13,13],"rejected":false,"reused":false,"received":5,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":70,"rain":165,"captured":80,"opening":1,"design":"G6-V6","origin":6,"level":1,"parents":["P1","P8"],"reviewed":false,"saved":8,"reviewer":5,"review_gains":[1,-3,4],"rejected":false,"reused":false,"received":0,"sent":3,"stored":8,"spill":0}],"transfers":[{"from":4,"to":2,"amount":1},{"from":4,"to":3,"amount":13},{"from":4,"to":5,"amount":4},{"from":6,"to":2,"amount":1},{"from":6,"to":3,"amount":1},{"from":6,"to":5,"amount":1}]},"fresh":{"need":469,"served":419,"unmet":50,"worst":80,"sent":20,"learned":6,"reused":0,"villages":[{"id":1,"need":89,"served":83,"rain":173,"captured":83,"opening":0,"design":"G10-V1","origin":1,"level":1,"parents":["P7","P2"],"reviewed":true,"saved":19,"reviewer":6,"review_gains":[8,9,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":66,"rain":108,"captured":53,"opening":8,"design":"G10-V2","origin":2,"level":1,"parents":["P7","P7"],"reviewed":true,"saved":11,"reviewer":1,"review_gains":[10,17,8],"rejected":false,"reused":false,"received":5,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":63,"rain":102,"captured":53,"opening":0,"design":"G10-V3","origin":3,"level":1,"parents":["P6","P8"],"reviewed":true,"saved":5,"reviewer":2,"review_gains":[-1,8,3],"rejected":false,"reused":false,"received":10,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":220,"captured":105,"opening":0,"design":"G10-V4","origin":4,"level":1,"parents":["P6","P6"],"reviewed":true,"saved":21,"reviewer":3,"review_gains":[8,10,9],"rejected":false,"reused":false,"received":0,"sent":17,"stored":8,"spill":0},{"id":5,"need":70,"served":57,"rain":100,"captured":44,"opening":8,"design":"G10-V5","origin":5,"level":1,"parents":["P6","P8"],"reviewed":true,"saved":10,"reviewer":4,"review_gains":[5,9,12],"rejected":false,"reused":false,"received":5,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":70,"rain":165,"captured":80,"opening":1,"design":"G10-V6","origin":6,"level":1,"parents":["P1","P4"],"reviewed":true,"saved":8,"reviewer":5,"review_gains":[1,-3,4],"rejected":false,"reused":false,"received":0,"sent":3,"stored":8,"spill":0}],"transfers":[{"from":4,"to":2,"amount":4},{"from":4,"to":3,"amount":9},{"from":4,"to":5,"amount":4},{"from":6,"to":2,"amount":1},{"from":6,"to":3,"amount":1},{"from":6,"to":5,"amount":1}]},"protected":{"need":469,"served":442,"unmet":27,"worst":84,"sent":1,"learned":0,"reused":1,"villages":[{"id":1,"need":89,"served":83,"rain":173,"captured":83,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":19,"reviewer":6,"review_gains":[8,9,13],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":77,"rain":108,"captured":61,"opening":16,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":19,"reviewer":1,"review_gains":[8,15,18],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":66,"rain":102,"captured":65,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":17,"reviewer":2,"review_gains":[14,16,18],"rejected":false,"reused":false,"received":1,"sent":0,"stored":0,"spill":0},{"id":4,"need":80,"served":80,"rain":220,"captured":101,"opening":4,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":false,"saved":17,"reviewer":3,"review_gains":[12,10,18],"rejected":false,"reused":false,"received":0,"sent":1,"stored":24,"spill":0},{"id":5,"need":70,"served":66,"rain":100,"captured":42,"opening":24,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":8,"reviewer":4,"review_gains":[16,8,17],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":70,"rain":165,"captured":85,"opening":1,"design":"G8-V6","origin":6,"level":5,"parents":["G3-V2","G6-V4"],"reviewed":false,"saved":13,"reviewer":5,"review_gains":[6,2,4],"rejected":false,"reused":false,"received":0,"sent":0,"stored":16,"spill":0}],"transfers":[{"from":4,"to":3,"amount":1}]}},{"generation":11,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":436,"unmet":33,"worst":88,"sent":35,"learned":1,"reused":1,"villages":[{"id":1,"need":89,"served":79,"rain":157,"captured":77,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[13,15,6],"rejected":false,"reused":false,"received":2,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":73,"rain":117,"captured":53,"opening":0,"design":"G9-V2","origin":2,"level":4,"parents":["G4-V5","P8"],"reviewed":false,"saved":12,"reviewer":3,"review_gains":[13,9,10],"rejected":false,"reused":false,"received":20,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":234,"captured":121,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":19,"reviewer":4,"review_gains":[17,7,10],"rejected":false,"reused":false,"received":0,"sent":35,"stored":8,"spill":0},{"id":4,"need":80,"served":80,"rain":161,"captured":74,"opening":8,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":false,"saved":17,"reviewer":5,"review_gains":[8,21,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":2,"spill":0},{"id":5,"need":70,"served":63,"rain":109,"captured":53,"opening":0,"design":"G11-V5","origin":5,"level":4,"parents":["P8","G9-V3"],"reviewed":true,"saved":14,"reviewer":6,"review_gains":[14,15,15],"rejected":false,"reused":true,"received":10,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":63,"rain":105,"captured":52,"opening":8,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":1,"review_gains":[-6,-2,-3],"rejected":true,"reused":false,"received":3,"sent":0,"stored":0,"spill":0}],"transfers":[{"from":3,"to":1,"amount":2},{"from":3,"to":2,"amount":20},{"from":3,"to":5,"amount":10},{"from":3,"to":6,"amount":3}]},"local":{"need":469,"served":409,"unmet":60,"worst":64,"sent":0,"learned":1,"reused":1,"villages":[{"id":1,"need":89,"served":77,"rain":157,"captured":77,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[13,15,6],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":53,"rain":117,"captured":53,"opening":0,"design":"G9-V2","origin":2,"level":4,"parents":["G4-V5","P8"],"reviewed":false,"saved":12,"reviewer":3,"review_gains":[13,9,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":234,"captured":121,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":19,"reviewer":4,"review_gains":[17,7,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":19},{"id":4,"need":80,"served":80,"rain":161,"captured":74,"opening":24,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":false,"saved":17,"reviewer":5,"review_gains":[8,21,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":18,"spill":0},{"id":5,"need":70,"served":53,"rain":109,"captured":53,"opening":0,"design":"G11-V5","origin":5,"level":4,"parents":["P8","G9-V3"],"reviewed":true,"saved":14,"reviewer":6,"review_gains":[14,15,15],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":68,"rain":105,"captured":52,"opening":16,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":1,"review_gains":[-6,-2,-3],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"independent":{"need":469,"served":422,"unmet":47,"worst":82,"sent":22,"learned":1,"reused":0,"villages":[{"id":1,"need":89,"served":77,"rain":157,"captured":77,"opening":0,"design":"G5-V1","origin":1,"level":2,"parents":["G4-V1","P7"],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[13,15,6],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":68,"rain":117,"captured":53,"opening":0,"design":"G1-V2","origin":2,"level":1,"parents":["P4","P3"],"reviewed":false,"saved":12,"reviewer":3,"review_gains":[10,-1,1],"rejected":false,"reused":false,"received":15,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":234,"captured":108,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":6,"reviewer":4,"review_gains":[7,2,5],"rejected":false,"reused":false,"received":0,"sent":22,"stored":8,"spill":0},{"id":4,"need":80,"served":80,"rain":161,"captured":76,"opening":8,"design":"G9-V4","origin":4,"level":2,"parents":["G4-V4","P6"],"reviewed":false,"saved":19,"reviewer":5,"review_gains":[13,17,11],"rejected":false,"reused":false,"received":0,"sent":0,"stored":4,"spill":0},{"id":5,"need":70,"served":59,"rain":109,"captured":52,"opening":0,"design":"G11-V5","origin":5,"level":2,"parents":["G8-V5","P7"],"reviewed":true,"saved":13,"reviewer":6,"review_gains":[10,25,19],"rejected":false,"reused":false,"received":7,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":60,"rain":105,"captured":52,"opening":8,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":1,"review_gains":[-6,-2,-3],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[{"from":3,"to":2,"amount":15},{"from":3,"to":5,"amount":7}]},"fresh":{"need":469,"served":410,"unmet":59,"worst":75,"sent":22,"learned":3,"reused":0,"villages":[{"id":1,"need":89,"served":77,"rain":157,"captured":77,"opening":0,"design":"G11-V1","origin":1,"level":1,"parents":["P7","P2"],"reviewed":true,"saved":20,"reviewer":2,"review_gains":[13,15,6],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":62,"rain":117,"captured":47,"opening":0,"design":"G11-V2","origin":2,"level":1,"parents":["P8","P6"],"reviewed":true,"saved":6,"reviewer":3,"review_gains":[4,-2,4],"rejected":false,"reused":false,"received":15,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":234,"captured":108,"opening":0,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":6,"reviewer":4,"review_gains":[7,2,5],"rejected":false,"reused":false,"received":0,"sent":22,"stored":8,"spill":0},{"id":4,"need":80,"served":80,"rain":161,"captured":73,"opening":8,"design":"G11-V4","origin":4,"level":1,"parents":["P7","P7"],"reviewed":true,"saved":16,"reviewer":5,"review_gains":[13,15,12],"rejected":false,"reused":false,"received":0,"sent":0,"stored":1,"spill":0},{"id":5,"need":70,"served":53,"rain":109,"captured":46,"opening":0,"design":"P1","origin":0,"level":0,"parents":[],"reviewed":false,"saved":7,"reviewer":6,"review_gains":[14,16,8],"rejected":false,"reused":false,"received":7,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":60,"rain":105,"captured":52,"opening":8,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":1,"review_gains":[-6,-2,-3],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[{"from":3,"to":2,"amount":15},{"from":3,"to":5,"amount":7}]},"protected":{"need":469,"served":428,"unmet":41,"worst":81,"sent":19,"learned":1,"reused":1,"villages":[{"id":1,"need":89,"served":77,"rain":157,"captured":77,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":20,"reviewer":2,"review_gains":[13,15,6],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":67,"rain":117,"captured":53,"opening":0,"design":"G9-V2","origin":2,"level":4,"parents":["G4-V5","P8"],"reviewed":false,"saved":12,"reviewer":3,"review_gains":[13,9,10],"rejected":false,"reused":false,"received":14,"sent":0,"stored":0,"spill":0},{"id":3,"need":78,"served":78,"rain":234,"captured":121,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":19,"reviewer":4,"review_gains":[17,7,10],"rejected":false,"reused":false,"received":0,"sent":19,"stored":24,"spill":0},{"id":4,"need":80,"served":80,"rain":161,"captured":74,"opening":24,"design":"G9-V4","origin":4,"level":4,"parents":["G4-V4","P8"],"reviewed":false,"saved":17,"reviewer":5,"review_gains":[8,21,10],"rejected":false,"reused":false,"received":0,"sent":0,"stored":18,"spill":0},{"id":5,"need":70,"served":58,"rain":109,"captured":53,"opening":0,"design":"G11-V5","origin":5,"level":4,"parents":["P8","G9-V3"],"reviewed":true,"saved":14,"reviewer":6,"review_gains":[14,15,15],"rejected":false,"reused":true,"received":5,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":68,"rain":105,"captured":52,"opening":16,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":1,"review_gains":[-6,-2,-3],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[{"from":3,"to":2,"amount":14},{"from":3,"to":5,"amount":5}]}},{"generation":12,"drought":false,"rules":{"reserve":8,"minimum":60,"priority":0,"withhold":[],"sharing":true},"commons":{"need":469,"served":469,"unmet":0,"worst":100,"sent":61,"learned":0,"reused":2,"villages":[{"id":1,"need":89,"served":89,"rain":173,"captured":83,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":20,"reviewer":3,"review_gains":[20,12,22],"rejected":false,"reused":false,"received":6,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":110,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":18,"reviewer":4,"review_gains":[19,15,15],"rejected":false,"reused":true,"received":0,"sent":17,"stored":11,"spill":0},{"id":3,"need":78,"served":78,"rain":246,"captured":125,"opening":8,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":12,"reviewer":5,"review_gains":[15,10,11],"rejected":false,"reused":false,"received":0,"sent":44,"stored":11,"spill":0},{"id":4,"need":80,"served":80,"rain":105,"captured":52,"opening":2,"design":"G11-V5","origin":5,"level":4,"parents":["P8","G9-V3"],"reviewed":false,"saved":15,"reviewer":6,"review_gains":[13,20,18],"rejected":false,"reused":true,"received":26,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":107,"captured":58,"opening":0,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":16,"reviewer":1,"review_gains":[15,15,9],"rejected":false,"reused":false,"received":12,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":70,"rain":110,"captured":53,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":2,"review_gains":[10,12,-3],"rejected":true,"reused":false,"received":17,"sent":0,"stored":0,"spill":0}],"transfers":[{"from":2,"to":4,"amount":7},{"from":2,"to":5,"amount":4},{"from":2,"to":6,"amount":6},{"from":3,"to":1,"amount":6},{"from":3,"to":4,"amount":19},{"from":3,"to":5,"amount":8},{"from":3,"to":6,"amount":11}]},"local":{"need":469,"served":424,"unmet":45,"worst":75,"sent":0,"learned":0,"reused":2,"villages":[{"id":1,"need":89,"served":83,"rain":173,"captured":83,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":20,"reviewer":3,"review_gains":[20,12,22],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":110,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":18,"reviewer":4,"review_gains":[19,15,15],"rejected":false,"reused":true,"received":0,"sent":0,"stored":24,"spill":4},{"id":3,"need":78,"served":78,"rain":246,"captured":125,"opening":24,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":12,"reviewer":5,"review_gains":[15,10,11],"rejected":false,"reused":false,"received":0,"sent":0,"stored":24,"spill":47},{"id":4,"need":80,"served":70,"rain":105,"captured":52,"opening":18,"design":"G11-V5","origin":5,"level":4,"parents":["P8","G9-V3"],"reviewed":false,"saved":15,"reviewer":6,"review_gains":[13,20,18],"rejected":false,"reused":true,"received":0,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":58,"rain":107,"captured":58,"opening":0,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":16,"reviewer":1,"review_gains":[15,15,9],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":53,"rain":110,"captured":53,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":2,"review_gains":[10,12,-3],"rejected":true,"reused":false,"received":0,"sent":0,"stored":0,"spill":0}],"transfers":[]},"independent":{"need":469,"served":469,"unmet":0,"worst":100,"sent":62,"learned":1,"reused":0,"villages":[{"id":1,"need":89,"served":89,"rain":173,"captured":83,"opening":0,"design":"G5-V1","origin":1,"level":2,"parents":["G4-V1","P7"],"reviewed":false,"saved":20,"reviewer":3,"review_gains":[20,12,22],"rejected":false,"reused":false,"received":6,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":109,"opening":0,"design":"G12-V2","origin":2,"level":4,"parents":["G7-V2","G7-V2"],"reviewed":true,"saved":17,"reviewer":4,"review_gains":[16,7,10],"rejected":false,"reused":false,"received":0,"sent":19,"stored":8,"spill":0},{"id":3,"need":78,"served":78,"rain":246,"captured":122,"opening":8,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":9,"reviewer":5,"review_gains":[2,6,0],"rejected":false,"reused":false,"received":0,"sent":43,"stored":9,"spill":0},{"id":4,"need":80,"served":80,"rain":105,"captured":52,"opening":4,"design":"G9-V4","origin":4,"level":2,"parents":["G4-V4","P6"],"reviewed":false,"saved":15,"reviewer":6,"review_gains":[13,20,18],"rejected":false,"reused":false,"received":24,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":107,"captured":52,"opening":0,"design":"P1","origin":0,"level":0,"parents":[],"reviewed":false,"saved":10,"reviewer":1,"review_gains":[16,18,14],"rejected":false,"reused":false,"received":18,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":70,"rain":110,"captured":56,"opening":0,"design":"G1-V6","origin":6,"level":1,"parents":["P7","P4"],"reviewed":false,"saved":3,"reviewer":2,"review_gains":[4,2,-4],"rejected":false,"reused":false,"received":14,"sent":0,"stored":0,"spill":0}],"transfers":[{"from":2,"to":1,"amount":6},{"from":2,"to":4,"amount":4},{"from":2,"to":5,"amount":5},{"from":2,"to":6,"amount":4},{"from":3,"to":4,"amount":20},{"from":3,"to":5,"amount":13},{"from":3,"to":6,"amount":10}]},"fresh":{"need":469,"served":443,"unmet":26,"worst":90,"sent":46,"learned":2,"reused":0,"villages":[{"id":1,"need":89,"served":83,"rain":173,"captured":83,"opening":0,"design":"G12-V1","origin":1,"level":1,"parents":["P8","P2"],"reviewed":true,"saved":20,"reviewer":3,"review_gains":[18,11,20],"rejected":false,"reused":false,"received":0,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":92,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":0,"review_gains":[],"rejected":false,"reused":false,"received":0,"sent":2,"stored":8,"spill":0},{"id":3,"need":78,"served":78,"rain":246,"captured":122,"opening":8,"design":"P6","origin":0,"level":0,"parents":[],"reviewed":false,"saved":9,"reviewer":5,"review_gains":[2,6,0],"rejected":false,"reused":false,"received":0,"sent":44,"stored":8,"spill":0},{"id":4,"need":80,"served":73,"rain":105,"captured":45,"opening":1,"design":"G12-V4","origin":4,"level":1,"parents":["P4","P6"],"reviewed":true,"saved":8,"reviewer":6,"review_gains":[7,12,7],"rejected":false,"reused":false,"received":27,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":63,"rain":107,"captured":52,"opening":0,"design":"P1","origin":0,"level":0,"parents":[],"reviewed":false,"saved":10,"reviewer":1,"review_gains":[16,18,14],"rejected":false,"reused":false,"received":11,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":64,"rain":110,"captured":56,"opening":0,"design":"P7","origin":0,"level":0,"parents":[],"reviewed":false,"saved":3,"reviewer":2,"review_gains":[4,2,-4],"rejected":false,"reused":false,"received":8,"sent":0,"stored":0,"spill":0}],"transfers":[{"from":2,"to":5,"amount":1},{"from":2,"to":6,"amount":1},{"from":3,"to":4,"amount":27},{"from":3,"to":5,"amount":10},{"from":3,"to":6,"amount":7}]},"protected":{"need":469,"served":469,"unmet":0,"worst":100,"sent":45,"learned":0,"reused":2,"villages":[{"id":1,"need":89,"served":89,"rain":173,"captured":83,"opening":0,"design":"G9-V1","origin":1,"level":2,"parents":["G4-V1","G1-V6"],"reviewed":false,"saved":20,"reviewer":3,"review_gains":[20,12,22],"rejected":false,"reused":false,"received":6,"sent":0,"stored":0,"spill":0},{"id":2,"need":82,"served":82,"rain":239,"captured":110,"opening":0,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":18,"reviewer":4,"review_gains":[19,15,15],"rejected":false,"reused":true,"received":0,"sent":1,"stored":24,"spill":3},{"id":3,"need":78,"served":78,"rain":246,"captured":125,"opening":24,"design":"G9-V3","origin":3,"level":3,"parents":["G3-V4","P3"],"reviewed":false,"saved":12,"reviewer":5,"review_gains":[15,10,11],"rejected":false,"reused":false,"received":0,"sent":44,"stored":24,"spill":3},{"id":4,"need":80,"served":80,"rain":105,"captured":52,"opening":18,"design":"G11-V5","origin":5,"level":4,"parents":["P8","G9-V3"],"reviewed":false,"saved":15,"reviewer":6,"review_gains":[13,20,18],"rejected":false,"reused":true,"received":10,"sent":0,"stored":0,"spill":0},{"id":5,"need":70,"served":70,"rain":107,"captured":58,"opening":0,"design":"G4-V5","origin":5,"level":3,"parents":["G3-V2","P4"],"reviewed":false,"saved":16,"reviewer":1,"review_gains":[15,15,9],"rejected":false,"reused":false,"received":12,"sent":0,"stored":0,"spill":0},{"id":6,"need":70,"served":70,"rain":110,"captured":53,"opening":0,"design":"base","origin":0,"level":0,"parents":[],"reviewed":false,"saved":0,"reviewer":2,"review_gains":[10,12,-3],"rejected":true,"reused":false,"received":17,"sent":0,"stored":0,"spill":0}],"transfers":[{"from":2,"to":4,"amount":1},{"from":3,"to":1,"amount":6},{"from":3,"to":4,"amount":9},{"from":3,"to":5,"amount":12},{"from":3,"to":6,"amount":17}]}}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const report=JSON.parse($("public-report").textContent);
+const {config,timeline}=report, N=config.villages, count=timeline.length;
+const modes=["commons","local","independent","fresh"];
+const labels=["설계와 물 공유|Designs + water","설계만 공유|Designs only","물만 공유|Water only","설계 계승 없음|No inheritance"];
+const descriptions=[
+  "검증한 설계와 여분의 물을 마을끼리 나눕니다.|Villages share tested designs and surplus water.",
+  "검증한 설계는 나누지만 마을 사이에 물을 보내지 않습니다.|Villages share tested designs but keep water local.",
+  "각자 만든 설계만 이어받고 여분의 물을 나눕니다.|Villages inherit only their own designs and can share surplus water.",
+  "매 세대 설계를 새로 탐색합니다. 저장한 물은 이어받고 여분의 물을 나눕니다.|Each generation starts its design search anew. Water reserves carry over and surplus can be shared."
+];
+const metrics=["필요량 충족률|Needs met","최저 충족률|Lowest coverage","부족한 물|Unmet need","나눈 물|Water shared","새 발명|New designs","외부 설계 활용|Reuse from peers"];
+const helpers=[
+  "전체 필요량 중 주민에게 실제로 공급한 비율입니다.|Share of total resident demand supplied.",
+  "가장 적게 충족된 마을의 공급 비율입니다. 소수점 아래는 버립니다.|Lowest village coverage, rounded down to a whole percent.",
+  "모든 마을에서 채우지 못한 필요량을 더했습니다.|Total unfilled resident demand across villages.",
+  "마을끼리 보낸 물의 합계입니다. 같은 물을 두 번 세지 않습니다.|Water sent between villages, counted on the sending side.",
+  "그 세대에 새로 검증을 통과한 설계 수입니다.|New designs certified during that generation.",
+  "다른 마을의 이전 설계를 그대로 쓰거나 조합한 마을 수입니다.|Villages using an earlier design from another village directly or in a new design."
+];
+const names=["솔여울|Pine Bend","달고개|Moon Hill","들꽃|Wildflower","돌다리|Stonebridge","새봄|Spring","갈대숲|Reedbank","이슬|Dewdrop","안개골|Mist Vale","너른들|Meadow","물빛|Bluewater","소담|Sodam","버들|Willow"];
+const colours=["#167865","#99602b","#5366af","#984770","#086d99"];
+const hasProtection=timeline.length>0&&timeline.every(r=>r.protected);
+if(hasProtection){
+  modes.push("protected");
+  labels[0]="일반 공유|Standard sharing";
+  labels.push("넘치는 물만 공유|Overflow only");
+  descriptions.push("설계를 나누고, 각 마을에서 물탱크를 가득 채운 뒤 넘치는 물만 보냅니다.|Villages share designs and donate only after filling their tanks.");
+  $("evidence").hidden=false;
+}
+let en=false, mode=hasProtection?modes.indexOf("protected"):0, metric=0, gen=count, selected=1, timer=0, draftSource;
+const tr=s=>s.split("|")[en?1:0];
+const title=id=>tr(names[id-1]);
+const village=id=>id+" · "+title(id);
+const generation=n=>en?"Gen "+n:n+"세대";
+const row=()=>timeline[gen-1], arm=()=>row()[modes[mode]];
+const pct=a=>a.need===0?100:Math.round(1000*a.served/a.need)/10;
+const metricValue=a=>[pct(a),a.worst,a.unmet,a.sent,a.learned,a.reused][metric];
+const format=n=>Number(n).toLocaleString(en?"en-US":"ko-KR",{maximumFractionDigits:1});
+const value=n=>format(n)+(metric<2?"%":"");
+const text=(id,s)=>$(id).textContent=s;
+const label=(id,s)=>{$(id).setAttribute("aria-label",tr(s));$(id).title=tr(s)};
+function element(tag,txt,cls){
+  const el=document.createElement(tag);
+  if(txt!==undefined) el.textContent=txt;
+  if(cls) el.className=cls;
+  return el;
+}
+function svg(parent,tag,attrs={},txt){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,val] of Object.entries(attrs)) el.setAttribute(key,val);
+  if(txt!==undefined) el.textContent=txt;
+  parent.append(el);return el;
+}
+function stamp(parent,asset,x,y,scale=1,extra={}){
+  return svg(parent,"use",{href:"#"+asset,transform:"translate("+x+" "+y+") scale("+scale+")",...extra});
+}
+function choices(id,items,active){
+  $(id).replaceChildren(...items.map((item,i)=>new Option(item,i,false,i===active)));
+}
+function makeLand(){
+  let seed=7621;
+  const random=()=>((seed=seed*16807%2147483647)/2147483647);
+  for(const [x,y,s] of [[3,65,1.4],[112,68,1.2],[215,60,1.45],[283,68,.86],[620,25,1.27],[747,37,1.2],[860,55,1.4],[950,78,1.15],[-20,235,.98],[923,302,.92]]){
+    stamp($("hills"),"peak",x,y,s);
+  }
+  for(const [x,y,rx,ry,n] of [[63,112,69,29,27],[268,72,63,28,24],[19,243,47,45,26],[309,217,23,28,12],[546,97,35,26,13],[783,83,82,28,34],[929,242,55,90,46],[848,369,41,14,13],[780,476,75,49,33],[529,515,70,22,22],[64,475,100,60,47],[282,423,41,22,15],[60,314,18,12,6]]){
+    const points=[];
+    for(let i=0;i<n;i++){
+      const a=random()*6.28,r=Math.sqrt(random());points.push([x+rx*r*Math.sin(a),y+ry*r*Math.cos(a)]);
+    }
+    points.sort((a,b)=>a[1]-b[1]).forEach(([tx,ty])=>stamp($("groves"),random()>.33?"fir":"oak",tx,ty,.52+random()*.75));
+  }
+  for(const [x,y,s,angle] of [[104,197,.83,11],[221,122,.8,-11],[290,325,.72,-8],[573,147,.8,6],[766,234,.85,6],[730,337,.81,-14],[244,462,.72,11],[378,460,.75,4],[39,370,.61,-8],[814,393,.91,-6],[441,192,.62,13]]){
+    const g=svg($("farms"),"g",{transform:"translate("+x+" "+y+") rotate("+angle+") scale("+s+")",stroke:"#eee6b4","stroke-width":3,"stroke-linejoin":"round"});
+    svg(g,"path",{d:"M-41 4 -12-17 42-12 11 14Z",fill:"url(#field)"});
+    svg(g,"path",{d:"M11 14 42-12 64-5 35 21Z",fill:"url(#gold)"});
+    svg(g,"path",{d:"M-39 4 11 14-9 30-61 20Z",fill:"#aec97a"});
+  }
+  for(const [x,y,angle] of [[440,139,66],[590,263,-14],[388,373,3]]){
+    const g=svg($("bridges"),"g",{transform:"translate("+x+" "+y+") rotate("+angle+")"});
+    svg(g,"rect",{x:-39,y:-7,width:78,height:14,rx:2,fill:"#e3b875",stroke:"#855736","stroke-width":2});
+    for(let i=-36;i<=36;i+=6)svg(g,"path",{d:"M"+i+" -6v12",stroke:"#a4724a"});
+    for(const j of [-8,7])for(const i of [-36,-14,14,36])svg(g,"circle",{cx:i,cy:j,r:2.7,fill:"#7c5434",stroke:"#f8d694"});
+  }
+}
+const narrow=matchMedia("(max-width:650px)");
+const smallLayout=[[169,141],[680,128],[288,276],[747,274],[165,413],[684,417]];
+const largeLayout=[[111,135],[595,134],[336,135],[815,135],[100,274],[652,281],[288,267],[844,271],[125,412],[512,472],[319,415],[787,416]];
+function layout(){
+  if(N>6)return largeLayout;
+  if(N===3)return [[175,151],[698,190],[311,373]];
+  if(N===4)return [[172,145],[688,137],[254,369],[711,361]];
+  if(N===5)return [[168,142],[680,146],[288,283],[750,308],[451,439]];
+  return smallLayout;
+}
+function buildMap(){
+  const mobile=narrow.matches;
+  const width=mobile?646:940,height=mobile?724:540;
+  const sx=width/940, sy=(mobile?620:540)/540;
+  $("basin").setAttribute("viewBox","0 0 "+width+" "+height);
+  $("terrain").setAttribute("transform","scale("+sx+" "+sy+")");
+  const points=layout().slice(0,N).map(([x,y])=>[x*sx,y*sy]);
+  const towns=$("towns");towns.replaceChildren();
+  points.forEach(([x,y],k)=>{
+    const id=k+1;
+    const group=svg(towns,"g",{class:"town",role:"button",tabindex:"0",transform:"translate("+x+" "+y+")","data-id":id});
+    svg(group,"title");
+    const scale=mobile?(N>6?.95:1.29):(N>6?.94:1.13);
+    const art=svg(group,"g",{transform:"scale("+scale+")","aria-hidden":"true"});
+    svg(art,"ellipse",{cx:0,cy:-2,rx:53,ry:24,fill:"#617344",opacity:.22});
+    svg(art,"path",{d:"M-53-4Q-48-18-25-24Q-3-29 24-24Q55-19 53-4Q55 10 39 13Q9 24-29 16Q-56 10-53-4",fill:"#ebd790",stroke:"#ece8aa","stroke-width":2});
+    svg(art,"ellipse",{class:"halo",cy:-4,rx:58,ry:30,fill:"none",stroke:"#fffdf2","stroke-width":3.4,"stroke-dasharray":"6 3"});
+    stamp(art,"fir",-34,-11,1.11);stamp(art,"oak",31,-11,.96);
+    stamp(art,"hut",k%2?12:-10,-11,.95,{color:"#bf663b"});
+    stamp(art,"tower",k%2?-18:17,-7,1.12);
+    stamp(art,"hut",k%2?-30:-25,3,.94,{color:k%3===0?"#b25737":"#d57b42"});
+    stamp(art,"hut",k%2?24:30,4,.84,{color:"#b0613c"});
+    stamp(art,"hut",0,10,1.26,{color:k%2?"#ce6a36":"#de7741"});
+    stamp(art,"oak",-43,2,.78);stamp(art,"fir",41,3,.84);
+    const compact=mobile&&N>6, font=mobile?(compact?22:en?19:23):N>6&&en?14:16;
+    const w=compact?94:mobile?204:en?182:126;
+    const top=mobile?20:16,h=mobile?43:33;
+    svg(group,"rect",{class:"sign",x:-w/2,y:top,width:w,height:h,rx:h/2});
+    svg(group,"path",{class:"condition",transform:"translate("+(-w/2+(mobile?21:16))+" "+(top+h/2)+") scale("+(mobile?1.35:1)+")"});
+    svg(group,"text",{x:mobile?10:8,y:top+h/2+font*.34,"text-anchor":"middle","font-size":font},compact?"V"+id:village(id));
+    group.addEventListener("click",()=>chooseTown(id));
+    group.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseTown(id)}
+      if(["ArrowLeft","ArrowUp","ArrowRight","ArrowDown"].includes(e.key)){
+        e.preventDefault();stepTown(["ArrowRight","ArrowDown"].includes(e.key)?1:-1);
+        towns.children[selected-1].focus();
+      }
+    });
+  });
+  updateMap.points=points;
+}
+function updateMap(){
+  const a=arm(),points=updateMap.points;
+  $("terrain").classList.toggle("dry",row().drought);
+  a.villages.forEach((v,k)=>{
+    const g=$("towns").children[k], active=v.id===selected, short=v.served<v.need;
+    g.classList.toggle("selected",active);g.setAttribute("aria-pressed",active);
+    const description=village(v.id)+", "+v.served+" / "+v.need+" · "+(short?tr("물 부족|Underserved"):tr("필요량 충족|Needs met"));
+    g.setAttribute("aria-label",description);g.querySelector("title").textContent=description;
+    g.querySelector(".halo").setAttribute("opacity",active?1:0);
+    const compact=narrow.matches&&N>6;
+    const place=compact?"V"+v.id:village(v.id);
+    const amount=short&&!compact?" −"+(v.need-v.served):"";
+    const name=g.querySelector("text");
+    name.textContent=place+amount;
+    const sign=g.querySelector(".sign");
+    const room=Number(sign.getAttribute("width"))-(narrow.matches?44:33);
+    name.removeAttribute("textLength");
+    if(name.getComputedTextLength()>room){name.setAttribute("textLength",room);name.setAttribute("lengthAdjust","spacingAndGlyphs")}
+    const mark=g.querySelector(".condition");
+    mark.setAttribute("d",short?"M0-7 7 0 0 7-7 0Z":"M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0");
+    mark.setAttribute("fill",short?(active?"#ffb17c":"#d46539"):(active?"#a3efbc":"#21815d"));
+  });
+  const layer=$("paths");layer.replaceChildren();
+  const involved=t=>t.from===selected||t.to===selected;
+  const highlighted=a.transfers.some(involved);
+  const badges=[];
+  for(const t of [...a.transfers].sort((p,q)=>Number(involved(p))-Number(involved(q)))){
+    const active=involved(t),dim=!active&&highlighted;
+    const [x,y]=points[t.from-1],[u,v]=points[t.to-1];
+    const dx=u-x,dy=v-y,L=Math.hypot(dx,dy);
+    const bend=Math.min(90,L*.21)*(t.from%2?1:-1);
+    const cx=(x+u)/2-dy*bend/L,cy=(y+v)/2+dx*bend/L;
+    const d="M"+x+" "+y+" Q"+cx+" "+cy+" "+u+" "+v;
+    const route=svg(layer,"g",{opacity:dim?.39:1});
+    svg(route,"path",{class:"route edge",d});
+    const line=svg(route,"path",{class:"route",d});
+    if(!dim)svg(route,"path",{class:"route move",d});
+    const length=line.getTotalLength(),dist=length-Math.min(76,length*.32);
+    const end=line.getPointAtLength(dist),before=line.getPointAtLength(dist-4);
+    const deg=Math.atan2(end.y-before.y,end.x-before.x)*180/Math.PI;
+    svg(route,"path",{d:"M-10-7 9 0-10 7-6 0Z",fill:"#115b73",stroke:"#fffde7","stroke-width":1.2,transform:"translate("+end.x+" "+end.y+") rotate("+deg+")"});
+    if(active&&N<=8&&!narrow.matches){
+      for(const f of [.51,.38,.63,.27,.72]){
+        const pt=line.getPointAtLength(length*f);
+        if(points.some(([px,py])=>Math.abs(px-pt.x)<85&&Math.abs(py-pt.y)<63)||badges.some(b=>Math.hypot(b.x-pt.x,b.y-pt.y)<42))continue;
+        badges.push({x:pt.x,y:pt.y,amount:t.amount});break;
+      }
+    }
+  }
+  for(const b of badges){
+    svg(layer,"rect",{x:b.x-17,y:b.y-12,width:34,height:24,rx:12,fill:"#14536a",stroke:"#f7f9dd","stroke-width":1.5});
+    svg(layer,"text",{x:b.x,y:b.y+5,"text-anchor":"middle",fill:"#ffffff","font-size":14,"font-weight":700},b.amount);
+  }
+}
+function chooseTown(id){
+  pause();selected=id;updateMap();account();rank();
+}
+function stepTown(delta){chooseTown((selected-1+delta+N)%N+1)}
+function account(){
+  const a=arm(),v=a.villages[selected-1],gap=v.need-v.served;
+  text("number",tr("마을|VILLAGE")+" "+String(selected).padStart(2,"0")+"  ·  "+generation(gen));
+  text("town-name",title(selected));text("served",v.served);text("need","/ "+v.need);
+  text("gap",gap?(en?gap+" short":gap+" 부족"):tr("필요량 충족|Needs met"));
+  $("gap").classList.toggle("problem",gap>0);
+  $("fill").setAttribute("width",pct(v));
+  const ledger=$("ledger");ledger.replaceChildren();
+  for(const [name,num,kind] of [
+    ["이전 세대에서 남긴 물|Opening reserve",v.opening,""],
+    [en?"Collected from "+v.rain+" rain":"내린 비 "+v.rain+" 중 모은 물","+"+v.captured,"pos"],
+    ["이웃에게 받은 물|From neighbours","+"+v.received,"pos"],
+    ["주민에게 공급|Supplied to residents","−"+v.served,""],
+    ["이웃에게 보낸 물|Sent to neighbours","−"+v.sent,""],
+    ["넘친 물|Overflow","−"+v.spill,""],
+    ["다음 세대에 남긴 물|Closing reserve",v.stored,"sum"]
+  ])ledger.append(element("dt",name.includes("|")?tr(name):name,kind==="sum"?kind:""),element("dd",num==="−0"||num==="+0"?"0":num,kind));
+  const flows=$("flows");flows.replaceChildren();
+  for(const t of a.transfers.filter(t=>t.from===selected||t.to===selected)){
+    const other=t.from===selected?t.to:t.from;
+    const button=element("button",title(t.from)+" → "+title(t.to)+" · "+t.amount);
+    button.addEventListener("click",()=>{chooseTown(other);$("towns").children[other-1].focus()});
+    flows.append(element("div"));
+    flows.lastChild.append(button);
+  }
+  if(!flows.children.length) flows.textContent=tr("이 세대에는 주고받은 물이 없습니다.|No water moved to or from this village.");
+  const design=$("current-design");
+  const code=v.design==="base"?tr("기본 배치|Base layout"):v.design;
+  const status=v.rejected?tr("검토 후 기본 배치|Back to baseline"):v.reviewed?tr("새 설계 인증|New certification"):v.reused?tr("다른 마을에서 배움|Learned from peers"):tr("사용한 설계|Layout in use");
+  design.replaceChildren(element("span",status,"badge"),element("h3",code+" · "+tr("기본 대비|vs. base")+" +"+v.saved));
+  if(v.parents.length)design.append(element("p",v.parents.join(" + ")+" → "+v.design));
+  if(v.origin)design.append(element("p",tr("설계 출처|Designed in")+" · "+village(v.origin)+(v.reused?tr(" · 이웃 설계 활용| · Peer design used"):"")));
+  if(v.reviewer)design.append(element("p",(en?"Tests by "+title(v.reviewer):title(v.reviewer)+" 검토")+" · "+v.review_gains.map(n=>n>0?"+"+n:String(n)).join(" / ")));
+  else design.append(element("p",tr("기본 배치는 별도 검토가 없습니다.|The base layout needs no peer review.")));
+  const list=$("history");list.replaceChildren();
+  for(let i=gen-1;i>=0;i--){
+    const item=timeline[i][modes[mode]].villages[selected-1];
+    const line=element("li"),button=element("button",generation(i+1));
+    button.addEventListener("click",()=>{go(i+1);$("design-tab").focus()});
+    const descr=item.reviewed?tr("새 발명|New"):item.rejected?tr("기본 복귀|Fallback"):item.reused?tr("외부 활용|Reused"):tr("채택|Used");
+    line.append(button,document.createTextNode(descr+" · "+item.design+" (+"+item.saved+")"));list.append(line);
+  }
+}
+function switchPane(designs){
+  $("balance-tab").setAttribute("aria-pressed",!designs);$("design-tab").setAttribute("aria-pressed",designs);
+  $("balance").hidden=designs;$("designs").hidden=!designs;
+}
+// One paired observation is one village in one generation. Never cancel a loss
+// against the same village's later gain or a gain somewhere else.
+function compareSupply(rows){
+  const villages=rows[0].local.villages.map(v=>({id:v.id,local:0,standard:0,overflow:0,less:0,more:0,stockChanges:0}));
+  for(const r of rows){
+    for(const v of villages){
+      const k=v.id-1,base=r.local.villages[k],safe=r.protected.villages[k];
+      v.local+=base.served;
+      v.standard+=r.commons.villages[k].served;
+      v.overflow+=safe.served;
+      v.less+=Number(safe.served<base.served);
+      v.more+=Number(safe.served>base.served);
+      v.stockChanges+=Number(safe.stored!==base.stored);
+    }
+  }
+  const sum=key=>villages.reduce((n,v)=>n+v[key],0);
+  return {villages,pairs:villages.length*rows.length,benefit:sum("overflow")-sum("local"),
+    tradeoff:sum("overflow")-sum("standard"),less:sum("less"),more:sum("more"),stockChanges:sum("stockChanges")};
+}
+function fairness(){
+  if(!hasProtection)return;
+  const stats=compareSupply(timeline.slice(0,gen));
+  const delta=n=>(n>0?"+":n<0?"−":"")+format(Math.abs(n));
+  text("period",(en?"CUMULATIVE · ":"누적 비교 · ")+(gen===1?generation(1):en?"GENERATIONS 1–"+gen:"1~"+gen+"세대"));
+  for(const key of ["benefit","tradeoff"]){
+    const amount=stats[key];
+    $(key).replaceChildren(document.createTextNode(delta(amount)),element("small",tr("단위|units")));
+    $(key).classList.toggle("problem",amount<0);
+  }
+  $("harms").replaceChildren(document.createTextNode(format(stats.less)),element("small","/ "+format(stats.pairs)+tr("건| cases")));
+  $("harms").classList.toggle("problem",stats.less>0);
+  $("stocks").classList.toggle("problem",stats.stockChanges>0);
+  text("stocks",stats.stockChanges?
+    (en?"Closing reserves differed from designs only in "+format(stats.stockChanges)+" cases.":"설계만 공유할 때와 세대 말 저장량이 다른 경우가 "+format(stats.stockChanges)+"건입니다."):
+    tr("세대 말 저장량은 모든 마을에서 매번 설계만 공유할 때와 같았습니다.|Every village ended each generation with the same reserve as under designs only."));
+  const unchanged=stats.pairs-stats.more-stats.less;
+  text("scope",en?"In this run, comparing each village each generation with designs only, "+format(stats.more)+" cases gained water and "+format(unchanged)+" were unchanged.":
+    "이 실험에서 설계만 공유할 때와 마을별로 매 세대를 비교하면 "+format(stats.more)+"건은 공급량이 늘고 "+format(unchanged)+"건은 같았습니다.");
+  const table=$("by-village");table.replaceChildren();
+  const head=table.createTHead().insertRow();
+  for(const title of ["마을|Village","설계만 공유|Designs only","일반 공유|Standard sharing","넘치는 물만 공유|Overflow only","덜 받은 횟수¹|Cases with less¹","저장량 차이 횟수¹|Reserve mismatches¹"]){
+    const th=element("th",tr(title));th.scope="col";head.append(th);
+  }
+  const body=table.createTBody();
+  for(const v of stats.villages){
+    const line=body.insertRow(),name=element("th",village(v.id));name.scope="row";line.append(name);
+    for(const key of ["local","standard","overflow","less","stockChanges"]){
+      const diff=key==="less"||key==="stockChanges";
+      line.append(element("td",format(v[key])+(diff?" / "+gen:""),diff&&v[key]?"problem":""));
+    }
+  }
+  table.createCaption().textContent=tr("¹ 넘치는 물만 공유한 결과를 설계만 공유한 결과와 비교합니다.|¹ Overflow only compared with designs only.");
+}
+function rank(){
+  const totals=arm().villages.map(v=>({id:v.id,short:0,units:0}));
+  for(let i=0;i<gen;i++)for(const v of timeline[i][modes[mode]].villages){
+    const lack=v.need-v.served;totals[v.id-1].units+=lack;totals[v.id-1].short+=Number(lack>0);
+  }
+  totals.sort((a,b)=>b.units-a.units||a.id-b.id);
+  const ranking=$("ranking");ranking.replaceChildren();
+  $("loss").hidden=mode!==0;
+  if(mode===0){
+    const local=Array(N).fill(0);
+    for(let i=0;i<gen;i++)for(const v of timeline[i].local.villages)local[v.id-1]+=v.need-v.served;
+    const worse=totals.filter(t=>t.units>local[t.id-1]);
+    const losses=worse.map(t=>village(t.id)+" (+"+(t.units-local[t.id-1])+")").join(", ");
+    $("loss").classList.toggle("problem",worse.length>0);
+    text("loss",worse.length?(en?"More cumulative shortage than with designs alone in "+worse.length+" village(s). ":"설계만 공유할 때보다 누적 부족량이 큰 마을은 "+worse.length+"곳입니다. ")+losses:
+      tr("설계만 공유할 때보다 누적 부족량이 큰 마을은 없습니다.|No village had a greater cumulative shortage than with designs alone."));
+  }
+  const max=Math.max(1,totals[0].units);
+  text("rank-help",tr(labels[mode])+" · "+(en?"Cumulative shortage through generation "+gen:"1~"+gen+"세대 누적 부족량"));
+  for(const entry of totals){
+    const button=element("button",undefined,"rank");button.setAttribute("aria-pressed",selected===entry.id);
+    const name=element("strong",village(entry.id));name.append(element("span",en?entry.short+" of "+gen+" short":gen+"세대 중 "+entry.short+"회 부족"));
+    button.append(name);
+    const bar=svg(button,"svg",{viewBox:"0 0 100 10",preserveAspectRatio:"none","aria-hidden":true});
+    svg(bar,"rect",{width:100,height:10,fill:"#edf1ec"});
+    svg(bar,"rect",{width:100*entry.units/max,height:10,fill:"#ce7446"});
+    button.append(element("b",format(entry.units)+tr(" 단위| units")));
+    button.addEventListener("click",()=>{chooseTown(entry.id);$("towns").children[selected-1].focus();$("atlas").scrollIntoView()});
+    ranking.append(button);
+  }
+}
+function plot(){
+  const graph=$("plot"),series=modes.map(k=>timeline.map(t=>metricValue(t[k])));
+  const width=graph.clientWidth||480,height=213,left=42,right=width-14,top=22,bottom=185;
+  const max=metric<2?100:Math.max(1,...series.flat());
+  const x=i=>count===1?(left+right)/2:left+(right-left)*i/(count-1),y=n=>bottom-(bottom-top)*n/max;
+  graph.replaceChildren();graph.setAttribute("viewBox","0 0 "+width+" "+height);
+  graph.setAttribute("aria-label",tr(metrics[metric])+" · "+generation(gen)+" · "+series.map((s,i)=>tr(labels[i])+" "+value(s[gen-1])).join(", "));
+  const step=count===1?right-left:(right-left)/(count-1);
+  timeline.forEach((r,i)=>{
+    if(r.drought){
+      const x1=Math.max(left,x(i)-step/2), x2=Math.min(right,x(i)+step/2);
+      svg(graph,"rect",{x:x1,width:x2-x1,y:top,height:bottom-top,fill:"#fff1da"});
+      if(!timeline[i-1]?.drought)svg(graph,"text",{x:Math.min(right-24,Math.max(left+16,x(i))),y:14,"text-anchor":"middle",fill:"#975a22","font-size":11},tr("가뭄|Drought"));
+    }
+  });
+  const ticks=Math.min(max,4);
+  for(let i=0;i<=ticks;i++){
+    const n=Math.round(max*i/ticks);
+    svg(graph,"path",{d:"M"+left+" "+y(n)+"H"+right,stroke:"#d5e0d9","stroke-dasharray":i===0?"":"3 4"});
+    svg(graph,"text",{x:left-7,y:y(n)+4,"text-anchor":"end",fill:"#64756d","font-size":11},value(n));
+  }
+  const every=Math.max(1,Math.ceil(count/Math.floor(Math.max(1,(width-45)/42))));
+  for(let i=0;i<count;i++)if(i%every===0&&i+every<count||i===count-1||i===0){
+    svg(graph,"text",{x:x(i),y:205,"text-anchor":"middle",fill:"#536c63","font-size":11},i+1);
+  }
+  svg(graph,"path",{d:"M"+x(gen-1)+" "+top+"V"+bottom,stroke:"#698178","stroke-width":1.4});
+  const key=$("lines");key.replaceChildren();
+  for(const i of [...modes.keys()].sort((i,j)=>(i===mode)-(j===mode))){
+    const active=mode===i,s=series[i];
+    svg(graph,"polyline",{points:s.map((v,k)=>x(k)+","+y(v)).join(" "),fill:"none",stroke:colours[i],"stroke-linejoin":"round","stroke-width":active?3.3:1.9,"stroke-dasharray":active?"none":["7 3","5 3","2 2","10 3 2 3","12 4"][i],opacity:active?1:.78});
+    svg(graph,"circle",{cx:x(gen-1),cy:y(s[gen-1]),r:active?5.3:3.4,fill:colours[i],stroke:"white","stroke-width":1.3});
+  }
+  labels.forEach((label,i)=>{
+    const b=element("button");b.setAttribute("aria-pressed",mode===i);
+    const swatch=svg(b,"svg",{width:11,height:11,"aria-hidden":true});
+    svg(swatch,"circle",{cx:5.5,cy:5.5,r:5,fill:colours[i]});
+    b.append(document.createTextNode(tr(label)),element("strong",value(series[i][gen-1])));
+    b.addEventListener("click",()=>{changeMode(i);key.children[i].focus()});
+    key.append(b);
+  });
+  graph.onclick=e=>{
+    const offset=e.clientX-graph.getBoundingClientRect().left;
+    go(count===1?1:Math.round((offset-left)/step)+1);
+  };
+}
+function table(){
+  text("metric-help",tr(helpers[metric]));
+  const numbers=$("numbers");numbers.replaceChildren();
+  const heading=numbers.createTHead().insertRow();
+  heading.append(element("th",tr("세대|Gen")), ...labels.map(l=>element("th",tr(l))));
+  const body=numbers.createTBody();
+  for(const r of timeline){
+    const line=body.insertRow();
+    line.append(element("td",r.generation+(r.drought?tr(" 가뭄| Dry"):"")),...modes.map(m=>element("td",value(metricValue(r[m])))));
+  }
+}
+function charterSummary(){
+  const rules=row().rules;
+  text("policy-title",en?"Charter in generation "+gen:gen+"세대에 적용된 헌장");
+  const items=[rules.sharing?tr("물 나눔 허용|Transfers allowed"):tr("물 나눔 중단|Transfers vetoed"),
+    tr("마을별 비축|Reserve")+" "+rules.reserve,tr("공통 목표|Initial target")+" "+rules.minimum+"%",
+    tr("우선 지원|Priority")+" · "+(rules.priority?title(rules.priority):tr("없음|None")),
+    tr("기부 제외|Not giving")+" · "+(rules.withhold.map(title).join(", ")||tr("없음|None"))];
+  $("policy").replaceChildren(...items.map(s=>element("span",s)));
+  const start=config.charters.filter(c=>c.generation<=gen).at(-1).generation;
+  text("policy-info",(en?"In force since generation "+start+". ":start+"세대부터 시행 중입니다. ")+tr("공통 목표는 물이 충분한 경우에만 달성할 수 있습니다. 물 나눔을 꺼도 설계의 공유 여부는 실험 조건을 따릅니다.|The initial target depends on available water. The transfer veto does not determine whether designs are shared."));
+  if(hasProtection)$("policy-info").append(document.createTextNode(tr(" 넘치는 물만 공유할 때는 비축량 설정과 무관하게 24단위를 먼저 채웁니다.| Overflow only always fills 24 units before giving, regardless of the reserve setting.")));
+}
+function render(){
+  const a=arm(),short=a.villages.filter(v=>v.served<v.need).length;
+  text("coverage",format(pct(a))+"%");
+  $("short-count").replaceChildren(document.createTextNode(String(short)),element("small","/ "+N));
+  $("short-stat").classList.toggle("problem",short>0);
+  $("shared").replaceChildren(document.createTextNode(format(a.sent)),element("small",tr("단위|units")));
+  $("weather").classList.toggle("dry",row().drought);
+  $("sky").setAttribute("href",row().drought?"#i-sun":"#i-rain");
+  text("climate",row().drought?tr("가뭄|Drought"):tr("평년|Normal"));
+  $("slider").value=String(gen);$("slider").setAttribute("aria-valuetext",generation(gen));
+  text("position",generation(gen));text("end",en?count+" total":"전체 "+count+"세대");
+  $("prev").disabled=gen<=1;$("next").disabled=gen>=count;$("play").disabled=count===1;
+  text("context",tr(descriptions[mode])+" "+(!row().rules.sharing?tr("헌장에 따라 이번 세대에는 물을 나누지 않습니다.|The charter blocks water transfers this generation."):tr("마을을 선택하면 그 마을이 주고받은 물이 진하게 표시됩니다.|Choose a village to highlight its transfers.")));
+  updateMap();account();rank();plot();charterSummary();fairness();
+}
+function pause(){
+  clearInterval(timer);timer=0;$("play-icon").setAttribute("href","#i-play");label("play","세대별 재생|Play generations");
+}
+function go(n){pause();gen=Math.max(1,Math.min(n,count));render()}
+function changeMode(i){pause();mode=i;$("mode").value=String(i);render()}
+function play(){
+  if(timer){pause();return}
+  if(gen===count)go(1);
+  label("play","일시 정지|Pause");$("play-icon").setAttribute("href","#i-pause");
+  timer=setInterval(()=>{gen++;render();if(gen>=count)pause()},1700);
+}
+function language(){
+  pause();document.documentElement.lang=en?"en":"ko";document.title=tr("강을 나누는 마을들|The villages of one river")+" · NODERA";
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=tr(el.dataset.t));
+  $("language").querySelector("span").textContent=en?"한국어":"English";
+  for(const [id,name] of Object.entries({
+    prev:"이전 세대|Previous generation",next:"다음 세대|Next generation",older:"이전 마을|Previous village",newer:"다음 마을|Next village",
+    close:"닫기|Close",measure:"비교 지표|Comparison metric",basin:"마을 지도. 방향키로 마을을 선택하세요.|Map. Use arrow keys to select a village."
+  }))label(id,name);
+  text("lead",en?N+" AI villages test rain collectors and share water through drought.":N+"개 AI 마을이 빗물 모으는 법을 시험하고 가뭄에 물을 나눕니다.");
+  text("meta",(en?"Seed ":"시드 ")+config.seed+"  ·  "+count+tr("세대| generations")+"  ·  "+tr("오프라인 보고서|Offline report"));
+  text("method",en?"Each village has "+config.trials+" trials per generation. AI agents combine layouts for 24 collectors on an 8×8 grid. A peer tests the candidate under three separate rainfall scenarios. At least a quarter of rainfall stays in the watershed. All conditions face the same rain and use the same trial budget, storage and charter.":"각 마을은 세대마다 "+config.trials+"회 시도하며 8×8 격자에 빗물받이 24개를 배치하는 설계를 조합합니다. 이웃 마을이 별도의 강우 조건 세 가지에서 후보를 검토합니다. 빗물의 4분의 1 이상은 유역에 남깁니다. 모든 조건은 같은 강우와 시도 횟수, 저장 용량, 헌장으로 비교합니다.");
+  if(hasProtection){
+    const note=tr(" 넘치는 물만 공유할 때는 비축량 설정과 관계없이 24단위를 남긴 뒤 물을 보냅니다. 나눔 중단과 마을별 기부 제외는 그대로 적용됩니다.| Overflow only always keeps 24 units before donating, regardless of the reserve setting. Transfer vetoes and village opt-outs still apply.");
+    $("method").append(document.createTextNode(note));
+  }
+  choices("mode",labels.map(tr),mode);choices("measure",metrics.map(tr),metric);
+  buildMap();table();render();
+}
+function readDraft(){
+  const reserve=$("reserve").valueAsNumber,minimum=$("minimum").valueAsNumber;
+  const priority=Number($("priority").value);
+  const withhold=[...$("optouts").querySelectorAll("input:checked")].map(el=>Number(el.value));
+  const idOk=n=>Number.isInteger(n)&&n>=1&&n<=N;
+  if(!Number.isInteger(reserve)||reserve<0||reserve>24||!Number.isInteger(minimum)||minimum<0||minimum>100||
+     !$("priority").value||!(priority===0||idOk(priority))||!withhold.every(idOk)||new Set(withhold).size!==withhold.length)return null;
+  return {reserve,minimum,priority,withhold,sharing:$("sharing").checked};
+}
+function validateDraft(){
+  const rules=readDraft();
+  $("save").disabled=!rules;$("status").classList.toggle("error",!rules);
+  text("status",rules?(rules.sharing?"":tr("물을 나누지 않으면 비축량과 우선 지원 설정은 전송에 쓰이지 않습니다.|While sharing is off, reserves and priority do not trigger transfers.")):tr("비축량은 0~24, 목표 비율은 0~100 사이의 정수로 입력하세요.|Enter whole numbers. Reserve 0–24, target 0–100."));
+  text("preview",rules?JSON.stringify(rules,null,2):"—");return rules;
+}
+function resetDraft(){
+  $("sharing").checked=draftSource.sharing;
+  $("reserve").value=draftSource.reserve;$("minimum").value=draftSource.minimum;
+  choices("priority",[tr("없음|None"),...Array.from({length:N},(_,i)=>village(i+1))],draftSource.priority);
+  const checks=$("optouts");checks.replaceChildren();
+  for(let id=1;id<=N;id++){
+    const item=element("label"),input=element("input");
+    input.type="checkbox";input.value=id;input.checked=draftSource.withhold.includes(id);
+    item.append(input,document.createTextNode(village(id)));checks.append(item);
+  }
+  validateDraft();
+}
+function edit(){
+  pause();draftSource=row().rules;
+  text("draft-intro",generation(gen)+" · "+tr("이 세대의 헌장을 바탕으로 초안을 만듭니다. 저장해도 현재 보고서나 실험은 바뀌지 않습니다.|Start from the rules for this generation. Saving does not change this report or run the simulation."));
+  const extend=Math.min(4,128-count);
+  const resume=extend>0?"python3 -m nodera resume-commons runs/basin --extend "+extend+" --charter charter.json":"";
+  const create="python3 -m nodera commons "+(hasProtection?"--protect ":"")+"--villages "+N+" --charter charter.json --out runs/new-basin";
+  text("apply-help",tr("저장한 파일을 프로젝트 폴더로 옮기고, 터미널에서 아래 예시의 경로를 내 경로로 바꿔 실행하세요. |Move the file to the project folder and adapt the example path in your terminal. ")+(extend?tr("완료된 내 실험을 연장하면 다음 세대부터 적용됩니다.|Extend your completed run to apply the rules from the next generation."):tr("128세대에 도달했습니다. 새 실험을 시작하세요.|The 128-generation limit is reached. Start a new run.")));
+  if(hasProtection)$("draft-intro").append(document.createTextNode(tr(" 넘치는 물만 공유하는 조건에서는 비축량을 바꿔도 탱크 24단위를 먼저 채웁니다.| Overflow only still fills the 24-unit tank first, regardless of the reserve setting.")));
+  text("command",resume||create);text("new-run",create);
+  resetDraft();$("editor").showModal();
+}
+function download(){
+  const rules=validateDraft();if(!rules)return;
+  const data=new Blob([JSON.stringify(rules,null,2)+"\n"],{type:"application/json"});
+  const link=element("a");link.href=URL.createObjectURL(data);link.download="charter.json";
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  text("status",tr("다운로드를 요청했습니다. 파일을 확인한 뒤 직접 실행하세요.|Download requested. Check the file before applying it yourself."));
+}
+$("slider").max=count;
+$("slider").oninput=e=>go(Number(e.target.value));
+$("mode").onchange=e=>changeMode(Number(e.target.value));
+$("measure").onchange=e=>{pause();metric=Number(e.target.value);table();plot()};
+$("prev").onclick=()=>go(gen-1);$("next").onclick=()=>go(gen+1);
+$("older").onclick=()=>stepTown(-1);$("newer").onclick=()=>stepTown(1);
+$("design-tab").onclick=()=>switchPane(true);$("balance-tab").onclick=()=>switchPane(false);
+$("play").onclick=play;$("language").onclick=()=>{en=!en;language()};
+$("show-breakdown").onclick=()=>{
+  pause();$("breakdown").hidden=!$("breakdown").hidden;
+  $("show-breakdown").setAttribute("aria-expanded",!$("breakdown").hidden);
+};
+document.querySelectorAll(".edit").forEach(b=>b.addEventListener("click",edit));
+$("close").onclick=()=>$("editor").close();
+$("editor").oninput=validateDraft;$("reset").onclick=resetDraft;$("save").onclick=download;
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+narrow.addEventListener("change",()=>{buildMap();updateMap()});
+new ResizeObserver(()=>plot()).observe($("plot"));
+makeLand();
+gen=hasProtection?count:(timeline.find(t=>t.drought)?.generation||count);
+selected=[...arm().villages].sort((a,b)=>(b.need-b.served)-(a.need-a.served)||b.received-a.received)[0].id;
+language();
+</script>
+</body>
+</html>

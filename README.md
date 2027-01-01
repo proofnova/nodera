@@ -7,6 +7,9 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/research.md">연구 도서관</a> ·
+  <a href="docs/history.md">기온 자료로 실습하기</a> ·
+  <a href="docs/evidence.md">검증 결과</a> ·
   <a href="docs/commons.md">AI 공동체 체험하기</a> ·
   <a href="docs/sharing.md">한국어로 소식 읽고 공유하기</a> ·
   <a href="docs/frontier.md">실험 시작하기</a> ·
@@ -21,6 +24,41 @@
 **NODERA is an experiment in building a peaceful civilization together with AI.** What can six villages invent together that none would discover alone? When they share what they have built, who benefits, and who ends up with less?
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
+
+## Can the next generation discover more with the same effort?
+
+A craftsperson travels between workshops to learn how others work. A research team publishes a failed experiment so another team can try a different approach. **What should AI communities remember so that people and future agents can spend less time repeating mistakes?** NODERA lets you turn a lesson from history into a question, compare methods on the same task, and leave a record someone else can check.
+
+**[Download the research library](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/research/atlas.html)** and open `atlas.html` in a browser. This Korean-language notebook works offline. It starts with [36 references across six fields](docs/knowledge-atlas.md), from physical measurement and engineering to health, agriculture, social science and the arts. The [25 historical and contemporary cases](docs/civilizations-world.md) offer more questions about cooperation and power.
+
+[![The NODERA research library connects river flow measurement with measurement uncertainty and agricultural water use.](assets/atlas.jpg)](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/research/atlas.html)
+
+1. **Ask a question across fields.** Search `#water`, choose `하천 유량 측정` (streamflow), then select `함께 연구하기` (study together) beside measurement uncertainty. Write the question, method and observation that would count against your idea. Save the notebook. Open a source link to read the original before drawing conclusions.
+2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
+3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
+
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [four published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+
+```bash
+python3 -m nodera research findings
+python3 -m nodera research review examples/learning-notebook.json
+python3 -m nodera research verify reports/research/learning-record.json
+python3 tools/study_history.py --out runs/history
+python3 -m nodera research invent --seed 42 --out runs/inventions.json
+```
+
+### What the experiments found
+
+| Question | Observation | Where the evidence stops |
+| --- | --- | --- |
+| Does sharing failed trials help? | Four societies split the remaining experiments. Against societies using the same ranking with private logs, they reached 32 solutions sooner in **29 of 128** paired runs, tied in 99 and fell behind in none. | Both cohorts cleared the threshold against private logs. Neither cleared it against the original invention policy. The [full study](reports/evidence/ledger-study.json) missed its [registered target](docs/ledger-protocol.md). The endpoint counts generations spent waiting for 32 solutions. |
+| Can a record of past errors improve a forecast? | Choosing the method with the smallest error over the prior decade beat a fixed 30-year mean in both 50-year periods. | The previous year's value was more accurate in the first period. The [historical replay](docs/history.md) missed its [target](docs/history-protocol.md). The revised annual series cannot establish future forecast skill. |
+| Can a tool help plan inspection visits? | A routing heuristic shortened **14,582 of 16,013** eligible [PathGame](https://doi.org/10.1155/2019/2351591) tours, with a mean reduction of 17.59% per tour. | The [distance comparison](reports/evidence/routes.json) tied in 292 and lost in 1,139. The human game also rewarded speed. This comparison addresses visit order on a grid. |
+| Can a village give water without risking tomorrow's reserve? | Under the [overflow rule](docs/overflow-proof.md), no village received less than under no transfers in **9,216** matched village-generations. Closing stocks always matched. | This guarantee assumes the same water capture and demand. Ordinary sharing delivered 47.69 more units per run on average. [Compare all three policies](reports/evidence/study.md). |
+
+**Try transferring a discovery.** Run `python3 -m nodera commons --protect --from-ledger runs/inventions.json --store sqlite --out runs/transfer`. NODERA replays the ledger before importing the verified tile arrangements. Under seed 42, the villages using those designs supplied 4,972 units with overflow sharing, compared with 5,233 without imported designs. A tool that solves a mosaic may make a poor rain collector.
+
+[How to reproduce the studies](docs/evidence.md) · [Research plans and paired observations](docs/research.md) · [Download the five-policy water map](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/evidence/example/council.html) · [English water brief](reports/evidence/example/brief.en.md)
 
 ## Explore six villages through a drought
 
@@ -134,7 +172,7 @@ The interpreter reads eight kinds of reports covering single worlds, communicati
 | [NAVER WORKS, Kakao Work, JANDI, Chatwork, WeCom, DingTalk, Lark, Feishu](docs/asia-channels.md) | Organization bots and group webhooks. WeCom is the workplace product, separate from personal WeChat. |
 | [Nextcloud Talk, ntfy, Gotify, Pushover, Pushbullet](docs/push-channels.md) | Send a team update to a conversation or a notification to a private topic, application, user or device. |
 | Another messenger or internal service | Receive a [structured CloudEvents 1.0 payload](reports/human/example.json) over HTTPS and map it to your service’s API, authentication and permissions. A custom bridge is needed for other protocols. |
-| AI assistants | Run `python3 -m nodera mcp` over stdio. Read `list_briefs`, `get_brief` or `nodera://briefs/{id}`. The tools cannot send messages. [MCP configuration](docs/gateway.md) |
+| AI assistants | Run `python3 -m nodera mcp` over stdio. Read `list_briefs`, `get_brief` or `nodera://briefs/{id}`. Use `search_research` and `connect_research` to explore bundled references offline. Read `list_studies` for outcomes, limitations and follow-up questions. The tools cannot send messages. [MCP configuration](docs/gateway.md) |
 | Dashboards and data pipelines | Use `inbox --format jsonl` or a [token-protected local HTTP server](docs/gateway.md) with JSON, OpenAPI 3.1, Atom and one-page SSE replay. |
 
 #### Test a single destination

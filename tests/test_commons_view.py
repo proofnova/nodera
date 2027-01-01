@@ -4,10 +4,12 @@ import base64
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import unittest
 from copy import deepcopy
 
-from nodera import basin, commons
+from nodera import basin, commons, protection
 from tests.test_observatory import Document
 
 
@@ -97,6 +99,65 @@ class CommonsViewTests(unittest.TestCase):
         self.assertIn("설계와 물 공유", self.html)
         self.assertIn("resume-commons runs/basin", self.html)
         self.assertIn("council runs/basin --charter charter.json", self.html)
+
+    def test_old_and_protected_reports_share_the_client_without_synthesizing_a_fifth_arm(self):
+        protected = protection.simulate(self.config, 4)
+        style, data, script = Document(commons.render(protected)).payloads
+        self.assertEqual(json.loads(data), protected)
+        self.assertTrue(all("protected" in row for row in protected["timeline"]))
+        self.assertTrue(all("protected" not in row for row in self.report["timeline"]))
+        self.assertEqual(style, self.doc.payloads[0])
+        self.assertEqual(script, self.doc.payloads[2])
+        self.assertIn("넘치는 물만 공유", script)
+        self.assertIn("--protect", script)
+        evidence = next(attrs for tag, attrs in self.doc.elements if attrs.get("id") == "evidence")
+        self.assertIn("hidden", evidence)
+
+    @unittest.skipUnless(shutil.which("node"), "optional JavaScript parity check needs Node.js")
+    def test_cumulative_client_comparison_matches_audit_and_never_nets_individual_losses(self):
+        # Run the exact pure comparison function from the bundled client with JSON on stdin.
+        # Browser APIs and the rest of the UI are deliberately absent.
+        script = self.doc.payloads[2]
+        start = script.index("function compareSupply(")
+        comparison = script[start : script.index("function fairness()", start)]
+        report = protection.simulate(self.config, 4)
+        cases = [report["timeline"][:n] for n in range(1, 5)]
+        # Simulate a display regression where one loss is hidden by a later gain for
+        # the same village. This synthetic input is not a valid experiment report.
+        counterexample = deepcopy(cases[1])
+        for row, delta in zip(counterexample, (-1, 2), strict=True):
+            v = row["protected"]["villages"][0]
+            v["served"] = row["local"]["villages"][0]["served"] + delta
+            if delta < 0:
+                v["stored"] += 1
+        program = (
+            comparison
+            + """
+const cases = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(cases.map(compareSupply)));
+"""
+        )
+        computed = json.loads(
+            subprocess.run(
+                ["node", "-e", program],
+                input=json.dumps([*cases, counterexample]),
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=True,
+            ).stdout
+        )
+        for rows, result in zip(cases, computed[:-1], strict=True):
+            expected = protection.summary(dict(report, timeline=rows, generations=len(rows)))
+            self.assertEqual(result["pairs"], expected["comparisons"])
+            self.assertEqual(result["less"], expected["losses"])
+            self.assertEqual(result["more"], expected["improvements"])
+            self.assertEqual(result["stockChanges"], expected["stock_changes"])
+            self.assertEqual(result["benefit"], expected["gain_vs_local"])
+            self.assertEqual(result["tradeoff"], expected["difference_vs_commons"])
+        village = computed[-1]["villages"][0]
+        self.assertGreater(village["overflow"], village["local"])
+        self.assertEqual((village["less"], village["more"], village["stockChanges"]), (1, 1, 1))
 
     def test_same_client_supports_single_generation_and_both_village_limits(self):
         for n in (3, 12):

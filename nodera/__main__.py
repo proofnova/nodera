@@ -10,7 +10,7 @@ from pathlib import Path
 from threading import Event
 
 from . import batch as partitions
-from . import civilization, commons, frontier, scenario, sharing
+from . import civilization, commons, frontier, research_cli, scenario, sharing
 from .batch import CONDITIONS
 from .core import Config
 from .experiments import experiment, resume_batch, status
@@ -48,8 +48,13 @@ def main():
     common.add_argument(
         "--drought-at", type=int, default=6, help="first of two dry generations, 0 to disable"
     )
+    common.add_argument("--protect", action="store_true", help="add a fifth policy that shares only overflow")
     common.add_argument("--charter", type=Path, help="human-approved JSON rules")
-    common.add_argument(
+    origins = common.add_mutually_exclusive_group()
+    origins.add_argument(
+        "--from-ledger", type=Path, help="replay a research invention ledger and use its certified tools"
+    )
+    origins.add_argument(
         "--from-frontier", type=Path, help="replay an invention report and inherit its public recipes"
     )
     grow = commands.add_parser("resume-commons", help="resume the basin or extend under a new charter")
@@ -58,6 +63,11 @@ def main():
     grow.add_argument("--charter", type=Path, help="change rules only for a new extension")
     replay = commands.add_parser("verify-commons", help="verify the public history of a basin offline")
     replay.add_argument("directory", type=Path)
+    replay.add_argument(
+        "--require-protection",
+        action="store_true",
+        help="require and summarize a verified overflow trajectory",
+    )
     council = commands.add_parser(
         "council", help="compare a proposed charter on a verified history without changing it"
     )
@@ -129,6 +139,13 @@ def main():
         command.add_argument("--out", type=Path, help="new run or comparison directory")
     resume = commands.add_parser("resume", help="recover an interrupted world from its latest commit")
     resume.add_argument("directory", type=Path)
+    maintenance = commands.add_parser(
+        "inspect-route", help="plan a closed route through all 24 verified collector sites"
+    )
+    maintenance.add_argument("directory", type=Path)
+    maintenance.add_argument("--village", type=int, required=True)
+    maintenance.add_argument("--generation", type=int)
+    research_cli.arguments(commands)
     sharing.arguments(commands)
     for key in (
         "run",
@@ -148,6 +165,16 @@ def main():
             "--share-config", type=Path, help="TOML settings for the completed report"
         )
     args = parser.parse_args()
+    if args.command == "research":
+        return research_cli.main(args, parser)
+    if args.command == "inspect-route":
+        from .inspection import inspection
+
+        try:
+            print(json.dumps(inspection(args.directory, args.village, args.generation)))
+            return 0
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
     if args.command in sharing.COMMANDS:
         try:
             return sharing.main(args)
@@ -183,7 +210,13 @@ def main():
         try:
             report = commons.verify(args.directory)
             if args.command == "verify-commons":
-                print(f"Verified {report['generations']} generations and all four water balances")
+                if args.require_protection:
+                    from .protection import summary
+
+                    print(json.dumps(summary(report), ensure_ascii=False))
+                else:
+                    count = "five" if "protection" in report["config"] else "four"
+                    print(f"Verified {report['generations']} generations and all {count} water balances")
             else:
                 decision = deliberation.evaluate(report, args.charter)
                 print(
@@ -248,6 +281,8 @@ def main():
                     drought_at=args.drought_at,
                     charter=args.charter,
                     from_frontier=args.from_frontier,
+                    protect=args.protect,
+                    from_ledger=args.from_ledger,
                     backend=args.store,
                     cancel=cancel,
                 )

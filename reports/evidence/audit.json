@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "method": "Hand-specified routes with paired valid and altered records. Balanced cases recompute all local books and arm totals after rerouting.",
+  "population": "Synthetic single generations with 3 to 12 villages, each cyclic rotation once per fault. Swapping counterparties needs at least 4 villages.",
+  "limits": "Coverage is limited to these constructed cases. Rainfall and opening stock are supplied inputs. Design provenance and past events remain outside this test.",
+  "faults": 33,
+  "matched_pairs": 2472,
+  "distinct_controls": 1272,
+  "balanced_pairs": 1197,
+  "valid_accepted": 2472,
+  "altered_rejected": 2472,
+  "passed": true,
+  "cases": {
+    "force_exempt_donor": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "defy_sharing_pause": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "transfer_in_local_control": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "raid_reserve": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "spend_protected_stock": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "withhold_available_water": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "deny_exempt_recipient": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "override_emergency_floor": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "ignore_post_floor_priority": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "round_before_comparing": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "reverse_recipient_tie": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "reverse_donor_tie": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "choose_smaller_offer": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "freeze_donor_ranking": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "freeze_recipient_ranking": {
+      "category": "balanced",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "forge_need": {
+      "category": "totals",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "forge_served": {
+      "category": "totals",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "forge_unmet": {
+      "category": "totals",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "forge_sent": {
+      "category": "totals",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "forge_worst": {
+      "category": "totals",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "forge_learned": {
+      "category": "totals",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "forge_reused": {
+      "category": "totals",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "lose_water": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "spill_before_full": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "exceed_rain_limit": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "repeat_village_id": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "bool_as_amount": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "float_as_opening": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "duplicate_route": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "negative_reserve": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "unknown_charter_clause": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "duplicate_exemption": {
+      "category": "record",
+      "pairs": 75,
+      "valid_accepted": 75,
+      "altered_rejected": 75
+    },
+    "swap_counterparties": {
+      "category": "balanced",
+      "pairs": 72,
+      "valid_accepted": 72,
+      "altered_rejected": 72
+    }
+  }
+}

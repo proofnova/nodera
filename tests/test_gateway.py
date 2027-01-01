@@ -234,7 +234,10 @@ class GatewayTests(unittest.TestCase):
         self.assertEqual(msg["1"]["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual(msg["3"]["result"], {})
         tools = msg["4"]["result"]["tools"]
-        self.assertEqual({t["name"] for t in tools}, {"list_briefs", "get_brief"})
+        self.assertEqual(
+            {t["name"] for t in tools},
+            {"list_briefs", "get_brief", "search_research", "connect_research", "list_studies"},
+        )
         self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in tools))
         self.assertEqual(len(msg["5"]["result"]["structuredContent"]["items"]), 2)
         detail = msg["6"]["result"]

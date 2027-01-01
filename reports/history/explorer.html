@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-47/++RzgxltGFVdG6LEf3z3cMEbo7SAT574OAcfImAc='; style-src 'sha256-Slc44gTW7CLXFqjpJIh5blsbtG0qGy3z4/AJQlosbeQ='">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>과거 기온으로 다시 해 본 예측 · NODERA</title>
+<style>
+:root{--ink:#173743;--dim:#546b74;--teal:#096f64;--line:#d9e4e3;--dark:#102e3c;--gold:#b55721;
+font:15px/1.65 "Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+color:var(--ink);background:#f4f6f4;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dd{margin:0}body{word-break:keep-all;overflow-wrap:anywhere}
+svg{display:block}button,input,select{min-width:0;max-width:100%;font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+button,select{border:1px solid var(--line);border-radius:9px;background:white;padding:7px 10px;font-size:13px;font-weight:600}
+button:hover:not(:disabled){background:#e8f5ef;color:#0d6659}button:disabled{opacity:.36;cursor:default}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #219880;outline-offset:3px}
+h1,h2,h3{line-height:1.38;font-weight:740;letter-spacing:-.045em}h1{font-size:clamp(28px,2.6vw,42px)}h2{font-size:21px}h3{font-size:17px}
+.wrap{width:min(92vw,1450px);margin:auto}.row,.between,.brand,.legend,.stepper,.action,.links,.values{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+header{background:var(--dark);color:#fff}.brand{font:700 19px/1 Arial,sans-serif;letter-spacing:.2em}.brand svg{width:31px;height:35px;color:#8ae7c4}.brand span{margin-left:4px;padding:4px 0 4px 15px;border-left:1px solid #456471;font:600 11px/1 system-ui;letter-spacing:.18em;color:#b2d2d4}
+header nav{min-height:62px;border-bottom:1px solid #b7e4dc25}.links{gap:25px;color:#c5dddf;font-size:14px}
+.hero{position:relative;min-height:164px;display:flex;align-items:center;padding:21px 0 27px}
+.hero>div{width:70%;z-index:1}.hero p{font-size:14px;color:#c6dcdc;margin-top:8px}
+.eyebrow{color:#9ceacb;font:650 12px/1.4 system-ui;letter-spacing:.09em;margin-bottom:8px}
+#world{width:33%;height:100%;position:absolute;top:0;right:0;overflow:visible}
+.sheet{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 10px #142f3510;overflow:hidden;min-width:0}
+main{padding:22px 0 0}.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,32.5%)}.chart,.decision{padding:23px 25px;min-width:0}
+.chart{display:flex;flex-direction:column}.decision{background:#fafcfb;border-left:1px solid var(--line)}
+.dim,small{font-size:13px;color:var(--dim)}.chart .between{flex-wrap:wrap}.legend{font-size:13px;gap:18px;flex-wrap:wrap;margin:16px 0 3px}
+.legend span{display:flex;gap:7px;align-items:center}.legend i{display:inline-block;width:21px;border-top:3px solid #146d78}.legend .picked{border-color:#c3652e;border-top-style:dashed}
+.legend .lookback{height:12px;width:15px;background:#ddf1e5;border:1px solid #82c4a5;border-radius:2px}.legend .fixed{border-color:#8061ac;border-top-style:dotted}
+[hidden]{display:none!important}#timeline{width:100%;height:clamp(225px,19vw,293px);cursor:crosshair;margin:auto 0;touch-action:pan-y;user-select:none}
+#timeline text{font-family:inherit}.values{margin:9px 0 15px;gap:0}.values>div{flex:1;padding:1px 16px;border-left:1px solid var(--line)}.values>div:first-child{padding-left:0;border-left:0}.values>div:last-child{padding-right:0}
+.values dt{font-size:13px;color:var(--dim)}.values dd{font:700 clamp(22px,1.85vw,30px)/1.35 Arial,sans-serif;letter-spacing:-.035em;white-space:nowrap}.values dd small{font:500 14px/1 system-ui;margin-left:4px;color:var(--dim)}#actual{color:#116d77}#prediction{color:var(--gold)}
+.scrub{padding-top:15px;border-top:1px solid var(--line);gap:17px}.stepper{gap:7px;flex:none}.stepper button{width:33px;height:35px;border-radius:50%;padding:0;font:500 23px/1 Arial,sans-serif}
+#year{font:700 18px/1.25 Arial,sans-serif;appearance:none;border:0;padding:8px 4px;text-align:center}
+#range{width:100%;height:28px;margin:0;accent-color:var(--teal)}.scrub label{flex:1;display:flex;align-items:center;min-width:0}.sr{width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#period{margin-bottom:6px;color:#147469;font-size:13px;font-weight:700}.decision h2{font-size:22px}.decision p{font-size:14px;color:var(--dim);margin:8px 0 11px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;line-height:1.55;white-space:nowrap}th,td{padding:8px 7px;border-bottom:1px solid var(--line)}
+th{font-weight:550}thead th{color:var(--dim);font-size:12px;vertical-align:bottom}th:first-child,td:first-child{text-align:left}
+tr.chosen{background:#dff2e8;color:#0a5d52;font-weight:700}tr.chosen th{font-weight:700}.decision table{font-size:13px}
+.decision th,.decision td{padding:9px 5px}.decision .comment{padding:12px 14px;background:#fff1de;color:#764522;border-radius:10px;font-size:13px;margin:13px 0 10px}
+summary{font-size:13px;font-weight:650;color:var(--teal);cursor:pointer}.wide{overflow:auto;max-height:290px}details p{font-size:13px}
+.reading{margin:12px 1px 24px;font-size:13px;color:var(--dim)}.heading{gap:8px;flex-wrap:wrap;margin:0 0 12px}.pill{display:inline-flex;align-items:center;padding:4px 10px;gap:6px;color:#8b421c;background:#ffebd4;font-size:13px;border-radius:7px;font-weight:650}
+.pill.pass{color:#0b6253;background:#daf1e4}.blocks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.block{padding:21px 24px}
+.block h3{font-size:19px}.block .head{margin-bottom:10px}.block table{font-size:14px}.block .track{width:35%}.track svg{width:100%;height:11px}.block p{margin-top:14px;font-size:14px;color:var(--dim)}
+.block tr.active{color:#0c645b;font-weight:750}.block tr.active th{font-weight:750}
+.links.out{flex-wrap:wrap;gap:9px 20px}.out a{color:#07675d;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:550}
+.method{padding:24px 0 14px}.method h2{font-size:17px;margin-bottom:8px}.method p{margin-bottom:10px;font-size:14px;color:var(--dim);max-width:1100px}
+footer{padding:12px 0 26px;font-size:12px;color:var(--dim);flex-wrap:wrap}
+@media(max-width:1120px){.wrap{width:95vw}.chart,.decision,.block{padding:19px}.hero>div{width:73%}.lab{grid-template-columns:minmax(0,1fr) 340px}.values>div{padding:1px 11px}.legend{gap:7px 12px}}
+@media(max-width:920px){.lab,.blocks{grid-template-columns:1fr}.decision{border-left:0;border-top:1px solid var(--line)}.decision .comment{margin:15px 0 10px}.hero{min-height:145px}.hero p{font-size:13px}.links{gap:15px}.chart,.decision{padding:20px 22px}.values dd{font-size:25px}.block .track{width:45%}}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 28px)}header nav{min-height:55px}.brand{font-size:15px;gap:6px;letter-spacing:.14em}.brand span{display:none}.brand svg{width:25px;height:29px}
+ .links{font-size:12px;gap:14px}.links a:first-child{display:none}.links.out a:first-child{display:block}
+ .hero{min-height:158px;padding:18px 0 20px}.hero>div{width:100%}.hero h1{font-size:24px;max-width:73%}.hero p{font-size:12px;max-width:100%;margin-top:10px}
+ #world{width:36%;height:96px;top:2px;right:-3px}.eyebrow{font-size:10px;letter-spacing:.07em}
+ main{padding-top:14px}.chart,.decision,.block{padding:16px 14px}h2,.decision h2{font-size:18px}.chart h2{font-size:18px}.legend{font-size:12px;gap:5px 11px;margin-top:12px}.legend i{width:15px}.legend .lookback{width:11px}
+ #timeline{height:218px}.values>div{padding:0 7px}.values dd{font-size:20px}.values dd small{font-size:11px;margin-left:2px}.values dt{font-size:12px}
+ .scrub{gap:8px}.stepper{gap:3px}.stepper button{width:30px;height:31px}#year{font-size:16px}.chart select{font-size:12px;padding:6px 8px}.scrub .dim{display:none}
+ .reading{font-size:12px;margin-bottom:21px}.blocks{gap:13px}.block table{font-size:13px}.block .track{width:24%}.block th,.block td{padding:8px 4px}.block thead th{font-size:11px}.block p{font-size:13px}
+ .decision th,.decision td{padding:8px 4px}.decision p{font-size:13px}.sheet{border-radius:14px}.method p{font-size:13px}.header h2{font-size:18px}
+}
+@media(max-width:380px){.hero h1{font-size:21px}.values dd{font-size:17px}.values dt{font-size:11px}.block .track{width:16%}.decision table{font-size:12px}.decision thead th{font-size:11px}}
+@media print{.stepper button,#range{display:none}.lab,.blocks{break-inside:avoid}.sheet{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="wrap between" aria-label="탐색">
+  <div class="brand"><svg viewBox="0 0 34 38" aria-hidden="true" fill="currentColor"><path d="M17 3 31 11V27L17 35 3 27V11Z M3 11 31 27 M3 27 31 11 M17 3V35" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="17" cy="3" r="2.7"/><circle cx="31" cy="11" r="2.7"/><circle cx="31" cy="27" r="2.7"/><circle cx="17" cy="35" r="2.7"/><circle cx="3" cy="27" r="2.7"/><circle cx="3" cy="11" r="2.7"/><circle cx="17" cy="19" r="4.2"/></svg>NODERA <span>HISTORY</span></div>
+  <div class="links"><a href="#years">연도별 기록</a><a href="#blocks">기간 비교</a><a href="#method">자료와 한계</a></div>
+ </nav>
+ <div class="wrap hero">
+  <div><div class="eyebrow">NASA GISTEMP v4 · 1921–2020</div>
+    <h1>지난 10년의 오차를 보면<br>더 잘 맞힐 수 있을까요?</h1>
+    <p>네 방법 중 하나를 고르는 ‘조정자’가 매년 세계 평균기온이 1951~1980년 평균과 얼마나 달랐는지 예측했습니다.</p>
+  </div>
+  <svg id="world" viewBox="0 0 440 190" aria-hidden="true">
+    <defs>
+      <radialGradient id="sea" cx=".28" cy=".25" r=".8"><stop stop-color="#4597a1"/><stop offset="1" stop-color="#19475d"/></radialGradient>
+      <linearGradient id="land" x2=".5" y2="1"><stop stop-color="#d9e8af"/><stop offset=".65" stop-color="#90d5a9"/><stop offset="1" stop-color="#66baa6"/></linearGradient>
+      <clipPath id="globe"><circle r="71"/></clipPath>
+      <path id="star" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z" fill="#ffe9ac"/>
+    </defs>
+    <path d="M10 119Q65 17 165 80T431 50M20 75Q117 157 211 117T407 135" fill="none" stroke="#497681" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <g transform="translate(244 93) rotate(-15)">
+      <ellipse rx="164" ry="38" fill="none" stroke="#6ba6a9" stroke-width="1.5"/>
+      <circle r="78" fill="none" stroke="#54858a" stroke-dasharray="2 7" stroke-width="2"/>
+      <circle r="71" fill="url(#sea)" stroke="#87c6c2" stroke-width="1.5"/>
+      <g clip-path="url(#globe)">
+        <g fill="url(#land)">
+         <path d="M-55-61-39-66-20-57-21-49-32-45-31-37-44-32-49-21-56-21-59-7-53-4-59 2-65-4-72-23Z"/>
+         <path d="M-56 2-44 4-29 15-28 25-38 38-43 57-51 49-54 28-61 18Z"/>
+         <path d="M-26-61-11-75 2-67-4-55-20-47Z"/>
+         <path d="M2-42 11-52 28-49 36-54 66-48 85-28 58-19 51-3 40-13 30-5 26-20 12-25 8-20 0-23-8-18-17-19-12-30-6-31Z"/>
+         <path d="M-11-15 9-19 20-9 24 1 33 3 23 16 16 34 3 42-4 28-5 13-18 10-24-3Z"/>
+         <path d="M25 25 29 17 29 29 24 34ZM57 20 75 12 69 37 52 35Z"/>
+        </g>
+        <g fill="none" stroke="#e0f3dc" opacity=".32">
+          <ellipse rx="28" ry="71"/><ellipse rx="54" ry="71"/><path d="M0-75V75M-75 0H75M-75-24Q0-10 75-24M-74 23Q0 10 74 23M-65-47Q0-29 65-47M-65 47Q0 29 65 47"/>
+        </g>
+      </g>
+      <path d="M-164 0C-164 52 164 52 164 0" stroke="#f0cd82" fill="none" stroke-width="2"/>
+      <circle cx="132" cy="23" r="5" fill="#f7a66a"/>
+    </g>
+    <g transform="translate(121 48) rotate(18)"><path d="M-27-7H27V7H-27Z" stroke="#87d6c7" fill="#30768d"/>
+      <path d="M-21-7v14m7-14V7m28-14V7m7-14V7M-27 0H27" stroke="#83c0c6"/>
+      <rect x="-8" y="-11" width="16" height="22" rx="3" fill="#f2c577"/><path d="M-11 16Q0 8 11 16Q0 25-11 16" fill="#fff0bc"/><path d="M0 17v7" stroke="#ffb684" stroke-width="2"/></g>
+    <use href="#star" x="54" y="50"/><use href="#star" x="95" y="154"/><use href="#star" x="158" y="120"/><use href="#star" x="370" y="116"/><use href="#star" x="345" y="33"/>
+    <g fill="#9ceacb"><circle cx="48" cy="113" r="3"/><circle cx="159" cy="28" r="3"/><circle cx="399" cy="75" r="3"/><circle cx="334" cy="153" r="3"/></g>
+  </svg>
+ </div>
+</header>
+<main class="wrap">
+ <section class="sheet lab" id="years" aria-labelledby="headline">
+  <div class="chart">
+    <div class="between"><h2 id="headline">연도별 기온 편차</h2>
+      <label><span class="sr">함께 볼 고정 방법</span><select id="extra"><option value="">비교선 추가</option><option value="1">전년도 값</option><option value="5">5년 평균</option><option value="10">10년 평균</option><option value="30">30년 평균</option></select></label>
+    </div>
+    <div class="legend"><span><i></i>관측값</span><span><i class="picked"></i>조정자 예측</span><span><i class="lookback"></i>선택에 쓴 10년</span><span id="fixed" hidden><i class="fixed"></i><b></b></span></div>
+    <svg id="timeline" role="img" aria-label="연도별 기온 편차와 예측값"></svg>
+    <dl class="values" aria-live="polite">
+      <div><dt id="actual-label">관측값</dt><dd id="actual"></dd></div>
+      <div><dt>조정자 예측</dt><dd id="prediction"></dd></div>
+      <div><dt>절대 오차</dt><dd id="difference"></dd></div>
+    </dl>
+    <div class="row scrub"><div class="stepper">
+      <button id="prev" aria-label="이전 연도">‹</button>
+      <label><span class="sr">연도 바로 선택</span><select id="year"></select></label>
+      <button id="next" aria-label="다음 연도">›</button>
+    </div><label><span class="sr">연도 탐색</span><input type="range" min="1921" max="2020" step="1" id="range"></label><span class="dim">2020년</span></div>
+  </div>
+  <aside class="decision" aria-labelledby="choice">
+    <div id="period"></div><h2 id="choice"></h2><p id="reason"></p>
+    <table aria-label="네 방법의 과거 오차와 선택 연도 성적, 단위는 섭씨"><thead><tr><th scope="col">평균 기간</th><th scope="col">직전 10년<br>평균 오차</th><th scope="col">예측값</th><th scope="col">실제 오차</th></tr></thead><tbody id="alternatives"></tbody></table>
+    <p class="comment" id="comment"></p>
+    <details><summary id="lookback">선택에 쓴 10년 확인</summary>
+      <p>아래 값은 각 연도를 그 이전 자료로 예측했을 때의 절대 오차입니다. 열마다 10개 값의 평균을 비교했습니다.</p>
+      <div class="wide" tabindex="0"><table aria-label="연도와 방법별 과거 절대 오차"><thead><tr><th scope="col">연도</th><th scope="col">1년</th><th scope="col">5년</th><th scope="col">10년</th><th scope="col">30년</th></tr></thead><tbody id="history"></tbody></table></div>
+    </details>
+  </aside>
+ </section>
+ <p class="reading">그래프를 누르거나 슬라이더로 연도를 고르세요. 연도별 관측값은 그해의 방법을 정한 뒤에만 채점에 썼습니다. 모든 값은 섭씨(°C)이며 오차는 예측값과 관측값 차이의 절댓값입니다.</p>
+ <section id="blocks" aria-labelledby="outcomes">
+  <div class="between heading"><h2 id="outcomes">두 기간 모두 기준을 통과했을까요?</h2><span id="verdict" class="pill"></span></div>
+  <p class="dim">사전 기준은 두 기간 각각에서 조정자의 평균 절대 오차가 전년도 값과 30년 평균을 쓸 때보다 모두 작아야 한다는 것이었습니다. 막대가 짧을수록 실제 관측값에 가깝습니다.</p>
+  <div class="blocks" id="cards"></div>
+  <p class="reading">표 오른쪽은 50년 중 조정자의 절대 오차가 각 방법보다 작았던 해, 같았던 해, 컸던 해의 수입니다. 두 표의 막대는 같은 눈금을 씁니다.</p>
+ </section>
+ <section class="method" id="method">
+   <h2>어디까지 해석할 수 있나요?</h2>
+   <p>NASA GISTEMP v4의 전 지구 육지·해양 연평균 기온 편차 141개(1880~2020년)를 순서대로 다시 읽었습니다. 과거 자료는 이후에 수정될 수 있어 당시 공개됐던 값과 다를 수 있습니다. 첫 평가 연도인 1921년 이전의 자료는 평균과 과거 오차를 계산하는 데 사용했습니다.</p>
+   <p>1971년에 기록을 초기화하지 않았습니다. 두 기간은 이어져 있고 연도별 값도 서로 영향을 받을 수 있습니다. 이 한 가지 기록을 재연한 결과로 미래 예측의 신뢰도나 기후 변화의 원인을 판단할 수 없습니다. 표에 보이는 값은 반올림했으며 선택과 비교에는 정확한 분수를 사용했습니다.</p>
+   <div class="links out">
+    <a href="https://data.giss.nasa.gov/gistemp/data_v4.html" target="_blank" rel="noopener noreferrer">NASA GISTEMP 자료 설명 ↗</a>
+    <a href="https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts%2BdSST.csv" target="_blank" rel="noopener noreferrer">NASA 원자료 CSV ↗</a>
+    <a href="https://www.nasa.gov/reference/5-4-product-validation/" target="_blank" rel="noopener noreferrer">NASA의 검증 방법 ↗</a>
+    <a href="https://github.com/proofnova/nodera/blob/8413123f822b1e104c82d8d4abd8e19c3b1493d5/docs/history-protocol.md" target="_blank" rel="noopener noreferrer">사전 평가 계획 ↗</a>
+   </div>
+ </section>
+</main>
+<footer class="wrap between"><span>NODERA · A civilization of intelligence</span><span>외부 링크를 열 때만 인터넷에 연결합니다.</span></footer>
+<script id="data" type="application/json">{"windows":[1,5,10,30],"first":1911,"annual":[-0.44,-0.36,-0.35,-0.16,-0.14,-0.36,-0.46,-0.3,-0.28,-0.27,-0.19,-0.28,-0.27,-0.27,-0.22,-0.11,-0.22,-0.2,-0.36,-0.16,-0.09,-0.16,-0.28,-0.12,-0.2,-0.15,-0.03,0.0,-0.02,0.12,0.18,0.06,0.09,0.2,0.09,-0.07,-0.03,-0.11,-0.11,-0.17,-0.07,0.01,0.08,-0.13,-0.14,-0.19,0.05,0.06,0.03,-0.03,0.06,0.03,0.05,-0.2,-0.11,-0.06,-0.02,-0.08,0.05,0.03,-0.08,0.01,0.16,-0.07,-0.01,-0.1,0.18,0.07,0.16,0.26,0.32,0.14,0.31,0.16,0.12,0.18,0.32,0.39,0.27,0.45,0.41,0.22,0.23,0.31,0.44,0.33,0.46,0.61,0.38,0.39,0.53,0.63,0.62,0.53,0.68,0.64,0.67,0.54,0.66,0.73,0.61,0.65,0.68,0.75,0.9,1.01,0.91,0.85,0.98,1.0],"errors":[[0.01,0.054,0.093,0.176],[0.08,0.07,0.015,0.08433333333333333],[0.01,0.076,0.033,0.066],[0.19,0.252,0.221,0.13],[0.02,0.208,0.21,0.14566666666666667],[0.22,0.07,0.022,0.081],[0.1,0.186,0.108,0.17933333333333334],[0.16,0.006,0.06,0.016],[0.02,0.004,0.068,0.008],[0.01,0.038,0.058,0.023666666666666666],[0.08,0.144,0.122,0.10066666666666667],[0.09,0.02,0.007,0.009333333333333334],[0.01,0.006,0.009,0.019333333333333334],[0.0,0.012,0.001,0.018],[0.05,0.036,0.062,0.06666666666666667],[0.11,0.136,0.18,0.17633333333333334],[0.11,0.01,0.045,0.06633333333333333],[0.02,0.018,0.041,0.09],[0.16,0.156,0.129,0.07266666666666667],[0.2,0.062,0.079,0.13333333333333333],[0.07,0.12,0.138,0.20566666666666666],[0.07,0.046,0.058,0.13333333333333333],[0.12,0.086,0.074,0.009333333333333334],[0.16,0.09,0.087,0.16633333333333333],[0.08,0.038,0.008,0.07466666666666667],[0.05,0.02,0.04,0.12266666666666666],[0.12,0.152,0.164,0.24033333333333334],[0.03,0.156,0.175,0.25866666666666666],[0.02,0.08,0.135,0.22466666666666665],[0.14,0.2,0.241,0.34933333333333333],[0.06,0.196,0.273,0.391],[0.12,0.01,0.126,0.25033333333333335],[0.03,0.022,0.134,0.2663333333333333],[0.11,0.114,0.207,0.3616666666666667],[0.11,0.04,0.065,0.23966666666666667],[0.16,0.194,0.124,0.072],[0.04,0.104,0.092,0.10233333333333333],[0.08,0.166,0.172,0.008],[0.0,0.126,0.161,0.0016666666666666668],[0.06,0.124,0.212,0.064],[0.1,0.028,0.083,0.03266666666666666],[0.08,0.108,0.022,0.10866666666666666],[0.07,0.17,0.097,0.169],[0.21,0.078,0.112,0.05266666666666667],[0.01,0.084,0.089,0.06733333333333333],[0.05,0.14,0.116,0.12],[0.24,0.124,0.136,0.12266666666666666],[0.01,0.126,0.138,0.12366666666666666],[0.03,0.1,0.091,0.085],[0.06,0.008,0.017,0.012],[0.09,0.076,0.093,0.09766666666666667],[0.03,0.004,0.05,0.06266666666666666],[0.02,0.02,0.068,0.07633333333333334],[0.25,0.228,0.179,0.18466666666666667],[0.09,0.092,0.082,0.092],[0.05,0.026,0.035,0.045],[0.04,0.038,0.008,0.008],[0.06,0.012,0.061,0.06833333333333333],[0.13,0.144,0.083,0.06433333333333334],[0.02,0.074,0.061,0.042],[0.11,0.064,0.055,0.065],[0.09,0.03,0.049,0.033666666666666664],[0.15,0.174,0.201,0.18533333333333332],[0.23,0.104,0.04,0.047],[0.06,0.02,0.007,0.022],[0.09,0.102,0.093,0.06466666666666666],[0.28,0.182,0.191,0.21633333333333332],[0.11,0.038,0.061,0.09933333333333333],[0.09,0.146,0.136,0.18333333333333332],[0.1,0.2,0.225,0.2743333333333333],[0.06,0.206,0.262,0.32],[0.18,0.058,0.042,0.127],[0.17,0.12,0.199,0.2926666666666667],[0.15,0.078,0.034,0.135],[0.04,0.118,0.029,0.08533333333333333],[0.06,0.03,0.018,0.13666666666666666],[0.14,0.138,0.13,0.2643333333333333],[0.07,0.172,0.186,0.3253333333333333],[0.12,0.036,0.034,0.19433333333333333],[0.18,0.194,0.203,0.36633333333333334],[0.04,0.088,0.144,0.31033333333333335],[0.19,0.148,0.055,0.10866666666666666],[0.01,0.118,0.053,0.11233333333333333],[0.08,0.006,0.035,0.18633333333333332],[0.13,0.116,0.15,0.29933333333333334],[0.11,0.008,0.008,0.171],[0.13,0.154,0.123,0.288],[0.15,0.256,0.259,0.422],[0.23,0.05,0.007,0.169],[0.01,0.054,0.006,0.168],[0.14,0.096,0.152,0.296],[0.1,0.156,0.24,0.37566666666666665],[0.01,0.112,0.189,0.345],[0.09,0.02,0.06,0.23966666666666667],[0.15,0.14,0.188,0.36966666666666664],[0.04,0.042,0.124,0.30666666666666664],[0.03,0.05,0.123,0.312],[0.13,0.088,0.028,0.16566666666666666],[0.12,0.048,0.099,0.27],[0.07,0.092,0.141,0.3233333333333333],[0.12,0.038,0.013,0.18766666666666668],[0.04,0.008,0.019,0.218],[0.03,0.042,0.047,0.231],[0.07,0.084,0.111,0.2886666666666667],[0.15,0.216,0.239,0.419],[0.11,0.292,0.327,0.503],[0.1,0.112,0.19,0.37533333333333335],[0.06,0.0,0.106,0.2956666666666667],[0.13,0.096,0.205,0.4103333333333333],[0.02,0.07,0.193,0.4066666666666667]],"rows":[{"year":1921,"choice":1,"means":[-0.27,-0.334,-0.312,-0.290666666667],"prior":[0.082,0.0964,0.0888,0.091],"actual":-0.19,"chosen":-0.27,"errors":[0.08,0.144,0.122,0.10066666666666667],"closest":[1]},{"year":1922,"choice":30,"means":[-0.19,-0.3,-0.287,-0.289333333333],"prior":[0.089,0.1054,0.0917,0.08346666666666666],"actual":-0.28,"chosen":-0.28933333333333333,"errors":[0.09,0.02,0.007,0.009333333333333334],"closest":[10]},{"year":1923,"choice":30,"means":[-0.28,-0.264,-0.279,-0.289333333333],"prior":[0.09,0.1004,0.0909,0.07596666666666667],"actual":-0.27,"chosen":-0.28933333333333333,"errors":[0.01,0.006,0.009,0.019333333333333334],"closest":[5]},{"year":1924,"choice":30,"means":[-0.27,-0.258,-0.271,-0.288],"prior":[0.09,0.0934,0.0885,0.0713],"actual":-0.27,"chosen":-0.288,"errors":[0.0,0.012,0.001,0.018],"closest":[1]},{"year":1925,"choice":30,"means":[-0.27,-0.256,-0.282,-0.286666666667],"prior":[0.071,0.0694,0.0665,0.0601],"actual":-0.22,"chosen":-0.2866666666666667,"errors":[0.05,0.036,0.062,0.06666666666666667],"closest":[5]},{"year":1926,"choice":10,"means":[-0.22,-0.246,-0.29,-0.286333333333],"prior":[0.074,0.0522,0.0517,0.0522],"actual":-0.11,"chosen":-0.29,"errors":[0.11,0.136,0.18,0.17633333333333334],"closest":[1]},{"year":1927,"choice":5,"means":[-0.11,-0.23,-0.265,-0.286333333333],"prior":[0.063,0.0588,0.0675,0.061733333333333335],"actual":-0.22,"chosen":-0.23,"errors":[0.11,0.01,0.045,0.06633333333333333],"closest":[5]},{"year":1928,"choice":5,"means":[-0.22,-0.218,-0.241,-0.29],"prior":[0.064,0.0412,0.0612,0.05043333333333333],"actual":-0.2,"chosen":-0.218,"errors":[0.02,0.018,0.041,0.09],"closest":[5]},{"year":1929,"choice":5,"means":[-0.2,-0.204,-0.231,-0.287333333333],"prior":[0.05,0.0424,0.0593,0.057833333333333334],"actual":-0.36,"chosen":-0.204,"errors":[0.16,0.156,0.129,0.07266666666666667],"closest":[30]},{"year":1930,"choice":5,"means":[-0.36,-0.222,-0.239,-0.293333333333],"prior":[0.064,0.0576,0.0654,0.0643],"actual":-0.16,"chosen":-0.222,"errors":[0.2,0.062,0.079,0.13333333333333333],"closest":[5]},{"year":1931,"choice":5,"means":[-0.16,-0.21,-0.228,-0.295666666667],"prior":[0.083,0.06,0.0675,0.07526666666666666],"actual":-0.09,"chosen":-0.21,"errors":[0.07,0.12,0.138,0.20566666666666666],"closest":[1]},{"year":1932,"choice":5,"means":[-0.09,-0.206,-0.218,-0.293333333333],"prior":[0.082,0.0576,0.0691,0.08576666666666667],"actual":-0.16,"chosen":-0.206,"errors":[0.07,0.046,0.058,0.13333333333333333],"closest":[5]},{"year":1933,"choice":5,"means":[-0.16,-0.194,-0.206,-0.289333333333],"prior":[0.08,0.0602,0.0742,0.09816666666666667],"actual":-0.28,"chosen":-0.194,"errors":[0.12,0.086,0.074,0.009333333333333334],"closest":[30]},{"year":1934,"choice":5,"means":[-0.28,-0.21,-0.207,-0.286333333333],"prior":[0.091,0.0682,0.0807,0.09716666666666667],"actual":-0.12,"chosen":-0.21,"errors":[0.16,0.09,0.087,0.16633333333333333],"closest":[10]},{"year":1935,"choice":5,"means":[-0.12,-0.162,-0.192,-0.274666666667],"prior":[0.107,0.076,0.0893,0.112],"actual":-0.2,"chosen":-0.162,"errors":[0.08,0.038,0.008,0.07466666666666667],"closest":[10]},{"year":1936,"choice":5,"means":[-0.2,-0.17,-0.19,-0.272666666667],"prior":[0.11,0.0762,0.0839,0.1128],"actual":-0.15,"chosen":-0.17,"errors":[0.05,0.02,0.04,0.12266666666666666],"closest":[5]},{"year":1937,"choice":5,"means":[-0.15,-0.182,-0.194,-0.270333333333],"prior":[0.104,0.0646,0.0699,0.10743333333333334],"actual":-0.03,"chosen":-0.182,"errors":[0.12,0.152,0.164,0.24033333333333334],"closest":[1]},{"year":1938,"choice":5,"means":[-0.03,-0.156,-0.175,-0.258666666667],"prior":[0.105,0.0788,0.0818,0.12483333333333334],"actual":0.0,"chosen":-0.156,"errors":[0.03,0.156,0.175,0.25866666666666666],"closest":[1]},{"year":1939,"choice":5,"means":[0.0,-0.1,-0.155,-0.244666666667],"prior":[0.106,0.0926,0.0952,0.1417],"actual":-0.02,"chosen":-0.1,"errors":[0.02,0.08,0.135,0.22466666666666665],"closest":[1]},{"year":1940,"choice":5,"means":[-0.02,-0.08,-0.121,-0.229333333333],"prior":[0.092,0.085,0.0958,0.1569],"actual":0.12,"chosen":-0.08,"errors":[0.14,0.2,0.241,0.34933333333333333],"closest":[1]},{"year":1941,"choice":1,"means":[0.12,-0.016,-0.093,-0.211],"prior":[0.086,0.0988,0.112,0.1785],"actual":0.18,"chosen":0.12,"errors":[0.06,0.196,0.273,0.391],"closest":[1]},{"year":1942,"choice":1,"means":[0.18,0.05,-0.066,-0.190333333333],"prior":[0.085,0.1064,0.1255,0.19703333333333334],"actual":0.06,"chosen":0.18,"errors":[0.12,0.01,0.126,0.25033333333333335],"closest":[5]},{"year":1943,"choice":1,"means":[0.06,0.068,-0.044,-0.176333333333],"prior":[0.09,0.1028,0.1323,0.20873333333333333],"actual":0.09,"chosen":0.06,"errors":[0.03,0.022,0.134,0.2663333333333333],"closest":[5]},{"year":1944,"choice":1,"means":[0.09,0.086,-0.007,-0.161666666667],"prior":[0.081,0.0964,0.1383,0.23443333333333333],"actual":0.2,"chosen":0.09,"errors":[0.11,0.114,0.207,0.3616666666666667],"closest":[1]},{"year":1945,"choice":1,"means":[0.2,0.13,0.025,-0.149666666667],"prior":[0.076,0.0988,0.1503,0.2539666666666667],"actual":0.09,"chosen":0.2,"errors":[0.11,0.04,0.065,0.23966666666666667],"closest":[5]},{"year":1946,"choice":1,"means":[0.09,0.124,0.054,-0.142],"prior":[0.079,0.099,0.156,0.2704666666666667],"actual":-0.07,"chosen":0.09,"errors":[0.16,0.194,0.124,0.072],"closest":[30]},{"year":1947,"choice":1,"means":[-0.07,0.074,0.062,-0.132333333333],"prior":[0.09,0.1164,0.1644,0.2654],"actual":-0.03,"chosen":-0.07,"errors":[0.04,0.104,0.092,0.10233333333333333],"closest":[1]},{"year":1948,"choice":1,"means":[-0.03,0.056,0.062,-0.118],"prior":[0.082,0.1116,0.1572,0.2516],"actual":-0.11,"chosen":-0.03,"errors":[0.08,0.166,0.172,0.008],"closest":[30]},{"year":1949,"choice":1,"means":[-0.11,0.016,0.051,-0.111666666667],"prior":[0.087,0.1126,0.1569,0.22653333333333334],"actual":-0.11,"chosen":-0.11,"errors":[0.0,0.126,0.161,0.0016666666666666668],"closest":[1]},{"year":1950,"choice":1,"means":[-0.11,-0.046,0.042,-0.106],"prior":[0.085,0.1172,0.1595,0.20423333333333332],"actual":-0.17,"chosen":-0.11,"errors":[0.06,0.124,0.212,0.064],"closest":[1]},{"year":1951,"choice":1,"means":[-0.17,-0.098,0.013,-0.102666666667],"prior":[0.077,0.1096,0.1566,0.1757],"actual":-0.07,"chosen":-0.17,"errors":[0.1,0.028,0.083,0.03266666666666666],"closest":[5]},{"year":1952,"choice":1,"means":[-0.07,-0.098,-0.012,-0.098666666667],"prior":[0.081,0.0928,0.1376,0.13986666666666667],"actual":0.01,"chosen":-0.07,"errors":[0.08,0.108,0.022,0.10866666666666666],"closest":[10]},{"year":1953,"choice":1,"means":[0.01,-0.09,-0.017,-0.089],"prior":[0.077,0.1026,0.1272,0.1257],"actual":0.08,"chosen":0.01,"errors":[0.07,0.17,0.097,0.169],"closest":[1]},{"year":1954,"choice":1,"means":[0.08,-0.052,-0.018,-0.077333333333],"prior":[0.081,0.1174,0.1235,0.11596666666666666],"actual":-0.13,"chosen":0.08,"errors":[0.21,0.078,0.112,0.05266666666666667],"closest":[30]},{"year":1955,"choice":30,"means":[-0.13,-0.056,-0.051,-0.072666666667],"prior":[0.091,0.1138,0.114,0.08506666666666667],"actual":-0.14,"chosen":-0.07266666666666667,"errors":[0.01,0.084,0.089,0.06733333333333333],"closest":[1]},{"year":1956,"choice":30,"means":[-0.14,-0.05,-0.074,-0.07],"prior":[0.081,0.1182,0.1164,0.06783333333333333],"actual":-0.19,"chosen":-0.07,"errors":[0.05,0.14,0.116,0.12],"closest":[1]},{"year":1957,"choice":1,"means":[-0.19,-0.074,-0.086,-0.072666666667],"prior":[0.07,0.1128,0.1156,0.07263333333333333],"actual":0.05,"chosen":-0.19,"errors":[0.24,0.124,0.136,0.12266666666666666],"closest":[30]},{"year":1958,"choice":30,"means":[0.05,-0.066,-0.078,-0.063666666667],"prior":[0.09,0.1148,0.12,0.07466666666666667],"actual":0.06,"chosen":-0.06366666666666666,"errors":[0.01,0.126,0.138,0.12366666666666666],"closest":[1]},{"year":1959,"choice":1,"means":[0.06,-0.07,-0.061,-0.055],"prior":[0.083,0.1108,0.1166,0.08623333333333333],"actual":0.03,"chosen":0.06,"errors":[0.03,0.1,0.091,0.085],"closest":[1]},{"year":1960,"choice":1,"means":[0.03,-0.038,-0.047,-0.042],"prior":[0.086,0.1082,0.1096,0.09456666666666666],"actual":-0.03,"chosen":0.03,"errors":[0.06,0.008,0.017,0.012],"closest":[5]},{"year":1961,"choice":1,"means":[-0.03,-0.016,-0.033,-0.037666666667],"prior":[0.086,0.0966,0.0901,0.08936666666666666],"actual":0.06,"chosen":-0.03,"errors":[0.09,0.076,0.093,0.09766666666666667],"closest":[5]},{"year":1962,"choice":1,"means":[0.06,0.034,-0.02,-0.032666666667],"prior":[0.085,0.1014,0.0911,0.09586666666666667],"actual":0.03,"chosen":0.06,"errors":[0.03,0.004,0.05,0.06266666666666666],"closest":[5]},{"year":1963,"choice":1,"means":[0.03,0.03,-0.018,-0.026333333333],"prior":[0.08,0.091,0.0939,0.09126666666666666],"actual":0.05,"chosen":0.03,"errors":[0.02,0.02,0.068,0.07633333333333334],"closest":[1,5]},{"year":1964,"choice":1,"means":[0.05,0.028,-0.021,-0.015333333333],"prior":[0.075,0.076,0.091,0.082],"actual":-0.2,"chosen":0.05,"errors":[0.25,0.228,0.179,0.18466666666666667],"closest":[10]},{"year":1965,"choice":1,"means":[-0.2,-0.018,-0.028,-0.018],"prior":[0.079,0.091,0.0977,0.0952],"actual":-0.11,"chosen":-0.2,"errors":[0.09,0.092,0.082,0.092],"closest":[10]},{"year":1966,"choice":1,"means":[-0.11,-0.034,-0.025,-0.015],"prior":[0.087,0.0918,0.097,0.09766666666666667],"actual":-0.06,"chosen":-0.11,"errors":[0.05,0.026,0.035,0.045],"closest":[5]},{"year":1967,"choice":5,"means":[-0.06,-0.058,-0.012,-0.012],"prior":[0.087,0.0804,0.0889,0.09016666666666667],"actual":-0.02,"chosen":-0.058,"errors":[0.04,0.038,0.008,0.008],"closest":[10,30]},{"year":1968,"choice":1,"means":[-0.02,-0.068,-0.019,-0.011666666667],"prior":[0.067,0.0718,0.0761,0.0787],"actual":-0.08,"chosen":-0.02,"errors":[0.06,0.012,0.061,0.06833333333333333],"closest":[5]},{"year":1969,"choice":5,"means":[-0.08,-0.094,-0.033,-0.014333333333],"prior":[0.072,0.0604,0.0684,0.07316666666666667],"actual":0.05,"chosen":-0.094,"errors":[0.13,0.144,0.083,0.06433333333333334],"closest":[30]},{"year":1970,"choice":5,"means":[0.05,-0.044,-0.031,-0.012],"prior":[0.082,0.0648,0.0676,0.0711],"actual":0.03,"chosen":-0.044,"errors":[0.02,0.074,0.061,0.042],"closest":[1]},{"year":1971,"choice":5,"means":[0.03,-0.016,-0.025,-0.015],"prior":[0.078,0.0714,0.072,0.0741],"actual":-0.08,"chosen":-0.016,"errors":[0.11,0.064,0.055,0.065],"closest":[10]},{"year":1972,"choice":10,"means":[-0.08,-0.02,-0.039,-0.023666666667],"prior":[0.08,0.0702,0.0682,0.07083333333333333],"actual":0.01,"chosen":-0.039,"errors":[0.09,0.03,0.049,0.033666666666666664],"closest":[5]},{"year":1973,"choice":30,"means":[0.01,-0.014,-0.041,-0.025333333333],"prior":[0.086,0.0728,0.0681,0.06793333333333333],"actual":0.16,"chosen":-0.025333333333333333,"errors":[0.15,0.174,0.201,0.18533333333333332],"closest":[1]},{"year":1974,"choice":30,"means":[0.16,0.034,-0.03,-0.023],"prior":[0.099,0.0882,0.0814,0.07883333333333334],"actual":-0.07,"chosen":-0.023,"errors":[0.23,0.104,0.04,0.047],"closest":[10]},{"year":1975,"choice":30,"means":[-0.07,0.01,-0.017,-0.032],"prior":[0.097,0.0758,0.0675,0.06506666666666666],"actual":-0.01,"chosen":-0.032,"errors":[0.06,0.02,0.007,0.022],"closest":[10]},{"year":1976,"choice":30,"means":[-0.01,0.002,-0.007,-0.035333333333],"prior":[0.094,0.0686,0.06,0.05806666666666667],"actual":-0.1,"chosen":-0.035333333333333335,"errors":[0.09,0.102,0.093,0.06466666666666666],"closest":[30]},{"year":1977,"choice":30,"means":[-0.1,-0.002,-0.011,-0.036333333333],"prior":[0.098,0.0762,0.0658,0.060033333333333334],"actual":0.18,"chosen":-0.036333333333333336,"errors":[0.28,0.182,0.191,0.21633333333333332],"closest":[5]},{"year":1978,"choice":30,"means":[0.18,0.032,0.009,-0.029333333333],"prior":[0.122,0.0906,0.0841,0.08086666666666667],"actual":0.07,"chosen":-0.029333333333333333,"errors":[0.11,0.038,0.061,0.09933333333333333],"closest":[5]},{"year":1979,"choice":30,"means":[0.07,0.014,0.024,-0.023333333333],"prior":[0.127,0.0932,0.0841,0.08396666666666666],"actual":0.16,"chosen":-0.023333333333333334,"errors":[0.09,0.146,0.136,0.18333333333333332],"closest":[1]},{"year":1980,"choice":10,"means":[0.16,0.06,0.035,-0.014333333333],"prior":[0.123,0.0934,0.0894,0.09586666666666667],"actual":0.26,"chosen":0.035,"errors":[0.1,0.2,0.225,0.2743333333333333],"closest":[1]},{"year":1981,"choice":10,"means":[0.26,0.114,0.058,0.0],"prior":[0.131,0.106,0.1058,0.1191],"actual":0.32,"chosen":0.058,"errors":[0.06,0.206,0.262,0.32],"closest":[1]},{"year":1982,"choice":5,"means":[0.32,0.198,0.098,0.013],"prior":[0.126,0.1202,0.1265,0.1446],"actual":0.14,"chosen":0.198,"errors":[0.18,0.058,0.042,0.127],"closest":[10]},{"year":1983,"choice":5,"means":[0.14,0.19,0.111,0.017333333333],"prior":[0.135,0.123,0.1258,0.15393333333333334],"actual":0.31,"chosen":0.19,"errors":[0.17,0.12,0.199,0.2926666666666667],"closest":[5]},{"year":1984,"choice":5,"means":[0.31,0.238,0.126,0.025],"prior":[0.137,0.1176,0.1256,0.16466666666666666],"actual":0.16,"chosen":0.238,"errors":[0.15,0.078,0.034,0.135],"closest":[10]},{"year":1985,"choice":5,"means":[0.16,0.238,0.149,0.034666666667],"prior":[0.129,0.115,0.125,0.17346666666666666],"actual":0.12,"chosen":0.238,"errors":[0.04,0.118,0.029,0.08533333333333333],"closest":[10]},{"year":1986,"choice":5,"means":[0.12,0.21,0.162,0.043333333333],"prior":[0.127,0.1248,0.1272,0.1798],"actual":0.18,"chosen":0.21,"errors":[0.06,0.03,0.018,0.13666666666666666],"closest":[10]},{"year":1987,"choice":5,"means":[0.18,0.182,0.19,0.055666666667],"prior":[0.124,0.1176,0.1197,0.187],"actual":0.32,"chosen":0.182,"errors":[0.14,0.138,0.13,0.2643333333333333],"closest":[10]},{"year":1988,"choice":1,"means":[0.32,0.218,0.204,0.064666666667],"prior":[0.11,0.1132,0.1136,0.1918],"actual":0.39,"chosen":0.32,"errors":[0.07,0.172,0.186,0.3253333333333333],"closest":[1]},{"year":1989,"choice":1,"means":[0.39,0.234,0.236,0.075666666667],"prior":[0.106,0.1266,0.1261,0.2144],"actual":0.27,"chosen":0.39,"errors":[0.12,0.036,0.034,0.19433333333333333],"closest":[10]},{"year":1990,"choice":1,"means":[0.27,0.256,0.247,0.083666666667],"prior":[0.109,0.1156,0.1159,0.2155],"actual":0.45,"chosen":0.27,"errors":[0.18,0.194,0.203,0.36633333333333334],"closest":[1]},{"year":1991,"choice":10,"means":[0.45,0.322,0.266,0.099666666667],"prior":[0.117,0.115,0.1137,0.2247],"actual":0.41,"chosen":0.266,"errors":[0.04,0.088,0.144,0.31033333333333335],"closest":[1]},{"year":1992,"choice":10,"means":[0.41,0.368,0.275,0.111333333333],"prior":[0.115,0.1032,0.1019,0.22373333333333334],"actual":0.22,"chosen":0.275,"errors":[0.19,0.148,0.055,0.10866666666666666],"closest":[10]},{"year":1993,"choice":10,"means":[0.22,0.348,0.283,0.117666666667],"prior":[0.116,0.1122,0.1032,0.2219],"actual":0.23,"chosen":0.283,"errors":[0.01,0.118,0.053,0.11233333333333333],"closest":[1]},{"year":1994,"choice":10,"means":[0.23,0.316,0.275,0.123666666667],"prior":[0.1,0.112,0.0886,0.20386666666666667],"actual":0.31,"chosen":0.275,"errors":[0.08,0.006,0.035,0.18633333333333332],"closest":[5]},{"year":1995,"choice":10,"means":[0.31,0.324,0.29,0.140666666667],"prior":[0.093,0.1048,0.0887,0.209],"actual":0.44,"chosen":0.29,"errors":[0.13,0.116,0.15,0.29933333333333334],"closest":[5]},{"year":1996,"choice":10,"means":[0.44,0.322,0.322,0.159],"prior":[0.102,0.1046,0.1008,0.2304],"actual":0.33,"chosen":0.322,"errors":[0.11,0.008,0.008,0.171],"closest":[5,10]},{"year":1997,"choice":10,"means":[0.33,0.306,0.337,0.172],"prior":[0.107,0.1024,0.0998,0.23383333333333334],"actual":0.46,"chosen":0.337,"errors":[0.13,0.154,0.123,0.288],"closest":[10]},{"year":1998,"choice":10,"means":[0.46,0.354,0.351,0.188],"prior":[0.106,0.104,0.0991,0.2362],"actual":0.61,"chosen":0.351,"errors":[0.15,0.256,0.259,0.422],"closest":[1]},{"year":1999,"choice":10,"means":[0.61,0.43,0.373,0.211],"prior":[0.114,0.1124,0.1064,0.24586666666666668],"actual":0.38,"chosen":0.373,"errors":[0.23,0.05,0.007,0.169],"closest":[10]},{"year":2000,"choice":10,"means":[0.38,0.444,0.384,0.222],"prior":[0.125,0.1138,0.1037,0.24333333333333335],"actual":0.39,"chosen":0.384,"errors":[0.01,0.054,0.006,0.168],"closest":[10]},{"year":2001,"choice":10,"means":[0.39,0.434,0.378,0.234],"prior":[0.108,0.0998,0.084,0.2235],"actual":0.53,"chosen":0.378,"errors":[0.14,0.096,0.152,0.296],"closest":[5]},{"year":2002,"choice":10,"means":[0.53,0.474,0.39,0.254333333333],"prior":[0.118,0.1006,0.0848,0.22206666666666666],"actual":0.63,"chosen":0.39,"errors":[0.1,0.156,0.24,0.37566666666666665],"closest":[1]},{"year":2003,"choice":5,"means":[0.63,0.508,0.431,0.275],"prior":[0.109,0.1014,0.1033,0.24876666666666666],"actual":0.62,"chosen":0.508,"errors":[0.01,0.112,0.189,0.345],"closest":[1]},{"year":2004,"choice":5,"means":[0.62,0.51,0.47,0.290333333333],"prior":[0.109,0.1008,0.1169,0.27203333333333335],"actual":0.53,"chosen":0.51,"errors":[0.09,0.02,0.06,0.23966666666666667],"closest":[5]},{"year":2005,"choice":5,"means":[0.53,0.54,0.492,0.310333333333],"prior":[0.11,0.1022,0.1194,0.27736666666666665],"actual":0.68,"chosen":0.54,"errors":[0.15,0.14,0.188,0.36966666666666664],"closest":[5]},{"year":2006,"choice":5,"means":[0.68,0.598,0.516,0.333333333333],"prior":[0.112,0.1046,0.1232,0.2844],"actual":0.64,"chosen":0.598,"errors":[0.04,0.042,0.124,0.30666666666666664],"closest":[1]},{"year":2007,"choice":1,"means":[0.64,0.62,0.547,0.358],"prior":[0.105,0.108,0.1348,0.29796666666666666],"actual":0.67,"chosen":0.64,"errors":[0.03,0.05,0.123,0.312],"closest":[1]},{"year":2008,"choice":1,"means":[0.67,0.628,0.568,0.374333333333],"prior":[0.095,0.0976,0.1348,0.30036666666666667],"actual":0.54,"chosen":0.67,"errors":[0.13,0.088,0.028,0.16566666666666666],"closest":[10]},{"year":2009,"choice":5,"means":[0.54,0.612,0.561,0.39],"prior":[0.093,0.0808,0.1117,0.27473333333333333],"actual":0.66,"chosen":0.612,"errors":[0.12,0.048,0.099,0.27],"closest":[5]},{"year":2010,"choice":5,"means":[0.66,0.638,0.589,0.406666666667],"prior":[0.082,0.0806,0.1209,0.2848333333333333],"actual":0.73,"chosen":0.638,"errors":[0.07,0.092,0.141,0.3233333333333333],"closest":[1]},{"year":2011,"choice":5,"means":[0.73,0.648,0.623,0.422333333333],"prior":[0.088,0.0844,0.1344,0.30036666666666667],"actual":0.61,"chosen":0.648,"errors":[0.12,0.038,0.013,0.18766666666666668],"closest":[10]},{"year":2012,"choice":5,"means":[0.61,0.642,0.631,0.432],"prior":[0.086,0.0786,0.1205,0.2895333333333333],"actual":0.65,"chosen":0.642,"errors":[0.04,0.008,0.019,0.218],"closest":[5]},{"year":2013,"choice":5,"means":[0.65,0.638,0.633,0.449],"prior":[0.08,0.0638,0.0984,0.27376666666666666],"actual":0.68,"chosen":0.638,"errors":[0.03,0.042,0.047,0.231],"closest":[1]},{"year":2014,"choice":5,"means":[0.68,0.666,0.639,0.461333333333],"prior":[0.082,0.0568,0.0842,0.2623666666666667],"actual":0.75,"chosen":0.666,"errors":[0.07,0.084,0.111,0.2886666666666667],"closest":[1]},{"year":2015,"choice":5,"means":[0.75,0.684,0.661,0.481],"prior":[0.08,0.0632,0.0893,0.26726666666666665],"actual":0.9,"chosen":0.684,"errors":[0.15,0.216,0.239,0.419],"closest":[1]},{"year":2016,"choice":5,"means":[0.9,0.718,0.683,0.507],"prior":[0.08,0.0708,0.0944,0.2722],"actual":1.01,"chosen":0.718,"errors":[0.11,0.292,0.327,0.503],"closest":[1]},{"year":2017,"choice":1,"means":[1.01,0.798,0.72,0.534666666667],"prior":[0.087,0.0958,0.1147,0.29183333333333333],"actual":0.91,"chosen":1.01,"errors":[0.1,0.112,0.19,0.37533333333333335],"closest":[1]},{"year":2018,"choice":1,"means":[0.91,0.85,0.744,0.554333333333],"prior":[0.094,0.102,0.1214,0.2981666666666667],"actual":0.85,"chosen":0.91,"errors":[0.06,0.0,0.106,0.2956666666666667],"closest":[5]},{"year":2019,"choice":1,"means":[0.85,0.884,0.775,0.569666666667],"prior":[0.087,0.0932,0.1292,0.31116666666666665],"actual":0.98,"chosen":0.85,"errors":[0.13,0.096,0.205,0.4103333333333333],"closest":[5]},{"year":2020,"choice":1,"means":[0.98,0.93,0.807,0.593333333333],"prior":[0.088,0.098,0.1398,0.3252],"actual":1.0,"chosen":0.98,"errors":[0.02,0.07,0.193,0.4066666666666667],"closest":[1]}],"blocks":[{"first_year":1921,"last_year":1970,"years":50,"coordinator_mae_c":0.08648666666666667,"coordinator_mae_c_exact":"12973/150000","fixed_windows":{"1":{"mae_c":0.082,"mae_c_exact":"41/500","years_selected":25,"coordinator_smaller":11,"equal":25,"coordinator_larger":14,"coordinator_lower_mae":false},"5":{"mae_c":0.08728,"mae_c_exact":"1091/12500","years_selected":17,"coordinator_smaller":16,"equal":18,"coordinator_larger":16,"coordinator_lower_mae":true},"10":{"mae_c":0.09964,"mae_c_exact":"2491/25000","years_selected":1,"coordinator_smaller":27,"equal":1,"coordinator_larger":22,"coordinator_lower_mae":true},"30":{"mae_c":0.11858666666666667,"mae_c_exact":"4447/37500","years_selected":7,"coordinator_smaller":29,"equal":7,"coordinator_larger":14,"coordinator_lower_mae":true}},"criterion_met":false},{"first_year":1971,"last_year":2020,"years":50,"coordinator_mae_c":0.10332,"coordinator_mae_c_exact":"2583/25000","fixed_windows":{"1":{"mae_c":0.1054,"mae_c_exact":"527/5000","years_selected":9,"coordinator_smaller":23,"equal":9,"coordinator_larger":18,"coordinator_lower_mae":true},"5":{"mae_c":0.1002,"mae_c_exact":"501/5000","years_selected":19,"coordinator_smaller":12,"equal":20,"coordinator_larger":18,"coordinator_lower_mae":false},"10":{"mae_c":0.11658,"mae_c_exact":"5829/50000","years_selected":15,"coordinator_smaller":21,"equal":15,"coordinator_larger":14,"coordinator_lower_mae":true},"30":{"mae_c":0.24024,"mae_c_exact":"3003/12500","years_selected":7,"coordinator_smaller":41,"equal":7,"coordinator_larger":2,"coordinator_lower_mae":true}},"criterion_met":true}],"passed":false}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {windows,first,annual,errors,rows,blocks,passed} = JSON.parse($("data").textContent);
+const start = rows[0].year, end = rows[rows.length-1].year;
+const fixed = (n,d=3) => n.toFixed(d).replace("-", "−");
+const signed = (n,d=3) => (n>0 ? "+" : "") + fixed(n,d);
+const method = n => n === 1 ? "전년도 값" : n+"년 평균";
+const node = (tag,text="",cls="") => {
+  const n = document.createElement(tag);
+  n.textContent = text;
+  if(cls) n.className = cls;
+  return n;
+};
+function svg(tag,attrs,text=""){
+  const n = document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,val] of Object.entries(attrs)) n.setAttribute(key,val);
+  n.textContent = text;
+  return n;
+}
+function tr(label,cells,cls=""){
+  const r=node("tr","",cls), h=node("th",label);
+  h.scope="row";
+  r.append(h,...cells.map(v=>typeof v==="string" ? node("td",v) : v));
+  return r;
+}
+function displayBlocks(){
+  $("verdict").textContent = passed ? "전체 기준 충족" : "전체 기준 미충족";
+  if(passed) $("verdict").classList.add("pass");
+  const max = Math.max(...blocks.flatMap(b=>[b.coordinator_mae_c,...windows.map(n=>b.fixed_windows[n].mae_c)]));
+  for(const b of blocks){
+    const card = node("article","","block sheet"), head = node("div","","between head");
+    const period = b.first_year+"~"+b.last_year+"년";
+    head.append(node("h3",period),node("span",b.criterion_met?"기준 충족":"기준 미충족",b.criterion_met?"pill pass":"pill"));
+    const table = node("table"), titles = table.createTHead().insertRow();
+    table.setAttribute("aria-label",period+" 평균 절대 오차와 연도별 조정자 성적");
+    for(const title of ["방법","평균 절대 오차 (°C)","작음 · 같음 · 큼"]){
+      const h=node("th",title);
+      h.scope="col";
+      if(title.startsWith("평균")) h.colSpan=2;
+      titles.append(h);
+    }
+    const body = table.createTBody();
+    for(const n of [0,...windows]){
+      const item=b.fixed_windows[n], value=n?item.mae_c:b.coordinator_mae_c;
+      const track=node("td","","track");
+      const bar=svg("svg",{viewBox:"0 0 100 10",preserveAspectRatio:"none","aria-hidden":true});
+      bar.append(svg("rect",{width:100,height:10,rx:3,fill:"#edf2f3"}),
+                 svg("rect",{width:100*value/max,height:10,rx:3,fill:n?"#819ba9":"#117e6a"}));
+      track.append(bar);
+      const counts = n ? [item.coordinator_smaller,item.equal,item.coordinator_larger].join(" · ") : "—";
+      body.append(tr(n?method(n):"조정자",[track,fixed(value,5),counts],n?"":"active"));
+    }
+    const note = b.criterion_met
+      ? "조정자는 전년도 값과 30년 평균을 모두 앞섰습니다. 다만 매년 5년 평균을 썼을 때 오차가 더 작았습니다."
+      : "조정자의 평균 오차는 30년 평균을 쓸 때보다 작았지만 전년도 값을 그대로 쓸 때보다 컸습니다.";
+    card.append(head,table,node("p",note));
+    $("cards").append(card);
+  }
+}
+let year=1998;
+const chart=$("timeline"), left=34, right=18;
+function draw(){
+  const w=chart.clientWidth, h=chart.clientHeight, top=27, bottom=h-26;
+  if(w<=left+right || bottom<=top) return;
+  const x=t=>left+(t-first)*(w-left-right)/(end-first);
+  const y=v=>top+(1.2-v)*(bottom-top)/1.8;
+  const i=windows.indexOf(Number($("extra").value));
+  const r=rows[year-start];
+  chart.setAttribute("viewBox","0 0 "+w+" "+h);
+  chart.setAttribute("aria-label",year+"년 기온 편차. 관측값 "+signed(r.actual,2)+"°C, 조정자 예측 "+signed(r.chosen)+"°C"+
+    (i===-1 ? "." : ", "+method(windows[i])+" 예측 "+signed(r.means[i])+"°C."));
+  const pool=document.createDocumentFragment();
+  const add=(tag,attrs,text)=>pool.append(svg(tag,attrs,text));
+  const label=(a,b,text,anchor="middle",fill="#536c74")=>add("text",{x:a,y:b,fill,"font-size":11,"text-anchor":anchor},text);
+  add("rect",{x:x(year-10),y:top,width:x(year)-x(year-10),height:bottom-top,fill:"#ddf1e5"});
+  for(const v of [-.6,-.3,0,.3,.6,.9,1.2]){
+    add("line",{x1:left,x2:w-right,y1:y(v),y2:y(v),stroke:v?"#dce6e5":"#8ba3aa","stroke-dasharray":v?"3 3":"none"});
+    label(left-6,y(v)+4,signed(v,1),"end");
+  }
+  for(const t of (w<480?[1921,1950,1980,2020]:[1921,1940,1960,1980,2000,2020])) label(x(t),h-5,t);
+  const line=(points,color,dash,width)=>add("polyline",{points:points.join(" "),fill:"none",stroke:color,"stroke-width":width,
+      "stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":dash});
+  line(annual.map((a,j)=>x(first+j)+","+y(a)),"#146d78","none",2);
+  if(i!==-1) line(rows.map(q=>x(q.year)+","+y(q.means[i])),"#8061ac","1 4",2.5);
+  line(rows.map(q=>x(q.year)+","+y(q.chosen)),"#c3652e","5 4",2);
+  if(year<end) add("rect",{x:x(year),y:top,width:x(end)-x(year)+2,height:bottom-top,fill:"#fff",opacity:.6});
+  add("line",{x1:x(year),x2:x(year),y1:24,y2:bottom,stroke:"#173743","stroke-dasharray":"3 3"});
+  const tag=Math.max(left,Math.min(x(year),w-24));
+  add("rect",{x:tag-23,y:2,width:46,height:21,rx:6,fill:"#173743"});
+  label(tag,17,year,"middle","white");
+  const point=(v,fill,radius)=>add("circle",{cx:x(year),cy:y(v),r:radius,fill,stroke:"white","stroke-width":1.5});
+  if(i!==-1) point(r.means[i],"#8061ac",6.8);
+  point(r.chosen,"#c3652e",5);
+  point(r.actual,"#146d78",3.7);
+  chart.replaceChildren(pool);
+}
+function show(t){
+  year=Math.max(start,Math.min(end,t));
+  const r=rows[year-start], idx=windows.indexOf(r.choice);
+  $("year").value=$("range").value=year;
+  $("range").setAttribute("aria-valuetext",year+"년");
+  $("prev").disabled=year===start;
+  $("next").disabled=year===end;
+  $("actual-label").textContent=year+"년 관측값";
+  $("actual").replaceChildren(signed(r.actual,2),node("small","°C"));
+  $("prediction").replaceChildren(signed(r.chosen),node("small","°C"));
+  $("difference").replaceChildren(fixed(r.errors[idx]),node("small","°C"));
+  const span=(year-10)+"~"+(year-1)+"년";
+  $("period").textContent=year+"년을 예측하기 전 · "+span+" 성적";
+  $("choice").textContent="조정자의 선택은 "+method(r.choice);
+  const basis=r.choice===1 ? (year-1)+"년 관측값" : (year-r.choice)+"~"+(year-1)+"년 관측값의 평균";
+  $("reason").textContent="직전 10년간 평균 절대 오차가 "+fixed(r.prior[idx],5)+"°C로 가장 작아 "+basis+"을 썼습니다. 동점이면 짧은 기간을 택합니다.";
+  $("alternatives").replaceChildren(...windows.map((n,i)=>tr(n+"년",
+    [fixed(r.prior[i],5),signed(r.means[i]),fixed(r.errors[i])],i===idx?"chosen":"")));
+  const closest=r.closest.map(method).join(" · ");
+  $("comment").textContent="관측값을 확인한 뒤 네 방법을 비교하니 "+closest+"이 가장 가까웠습니다. "+
+    (r.closest.includes(r.choice)?"조정자의 선택과 일치합니다.":"조정자는 다른 방법을 골랐습니다.");
+  $("lookback").textContent=span+" 오차를 연도별로 확인";
+  $("history").replaceChildren(...errors.slice(year-first-10,year-first).map((values,j)=>
+    tr(String(year-10+j),values.map(v=>fixed(v)))));
+  draw();
+}
+$("year").replaceChildren(...rows.map(r=>new Option(r.year+"년",r.year)));
+$("year").onchange=e=>show(Number(e.target.value));
+$("range").oninput=e=>show(Number(e.target.value));
+$("prev").onclick=()=>show(year-1);
+$("next").onclick=()=>show(year+1);
+$("extra").onchange=e=>{
+  $("fixed").hidden=!e.target.value;
+  $("fixed").querySelector("b").textContent=method(Number(e.target.value));
+  draw();
+};
+function pick(e){
+  const pos=(e.clientX-chart.getBoundingClientRect().left-left)/(chart.clientWidth-left-right);
+  show(Math.round(first+pos*(end-first)));
+}
+chart.onpointerdown=e=>{
+  if(e.button!==0 || !e.isPrimary) return;
+  chart.setPointerCapture(e.pointerId);
+  pick(e);
+};
+chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId)) pick(e)};
+displayBlocks();
+show(year);
+if(typeof ResizeObserver==="function") new ResizeObserver(draw).observe(chart);
+else window.addEventListener("resize",draw);
+</script>
+</body>
+</html>

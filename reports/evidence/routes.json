@@ -1,0 +1,82 @@
+{
+  "archive_sha256": "90157e563115965647c0c2a83ef781c06c8ad17b635eae88eab34fdcc196e1e5",
+  "best_per_layout": {
+    "human_distance": 87878640,
+    "longer": 688,
+    "mean_reduction_pct": 18.163439,
+    "planner_distance": 69256500,
+    "shorter": 12215,
+    "tied": 277,
+    "tours": 13180
+  },
+  "by_size": {
+    "1-49": {
+      "human_distance": 5359320,
+      "longer": 185,
+      "mean_reduction_pct": 9.469598,
+      "planner_distance": 4766460,
+      "shorter": 1411,
+      "tied": 128,
+      "tours": 1724
+    },
+    "100-149": {
+      "human_distance": 35789940,
+      "longer": 48,
+      "mean_reduction_pct": 22.841979,
+      "planner_distance": 26854140,
+      "shorter": 4748,
+      "tied": 30,
+      "tours": 4826
+    },
+    "150+": {
+      "human_distance": 61742520,
+      "longer": 828,
+      "mean_reduction_pct": 16.734626,
+      "planner_distance": 49965960,
+      "shorter": 7236,
+      "tied": 95,
+      "tours": 8159
+    },
+    "50-99": {
+      "human_distance": 6338580,
+      "longer": 78,
+      "mean_reduction_pct": 14.228746,
+      "planner_distance": 5306100,
+      "shorter": 1187,
+      "tied": 39,
+      "tours": 1304
+    }
+  },
+  "criterion_met": true,
+  "excluded": {
+    "incomplete": 0,
+    "invalid_destinations": 0,
+    "open": 26,
+    "skipped_prefix": 64
+  },
+  "nearest_only": {
+    "human_distance": 109230360,
+    "longer": 3155,
+    "mean_reduction_pct": 11.949218,
+    "planner_distance": 92404260,
+    "shorter": 12524,
+    "tied": 334,
+    "tours": 16013
+  },
+  "per_identifier": {
+    "identifiers": 164,
+    "mean_reduction_pct": 11.212585
+  },
+  "primary": {
+    "human_distance": 109230360,
+    "longer": 1139,
+    "mean_reduction_pct": 17.589026,
+    "planner_distance": 86892660,
+    "shorter": 14582,
+    "tied": 292,
+    "tours": 16013
+  },
+  "protocol_commit": "ec10756ae5ee22aa94da79b1f29c3ec19bdc67f0",
+  "rows": 16103,
+  "source": "https://github.com/dculibrk/pathgame/blob/a9c0ce12f17e0ad034fd629a13e55dd584cb63fb/data%2Bscripts/game_data.zip"
+}

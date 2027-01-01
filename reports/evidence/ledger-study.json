@@ -1,0 +1,7780 @@
+{
+  "protocol_commit": "6b3006197d5fa9983ff9d93b8cb3b0ab36b159ab",
+  "criterion_met": false,
+  "cohorts": [
+    {
+      "first_seed": 40001,
+      "comparisons": {
+        "private_logs": {
+          "pairs": 64,
+          "improved": 13,
+          "tied": 51,
+          "worse": 0,
+          "mean_gain": 0.484375,
+          "sign_p": 0.000244140625,
+          "result": "supports",
+          "passes": true
+        },
+        "original": {
+          "pairs": 64,
+          "improved": 23,
+          "tied": 23,
+          "worse": 18,
+          "mean_gain": 0.890625,
+          "sign_p": 0.5327092552361137,
+          "result": "inconclusive",
+          "passes": false
+        }
+      },
+      "arms": {
+        "coordinated": {
+          "mean_wait": 2.65625,
+          "misses": 0,
+          "mean_repeats": 282.171875,
+          "mean_final_solved": 63.78125
+        },
+        "private_logs": {
+          "mean_wait": 3.140625,
+          "misses": 1,
+          "mean_repeats": 2273.59375,
+          "mean_final_solved": 59.921875
+        },
+        "original": {
+          "mean_wait": 3.546875,
+          "misses": 4,
+          "mean_repeats": 3362.296875,
+          "mean_final_solved": 55.015625
+        }
+      },
+      "observations": [
+        {
+          "seed": 40001,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              29,
+              33,
+              39,
+              44,
+              47,
+              51,
+              58,
+              58,
+              59,
+              62
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              15,
+              19,
+              27,
+              31,
+              32,
+              36,
+              39,
+              41,
+              43,
+              45,
+              46,
+              50
+            ],
+            "repeats": 2493
+          },
+          "original": {
+            "first_hit": 8,
+            "wait": 7,
+            "solved": [
+              15,
+              22,
+              29,
+              29,
+              31,
+              31,
+              31,
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "repeats": 3675
+          }
+        },
+        {
+          "seed": 40002,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              21,
+              28,
+              33,
+              39,
+              46,
+              51,
+              53,
+              55,
+              57,
+              59,
+              59,
+              61
+            ],
+            "repeats": 176
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              21,
+              28,
+              33,
+              39,
+              43,
+              45,
+              46,
+              47,
+              48,
+              49,
+              49,
+              49
+            ],
+            "repeats": 2262
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              21,
+              27,
+              30,
+              34,
+              38,
+              39,
+              41,
+              42,
+              42,
+              44,
+              44,
+              44
+            ],
+            "repeats": 3484
+          }
+        },
+        {
+          "seed": 40003,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              27,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              27,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2232
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              15,
+              25,
+              34,
+              42,
+              47,
+              51,
+              52,
+              52,
+              53,
+              57,
+              60,
+              61
+            ],
+            "repeats": 3275
+          }
+        },
+        {
+          "seed": 40004,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              20,
+              26,
+              30,
+              33,
+              35,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 455
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              20,
+              26,
+              30,
+              33,
+              35,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2276
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              27,
+              33,
+              36,
+              42,
+              52,
+              54,
+              57,
+              57,
+              57,
+              61,
+              64
+            ],
+            "repeats": 3329
+          }
+        },
+        {
+          "seed": 40005,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              28,
+              34,
+              41,
+              49,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 182
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              28,
+              34,
+              41,
+              49,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2126
+          },
+          "original": {
+            "first_hit": 2,
+            "wait": 1,
+            "solved": [
+              20,
+              32,
+              39,
+              44,
+              48,
+              49,
+              55,
+              56,
+              59,
+              63,
+              64,
+              64
+            ],
+            "repeats": 3200
+          }
+        },
+        {
+          "seed": 40006,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              25,
+              30,
+              35,
+              39,
+              46,
+              54,
+              61,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 170
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              19,
+              24,
+              28,
+              31,
+              33,
+              34,
+              36,
+              40,
+              41,
+              41,
+              42,
+              44
+            ],
+            "repeats": 2572
+          },
+          "original": {
+            "first_hit": 7,
+            "wait": 6,
+            "solved": [
+              19,
+              24,
+              29,
+              29,
+              29,
+              31,
+              33,
+              34,
+              34,
+              35,
+              36,
+              37
+            ],
+            "repeats": 3608
+          }
+        },
+        {
+          "seed": 40007,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              28,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 320
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              28,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2190
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              30,
+              36,
+              41,
+              44,
+              50,
+              50,
+              50,
+              53,
+              54,
+              59
+            ],
+            "repeats": 3310
+          }
+        },
+        {
+          "seed": 40008,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 192
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2151
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              29,
+              35,
+              42,
+              48,
+              50,
+              51,
+              52,
+              55,
+              59,
+              59,
+              63
+            ],
+            "repeats": 3278
+          }
+        },
+        {
+          "seed": 40009,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              24,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 320
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              24,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2240
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              26,
+              31,
+              36,
+              40,
+              44,
+              49,
+              52,
+              57,
+              63,
+              63,
+              63
+            ],
+            "repeats": 3245
+          }
+        },
+        {
+          "seed": 40010,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              21,
+              27,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              21,
+              27,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2213
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              14,
+              27,
+              35,
+              39,
+              42,
+              42,
+              45,
+              49,
+              53,
+              56,
+              57,
+              60
+            ],
+            "repeats": 3268
+          }
+        },
+        {
+          "seed": 40011,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 169
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2171
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              31,
+              36,
+              43,
+              45,
+              45,
+              47,
+              53,
+              53,
+              55,
+              57,
+              57
+            ],
+            "repeats": 3291
+          }
+        },
+        {
+          "seed": 40012,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              26,
+              33,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 166
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              26,
+              33,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2145
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              27,
+              36,
+              41,
+              43,
+              47,
+              52,
+              55,
+              56,
+              56,
+              58,
+              63
+            ],
+            "repeats": 3280
+          }
+        },
+        {
+          "seed": 40013,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              27,
+              34,
+              39,
+              45,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 177
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              27,
+              34,
+              39,
+              45,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2166
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              25,
+              32,
+              35,
+              37,
+              41,
+              52,
+              59,
+              60,
+              60,
+              60,
+              64
+            ],
+            "repeats": 3225
+          }
+        },
+        {
+          "seed": 40014,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              13,
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 512
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              13,
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2248
+          },
+          "original": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              13,
+              23,
+              24,
+              27,
+              30,
+              32,
+              37,
+              46,
+              51,
+              56,
+              62,
+              62
+            ],
+            "repeats": 3283
+          }
+        },
+        {
+          "seed": 40015,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              21,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 380
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              21,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2214
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              18,
+              20,
+              25,
+              31,
+              35,
+              37,
+              42,
+              46,
+              50,
+              53,
+              56,
+              61
+            ],
+            "repeats": 3328
+          }
+        },
+        {
+          "seed": 40016,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              23,
+              29,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              23,
+              29,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2170
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              29,
+              36,
+              40,
+              45,
+              49,
+              51,
+              55,
+              59,
+              60,
+              63,
+              63
+            ],
+            "repeats": 3230
+          }
+        },
+        {
+          "seed": 40017,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              20,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              20,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2236
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              15,
+              24,
+              32,
+              42,
+              43,
+              48,
+              52,
+              53,
+              54,
+              55,
+              58,
+              61
+            ],
+            "repeats": 3293
+          }
+        },
+        {
+          "seed": 40018,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              17,
+              19,
+              25,
+              28,
+              30,
+              33,
+              35,
+              38,
+              42,
+              44,
+              44,
+              45
+            ],
+            "repeats": 2539
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              17,
+              21,
+              23,
+              23,
+              24,
+              25,
+              25,
+              25,
+              25,
+              25,
+              25,
+              26
+            ],
+            "repeats": 3810
+          }
+        },
+        {
+          "seed": 40019,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              22,
+              27,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              14,
+              20,
+              23,
+              27,
+              34,
+              40,
+              47,
+              55,
+              63,
+              63,
+              63,
+              63
+            ],
+            "repeats": 2355
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              14,
+              19,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              29,
+              30,
+              30,
+              30
+            ],
+            "repeats": 3757
+          }
+        },
+        {
+          "seed": 40020,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 512
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2251
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              14,
+              18,
+              27,
+              31,
+              39,
+              47,
+              49,
+              55,
+              57,
+              58,
+              62,
+              63
+            ],
+            "repeats": 3281
+          }
+        },
+        {
+          "seed": 40021,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              21,
+              27,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              21,
+              27,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2206
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              28,
+              32,
+              37,
+              40,
+              41,
+              48,
+              50,
+              54,
+              58,
+              59,
+              62
+            ],
+            "repeats": 3259
+          }
+        },
+        {
+          "seed": 40022,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              31,
+              38,
+              46,
+              52,
+              59,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              31,
+              38,
+              46,
+              52,
+              59,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2177
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              15,
+              27,
+              36,
+              40,
+              41,
+              42,
+              49,
+              55,
+              63,
+              64,
+              64,
+              64
+            ],
+            "repeats": 3225
+          }
+        },
+        {
+          "seed": 40023,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              37,
+              42,
+              49,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 183
+          },
+          "private_logs": {
+            "first_hit": 8,
+            "wait": 7,
+            "solved": [
+              17,
+              22,
+              25,
+              26,
+              26,
+              28,
+              30,
+              34,
+              38,
+              42,
+              47,
+              49
+            ],
+            "repeats": 2722
+          },
+          "original": {
+            "first_hit": 10,
+            "wait": 9,
+            "solved": [
+              17,
+              24,
+              25,
+              27,
+              29,
+              29,
+              29,
+              29,
+              29,
+              33,
+              33,
+              33
+            ],
+            "repeats": 3693
+          }
+        },
+        {
+          "seed": 40024,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              23,
+              29,
+              35,
+              43,
+              47,
+              52,
+              58,
+              61,
+              64,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              19,
+              20,
+              24,
+              29,
+              32,
+              37,
+              43,
+              49,
+              55,
+              58,
+              58,
+              58
+            ],
+            "repeats": 2363
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              19,
+              23,
+              23,
+              24,
+              26,
+              27,
+              28,
+              28,
+              28,
+              28,
+              29,
+              30
+            ],
+            "repeats": 3738
+          }
+        },
+        {
+          "seed": 40025,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 380
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2234
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              23,
+              30,
+              35,
+              37,
+              38,
+              41,
+              47,
+              52,
+              55,
+              57,
+              58
+            ],
+            "repeats": 3299
+          }
+        },
+        {
+          "seed": 40026,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              26,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 174
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              26,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2160
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              27,
+              32,
+              36,
+              42,
+              44,
+              49,
+              52,
+              55,
+              55,
+              56,
+              56
+            ],
+            "repeats": 3246
+          }
+        },
+        {
+          "seed": 40027,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2234
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              15,
+              20,
+              32,
+              41,
+              44,
+              51,
+              56,
+              57,
+              58,
+              62,
+              63,
+              64
+            ],
+            "repeats": 3297
+          }
+        },
+        {
+          "seed": 40028,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 163
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2134
+          },
+          "original": {
+            "first_hit": 2,
+            "wait": 1,
+            "solved": [
+              20,
+              32,
+              34,
+              38,
+              44,
+              49,
+              54,
+              60,
+              63,
+              63,
+              64,
+              64
+            ],
+            "repeats": 3243
+          }
+        },
+        {
+          "seed": 40029,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 192
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2144
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              25,
+              37,
+              44,
+              49,
+              51,
+              57,
+              59,
+              62,
+              62,
+              64,
+              64
+            ],
+            "repeats": 3176
+          }
+        },
+        {
+          "seed": 40030,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              20,
+              25,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 320
+          },
+          "private_logs": {
+            "first_hit": 8,
+            "wait": 7,
+            "solved": [
+              20,
+              24,
+              24,
+              25,
+              27,
+              28,
+              31,
+              34,
+              36,
+              38,
+              39,
+              40
+            ],
+            "repeats": 2763
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              20,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              25,
+              26
+            ],
+            "repeats": 3824
+          }
+        },
+        {
+          "seed": 40031,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              22,
+              28,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              22,
+              28,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2219
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              23,
+              27,
+              34,
+              40,
+              43,
+              47,
+              52,
+              55,
+              61,
+              63,
+              64
+            ],
+            "repeats": 3254
+          }
+        },
+        {
+          "seed": 40032,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 170
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2135
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              24,
+              31,
+              41,
+              45,
+              50,
+              55,
+              59,
+              59,
+              62,
+              63,
+              63
+            ],
+            "repeats": 3244
+          }
+        },
+        {
+          "seed": 40033,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              36,
+              41,
+              47,
+              53,
+              59,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 188
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2162
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              23,
+              34,
+              38,
+              46,
+              50,
+              52,
+              56,
+              58,
+              60,
+              63,
+              63
+            ],
+            "repeats": 3242
+          }
+        },
+        {
+          "seed": 40034,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              30,
+              36,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              30,
+              36,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2191
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              24,
+              32,
+              36,
+              36,
+              39,
+              43,
+              48,
+              52,
+              56,
+              59,
+              59
+            ],
+            "repeats": 3283
+          }
+        },
+        {
+          "seed": 40035,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              20,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 512
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              20,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2244
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              22,
+              31,
+              34,
+              38,
+              43,
+              48,
+              54,
+              56,
+              58,
+              60,
+              63
+            ],
+            "repeats": 3312
+          }
+        },
+        {
+          "seed": 40036,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              30,
+              37,
+              45,
+              52,
+              58,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              30,
+              37,
+              45,
+              52,
+              58,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2171
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              27,
+              32,
+              39,
+              46,
+              49,
+              53,
+              55,
+              57,
+              61,
+              64,
+              64
+            ],
+            "repeats": 3193
+          }
+        },
+        {
+          "seed": 40037,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2220
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              30,
+              35,
+              37,
+              38,
+              38,
+              39,
+              46,
+              49,
+              51,
+              56
+            ],
+            "repeats": 3381
+          }
+        },
+        {
+          "seed": 40038,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              21,
+              28,
+              33,
+              40,
+              47,
+              50,
+              56,
+              58,
+              59,
+              59,
+              61
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              21,
+              27,
+              33,
+              39,
+              46,
+              49,
+              52,
+              52,
+              52,
+              53,
+              54
+            ],
+            "repeats": 2187
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              18,
+              20,
+              22,
+              27,
+              32,
+              34,
+              41,
+              43,
+              44,
+              44,
+              46,
+              48
+            ],
+            "repeats": 3449
+          }
+        },
+        {
+          "seed": 40039,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 190
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2155
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              28,
+              34,
+              40,
+              44,
+              47,
+              48,
+              52,
+              55,
+              60,
+              60,
+              60
+            ],
+            "repeats": 3247
+          }
+        },
+        {
+          "seed": 40040,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 164
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2147
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              22,
+              27,
+              34,
+              39,
+              42,
+              45,
+              45,
+              45,
+              45,
+              52,
+              56
+            ],
+            "repeats": 3361
+          }
+        },
+        {
+          "seed": 40041,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              29,
+              34,
+              39,
+              44,
+              49,
+              53,
+              57,
+              58,
+              59,
+              61
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 8,
+            "wait": 7,
+            "solved": [
+              16,
+              20,
+              24,
+              27,
+              28,
+              29,
+              31,
+              33,
+              37,
+              38,
+              40,
+              45
+            ],
+            "repeats": 2748
+          },
+          "original": {
+            "first_hit": 8,
+            "wait": 7,
+            "solved": [
+              16,
+              24,
+              26,
+              27,
+              28,
+              28,
+              28,
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "repeats": 3707
+          }
+        },
+        {
+          "seed": 40042,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 175
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2143
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              28,
+              34,
+              43,
+              48,
+              55,
+              60,
+              61,
+              63,
+              63,
+              63,
+              64
+            ],
+            "repeats": 3199
+          }
+        },
+        {
+          "seed": 40043,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 182
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2147
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              24,
+              30,
+              37,
+              44,
+              51,
+              56,
+              61,
+              61,
+              64,
+              64,
+              64
+            ],
+            "repeats": 3211
+          }
+        },
+        {
+          "seed": 40044,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              30,
+              36,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              30,
+              36,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2195
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              24,
+              29,
+              34,
+              35,
+              36,
+              42,
+              52,
+              53,
+              55,
+              56,
+              57
+            ],
+            "repeats": 3337
+          }
+        },
+        {
+          "seed": 40045,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 179
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2122
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              25,
+              31,
+              35,
+              41,
+              45,
+              45,
+              47,
+              50,
+              54,
+              56,
+              56
+            ],
+            "repeats": 3341
+          }
+        },
+        {
+          "seed": 40046,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 176
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2150
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              26,
+              30,
+              37,
+              40,
+              46,
+              52,
+              58,
+              62,
+              62,
+              62,
+              62
+            ],
+            "repeats": 3244
+          }
+        },
+        {
+          "seed": 40047,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 512
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              14,
+              17,
+              24,
+              31,
+              36,
+              39,
+              43,
+              46,
+              46,
+              46,
+              46,
+              46
+            ],
+            "repeats": 2322
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              14,
+              24,
+              30,
+              31,
+              33,
+              36,
+              38,
+              43,
+              44,
+              45,
+              45,
+              45
+            ],
+            "repeats": 3494
+          }
+        },
+        {
+          "seed": 40048,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 175
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2153
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              24,
+              31,
+              33,
+              37,
+              43,
+              48,
+              52,
+              58,
+              63,
+              64,
+              64
+            ],
+            "repeats": 3196
+          }
+        },
+        {
+          "seed": 40049,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              22,
+              29,
+              36,
+              42,
+              47,
+              52,
+              56,
+              57,
+              58,
+              60,
+              62,
+              63
+            ],
+            "repeats": 175
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              22,
+              28,
+              33,
+              39,
+              44,
+              49,
+              53,
+              54,
+              55,
+              55,
+              55,
+              55
+            ],
+            "repeats": 2154
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              22,
+              29,
+              35,
+              42,
+              45,
+              45,
+              49,
+              50,
+              50,
+              51,
+              53,
+              53
+            ],
+            "repeats": 3402
+          }
+        },
+        {
+          "seed": 40050,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 177
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2159
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              26,
+              31,
+              34,
+              41,
+              50,
+              54,
+              58,
+              60,
+              61,
+              61,
+              61
+            ],
+            "repeats": 3287
+          }
+        },
+        {
+          "seed": 40051,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              22,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              22,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2242
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              37,
+              43,
+              49,
+              50,
+              52,
+              55,
+              58,
+              58,
+              59
+            ],
+            "repeats": 3328
+          }
+        },
+        {
+          "seed": 40052,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              21,
+              28,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              21,
+              28,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2212
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              29,
+              30,
+              43,
+              43,
+              48,
+              51,
+              52,
+              54,
+              58,
+              58,
+              60
+            ],
+            "repeats": 3260
+          }
+        },
+        {
+          "seed": 40053,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              13,
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              13,
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2226
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              13,
+              24,
+              32,
+              37,
+              41,
+              41,
+              42,
+              43,
+              48,
+              53,
+              59,
+              59
+            ],
+            "repeats": 3314
+          }
+        },
+        {
+          "seed": 40054,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              39,
+              46,
+              51,
+              59,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 173
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              39,
+              46,
+              51,
+              59,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2167
+          },
+          "original": {
+            "first_hit": 2,
+            "wait": 1,
+            "solved": [
+              19,
+              34,
+              44,
+              46,
+              50,
+              56,
+              61,
+              62,
+              63,
+              63,
+              63,
+              63
+            ],
+            "repeats": 3178
+          }
+        },
+        {
+          "seed": 40055,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              30,
+              34,
+              40,
+              47,
+              49,
+              53,
+              56,
+              59,
+              61,
+              62
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              22,
+              28,
+              32,
+              36,
+              37,
+              38,
+              40,
+              43,
+              43,
+              43,
+              44
+            ],
+            "repeats": 2503
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              29,
+              34,
+              36,
+              36,
+              36,
+              36,
+              36,
+              36,
+              36,
+              36
+            ],
+            "repeats": 3596
+          }
+        },
+        {
+          "seed": 40056,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              29,
+              37,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              29,
+              36,
+              40,
+              47,
+              55,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2205
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              24,
+              29,
+              33,
+              35,
+              42,
+              50,
+              58,
+              60,
+              62,
+              62,
+              62
+            ],
+            "repeats": 3207
+          }
+        },
+        {
+          "seed": 40057,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              29,
+              33,
+              39,
+              44,
+              46,
+              50,
+              56,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 174
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              20,
+              25,
+              29,
+              34,
+              39,
+              39,
+              39,
+              41,
+              41,
+              41,
+              42,
+              44
+            ],
+            "repeats": 2510
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              25,
+              32,
+              33,
+              38,
+              38,
+              38,
+              38,
+              38,
+              38,
+              39,
+              39
+            ],
+            "repeats": 3585
+          }
+        },
+        {
+          "seed": 40058,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              21,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 320
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              21,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2240
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              21,
+              28,
+              33,
+              40,
+              42,
+              43,
+              49,
+              55,
+              60,
+              60,
+              64
+            ],
+            "repeats": 3310
+          }
+        },
+        {
+          "seed": 40059,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              20,
+              27,
+              32,
+              40,
+              46,
+              48,
+              52,
+              59,
+              64,
+              64,
+              64
+            ],
+            "repeats": 368
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2205
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              15,
+              21,
+              32,
+              34,
+              36,
+              37,
+              37,
+              37,
+              37,
+              37,
+              37,
+              37
+            ],
+            "repeats": 3612
+          }
+        },
+        {
+          "seed": 40060,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 527
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              15,
+              17,
+              24,
+              31,
+              39,
+              47,
+              55,
+              63,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2247
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              18,
+              25,
+              33,
+              38,
+              40,
+              47,
+              50,
+              50,
+              54,
+              60,
+              60
+            ],
+            "repeats": 3341
+          }
+        },
+        {
+          "seed": 40061,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 175
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2167
+          },
+          "original": {
+            "first_hit": 2,
+            "wait": 1,
+            "solved": [
+              19,
+              34,
+              37,
+              40,
+              41,
+              48,
+              52,
+              52,
+              53,
+              55,
+              55,
+              59
+            ],
+            "repeats": 3316
+          }
+        },
+        {
+          "seed": 40062,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              30,
+              35,
+              38,
+              44,
+              50,
+              56,
+              62,
+              64,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              17,
+              21,
+              25,
+              30,
+              33,
+              36,
+              39,
+              41,
+              42,
+              43,
+              45,
+              46
+            ],
+            "repeats": 2498
+          },
+          "original": {
+            "first_hit": 8,
+            "wait": 7,
+            "solved": [
+              17,
+              21,
+              24,
+              26,
+              26,
+              29,
+              31,
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "repeats": 3631
+          }
+        },
+        {
+          "seed": 40063,
+          "coordinated": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              16,
+              21,
+              26,
+              31,
+              36,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 399
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              16,
+              21,
+              26,
+              31,
+              36,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2322
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              28,
+              31,
+              33,
+              34,
+              39,
+              44,
+              50,
+              55,
+              59,
+              61,
+              63
+            ],
+            "repeats": 3266
+          }
+        },
+        {
+          "seed": 40064,
+          "coordinated": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              17,
+              21,
+              27,
+              30,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 540
+          },
+          "private_logs": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              17,
+              21,
+              26,
+              27,
+              28,
+              28,
+              28,
+              28,
+              28,
+              28,
+              29,
+              31
+            ],
+            "repeats": 3255
+          },
+          "original": {
+            "first_hit": 8,
+            "wait": 7,
+            "solved": [
+              17,
+              22,
+              25,
+              28,
+              29,
+              29,
+              31,
+              34,
+              43,
+              46,
+              54,
+              56
+            ],
+            "repeats": 3409
+          }
+        }
+      ]
+    },
+    {
+      "first_seed": 50001,
+      "comparisons": {
+        "private_logs": {
+          "pairs": 64,
+          "improved": 16,
+          "tied": 48,
+          "worse": 0,
+          "mean_gain": 0.53125,
+          "sign_p": 3.0517578125e-05,
+          "result": "supports",
+          "passes": true
+        },
+        "original": {
+          "pairs": 64,
+          "improved": 26,
+          "tied": 27,
+          "worse": 11,
+          "mean_gain": 1.578125,
+          "sign_p": 0.020073851919732988,
+          "result": "inconclusive",
+          "passes": false
+        }
+      },
+      "arms": {
+        "coordinated": {
+          "mean_wait": 2.71875,
+          "misses": 0,
+          "mean_repeats": 288.25,
+          "mean_final_solved": 63.546875
+        },
+        "private_logs": {
+          "mean_wait": 3.25,
+          "misses": 0,
+          "mean_repeats": 2329.109375,
+          "mean_final_solved": 57.8125
+        },
+        "original": {
+          "mean_wait": 4.296875,
+          "misses": 7,
+          "mean_repeats": 3396.25,
+          "mean_final_solved": 52.0
+        }
+      },
+      "observations": [
+        {
+          "seed": 50001,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2242
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              29,
+              35,
+              44,
+              48,
+              54,
+              56,
+              59,
+              62,
+              63,
+              63
+            ],
+            "repeats": 3255
+          }
+        },
+        {
+          "seed": 50002,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              21,
+              28,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 177
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              21,
+              28,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2165
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              21,
+              31,
+              38,
+              46,
+              52,
+              56,
+              58,
+              59,
+              60,
+              60,
+              60,
+              60
+            ],
+            "repeats": 3253
+          }
+        },
+        {
+          "seed": 50003,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              12,
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 512
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              12,
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2241
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              12,
+              19,
+              26,
+              32,
+              39,
+              42,
+              46,
+              49,
+              49,
+              54,
+              56,
+              60
+            ],
+            "repeats": 3323
+          }
+        },
+        {
+          "seed": 50004,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2231
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              15,
+              23,
+              27,
+              30,
+              33,
+              38,
+              42,
+              47,
+              52,
+              54,
+              55,
+              58
+            ],
+            "repeats": 3292
+          }
+        },
+        {
+          "seed": 50005,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              23,
+              28,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 240
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              23,
+              28,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2222
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              27,
+              34,
+              37,
+              41,
+              46,
+              48,
+              51,
+              55,
+              57,
+              57,
+              57
+            ],
+            "repeats": 3361
+          }
+        },
+        {
+          "seed": 50006,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              29,
+              36,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              29,
+              36,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2207
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              26,
+              32,
+              37,
+              39,
+              39,
+              39,
+              44,
+              50,
+              55,
+              57,
+              60
+            ],
+            "repeats": 3268
+          }
+        },
+        {
+          "seed": 50007,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              25,
+              33,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              25,
+              33,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2231
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              28,
+              31,
+              41,
+              48,
+              55,
+              59,
+              61,
+              61,
+              62,
+              63,
+              64
+            ],
+            "repeats": 3219
+          }
+        },
+        {
+          "seed": 50008,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              23,
+              27,
+              32,
+              40,
+              47,
+              54,
+              60,
+              61,
+              62,
+              64,
+              64
+            ],
+            "repeats": 320
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              16,
+              22,
+              25,
+              29,
+              32,
+              33,
+              36,
+              37,
+              41,
+              44,
+              45,
+              46
+            ],
+            "repeats": 2520
+          },
+          "original": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              16,
+              21,
+              26,
+              27,
+              31,
+              35,
+              36,
+              38,
+              38,
+              44,
+              44,
+              44
+            ],
+            "repeats": 3470
+          }
+        },
+        {
+          "seed": 50009,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              26,
+              34,
+              37,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 180
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              26,
+              34,
+              37,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2217
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              33,
+              35,
+              36,
+              39,
+              42,
+              44,
+              48,
+              52,
+              56,
+              58
+            ],
+            "repeats": 3332
+          }
+        },
+        {
+          "seed": 50010,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 527
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2233
+          },
+          "original": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              14,
+              20,
+              22,
+              25,
+              29,
+              33,
+              36,
+              40,
+              43,
+              49,
+              55,
+              57
+            ],
+            "repeats": 3393
+          }
+        },
+        {
+          "seed": 50011,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              24,
+              30,
+              36,
+              40,
+              43,
+              47,
+              50,
+              53,
+              57,
+              64,
+              64
+            ],
+            "repeats": 180
+          },
+          "private_logs": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              17,
+              21,
+              23,
+              28,
+              31,
+              32,
+              33,
+              33,
+              33,
+              33,
+              33,
+              34
+            ],
+            "repeats": 2964
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              17,
+              25,
+              27,
+              28,
+              29,
+              29,
+              29,
+              29,
+              29,
+              29,
+              29,
+              29
+            ],
+            "repeats": 3723
+          }
+        },
+        {
+          "seed": 50012,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 182
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2146
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              19,
+              26,
+              29,
+              29,
+              34,
+              37,
+              42,
+              49,
+              56,
+              57,
+              60,
+              64
+            ],
+            "repeats": 3260
+          }
+        },
+        {
+          "seed": 50013,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 163
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2140
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              31,
+              40,
+              45,
+              51,
+              55,
+              57,
+              61,
+              63,
+              63,
+              63,
+              64
+            ],
+            "repeats": 3181
+          }
+        },
+        {
+          "seed": 50014,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 185
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2141
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              26,
+              33,
+              43,
+              48,
+              54,
+              57,
+              60,
+              62,
+              63,
+              63,
+              63
+            ],
+            "repeats": 3159
+          }
+        },
+        {
+          "seed": 50015,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2189
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              20,
+              26,
+              34,
+              39,
+              50,
+              56,
+              60,
+              62,
+              62,
+              62,
+              62
+            ],
+            "repeats": 3295
+          }
+        },
+        {
+          "seed": 50016,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              22,
+              27,
+              31,
+              39,
+              44,
+              48,
+              53,
+              57,
+              59,
+              64,
+              64,
+              64
+            ],
+            "repeats": 178
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              22,
+              25,
+              29,
+              33,
+              33,
+              34,
+              36,
+              38,
+              41,
+              45,
+              47,
+              49
+            ],
+            "repeats": 2507
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              22,
+              28,
+              32,
+              32,
+              34,
+              34,
+              34,
+              34,
+              35,
+              36,
+              36,
+              37
+            ],
+            "repeats": 3589
+          }
+        },
+        {
+          "seed": 50017,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              25,
+              31,
+              38,
+              44,
+              50,
+              53,
+              56,
+              58,
+              64,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              24,
+              29,
+              33,
+              35,
+              38,
+              38,
+              41,
+              44,
+              46,
+              50,
+              53
+            ],
+            "repeats": 2434
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              24,
+              31,
+              32,
+              32,
+              33,
+              33,
+              33,
+              33,
+              33,
+              33,
+              33
+            ],
+            "repeats": 3663
+          }
+        },
+        {
+          "seed": 50018,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              25,
+              30,
+              38,
+              44,
+              50,
+              54,
+              57,
+              58,
+              59,
+              61,
+              64
+            ],
+            "repeats": 174
+          },
+          "private_logs": {
+            "first_hit": 7,
+            "wait": 6,
+            "solved": [
+              18,
+              22,
+              25,
+              28,
+              29,
+              31,
+              33,
+              35,
+              41,
+              48,
+              56,
+              64
+            ],
+            "repeats": 2697
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              18,
+              22,
+              25,
+              26,
+              26,
+              26,
+              26,
+              26,
+              26,
+              27,
+              27,
+              27
+            ],
+            "repeats": 3782
+          }
+        },
+        {
+          "seed": 50019,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              27,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              27,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2211
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              16,
+              20,
+              23,
+              29,
+              33,
+              38,
+              51,
+              56,
+              60,
+              61,
+              62,
+              64
+            ],
+            "repeats": 3244
+          }
+        },
+        {
+          "seed": 50020,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              19,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              19,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2238
+          },
+          "original": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              15,
+              22,
+              27,
+              28,
+              31,
+              35,
+              46,
+              52,
+              57,
+              60,
+              63,
+              64
+            ],
+            "repeats": 3266
+          }
+        },
+        {
+          "seed": 50021,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 189
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2172
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              29,
+              38,
+              46,
+              52,
+              53,
+              53,
+              53,
+              56,
+              58,
+              58,
+              58
+            ],
+            "repeats": 3274
+          }
+        },
+        {
+          "seed": 50022,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              23,
+              29,
+              36,
+              42,
+              47,
+              52,
+              55,
+              56,
+              57,
+              58,
+              60
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              18,
+              22,
+              27,
+              29,
+              32,
+              33,
+              35,
+              37,
+              40,
+              41,
+              43,
+              44
+            ],
+            "repeats": 2610
+          },
+          "original": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              18,
+              23,
+              27,
+              30,
+              30,
+              33,
+              34,
+              35,
+              35,
+              35,
+              35,
+              35
+            ],
+            "repeats": 3575
+          }
+        },
+        {
+          "seed": 50023,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 183
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2157
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              27,
+              36,
+              43,
+              45,
+              47,
+              49,
+              52,
+              54,
+              54,
+              55,
+              55
+            ],
+            "repeats": 3323
+          }
+        },
+        {
+          "seed": 50024,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              29,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              29,
+              34,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2186
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              26,
+              31,
+              36,
+              40,
+              44,
+              47,
+              49,
+              50,
+              55,
+              60,
+              63
+            ],
+            "repeats": 3281
+          }
+        },
+        {
+          "seed": 50025,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              20,
+              26,
+              31,
+              38,
+              45,
+              50,
+              51,
+              53,
+              55,
+              56,
+              61,
+              64
+            ],
+            "repeats": 179
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              20,
+              26,
+              31,
+              37,
+              43,
+              47,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ],
+            "repeats": 2251
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              29,
+              35,
+              38,
+              39,
+              40,
+              42,
+              45,
+              46,
+              46,
+              46,
+              46
+            ],
+            "repeats": 3467
+          }
+        },
+        {
+          "seed": 50026,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              25,
+              27,
+              33,
+              36,
+              39,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64
+            ],
+            "repeats": 572
+          },
+          "private_logs": {
+            "first_hit": 7,
+            "wait": 6,
+            "solved": [
+              17,
+              25,
+              26,
+              28,
+              30,
+              31,
+              33,
+              34,
+              35,
+              36,
+              38,
+              44
+            ],
+            "repeats": 2784
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              25,
+              30,
+              35,
+              37,
+              37,
+              38,
+              38,
+              38,
+              38,
+              38,
+              38
+            ],
+            "repeats": 3552
+          }
+        },
+        {
+          "seed": 50027,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              20,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 512
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              20,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2211
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              25,
+              29,
+              38,
+              41,
+              44,
+              50,
+              53,
+              57,
+              59,
+              61,
+              63
+            ],
+            "repeats": 3229
+          }
+        },
+        {
+          "seed": 50028,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 192
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2144
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              25,
+              31,
+              41,
+              44,
+              47,
+              49,
+              54,
+              56,
+              58,
+              59,
+              62
+            ],
+            "repeats": 3308
+          }
+        },
+        {
+          "seed": 50029,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 181
+          },
+          "private_logs": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              18,
+              20,
+              22,
+              26,
+              30,
+              33,
+              33,
+              33,
+              35,
+              39,
+              45,
+              47
+            ],
+            "repeats": 2710
+          },
+          "original": {
+            "first_hit": 8,
+            "wait": 7,
+            "solved": [
+              18,
+              21,
+              21,
+              22,
+              24,
+              28,
+              30,
+              32,
+              36,
+              40,
+              41,
+              43
+            ],
+            "repeats": 3502
+          }
+        },
+        {
+          "seed": 50030,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              18,
+              24,
+              32,
+              38,
+              44,
+              49,
+              54,
+              56,
+              56,
+              56,
+              57
+            ],
+            "repeats": 512
+          },
+          "private_logs": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              14,
+              16,
+              22,
+              27,
+              30,
+              32,
+              32,
+              33,
+              37,
+              39,
+              41,
+              42
+            ],
+            "repeats": 2700
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              14,
+              19,
+              24,
+              25,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              28
+            ],
+            "repeats": 3764
+          }
+        },
+        {
+          "seed": 50031,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              14,
+              19,
+              26,
+              33,
+              39,
+              45,
+              49,
+              51,
+              52,
+              53,
+              55,
+              58
+            ],
+            "repeats": 639
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              14,
+              18,
+              25,
+              28,
+              32,
+              35,
+              38,
+              40,
+              42,
+              44,
+              46,
+              46
+            ],
+            "repeats": 2482
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              14,
+              21,
+              24,
+              31,
+              33,
+              33,
+              33,
+              33,
+              33,
+              33,
+              33,
+              33
+            ],
+            "repeats": 3638
+          }
+        },
+        {
+          "seed": 50032,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              23,
+              29,
+              37,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              23,
+              29,
+              37,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2206
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              27,
+              34,
+              38,
+              40,
+              42,
+              45,
+              48,
+              56,
+              60,
+              60,
+              60
+            ],
+            "repeats": 3223
+          }
+        },
+        {
+          "seed": 50033,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              23,
+              27,
+              32,
+              40,
+              48,
+              54,
+              60,
+              60,
+              60,
+              60,
+              62
+            ],
+            "repeats": 320
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              27,
+              32,
+              38,
+              45,
+              51,
+              56,
+              56,
+              57,
+              58,
+              58
+            ],
+            "repeats": 2189
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              25,
+              31,
+              37,
+              41,
+              46,
+              49,
+              50,
+              50,
+              51,
+              51,
+              51
+            ],
+            "repeats": 3338
+          }
+        },
+        {
+          "seed": 50034,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2217
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              16,
+              23,
+              27,
+              31,
+              33,
+              39,
+              44,
+              51,
+              55,
+              56,
+              59,
+              63
+            ],
+            "repeats": 3273
+          }
+        },
+        {
+          "seed": 50035,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              30,
+              36,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              30,
+              36,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2231
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              24,
+              31,
+              34,
+              37,
+              42,
+              43,
+              49,
+              50,
+              54,
+              59,
+              62
+            ],
+            "repeats": 3310
+          }
+        },
+        {
+          "seed": 50036,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 183
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2140
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              26,
+              36,
+              43,
+              45,
+              52,
+              56,
+              61,
+              61,
+              63,
+              64,
+              64
+            ],
+            "repeats": 3234
+          }
+        },
+        {
+          "seed": 50037,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              27,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              17,
+              21,
+              24,
+              29,
+              30,
+              32,
+              32,
+              33,
+              36,
+              37,
+              38,
+              43
+            ],
+            "repeats": 2766
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              17,
+              21,
+              22,
+              27,
+              28,
+              29,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30
+            ],
+            "repeats": 3718
+          }
+        },
+        {
+          "seed": 50038,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 195
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2169
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              27,
+              33,
+              35,
+              36,
+              40,
+              49,
+              50,
+              54,
+              54,
+              55,
+              55
+            ],
+            "repeats": 3302
+          }
+        },
+        {
+          "seed": 50039,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 176
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2154
+          },
+          "original": {
+            "first_hit": 2,
+            "wait": 1,
+            "solved": [
+              19,
+              32,
+              38,
+              42,
+              43,
+              47,
+              51,
+              53,
+              54,
+              55,
+              58,
+              59
+            ],
+            "repeats": 3263
+          }
+        },
+        {
+          "seed": 50040,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              17,
+              23,
+              30,
+              35,
+              41,
+              47,
+              52,
+              56,
+              57,
+              60,
+              64,
+              64
+            ],
+            "repeats": 191
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              17,
+              22,
+              26,
+              30,
+              34,
+              36,
+              37,
+              38,
+              42,
+              45,
+              50,
+              53
+            ],
+            "repeats": 2509
+          },
+          "original": {
+            "first_hit": 12,
+            "wait": 11,
+            "solved": [
+              17,
+              24,
+              28,
+              28,
+              28,
+              29,
+              29,
+              30,
+              31,
+              31,
+              31,
+              32
+            ],
+            "repeats": 3661
+          }
+        },
+        {
+          "seed": 50041,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              24,
+              28,
+              33,
+              41,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 240
+          },
+          "private_logs": {
+            "first_hit": 7,
+            "wait": 6,
+            "solved": [
+              19,
+              21,
+              21,
+              24,
+              28,
+              29,
+              33,
+              39,
+              45,
+              48,
+              48,
+              49
+            ],
+            "repeats": 2529
+          },
+          "original": {
+            "first_hit": 10,
+            "wait": 9,
+            "solved": [
+              19,
+              22,
+              24,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              32,
+              36,
+              39
+            ],
+            "repeats": 3643
+          }
+        },
+        {
+          "seed": 50042,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              22,
+              27,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              19,
+              20,
+              23,
+              26,
+              29,
+              32,
+              35,
+              38,
+              39,
+              40,
+              42,
+              43
+            ],
+            "repeats": 2640
+          },
+          "original": {
+            "first_hit": 12,
+            "wait": 11,
+            "solved": [
+              19,
+              19,
+              24,
+              26,
+              27,
+              27,
+              29,
+              30,
+              30,
+              30,
+              31,
+              32
+            ],
+            "repeats": 3669
+          }
+        },
+        {
+          "seed": 50043,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 172
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2153
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              20,
+              25,
+              30,
+              37,
+              40,
+              42,
+              47,
+              50,
+              56,
+              59,
+              60,
+              61
+            ],
+            "repeats": 3260
+          }
+        },
+        {
+          "seed": 50044,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              21,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              21,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2233
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              23,
+              31,
+              36,
+              41,
+              43,
+              46,
+              47,
+              52,
+              57,
+              58,
+              58
+            ],
+            "repeats": 3320
+          }
+        },
+        {
+          "seed": 50045,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              25,
+              30,
+              35,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 179
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              25,
+              30,
+              35,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2210
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              29,
+              34,
+              34,
+              45,
+              51,
+              55,
+              57,
+              59,
+              62,
+              62,
+              64
+            ],
+            "repeats": 3238
+          }
+        },
+        {
+          "seed": 50046,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 380
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              26,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2232
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              15,
+              23,
+              32,
+              37,
+              43,
+              51,
+              54,
+              58,
+              59,
+              59,
+              60,
+              60
+            ],
+            "repeats": 3244
+          }
+        },
+        {
+          "seed": 50047,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              29,
+              35,
+              42,
+              49,
+              57,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              29,
+              35,
+              42,
+              49,
+              57,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2186
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              16,
+              25,
+              28,
+              29,
+              33,
+              35,
+              38,
+              44,
+              44,
+              54,
+              58,
+              60
+            ],
+            "repeats": 3357
+          }
+        },
+        {
+          "seed": 50048,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              20,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2213
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              23,
+              27,
+              36,
+              45,
+              50,
+              56,
+              58,
+              59,
+              60,
+              60,
+              60
+            ],
+            "repeats": 3254
+          }
+        },
+        {
+          "seed": 50049,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 320
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2222
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              26,
+              35,
+              42,
+              49,
+              57,
+              57,
+              58,
+              58,
+              60,
+              62,
+              63
+            ],
+            "repeats": 3192
+          }
+        },
+        {
+          "seed": 50050,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              27,
+              32,
+              40,
+              48,
+              54,
+              60,
+              60,
+              60,
+              61,
+              61,
+              62
+            ],
+            "repeats": 179
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              26,
+              32,
+              39,
+              46,
+              52,
+              58,
+              58,
+              58,
+              58,
+              58,
+              58
+            ],
+            "repeats": 2114
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              18,
+              27,
+              29,
+              31,
+              36,
+              38,
+              43,
+              47,
+              49,
+              54,
+              54,
+              58
+            ],
+            "repeats": 3327
+          }
+        },
+        {
+          "seed": 50051,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 188
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              25,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2166
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              19,
+              26,
+              32,
+              36,
+              38,
+              39,
+              44,
+              45,
+              49,
+              51,
+              56,
+              58
+            ],
+            "repeats": 3311
+          }
+        },
+        {
+          "seed": 50052,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              23,
+              32,
+              39,
+              46,
+              50,
+              53,
+              57,
+              57,
+              57,
+              58,
+              61
+            ],
+            "repeats": 252
+          },
+          "private_logs": {
+            "first_hit": 7,
+            "wait": 6,
+            "solved": [
+              17,
+              20,
+              23,
+              26,
+              27,
+              30,
+              32,
+              36,
+              38,
+              39,
+              42,
+              47
+            ],
+            "repeats": 2691
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              17,
+              20,
+              24,
+              25,
+              25,
+              26,
+              26,
+              27,
+              27,
+              28,
+              28,
+              28
+            ],
+            "repeats": 3744
+          }
+        },
+        {
+          "seed": 50053,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 320
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              27,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2232
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              24,
+              31,
+              39,
+              40,
+              43,
+              48,
+              50,
+              53,
+              57,
+              60,
+              60
+            ],
+            "repeats": 3290
+          }
+        },
+        {
+          "seed": 50054,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              26,
+              33,
+              39,
+              44,
+              49,
+              52,
+              57,
+              58,
+              61,
+              64
+            ],
+            "repeats": 380
+          },
+          "private_logs": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              15,
+              20,
+              25,
+              30,
+              34,
+              36,
+              38,
+              38,
+              38,
+              39,
+              39,
+              40
+            ],
+            "repeats": 2643
+          },
+          "original": {
+            "first_hit": 5,
+            "wait": 4,
+            "solved": [
+              15,
+              23,
+              26,
+              29,
+              33,
+              35,
+              35,
+              35,
+              36,
+              36,
+              37,
+              37
+            ],
+            "repeats": 3582
+          }
+        },
+        {
+          "seed": 50055,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              25,
+              31,
+              35,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 172
+          },
+          "private_logs": {
+            "first_hit": 7,
+            "wait": 6,
+            "solved": [
+              19,
+              23,
+              28,
+              29,
+              31,
+              31,
+              32,
+              33,
+              33,
+              35,
+              37,
+              40
+            ],
+            "repeats": 2828
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              19,
+              26,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              31,
+              31
+            ],
+            "repeats": 3705
+          }
+        },
+        {
+          "seed": 50056,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              22,
+              27,
+              33,
+              40,
+              48,
+              53,
+              57,
+              58,
+              60,
+              61,
+              61
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              21,
+              27,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2229
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              20,
+              28,
+              34,
+              36,
+              38,
+              44,
+              49,
+              51,
+              52,
+              54,
+              57
+            ],
+            "repeats": 3343
+          }
+        },
+        {
+          "seed": 50057,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              27,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 311
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              21,
+              27,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2216
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              22,
+              26,
+              32,
+              36,
+              38,
+              42,
+              45,
+              50,
+              55,
+              56,
+              59
+            ],
+            "repeats": 3370
+          }
+        },
+        {
+          "seed": 50058,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              25,
+              31,
+              38,
+              43,
+              47,
+              49,
+              51,
+              54,
+              58,
+              62,
+              64
+            ],
+            "repeats": 162
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              24,
+              28,
+              34,
+              37,
+              40,
+              40,
+              41,
+              42,
+              42,
+              42,
+              42
+            ],
+            "repeats": 2475
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              25,
+              29,
+              34,
+              35,
+              36,
+              38,
+              38,
+              38,
+              38,
+              38,
+              39
+            ],
+            "repeats": 3559
+          }
+        },
+        {
+          "seed": 50059,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              25,
+              32,
+              40,
+              47,
+              50,
+              51,
+              51,
+              52,
+              57,
+              62,
+              63
+            ],
+            "repeats": 240
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              25,
+              32,
+              40,
+              46,
+              49,
+              50,
+              50,
+              50,
+              50,
+              50,
+              50
+            ],
+            "repeats": 2226
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              17,
+              29,
+              38,
+              42,
+              47,
+              49,
+              52,
+              55,
+              61,
+              63,
+              63,
+              63
+            ],
+            "repeats": 3259
+          }
+        },
+        {
+          "seed": 50060,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              24,
+              29,
+              36,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 180
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              18,
+              24,
+              29,
+              36,
+              42,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2206
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              18,
+              24,
+              36,
+              43,
+              45,
+              48,
+              52,
+              52,
+              54,
+              56,
+              59,
+              62
+            ],
+            "repeats": 3275
+          }
+        },
+        {
+          "seed": 50061,
+          "coordinated": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 192
+          },
+          "private_logs": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              24,
+              32,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2149
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              25,
+              30,
+              38,
+              45,
+              49,
+              50,
+              53,
+              54,
+              55,
+              58,
+              61
+            ],
+            "repeats": 3247
+          }
+        },
+        {
+          "seed": 50062,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              19,
+              24,
+              28,
+              34,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 240
+          },
+          "private_logs": {
+            "first_hit": 6,
+            "wait": 5,
+            "solved": [
+              19,
+              21,
+              23,
+              27,
+              31,
+              33,
+              36,
+              37,
+              38,
+              39,
+              43,
+              47
+            ],
+            "repeats": 2664
+          },
+          "original": {
+            "first_hit": null,
+            "wait": 12,
+            "solved": [
+              19,
+              20,
+              21,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23
+            ],
+            "repeats": 3874
+          }
+        },
+        {
+          "seed": 50063,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              23,
+              31,
+              36,
+              42,
+              48,
+              53,
+              55,
+              58,
+              61,
+              62,
+              63
+            ],
+            "repeats": 192
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              16,
+              23,
+              31,
+              36,
+              41,
+              46,
+              50,
+              51,
+              51,
+              51,
+              52,
+              53
+            ],
+            "repeats": 2232
+          },
+          "original": {
+            "first_hit": 3,
+            "wait": 2,
+            "solved": [
+              16,
+              28,
+              32,
+              34,
+              37,
+              38,
+              39,
+              40,
+              43,
+              43,
+              47,
+              48
+            ],
+            "repeats": 3438
+          }
+        },
+        {
+          "seed": 50064,
+          "coordinated": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              20,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 447
+          },
+          "private_logs": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              20,
+              25,
+              33,
+              40,
+              48,
+              56,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "repeats": 2210
+          },
+          "original": {
+            "first_hit": 4,
+            "wait": 3,
+            "solved": [
+              15,
+              24,
+              28,
+              34,
+              37,
+              43,
+              48,
+              52,
+              52,
+              53,
+              55,
+              59
+            ],
+            "repeats": 3296
+          }
+        }
+      ]
+    }
+  ]
+}
