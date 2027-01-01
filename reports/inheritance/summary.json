@@ -1,0 +1,163 @@
+{
+  "protocol_commit": "7d0cdea845e0fdcfc478b440f417c124fe08f57f",
+  "programs_commit": "3bd732b1784202e4367ce37a0f1b7a97c961c7ee",
+  "sources_sha256": {
+    "nodera/inheritance.py": "1643a18d34eb8a3adb0f9646080a234169676cdc65c199f9d54ccf7f8c32c805",
+    "nodera/inheritance_audit.py": "2a9dd5791975fd78597846f14b9473b5ff197df3479e882a1910e26d53e14fdc",
+    "nodera/apprentice.py": "b060ae2d31b3d7a9d6935a2a8c665b62d41ca8a75f6cd258e75d942a68e65eea",
+    "nodera/revision.py": "a700b8e350381f870dd33abd995878eedea5f048590ebffd85be4862c32ab4d3",
+    "nodera/induction.py": "dce418726f01ecde88b663c97240bbf3c10cad013d1b1df1c00feefa507e06a6",
+    "tools/study_workshop.py": "df33162655bc5edd90f20c59bc592a6b53e3e94e944266a7e5e4741a17b71af9",
+    "tools/study_paired.py": "71e427ddca9d20498a160848e7f4e56e1643e793e9115b066b4e6dc50da053c7"
+  },
+  "previous": {
+    "generalization": "e53e9424ab4de2570db4d76e883936c462399c76a1fc32adb09acce822907480",
+    "workshop": "09366b6bc8adb3fbf0517a8744a0583afed5b50ec78816a982a0e16380470805",
+    "paired": "1e89f9dcf70d51dee16ec7b47bc77d746a37a20af0ed470ccdd4a27642489c25"
+  },
+  "criterion_met": true,
+  "transfer_met": false,
+  "total": {
+    "tasks": 314,
+    "inputs": 387,
+    "hits": 102,
+    "prior_hits": 47,
+    "prior": 38,
+    "solved": 79,
+    "top_three": 80,
+    "gained": 41,
+    "lost": 0,
+    "unchanged": 273,
+    "errors": 0,
+    "invalid": 0,
+    "abstentions": 221
+  },
+  "stages": {
+    "classroom": {
+      "tasks": 30,
+      "inputs": 37,
+      "hits": 37,
+      "prior_hits": 37,
+      "prior": 30,
+      "solved": 30,
+      "top_three": 30,
+      "gained": 0,
+      "lost": 0,
+      "unchanged": 30,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 0
+    },
+    "workshop": {
+      "tasks": 18,
+      "inputs": 22,
+      "hits": 22,
+      "prior_hits": 1,
+      "prior": 1,
+      "solved": 18,
+      "top_three": 18,
+      "gained": 17,
+      "lost": 0,
+      "unchanged": 1,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 0
+    },
+    "paired": {
+      "tasks": 23,
+      "inputs": 33,
+      "hits": 33,
+      "prior_hits": 0,
+      "prior": 0,
+      "solved": 23,
+      "top_three": 23,
+      "gained": 23,
+      "lost": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 0
+    },
+    "repair": {
+      "tasks": 1,
+      "inputs": 1,
+      "hits": 1,
+      "prior_hits": 0,
+      "prior": 0,
+      "solved": 1,
+      "top_three": 1,
+      "gained": 1,
+      "lost": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 0
+    }
+  },
+  "unworked": {
+    "training": {
+      "tasks": 188,
+      "inputs": 221,
+      "hits": 9,
+      "prior_hits": 9,
+      "prior": 7,
+      "solved": 7,
+      "top_three": 8,
+      "gained": 0,
+      "lost": 0,
+      "unchanged": 188,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 153
+    },
+    "evaluation": {
+      "tasks": 54,
+      "inputs": 73,
+      "hits": 0,
+      "prior_hits": 0,
+      "prior": 0,
+      "solved": 0,
+      "top_three": 0,
+      "gained": 0,
+      "lost": 0,
+      "unchanged": 54,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 68
+    }
+  },
+  "other": {
+    "training": {
+      "tasks": 197,
+      "inputs": 230,
+      "hits": 18,
+      "prior_hits": 10,
+      "prior": 8,
+      "solved": 16,
+      "top_three": 17,
+      "gained": 8,
+      "lost": 0,
+      "unchanged": 189,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 153
+    },
+    "evaluation": {
+      "tasks": 87,
+      "inputs": 120,
+      "hits": 47,
+      "prior_hits": 0,
+      "prior": 0,
+      "solved": 33,
+      "top_three": 33,
+      "gained": 33,
+      "lost": 0,
+      "unchanged": 54,
+      "errors": 0,
+      "invalid": 0,
+      "abstentions": 68
+    }
+  },
+  "scope": "Known authoring tasks and disclosed repair. Separate held-apart transfer on public tasks. No human comparison.",
+  "trials_sha256": "55641becc68a52ec2dca2d4c9b254efb8a680c32e2380b80c1ef9bf116dc4857"
+}
