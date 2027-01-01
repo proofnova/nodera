@@ -2,9 +2,28 @@
 
 # NODERA 검증 기록
 
+## 0.19.0에서 새로 확인한 것
+
+[공개한 연구 44건](../nodera/findings.json) 중 25건이 주 기준을 충족했고 [19건이 미달](claims.md)했습니다. 아래 첫 명령은 계획서·보고서 44쌍의 해시, 선행 연구와 판정을 대조하고 최근 19건의 공개 집계를 검산합니다. 재현에 필요한 원자료 경로와 출처는 각 연구에 있습니다.
+
+```bash
+python3 -m nodera research audit --progress --check reports
+python3 tools/study_elapsed.py --check reports/elapsed
+python3 tools/study_frontierclock.py --check reports/frontierclock
+python3 tools/build_vintage_view.py --check reports/vintages/explorer.html
+python3 -m unittest tests.test_size_model tests.test_elapsed tests.test_frontierclock tests.test_vintages tests.test_vintage_bounds tests.test_vintage_view tests.test_outlook
+```
+
+| 검증 | 확인한 범위 |
+| --- | --- |
+| [시간 측정](elapsed.md) · [새 탐색 정책](frontierclock.md) | 매 실험에 512회의 기록이 있습니다. 측정 순서를 대조하고 같은 출발 조건의 두 실행에서 조합 수, 풀이 수와 장부가 일치하는지 확인합니다. 다시 잰 시간이 원본과 같을 것을 요구하지 않습니다. |
+| [크기와 모양](scalinglaw.md) | 전복에서 검토한 32개 설정과 기존 비교값, 펭귄 342마리의 5개 분할과 20회 반복을 대조합니다. |
+| [연도별 예측](vintages.md) | 자료 시점 41개에서 값 1,230개를 고정했습니다. 사후 계산의 경계값을 분수로 검산했습니다. 오프라인 Chrome에서 화면 너비 8종과 비중 6개, 연도 40개의 예측값을 확인했습니다. |
+| [전문가와의 비교](outlook.md) | 두 원본의 목표 분기를 226개 모두 맞추고 미래 자료가 선택에 쓰이지 않는지 대조합니다. 전문가 전망에 직전 관측을 섞는 모든 고정 비중을 볼록성으로 검토했습니다. |
+
 ## 0.18.0에서 새로 확인한 것
 
-[연구 39건](../nodera/findings.json) 모두의 계획서와 결과 요약을 대조합니다. 주 기준은 23건이 충족했고 [16건이 미달](claims.md)했습니다. 첫 명령은 등록된 해시와 연구 간 연결을 확인하고 최근 14건의 공개 집계를 검산합니다. 각 원자료로 학습부터 재현하는 방법은 아래 연구별 문서에 있습니다.
+[당시 연구 39건](https://github.com/proofnova/nodera/blob/e08f6cee2cf8d7e63ca9fad5fa67e4072518539d/nodera/findings.json) 모두의 계획서와 결과 요약을 대조합니다. 주 기준은 23건이 충족했고 [16건이 미달](claims.md)했습니다. 첫 명령은 등록된 해시와 연구 간 연결을 확인하고 최근 14건의 공개 집계를 검산합니다. 각 원자료로 학습부터 재현하는 방법은 아래 연구별 문서에 있습니다.
 
 ```bash
 python3 -m nodera research audit --progress --check reports

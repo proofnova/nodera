@@ -1,0 +1,140 @@
+{
+  "choices": {
+    "half": 14,
+    "hold": 3,
+    "median": 209
+  },
+  "criterion_met": false,
+  "feedback_met": false,
+  "periods": {
+    "early": {
+      "feedback_better": false,
+      "first": "1969Q1",
+      "last": "1997Q1",
+      "methods": {
+        "feedback": {
+          "losses": 10,
+          "mae_pp": 0.34340707991150443,
+          "rmse_pp": 0.448517963101,
+          "sum_absolute_pp": "38.805000030",
+          "ties": 100,
+          "wins": 3
+        },
+        "half": {
+          "losses": 71,
+          "mae_pp": 0.37837020685840705,
+          "rmse_pp": 0.512289774239,
+          "sum_absolute_pp": "42.755833375",
+          "ties": 3,
+          "wins": 39
+        },
+        "hold": {
+          "losses": 74,
+          "mae_pp": 0.4808259591150442,
+          "rmse_pp": 0.685457881835,
+          "sum_absolute_pp": "54.333333380",
+          "ties": 3,
+          "wins": 36
+        },
+        "median": {
+          "losses": 0,
+          "mae_pp": 0.3118436581415929,
+          "rmse_pp": 0.404538200627,
+          "sum_absolute_pp": "35.238333370",
+          "ties": 113,
+          "wins": 0
+        }
+      },
+      "primary_better": false,
+      "quarters": 113
+    },
+    "full": {
+      "feedback_better": false,
+      "first": "1969Q1",
+      "last": "2025Q2",
+      "methods": {
+        "feedback": {
+          "losses": 13,
+          "mae_pp": 0.34855759590707963,
+          "rmse_pp": 0.810458972541,
+          "sum_absolute_pp": "78.774016675",
+          "ties": 210,
+          "wins": 3
+        },
+        "half": {
+          "losses": 148,
+          "mae_pp": 0.39434011809734515,
+          "rmse_pp": 0.844514846,
+          "sum_absolute_pp": "89.120866690",
+          "ties": 11,
+          "wins": 67
+        },
+        "hold": {
+          "losses": 159,
+          "mae_pp": 0.5281710915929203,
+          "rmse_pp": 1.050740713428,
+          "sum_absolute_pp": "119.366666700",
+          "ties": 10,
+          "wins": 57
+        },
+        "median": {
+          "losses": 0,
+          "mae_pp": 0.32693392336283184,
+          "rmse_pp": 0.794643351691,
+          "sum_absolute_pp": "73.887066680",
+          "ties": 226,
+          "wins": 0
+        }
+      },
+      "primary_better": false,
+      "quarters": 226
+    },
+    "late": {
+      "feedback_better": false,
+      "first": "1997Q2",
+      "last": "2025Q2",
+      "methods": {
+        "feedback": {
+          "losses": 3,
+          "mae_pp": 0.3537081119026549,
+          "rmse_pp": 1.05476022352,
+          "sum_absolute_pp": "39.969016645",
+          "ties": 110,
+          "wins": 0
+        },
+        "half": {
+          "losses": 77,
+          "mae_pp": 0.4103100293362832,
+          "rmse_pp": 1.078874338113,
+          "sum_absolute_pp": "46.365033315",
+          "ties": 8,
+          "wins": 28
+        },
+        "hold": {
+          "losses": 85,
+          "mae_pp": 0.5755162240707965,
+          "rmse_pp": 1.318430728533,
+          "sum_absolute_pp": "65.033333320",
+          "ties": 7,
+          "wins": 21
+        },
+        "median": {
+          "losses": 0,
+          "mae_pp": 0.3420241885840708,
+          "rmse_pp": 1.048458371614,
+          "sum_absolute_pp": "38.648733310",
+          "ties": 113,
+          "wins": 0
+        }
+      },
+      "primary_better": false,
+      "quarters": 113
+    }
+  },
+  "protocol_commit": "77ff3a67efc3b0e18cd1aa0ca56e07f3c2b533f7",
+  "sources_sha256": {
+    "median.xlsx": "4fa6ba3189d87015e16c7062b36d9a846881515c16d608a0877385adecbbc5e3",
+    "outlook.xls": "0e16e4d691daf62c1c3c3b64e3d23a957be7f5c5bbf60874dd64efb5961c822b"
+  },
+  "trials_sha256": "c1445a21502f69ea64e3ba88a57386a5902735cc08c910b1cfe5e0adc4702a5c"
+}

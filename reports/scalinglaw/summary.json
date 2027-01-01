@@ -1,0 +1,226 @@
+{
+  "criterion_met": true,
+  "external": {
+    "comparisons": {
+      "continuous": {
+        "losses": 29,
+        "relative_reduction": 0.13351033084118036,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 71
+      },
+      "fixed": {
+        "losses": 37,
+        "relative_reduction": 0.00648799200172534,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 63
+      },
+      "local": {
+        "losses": 30,
+        "relative_reduction": 0.10599138221876847,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 70
+      },
+      "selected": {
+        "losses": 21,
+        "relative_reduction": 0.10336860480830734,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 79
+      },
+      "transfer": {
+        "losses": 5,
+        "relative_reduction": 0.15154249117703167,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 95
+      }
+    },
+    "folds": [
+      {
+        "mae": {
+          "continuous": 364.31376339253626,
+          "fixed": 308.38854822130435,
+          "local": 358.1730535723913,
+          "selected": 348.4882045186956,
+          "soft": 306.3461498821739,
+          "transfer": 361.7692842357246
+        },
+        "predictions": 1380
+      },
+      {
+        "mae": {
+          "continuous": 423.41081520021737,
+          "fixed": 346.4386008915218,
+          "local": 401.8886921626812,
+          "selected": 389.9074659641304,
+          "soft": 343.4880018338406,
+          "transfer": 401.5033853976812
+        },
+        "predictions": 1380
+      },
+      {
+        "mae": {
+          "continuous": 412.61191752588235,
+          "fixed": 370.3480619458088,
+          "local": 419.17872873654414,
+          "selected": 418.12624823602937,
+          "soft": 368.1808509469853,
+          "transfer": 444.9881854131618
+        },
+        "predictions": 1360
+      },
+      {
+        "mae": {
+          "continuous": 439.802366147353,
+          "fixed": 396.42573404558823,
+          "local": 427.28435775786767,
+          "selected": 413.83198069441175,
+          "soft": 393.56289208764707,
+          "transfer": 452.86926294169115
+        },
+        "predictions": 1360
+      },
+      {
+        "mae": {
+          "continuous": 424.5035641402941,
+          "fixed": 379.5464615830147,
+          "local": 394.61497918911766,
+          "selected": 425.2182099175,
+          "soft": 377.89463026352945,
+          "transfer": 447.9976774081618
+        },
+        "predictions": 1360
+      }
+    ],
+    "mae": {
+      "continuous": 412.8169870591228,
+      "fixed": 360.0375754498392,
+      "local": 400.1098506497076,
+      "selected": 398.9394710671784,
+      "soft": 357.70165454000005,
+      "transfer": 421.5905343759942
+    },
+    "observations": 342,
+    "predictions": 6840,
+    "threshold_met": true
+  },
+  "protocol_commit": "da43fb5eb5b2e422d7ad147fd533d5686823fc15",
+  "retrospective_only": {
+    "comparisons": {
+      "continuous": {
+        "losses": 16,
+        "relative_reduction": 0.07102916576774487,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 84
+      },
+      "fixed": {
+        "losses": 47,
+        "relative_reduction": 0.005626572760448867,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 53
+      },
+      "local": {
+        "losses": 31,
+        "relative_reduction": 0.07281486414497484,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 69
+      },
+      "selected": {
+        "losses": 16,
+        "relative_reduction": 0.0983833905440844,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 84
+      },
+      "transfer": {
+        "losses": 5,
+        "relative_reduction": 0.1520399317160983,
+        "ties": 0,
+        "winning_folds": 5,
+        "wins": 95
+      }
+    },
+    "folds": [
+      {
+        "mae": {
+          "continuous": 0.08438322645918549,
+          "fixed": 0.07733234201857908,
+          "local": 0.085272067554239,
+          "selected": 0.08573543167768134,
+          "soft": 0.07720241632130202,
+          "transfer": 0.09113240244897741
+        },
+        "predictions": 16820
+      },
+      {
+        "mae": {
+          "continuous": 0.08252670705208125,
+          "fixed": 0.0756383988005375,
+          "local": 0.07944664887992499,
+          "selected": 0.08384012331614375,
+          "soft": 0.07555734904306251,
+          "transfer": 0.09181373600807499
+        },
+        "predictions": 16000
+      },
+      {
+        "mae": {
+          "continuous": 0.08885210069197225,
+          "fixed": 0.08498480465514476,
+          "local": 0.08923058578489747,
+          "selected": 0.09202049674401085,
+          "soft": 0.08404212472961399,
+          "transfer": 0.09875595936277443
+        },
+        "predictions": 16580
+      },
+      {
+        "mae": {
+          "continuous": 0.0830420507466854,
+          "fixed": 0.07841540692885143,
+          "local": 0.08477707048117354,
+          "selected": 0.08772696882307741,
+          "soft": 0.07800795591114232,
+          "transfer": 0.09297646892965043
+        },
+        "predictions": 16020
+      },
+      {
+        "mae": {
+          "continuous": 0.08033268900483408,
+          "fixed": 0.07518465544354534,
+          "local": 0.08109228691326328,
+          "selected": 0.08259480654522677,
+          "soft": 0.07456886012871682,
+          "transfer": 0.08491619427755531
+        },
+        "predictions": 18080
+      }
+    ],
+    "mae": {
+      "continuous": 0.08378047522777245,
+      "fixed": 0.07827000987021437,
+      "local": 0.08394183098389102,
+      "selected": 0.0863222983565988,
+      "soft": 0.07782961796471856,
+      "transfer": 0.0917845319322994
+    },
+    "observations": 4175,
+    "predictions": 83500,
+    "threshold_met": true
+  },
+  "settings": 32,
+  "settings_sha256": "31431f6a1b748fc3032b8f8e739bfefbd62700ee52eb1fb5142dc13edc3643ce",
+  "sources_sha256": {
+    "abalone.data": "de37cdcdcaaa50c309d514f248f7c2302a5f1f88c168905eba23fe2fbc78449f",
+    "penguins.csv": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+    "trees.csv": "7547a8a919872cf39d2e77db7a2945e1abe258e0c40e3f2482586103fa2f7948"
+  },
+  "trials_sha256": "fc1981c0843cfefbc525ecb488a809c909408dfa0b93eb92293316c54272b58d"
+}

@@ -7,6 +7,9 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/scalinglaw.md">예시 8개로 무게 예측</a> ·
+  <a href="docs/frontierclock.md">협력과 실제 실행 시간</a> ·
+  <a href="docs/vintages.md">40년 예측 탐색기</a> ·
   <a href="docs/transmission.md">수식을 가르치고 검토하기</a> ·
   <a href="docs/tutoring.md">수학 학습과 AI 조언</a> ·
   <a href="docs/advice.md">사람이 조언을 보고 바꾼 답</a> ·
@@ -41,6 +44,29 @@
 **NODERA is an experiment in building a peaceful civilization together with AI.** What can six villages invent together that none would discover alone? When they share what they have built, who benefits, and who ends up with less?
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
+
+## What survived a fresh test?
+
+**A rule can travel farther if the recipient can adjust it.** A previous [eight-example test](docs/adaptation.md) increased error by 2.84% on abalone. We tried [32 settings](reports/scalinglaw/settings.csv) on those same data and separated overall size from shape. Then we [locked the comparison](https://github.com/proofnova/nodera/blob/da43fb5eb5b2e422d7ad147fd533d5686823fc15/docs/scalinglaw-protocol.md) before evaluating a different population.
+
+On [342 Palmer penguins](docs/scalinglaw.md), the new estimator cut mean absolute error from **400.11 g to 357.70 g** against local grid search. It improved all five folds and 70 of 100 runs. Against simply fixing the two exponents, the advantage was only 0.65%. People selected the measurements and supplied the analogy.
+
+**Did faster cooperation save time?** The [first timing test](docs/elapsed.md) took longer even though it needed fewer generations. A [new search policy](docs/frontierclock.md) queues newly available combinations once, checks public examples more cheaply and can stop sooner. Across 512 runs on one machine it cut mean elapsed time by **44.19%** on layered mosaics and **39.00%** on mixed mosaics versus the shared ledger. Both methods met the goal within 250 ms on every run. These numbers include earlier stopping and in-process communication. Network delays remain unmeasured.
+
+Try both changes from a checkout. The first command saves the recipes discovered by four communities. The next replays them with the original renderer. Use new output paths.
+
+```bash
+python3 -m nodera research sprint --family mixed --seed 240001 --out runs/mosaic.json
+python3 -m nodera research sprint --check runs/mosaic.json
+python3 -m nodera research discover examples/rule-donor.json --export runs/size-rule.json
+python3 -m nodera research size examples/size.json --lesson runs/size-rule.json --max-error 0.05
+```
+
+**When should a program leave an expert forecast alone?** For [226 quarters of U.S. unemployment forecasts](docs/outlook.md), no fixed positive weight on the last observed quarter improved the expert median's mean absolute error. A separate [40-year replay](docs/vintages.md) used the figures available at each date. Its original 25% weight on the long-run mean improved only one of two periods.
+
+[![Explore 40 historical forecasts and the effect of changing the long-run weight](assets/vintages.jpg)](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/vintages/explorer.html)
+
+[Download the offline explorer](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/vintages/explorer.html). Compare 9.44% with 9.45% to see the first period change. This boundary was found after seeing outcomes. The original decision stays fixed.
 
 ## Teach another learner a formula
 
@@ -121,7 +147,7 @@ python3 -m nodera brief reports/advice --lang en
 
 The [study register](nodera/findings.json) preserves **20 studies meeting their criteria and 15 missing them**. The studies overlap and answer different questions. The [evidence guide](docs/claims.md) explains why some decisions remain negative. The [64-person pilot](docs/live.md) still needs real volunteer observations. None of these studies establishes general superiority over people.
 
-From a source checkout, try an inherited rule, check all 39 protocol and report pairs and recount the 14 latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
+From a source checkout, try an inherited rule, check all 44 protocol and report pairs and recount the 19 latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
 
 ```bash
 python3 -m nodera research induce examples/hinge.json --inherit
@@ -303,7 +329,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [39 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [44 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

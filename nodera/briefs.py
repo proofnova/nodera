@@ -262,6 +262,11 @@ def _published(b, raw, data):
             "transmission",
             "measurements",
             "adaptation",
+            "elapsed",
+            "vintages",
+            "scalinglaw",
+            "frontierclock",
+            "outlook",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -284,6 +289,11 @@ def _published(b, raw, data):
         "transmission",
         "measurements",
         "adaptation",
+        "elapsed",
+        "vintages",
+        "scalinglaw",
+        "frontierclock",
+        "outlook",
     }:
         return _progress(b, study, data, scope)
     if study in {"generalization", "workshop", "bounds", "blindfold", "paired"}:
@@ -363,7 +373,105 @@ def _published(b, raw, data):
 def _progress(b, study, data, scope):
     from fractions import Fraction
 
-    if study == "tutoring":
+    if study in ("elapsed", "frontierclock"):
+        faster = study == "frontierclock"
+        title = (
+            b("새 조합만 배정하는 탐색", "Scheduling only newly available pairs")
+            if faster
+            else b("빠른 공유와 실제 시간", "Sharing discoveries and elapsed time")
+        )
+        summary = (
+            b(
+                "두 유형 모두 장부보다 실제 시간이 줄었습니다.",
+                "The new method took less time than the ledger in both families.",
+            )
+            if faster
+            else b(
+                "필요한 세대는 줄었지만 실제 시간은 두 유형 모두 늘었습니다.",
+                "The relay needed fewer generations but took longer in both families.",
+            )
+        )
+        evidence = []
+        for family, label in (("layered", b("계층형", "Layered")), ("mixed", b("혼합형", "Mixed"))):
+            block = data["families"][family]
+            arms = block["arms"]
+            other = arms["frontier" if faster else "relay"]["mean_ms"]
+            line = f"{label} · {arms['ledger']['mean_ms']:.2f} → {other:.2f} ms"
+            wins = block["wins"]
+            evidence.append(line + b(f" · {wins}/64회 단축", f" · faster on {wins}/64 seeds"))
+        decision = (
+            b(
+                "512회 모두 시간 안에 목표를 채웠고 두 유형의 평균 단축 기준도 충족했습니다.",
+                "All 512 runs met the deadline and both time comparisons passed.",
+            )
+            if faster
+            else b("시간 단축 기준에 미달했습니다.", "The time criterion failed.")
+        )
+        limit = b("한 장비에서 측정했습니다. ", "Measured on one machine. ")
+        if faster:
+            limit += b("새 방식은 더 일찍 멈출 수 있습니다. ", "The new method can stop earlier. ")
+    elif study == "scalinglaw":
+        title = b("여덟 개의 예시로 몸무게 추정하기", "Estimating body mass from eight examples")
+        ext = data["external"]
+        summary = b(
+            "새 펭귄 자료에서 오차가 다섯 분할 모두 줄었습니다.",
+            "Error fell in all five splits of the new penguin data.",
+        )
+        change = ext["comparisons"]["local"]["relative_reduction"]
+        line = f"{ext['mae']['local']:.2f} g → {ext['mae']['soft']:.2f} g"
+        evidence = [
+            b(
+                f"342마리 평균절대오차 {line} · {change:.2%} 감소",
+                f"Mean absolute error on 342 birds fell {change:.2%}, {line}.",
+            )
+        ]
+        decision = b(
+            "사전 기준을 충족했지만 100회 중 30회는 오차가 커졌습니다.",
+            "The test passed, with higher error in 30 of 100 runs.",
+        )
+        limit = b(
+            "전복 자료로 32개 설정을 비교하고 골랐습니다. ",
+            "32 settings were explored on abalone before this test. ",
+        )
+    elif study == "vintages":
+        title = b("당시 자료로 1년 뒤 실업률 예측하기", "Forecasting from historical releases")
+        summary = b(
+            "30년 평균을 25% 섞었을 때 두 기간 중 한 곳만 개선됐습니다.",
+            "A 25% weight on the 30-year mean improved one of two periods.",
+        )
+        evidence = []
+        for period, report in data["periods"].items():
+            mae = report["mae"]
+            evidence.append(
+                f"{period} · "
+                + b("전년 값 → 혼합", "Prior → blend")
+                + f" · {mae['prior']:.4f} → {mae['blend']:.4f} "
+                + b("%p", "pp")
+            )
+        decision = b(
+            "두 기간 모두 개선한다는 기준에 미달했습니다.", "The requirement to improve both periods failed."
+        )
+        limit = b("미국 1월 자료로 한 과거 재현입니다. ", "This replay covers U.S. January observations. ")
+    elif study == "outlook":
+        title = b("전문가 전망에 관측값을 섞은 결과", "Blending an expert forecast with past observations")
+        summary = b(
+            "두 기간 모두 전문가 중앙값만 썼을 때 평균절대오차가 가장 작았습니다.",
+            "The expert median had the lowest mean absolute error in both periods.",
+        )
+        values = data["periods"]["full"]["methods"]
+        evidence = [
+            b(
+                "226분기 · 전문가, 절반 결합, 과거 성적에 따른 선택 순서",
+                "226 quarters · experts, equal blend and feedback selection",
+            ),
+            " · ".join(f"{values[k]['mae_pp']:.4f}" for k in ("median", "half", "feedback"))
+            + b(" %p", " pp"),
+        ]
+        decision = b("두 규칙 모두 기준에 미달했습니다.", "Both rules missed their criteria.")
+        limit = b(
+            "공개된 미국 실업률 전망을 비교했습니다. ", "Limited to public U.S. unemployment forecasts. "
+        )
+    elif study == "tutoring":
         title = b("수학 연습에서 상세 풀이의 효과", "Worked solutions in mathematics practice")
         primary, secondary = [100 * data[k]["gain_difference"] for k in ("primary", "secondary")]
         summary = b(

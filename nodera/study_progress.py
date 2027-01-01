@@ -9,16 +9,22 @@ from . import (
     advice,
     concepts_audit,
     deliberate_audit,
+    elapsed,
     ensemble,
+    frontierclock,
     inheritance_audit,
     measurements,
     optimality,
+    outlook,
     reconsider,
     remaining,
+    scalinglaw,
     strings_audit,
     tours,
     transmission,
     tutoring,
+    vintage_bounds,
+    vintages,
 )
 from .academy import require
 from .comparison import _read
@@ -77,4 +83,10 @@ def verify(root):
     result["transmission"] = transmission.verify(root)
     result["measurements"] = measurements.verify(root)
     result["adaptation"] = adaptation.verify(root)
+    result["elapsed"] = elapsed.verify(root)
+    result["vintages"] = vintages.verify(root)
+    result["vintage_bounds"] = vintage_bounds.verify(root)
+    result["scalinglaw"] = scalinglaw.verify(root)
+    result["frontierclock"] = frontierclock.verify(root)
+    result["outlook"] = outlook.verify(root)
     return result

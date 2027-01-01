@@ -19,6 +19,8 @@ def arguments(commands):
             "adapt",
             "compare peer and local rules on noisy measurements and withhold poorly validated predictions",
         ),
+        ("size", "adjust a shared power law for overall size and shape, then validate separately"),
+        ("sprint", "run four communities with incremental sharing or verify a saved catalogue"),
         ("guard", "bound cumulative extra absolute error when considering a peer prediction"),
         ("discover", "learn and validate a quantitative rule or test a lesson from another dataset"),
         ("enrollment", "manage an offline consent and participation roster"),
@@ -77,13 +79,22 @@ def arguments(commands):
             cmd.add_argument("plan", type=Path)
         if key == "record":
             cmd.add_argument("csv", type=Path)
+        if key == "sprint":
+            cmd.add_argument("--family", choices=("layered", "mixed"))
+            cmd.add_argument("--seed", type=int)
+            mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument("--out", type=Path)
+            mode.add_argument("--check", type=Path)
         if key == "guard":
             cmd.add_argument("data", type=Path, help="JSON containing budget, history and next")
+        if key == "size":
+            cmd.add_argument("data", type=Path, help="train, validation and queries with two measurements")
+            cmd.add_argument("--lesson", type=Path, required=True, help="two positive exponents from a donor")
         if key in ("discover", "adapt"):
             cmd.add_argument("data", type=Path, help="JSON containing train, validation and queries")
             cmd.add_argument("--lesson", type=Path, help="a proposed JSON rule to validate first")
             cmd.add_argument("--export", type=Path, help="write only validated exponents to a new file")
-        if key == "adapt":
+        if key in ("adapt", "size"):
             cmd.add_argument(
                 "--max-error", type=float, required=True, help="maximum validation log error in (0,1]"
             )
@@ -168,6 +179,14 @@ def execute(args):
         from . import enrollment
 
         return enrollment.run(args)
+    if key == "size":
+        from . import size_model
+
+        return size_model.run(args)
+    if key == "sprint":
+        from . import sprint
+
+        return sprint.run(args)
     if key == "guard":
         from . import safeguard
 

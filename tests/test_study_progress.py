@@ -27,6 +27,11 @@ FOLLOWUPS = (
     "transmission",
     "measurements",
     "adaptation",
+    "elapsed",
+    "vintages",
+    "scalinglaw",
+    "frontierclock",
+    "outlook",
 )
 
 
@@ -38,7 +43,7 @@ def table(name):
 class ProgressTests(unittest.TestCase):
     def test_verified_files_and_separate_decisions(self):
         results = study_progress.verify(REPORTS)
-        self.assertEqual(results["index"]["studies"], 39)
+        self.assertEqual(results["index"]["studies"], 44)
         self.assertTrue(results["inheritance"]["criterion_met"])
         self.assertFalse(results["inheritance"]["transfer_met"])
         self.assertEqual(results["inheritance"]["total"]["solved"], 79)

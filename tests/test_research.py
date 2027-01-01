@@ -167,7 +167,7 @@ class ResearchTests(unittest.TestCase):
 
     def test_complete_progress_audit_and_inherited_example(self):
         data = self.call("audit", "--progress", "--check", ROOT / "reports")
-        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (39, 23))
+        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (44, 25))
         self.assertTrue(data["reconsider"]["all_repaired"])
         proposal = self.call("induce", ROOT / "examples/hinge.json", "--inherit")
         self.assertEqual(proposal["proposals"][0]["rule"], "repair/hinge")
@@ -205,7 +205,7 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rpc.request("tools/call", dict(name="list_studies", arguments={"path": "file"}))
         data = {r["id"]: r for r in result["items"]}
-        self.assertEqual(len(result["items"]), 39)
+        self.assertEqual(len(result["items"]), 44)
         self.assertEqual(
             set(data),
             {
@@ -248,6 +248,11 @@ class ResearchTests(unittest.TestCase):
                 "transmission",
                 "measurements",
                 "adaptation",
+                "elapsed",
+                "vintages",
+                "scalinglaw",
+                "frontierclock",
+                "outlook",
             },
         )
         self.assertEqual(data["ledger"]["follows"], "learning")
@@ -277,6 +282,8 @@ class ResearchTests(unittest.TestCase):
                 "tutoring",
                 "transmission",
                 "measurements",
+                "scalinglaw",
+                "frontierclock",
             ],
         )
         self.assertEqual(data["relay"]["follows"], "ledger")

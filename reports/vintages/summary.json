@@ -1,0 +1,93 @@
+{
+  "credit": "Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists, RUC. U.S. Bureau of Labor Statistics. Reaggregated by NODERA.",
+  "criterion_met": false,
+  "panel_sha256": "bc66dd6a802199ee1b80b9c585486bafa59f5de1d4806f3631af49443c6d625f",
+  "periods": {
+    "1986-2005": {
+      "comparisons": {
+        "ensemble": {
+          "difference": -0.291025,
+          "difference_exact": "-11641/40000",
+          "losses": 5,
+          "ties": 0,
+          "wins": 15
+        },
+        "mean30": {
+          "difference": -0.459375,
+          "difference_exact": "-147/320",
+          "losses": 4,
+          "ties": 0,
+          "wins": 16
+        },
+        "prior": {
+          "difference": 0.045125,
+          "difference_exact": "361/8000",
+          "losses": 12,
+          "ties": 0,
+          "wins": 8
+        }
+      },
+      "criterion_met": false,
+      "mae": {
+        "blend": 0.515125,
+        "ensemble": 0.80615,
+        "mean30": 0.9745,
+        "prior": 0.47
+      },
+      "mae_exact": {
+        "blend": "4121/8000",
+        "ensemble": "16123/20000",
+        "mean30": "1949/2000",
+        "prior": "47/100"
+      },
+      "targets": 20
+    },
+    "2006-2025": {
+      "comparisons": {
+        "ensemble": {
+          "difference": -0.20825,
+          "difference_exact": "-833/4000",
+          "losses": 7,
+          "ties": 0,
+          "wins": 13
+        },
+        "mean30": {
+          "difference": -0.7828333333333334,
+          "difference_exact": "-4697/6000",
+          "losses": 5,
+          "ties": 0,
+          "wins": 15
+        },
+        "prior": {
+          "difference": -0.0195,
+          "difference_exact": "-39/2000",
+          "losses": 9,
+          "ties": 0,
+          "wins": 11
+        }
+      },
+      "criterion_met": true,
+      "mae": {
+        "blend": 0.8805,
+        "ensemble": 1.08875,
+        "mean30": 1.6633333333333333,
+        "prior": 0.9
+      },
+      "mae_exact": {
+        "blend": "1761/2000",
+        "ensemble": "871/800",
+        "mean30": "499/300",
+        "prior": "9/10"
+      },
+      "targets": 20
+    }
+  },
+  "protocol_commit": "63bb59e2bacc26dfbe007dde3676b0f9f029f157",
+  "schema_version": 1,
+  "scope": "Retrospective January forecasts at February 15 of the preceding year, verified using the first quarterly vintage. Dependent years. No prospective claim.",
+  "source": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ruc",
+  "source_sha256": "6d71ed02af7c0615104702115554c99f52e470a022c461b6acb56d5c8c5c4072",
+  "targets": 40,
+  "trials_sha256": "a07984ffcc395801244a5d4e53c786c959347276446cdbf457cdfc93b3b51ce6",
+  "units": "Percentage points. Window sums and latest_tenths are integer tenths. Predictions and first releases are exact fractions of a percentage point."
+}

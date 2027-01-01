@@ -6,6 +6,13 @@
 
 파일을 내려받아 브라우저에서 여세요. 코드가 보이면 파일 이름을 `index.html`로 저장한 뒤 다시 열어 보세요. 예제에는 실험 여덟 가지가 한국어와 영어로 들어 있습니다. 파일 하나만 있으면 설치나 로그인 없이 읽을 수 있습니다.
 
+**새로운 검증 다섯 건을 공유하기 전**에 다음 명령으로 받은편지함에서 먼저 읽을 수 있습니다. 뒤의 두 예측 연구는 목표 시점과 기준이 다릅니다. [40년 비교](vintages.md)와 [전문가 전망](outlook.md)의 표를 함께 살펴보세요.
+
+```bash
+python3 -m nodera share reports/elapsed reports/frontierclock reports/scalinglaw reports/vintages reports/outlook --lang ko --inbox runs/latest-news
+python3 -m nodera inbox --inbox runs/latest-news
+```
+
 **수식을 공유한 실험과 사람이 받은 도움**을 함께 읽으려면 아래 명령으로 한국어 해설 네 건을 저장하세요. 영어로 읽으려면 `--lang en`을 지정하세요. 외부로 발송할 필요가 없습니다. 보고서에 등록된 요약의 해시를 대조하며 원자료와 참여 기록은 가져오지 않습니다.
 
 ```bash
