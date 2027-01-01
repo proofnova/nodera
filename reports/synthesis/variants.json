@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "diagnostic": "post_hoc",
+  "synthesis_commit": "26e352f729fde974e7c7ea9fd1a66bfd13f1d0b8",
+  "arc_commit": "399030444e0ab0cc8b4e199870fb20b863846f34",
+  "evaluation_manifest_sha256": "134269cc5569e49fb8ee06a8c197714e90eb474b82e7db2bdf06cbd2ede80bd6",
+  "source_sha256": {
+    "nodera.induction": "dce418726f01ecde88b663c97240bbf3c10cad013d1b1df1c00feefa507e06a6",
+    "nodera.tile_rules": "deba0530c794e9760df869c2e7ba61b18b2d56c578e66583abf422c7dbabf280",
+    "nodera.pattern_rules": "0e1a696b770081ed7028454ce5b6d62e2ac3fb7c48241245c4d3f08e20b559c8",
+    "nodera.synthesis": "ef668f99220dc88ab0e52b84f7188ed43ea39de34be52e1417f35a91a67b753c"
+  },
+  "scope": "Four known repairs, 80 indexed presentations each. Not independent tasks. No change to the primary decision.",
+  "transforms": "Optional left-right reflection, clockwise rotation, then add k modulo 10 to every color on both sides of each example, query and target.",
+  "columns": "Each outcome string runs from k=0 to k=9. r0 with k=0 is the original.",
+  "codes": {
+    "F": "first prediction correct",
+    "L": "correct only in second or third position",
+    "A": "no prediction",
+    "S": "no candidate has the target dimensions",
+    "C": "matching dimensions but no candidate matches every cell"
+  },
+  "overall": {
+    "variants": 320,
+    "first": 320,
+    "three": 320,
+    "abstained": 0,
+    "later_only": 0,
+    "wrong_dimensions": 0,
+    "wrong_cells": 0
+  },
+  "originals": {
+    "variants": 4,
+    "first": 4,
+    "three": 4,
+    "abstained": 0,
+    "later_only": 0,
+    "wrong_dimensions": 0,
+    "wrong_cells": 0
+  },
+  "non_identity": {
+    "variants": 316,
+    "first": 316,
+    "three": 316,
+    "abstained": 0,
+    "later_only": 0,
+    "wrong_dimensions": 0,
+    "wrong_cells": 0
+  },
+  "by_pose": {
+    "r0": {
+      "variants": 40,
+      "first": 40,
+      "three": 40,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "r90": {
+      "variants": 40,
+      "first": 40,
+      "three": 40,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "r180": {
+      "variants": 40,
+      "first": 40,
+      "three": 40,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "r270": {
+      "variants": 40,
+      "first": 40,
+      "three": 40,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "mirror_r0": {
+      "variants": 40,
+      "first": 40,
+      "three": 40,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "mirror_r90": {
+      "variants": 40,
+      "first": 40,
+      "three": 40,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "mirror_r180": {
+      "variants": 40,
+      "first": 40,
+      "three": 40,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "mirror_r270": {
+      "variants": 40,
+      "first": 40,
+      "three": 40,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    }
+  },
+  "by_shift": {
+    "0": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "1": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "2": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "3": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "4": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "5": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "6": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "7": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "8": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    },
+    "9": {
+      "variants": 32,
+      "first": 32,
+      "three": 32,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0
+    }
+  },
+  "tasks": {
+    "310f3251.json": {
+      "variants": 80,
+      "first": 80,
+      "three": 80,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0,
+      "first_rule_counts": {
+        "tiled_shadow": 80
+      },
+      "outcomes": {
+        "r0": "FFFFFFFFFF",
+        "r90": "FFFFFFFFFF",
+        "r180": "FFFFFFFFFF",
+        "r270": "FFFFFFFFFF",
+        "mirror_r0": "FFFFFFFFFF",
+        "mirror_r90": "FFFFFFFFFF",
+        "mirror_r180": "FFFFFFFFFF",
+        "mirror_r270": "FFFFFFFFFF"
+      }
+    },
+    "79fb03f4.json": {
+      "variants": 80,
+      "first": 80,
+      "three": 80,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0,
+      "first_rule_counts": {
+        "detour_bottom_visited": 20,
+        "detour_left_visited": 20,
+        "detour_right_visited": 20,
+        "detour_top_visited": 20
+      },
+      "outcomes": {
+        "r0": "FFFFFFFFFF",
+        "r90": "FFFFFFFFFF",
+        "r180": "FFFFFFFFFF",
+        "r270": "FFFFFFFFFF",
+        "mirror_r0": "FFFFFFFFFF",
+        "mirror_r90": "FFFFFFFFFF",
+        "mirror_r180": "FFFFFFFFFF",
+        "mirror_r270": "FFFFFFFFFF"
+      }
+    },
+    "8719f442.json": {
+      "variants": 80,
+      "first": 80,
+      "three": 80,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0,
+      "first_rule_counts": {
+        "border_motifs": 80
+      },
+      "outcomes": {
+        "r0": "FFFFFFFFFF",
+        "r90": "FFFFFFFFFF",
+        "r180": "FFFFFFFFFF",
+        "r270": "FFFFFFFFFF",
+        "mirror_r0": "FFFFFFFFFF",
+        "mirror_r90": "FFFFFFFFFF",
+        "mirror_r180": "FFFFFFFFFF",
+        "mirror_r270": "FFFFFFFFFF"
+      }
+    },
+    "a8610ef7.json": {
+      "variants": 80,
+      "first": 80,
+      "three": 80,
+      "abstained": 0,
+      "later_only": 0,
+      "wrong_dimensions": 0,
+      "wrong_cells": 0,
+      "first_rule_counts": {
+        "overlap_left_right": 40,
+        "overlap_top_bottom": 40
+      },
+      "outcomes": {
+        "r0": "FFFFFFFFFF",
+        "r90": "FFFFFFFFFF",
+        "r180": "FFFFFFFFFF",
+        "r270": "FFFFFFFFFF",
+        "mirror_r0": "FFFFFFFFFF",
+        "mirror_r90": "FFFFFFFFFF",
+        "mirror_r180": "FFFFFFFFFF",
+        "mirror_r270": "FFFFFFFFFF"
+      }
+    }
+  }
+}

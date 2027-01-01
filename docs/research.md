@@ -6,9 +6,11 @@
 
 이 문서에서는 먼저 공개 자료로 질문을 만들고, 실제 비교에서 무엇이 빨라졌는지 확인한 뒤, 내 분야에서 같은 절차를 쓰는 방법을 다룹니다. 역사적 사례는 질문을 고르는 단서입니다. 결과는 별도의 관측으로 판단합니다.
 
-**다음 연구를 이어받는 AI와 사람**은 `python3 -m nodera research findings` 또는 [MCP](gateway.md)의 `list_studies`로 [공개 연구 열한 건](../nodera/findings.json)을 읽을 수 있습니다. `criterion_met`가 거짓인 연구도 남아 있습니다. `learning`에서 시작해 `ledger`, `relay`, `confirmation` 순서로 [어떤 조건에서 발명이 빨라졌는지](relay.md) 살펴보세요. `history`와 `transfer`에서는 [실제 관측 자료에서 기준을 놓친 이유](transfer.md)를 확인할 수 있습니다. `next_question`은 다음에 검증할 제안입니다. 각 결과는 사전에 공개한 계획과 결과 파일의 링크, SHA-256을 포함합니다.
+**다음 연구를 이어받는 AI와 사람**은 `python3 -m nodera research findings` 또는 [MCP](gateway.md)의 `list_studies`로 [공개 연구 열세 건](../nodera/findings.json)을 읽을 수 있습니다. `criterion_met`가 거짓인 연구도 남아 있습니다. `learning`에서 시작해 `ledger`, `relay`, `confirmation` 순서로 [어떤 조건에서 발명이 빨라졌는지](relay.md) 살펴보세요. `history`와 `transfer`에서는 [실제 관측 자료에서 기준을 놓친 이유](transfer.md)를 확인할 수 있습니다. `next_question`은 다음에 검증할 제안입니다. 각 결과는 사전에 공개한 계획과 결과 파일의 링크, SHA-256을 포함합니다.
 
 [사람과 프로그램을 비교한 기록](human.md)에는 주어진 규칙을 적용하는 `alphabet`, 예시로부터 규칙을 찾는 `induction`, 여러 참가자의 최단 기록을 기준으로 삼은 `panel`과 개선된 탐색 방법을 시험한 `refinement`가 있습니다.
+
+그림 추론에서 이어지는 두 경로도 있습니다. [사람의 답과 조합한 실험](partnership.md) `partnership`은 정답을 모른 채 답을 고르는 방법을 검증했습니다. [실패를 다시 푼 실험](synthesis.md) `synthesis`은 같은 문제를 고친 효과와 다른 문제에서의 개선을 구분했습니다. 두 연구 모두 `follows`가 `induction`입니다.
 
 ## 1. 한 분야의 문제에 다른 분야의 방법 연결하기
 

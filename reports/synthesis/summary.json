@@ -1,0 +1,169 @@
+{
+  "protocol_commit": "26e352f729fde974e7c7ea9fd1a66bfd13f1d0b8",
+  "criterion_met": true,
+  "transfer_met": true,
+  "recovery": [
+    {
+      "task": "310f3251.json",
+      "participants": 7,
+      "first": 1,
+      "three": 1,
+      "rule": "tiled_shadow"
+    },
+    {
+      "task": "79fb03f4.json",
+      "participants": 6,
+      "first": 1,
+      "three": 1,
+      "rule": "detour_left_visited"
+    },
+    {
+      "task": "8719f442.json",
+      "participants": 7,
+      "first": 1,
+      "three": 1,
+      "rule": "border_motifs"
+    },
+    {
+      "task": "a8610ef7.json",
+      "participants": 8,
+      "first": 1,
+      "three": 1,
+      "rule": "overlap_top_bottom"
+    }
+  ],
+  "training": {
+    "first_half": {
+      "tasks": 200,
+      "inputs": 208,
+      "base_proposed": 42,
+      "base_coverage": 38,
+      "base_first": 35,
+      "base_first_input0": 37,
+      "base_three": 36,
+      "base_three_input0": 37,
+      "extended_proposed": 44,
+      "extended_coverage": 40,
+      "extended_first": 37,
+      "extended_first_input0": 39,
+      "extended_three": 38,
+      "extended_three_input0": 39,
+      "added_by_rule": {
+        "enclosures": 1,
+        "stamp_foreground": 1
+      },
+      "added_targeted": 0,
+      "losses": 0
+    },
+    "second_half": {
+      "tasks": 200,
+      "inputs": 208,
+      "base_proposed": 32,
+      "base_coverage": 31,
+      "base_first": 28,
+      "base_first_input0": 28,
+      "base_three": 28,
+      "base_three_input0": 28,
+      "extended_proposed": 36,
+      "extended_coverage": 34,
+      "extended_first": 31,
+      "extended_first_input0": 31,
+      "extended_three": 31,
+      "extended_three_input0": 31,
+      "added_by_rule": {
+        "bridge_both": 1,
+        "enclosures": 2
+      },
+      "added_targeted": 0,
+      "losses": 0
+    },
+    "overall": {
+      "tasks": 400,
+      "inputs": 416,
+      "base_proposed": 74,
+      "base_coverage": 69,
+      "base_first": 63,
+      "base_first_input0": 65,
+      "base_three": 64,
+      "base_three_input0": 65,
+      "extended_proposed": 80,
+      "extended_coverage": 74,
+      "extended_first": 68,
+      "extended_first_input0": 70,
+      "extended_three": 69,
+      "extended_three_input0": 70,
+      "added_by_rule": {
+        "bridge_both": 1,
+        "enclosures": 3,
+        "stamp_foreground": 1
+      },
+      "added_targeted": 0,
+      "losses": 0
+    }
+  },
+  "evaluation": {
+    "overall": {
+      "tasks": 400,
+      "inputs": 419,
+      "base_proposed": 29,
+      "base_coverage": 26,
+      "base_first": 24,
+      "base_first_input0": 24,
+      "base_three": 24,
+      "base_three_input0": 24,
+      "extended_proposed": 36,
+      "extended_coverage": 33,
+      "extended_first": 31,
+      "extended_first_input0": 31,
+      "extended_three": 31,
+      "extended_three_input0": 31,
+      "added_by_rule": {
+        "border_motifs": 1,
+        "detour_left_visited": 1,
+        "enclosures": 1,
+        "overlap_left_right": 1,
+        "overlap_top_bottom": 1,
+        "stamp_foreground": 1,
+        "tiled_shadow": 1
+      },
+      "added_targeted": 5,
+      "losses": 0
+    },
+    "other": {
+      "tasks": 396,
+      "inputs": 415,
+      "base_proposed": 29,
+      "base_coverage": 26,
+      "base_first": 24,
+      "base_first_input0": 24,
+      "base_three": 24,
+      "base_three_input0": 24,
+      "extended_proposed": 32,
+      "extended_coverage": 29,
+      "extended_first": 27,
+      "extended_first_input0": 27,
+      "extended_three": 27,
+      "extended_three_input0": 27,
+      "added_by_rule": {
+        "enclosures": 1,
+        "overlap_left_right": 1,
+        "stamp_foreground": 1
+      },
+      "added_targeted": 1,
+      "losses": 0
+    },
+    "oracle_three_input0": 400
+  },
+  "arc_commit": "399030444e0ab0cc8b4e199870fb20b863846f34",
+  "training_manifest_sha256": "a8753effe78e38dc833535c1c6baee8dd5008613de5757d51804046aa246a143",
+  "evaluation_manifest_sha256": "134269cc5569e49fb8ee06a8c197714e90eb474b82e7db2bdf06cbd2ede80bd6",
+  "prior_trials_sha256": "5cf8780563e552f6807ab0bf76ec6595ec2fbbc524ef1c066bdbace4d0de80eb",
+  "sources_sha256": {
+    "nodera.induction": "dce418726f01ecde88b663c97240bbf3c10cad013d1b1df1c00feefa507e06a6",
+    "nodera.tile_rules": "deba0530c794e9760df869c2e7ba61b18b2d56c578e66583abf422c7dbabf280",
+    "nodera.pattern_rules": "0e1a696b770081ed7028454ce5b6d62e2ac3fb7c48241245c4d3f08e20b559c8",
+    "nodera.synthesis": "ef668f99220dc88ab0e52b84f7188ed43ea39de34be52e1417f35a91a67b753c"
+  },
+  "scope": "First and three require exact matches on all inputs, except fields ending in input0 and recovery. Coverage counts tasks with every input answered. Proposed counts answered inputs. Oracle selects with the key after grading. Four repairs were informed by known failures.",
+  "trials_sha256": "a472c3b481d4b79b821189fa64e04714488ab176cdedb4d81feb795b0dbc3f15"
+}

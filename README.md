@@ -7,6 +7,7 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/partnership.md">사람과 프로그램이 함께 풀기</a> ·
   <a href="docs/human.md">사람의 기록과 비교</a> ·
   <a href="docs/relay.md">발명 속도 검증</a> ·
   <a href="docs/research.md">연구 도서관</a> ·
@@ -27,9 +28,34 @@
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
 
+## When does a program help a person?
+
+Imagine designing a review process for your team. If a program recognizes a pattern, should its answer replace a person's? We [published a simple rule before scoring](https://github.com/proofnova/nodera/blob/8dfc61408e07eea3e369ff9ee0b94877c034304d/docs/partnership-protocol.md). Use the program's first answer when available. Otherwise keep the person's. Neither answer is graded at decision time.
+
+**Accuracy rose from 59.76% to 64.77%** in a [replay of 4,736 first answers](docs/partnership.md) from 783 people on 400 public ARC training tasks. The program alone scored 16.25%. It proposed answers on 70 tasks, correcting **327** individual responses and losing **28** correct ones. The improvement was 5.93 percentage points in the first half and 4.11 in the second. The full gain of **5.02 points** uses unrounded rates, with each task weighted equally.
+
+**A team changes the decision.** Choosing the most frequent human answer per task already solved 354 of 400. Overriding it corrected five tasks and spoiled five, leaving accuracy at **88.50%**. These archived responses tell us what the rule would have selected. How people react to advice in a live setting remains open.
+
+[Download the Korean interactive report](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/partnership/explorer.html) and open it offline. Compare both halves, inspect lost answers and try three practice puzzles. The practice choices stay on the page and never enter the study.
+
+[![NODERA interactive report showing individual gains and lost answers](assets/partnership.jpg)](docs/partnership.md)
+
+### Can we learn from the misses?
+
+A separate [extension to the solver](docs/synthesis.md) solved **all four** previously missed puzzles on its first try after developers studied their examples. The same four puzzles passed [320 rotation, reflection and color checks](docs/variants.md), including their originals. On the separate 400 training tasks, the extension raised fully solved tasks from **63 to 68**. All five additions came from other spatial rules. We have no evidence yet that the four targeted rules transfer to that split.
+
+Try the original decision rule and the extended solver separately. The example uses two colored panels. A cell takes the value 7 if exactly one panel has color at that position. The audit checks 2,000 public rows without reading anyone's individual response.
+
+```bash
+python3 -m nodera research audit --check reports
+python3 -m nodera research induce examples/grid-panels.json --human-answer examples/grid-answer.json
+python3 -m nodera research induce examples/grid-panels.json --extended
+python3 -m nodera brief reports/partnership --lang en
+```
+
 ## Where do people and NODERA solve different problems?
 
-One grid puzzle shows why it helps to look at both successes and failures. On [task 31d5ba1a](https://github.com/fchollet/ARC-AGI/blob/399030444e0ab0cc8b4e199870fb20b863846f34/data/evaluation/31d5ba1a.json), the solver learned how to combine two layers from five examples. It got the first answer right. None of the nine people who attempted it solved it within three tries. Across all **400 tasks**, at least one person solved **372** that the solver missed. Only that one task went the other way.
+One grid puzzle shows why it helps to look at both successes and failures. On [task 31d5ba1a](https://github.com/fchollet/ARC-AGI/blob/399030444e0ab0cc8b4e199870fb20b863846f34/data/evaluation/31d5ba1a.json), the original solver learned how to combine two layers from five examples. It got the first answer right. None of the nine people who attempted it solved it within three tries. Across all **400 tasks**, at least one person solved **372** that the solver missed. Only that one task went the other way.
 
 **NODERA has not demonstrated general intelligence beyond humans.** We compared three different specialist programs with public human records. Only the explicit calculation rule passed its primary comparison. We [froze the questions and the grid solver](https://github.com/proofnova/nodera/blob/7dad8df77a6d541f361df01dc25db2a0e12cf238/docs/human-comparison-plan.md) and kept the decisions separate.
 
@@ -85,7 +111,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [eleven published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [thirteen published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

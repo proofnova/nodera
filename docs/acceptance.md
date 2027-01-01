@@ -2,6 +2,22 @@
 
 # NODERA 검증 기록
 
+## 0.12.0에서 새로 확인한 것
+
+| 검증 대상 | 확인 방법과 결과 |
+| --- | --- |
+| [답을 고르는 규칙](partnership.md) | 두 자료의 첫 제출 8,837건을 재계산했습니다. 참여자별 원본을 공개하지 않고 과제별 집계를 남겼습니다. 훈련 400문제에서는 오답 327건을 고쳤고 정답 28건을 잃었습니다. |
+| [규칙 확장](synthesis.md) | 공개한 코드와 문제 파일의 해시를 확인하고 835개 시험 입력의 후보를 채점 전 확정했습니다. 작업자 5개와 3개로 만든 결과가 일치했습니다. [원본 및 변형 320조건](variants.md)은 별도 사후 검사입니다. |
+| [공개 결과 검산](../nodera/joint.py) | 3개 CSV의 2,000행에서 주 지표를 다시 계산하고 변경된 수치와 후보 누락을 거부하는지 시험했습니다. 이 검산만으로는 개인별 분석을 재현할 수 없습니다. |
+| [오프라인 탐색기](../reports/partnership/explorer.html) | Chrome의 320·390·580·768·1,024·1,440px에서 가로 넘침이 없었습니다. 구간 네 개의 수치, 전이 결과 여덟 행, 키보드 선택과 연습 세 가지를 대조했습니다. 외부 요청은 없었습니다. |
+| 패키지와 PostgreSQL | 설치한 명령을 저장소 밖에서 실행했습니다. 제한된 역할로 PostgreSQL 18.7에 두 연구의 한국어와 영어 해설 네 건을 기록하고 읽었습니다. 외부로 보내지 않았습니다. |
+
+```bash
+python3 -m nodera research audit --check reports
+python3 tools/joint_view.py --check
+python3 -m unittest tests.test_joint tests.test_joint_view tests.test_study_partnership tests.test_study_synthesis tests.test_variants
+```
+
 ## 0.11.0에서 새로 확인한 것
 
 [사람과 프로그램 비교](human.md) · [평가 계획](human-comparison-plan.md) · [공개 연구 목록](../nodera/findings.json)

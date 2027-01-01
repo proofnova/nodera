@@ -225,13 +225,26 @@ def _published(b, raw, data):
     (study,) = [
         item["id"]
         for item in academy.findings()["items"]
-        if item["id"] in {"relay", "confirmation", "transfer", "induction", "panel", "alphabet", "refinement"}
+        if item["id"]
+        in {
+            "relay",
+            "confirmation",
+            "transfer",
+            "induction",
+            "panel",
+            "alphabet",
+            "refinement",
+            "partnership",
+            "synthesis",
+        }
         and item["evidence_sha256"] == digest
     ]
     scope = b(
         "공개 요약 파일의 일치 여부만 확인했습니다. 원자료와 개별 기록은 확인하지 않았습니다.",
         "Only the published summary was matched. Raw data and individual records were not checked.",
     )
+    if study in {"synthesis", "partnership"}:
+        return _joint_study(b, study, data, scope)
     if study in {"induction", "panel", "alphabet", "refinement"}:
         return _human_comparison(b, study, data, scope)
     if study == "transfer":
@@ -295,6 +308,67 @@ def _published(b, raw, data):
         )
         + scope,
         b("집단별 동점과 패배도 살펴보세요.", "Check the ties and losses in each group."),
+    )
+
+
+def _joint_study(b, study, data, scope):
+    overall = data["training"]["overall"]
+    if study == "partnership":
+        h, p = overall["human_rate"], overall["partnership_rate"]
+        good, bad = overall["corrections"], overall["regressions"]
+        return b.finish(
+            "research",
+            b("사람의 첫 답을 바꿔 본 결과", "Replacing a person's first answer"),
+            b(
+                f"400문제의 첫 답 평균이 {h:.2%}에서 {p:.2%}로 올랐습니다.",
+                f"Average accuracy on 400 tasks rose from {h:.2%} to {p:.2%}.",
+            ),
+            [
+                b(
+                    f"기록 4,736쌍에서 오답 {good}건을 고쳤고 정답 {bad}건을 잃었습니다.",
+                    f"Of 4,736 recorded pairs, {good} were corrected and {bad} changed from right to wrong.",
+                ),
+                b(
+                    "여러 사람의 최빈 답은 적용 전후 모두 88.50%였습니다.",
+                    "Human plurality scored 88.50% with or without the rule.",
+                ),
+            ],
+            b(
+                "기존 프로그램이 답을 낸 70문제에서만 교체했습니다. 각 절반에서 기준을 넘었습니다.",
+                "The original program replaced answers on 70 tasks. Both halves passed.",
+            ),
+            b(
+                "과거 기록을 재생했습니다. 실시간 협업 효과는 모릅니다. ",
+                "Archived responses cannot show how people would use live advice. ",
+            )
+            + scope,
+            b("정답을 잃은 경우도 살펴보세요.", "Review where the rule discarded a correct answer."),
+        )
+    old, new = overall["base_first"], overall["extended_first"]
+    solved = sum(item["first"] for item in data["recovery"])
+    return b.finish(
+        "research",
+        b("놓친 그림 네 문제 다시 풀기", "Revisiting four missed puzzles"),
+        b(
+            f"예시를 보고 규칙을 추가한 뒤 첫 답에 {solved}/4개를 맞혔습니다.",
+            f"Rules designed from the demonstrations solved {solved}/4 on the first attempt.",
+        ),
+        [
+            b(
+                f"별도 400문제에서 모든 입력을 첫 답에 맞힌 과제는 {old}개에서 {new}개로 늘었습니다.",
+                f"On another 400 tasks, first guesses correct on every input rose from {old} to {new}.",
+            ),
+            b(
+                "다섯 개의 추가 정답은 모두 별도 공간 규칙에서 나왔습니다.",
+                "Separate spatial rules accounted for all five additional successes.",
+            ),
+        ],
+        b(
+            "네 문제에서 배운 규칙이 새 묶음에서도 통한다는 근거는 없습니다.",
+            "The four targeted rules added no correct tasks on that split.",
+        ),
+        b("공개 문제를 이용한 결과입니다. ", "Public tasks were used. ") + scope,
+        b("새 문제의 정답을 가린 채 다시 시험하세요.", "Retest on unseen problems with hidden answers."),
     )
 
 

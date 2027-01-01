@@ -180,6 +180,36 @@
       "protocol_sha256": "37c89b5ee8f8bb7f07c28fbdd68c8c50fcf18848998b2ee85ba7bc1f3aa6fc86",
       "evidence": "https://github.com/proofnova/nodera/blob/main/reports/refinement/summary.json",
       "evidence_sha256": "b74255e390721f3f23f37a0dd96063b917766072074b874e08922e3965287ee3"
+    },
+    {
+      "id": "partnership",
+      "kind": "archive_comparison",
+      "question": "정답을 보기 전에 프로그램이 답을 낸 문제만 사람의 첫 답을 바꾸면 도움이 될까?",
+      "criterion_met": true,
+      "observation": "공개 훈련 400문제에서 사람 59.76%, 프로그램 16.25%, 둘을 조합하면 64.77%였다. 두 절반에서 모두 기준을 넘었다. 오답 327건을 고쳤고 정답 28건을 잃었다.",
+      "limits": "첫 제출 기록을 재생한 결과다. 여러 사람의 최빈 답은 적용 전후 모두 88.50%였다. 사람의 실제 의사결정 변화는 측정하지 않았다.",
+      "next_question": "사람이 제안을 검토하고 거절할 수 있으면 자동 교체보다 정답 손실을 줄일까?",
+      "source_ids": [],
+      "follows": "induction",
+      "protocol": "https://github.com/proofnova/nodera/blob/8dfc61408e07eea3e369ff9ee0b94877c034304d/docs/partnership-protocol.md",
+      "protocol_sha256": "310f0d085040b8e5aebb8de2e4b4ec9b0f3e9e8cb10d6d7539682449630dc909",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/partnership/summary.json",
+      "evidence_sha256": "62cd8f785d13da53744bde48091b7ac49923cc4326b7fc7d1a288249c487a518"
+    },
+    {
+      "id": "synthesis",
+      "kind": "archive_comparison",
+      "question": "이전 시험에서 양쪽이 모두 놓친 네 그림의 규칙을 찾아 첫 답에 모두 맞힐 수 있을까?",
+      "criterion_met": true,
+      "observation": "확장판이 네 문제를 모두 맞혔다. 별도 훈련 400문제에서 모든 시험 입력을 첫 답에 맞힌 과제는 63개에서 68개로 늘었다.",
+      "limits": "네 문제의 예시를 보고 규칙을 설계했다. 다른 400문제에서 추가한 다섯 정답은 모두 별도 공간 규칙에서 나왔다. 네 규칙 자체의 전이는 입증되지 않았다.",
+      "next_question": "다른 연구자가 만든 미공개 과제에서 같은 규칙이 낯선 색과 배치에도 통할까?",
+      "source_ids": [],
+      "follows": "induction",
+      "protocol": "https://github.com/proofnova/nodera/blob/26e352f729fde974e7c7ea9fd1a66bfd13f1d0b8/docs/synthesis-protocol.md",
+      "protocol_sha256": "2140fe42ff0605bf8e38ff5d47bff85d42274d8e7ef99b4308749df1f3a7c555",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/synthesis/summary.json",
+      "evidence_sha256": "6c4b1f21ba06f1913fcfd4ca485681a0035e0994f1308269a376199d8b306a51"
     }
   ]
 }

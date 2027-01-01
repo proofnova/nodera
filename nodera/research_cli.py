@@ -16,6 +16,7 @@ def arguments(commands):
     actions = parser.add_subparsers(dest="action", required=True)
     for key, help_text in [
         ("induce", "propose transformations for an unlabeled grid from example pairs"),
+        ("audit", "recount the registered first-answer partnership and transfer tests"),
         ("compare", "verify the three published comparisons with archived human answers"),
         ("findings", "read the published outcomes, limits and open questions offline"),
         ("search", "find sources by title, topic or method"),
@@ -67,7 +68,12 @@ def arguments(commands):
             cmd.add_argument("csv", type=Path)
         if key == "induce":
             cmd.add_argument("puzzle", type=Path, help="JSON containing train pairs and a query grid")
-        if key == "compare":
+            mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument("--extended", action="store_true", help="try spatial rules on abstention")
+            mode.add_argument(
+                "--human-answer", type=Path, help="replay the original selector with a local grid"
+            )
+        if key in ("compare", "audit"):
             cmd.add_argument("--check", type=Path, required=True, help="root of the published reports")
         if key == "invent":
             cmd.add_argument("--seed", type=int, default=42)
@@ -96,8 +102,29 @@ def execute(args):
             "expected 1..10 demonstration pairs",
         )
         demos = [(p["input"], p["output"]) for p in train]
-        items = induction.proposals(demos, task["query"])
+        if args.extended:
+            from . import synthesis
+
+            items = synthesis.proposals(demos, task["query"])
+        else:
+            items = induction.proposals(demos, task["query"])
+        if args.human_answer is not None:
+            from .partnership import choose
+
+            human = academy.read(args.human_answer)
+            induction._grid(human)
+            machine = items[0]["output"] if items else None
+            return dict(
+                selected="program" if items else "human",
+                output=choose(machine, human),
+                rule=items[0]["rule"] if items else None,
+                graded=False,
+            )
         return dict(status="proposed" if items else "abstained", proposals=items)
+    if key == "audit":
+        from .joint import verify
+
+        return verify(args.check)
     if key == "compare":
         from .comparison import verify
 

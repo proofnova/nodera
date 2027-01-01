@@ -74,6 +74,13 @@ python3 -m nodera brief reports/induction --lang ko
 python3 -m nodera share reports/alphabet reports/panel reports/induction reports/refinement --lang ko --inbox runs/inbox
 ```
 
+[사람의 답을 바꿨을 때의 득실](partnership.md)과 [네 문제 재도전](synthesis.md)도 한영으로 공유할 수 있습니다. 두 해설에는 개인 응답과 격자를 넣지 않습니다. 아래 명령은 외부 전송 설정 없이 로컬 받은편지함에 저장하는 예입니다.
+
+```bash
+python3 -m nodera brief reports/partnership --lang en
+python3 -m nodera share reports/partnership reports/synthesis --lang ko --inbox runs/inbox
+```
+
 [전송 조건 모의 시험](consent-study.md)에서는 승인된 요청과 미리보기, 잘못된 설정, 동의 정보가 빠진 경우 등을 비교했습니다. 실제 계정이나 외부 수신처를 쓰지 않고 직접 재현할 수 있습니다.
 
 ### 예제 받은편지함에 들어 있는 보고서 여덟 가지
