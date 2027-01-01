@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "protocol_commit": "7dad8df77a6d541f361df01dc25db2a0e12cf238",
+  "protocol_url": "https://github.com/proofnova/nodera/blob/7dad8df77a6d541f361df01dc25db2a0e12cf238/docs/induction-protocol.md",
+  "solver_sha256": "dce418726f01ecde88b663c97240bbf3c10cad013d1b1df1c00feefa507e06a6",
+  "arc_commit": "399030444e0ab0cc8b4e199870fb20b863846f34",
+  "arc_manifest_sha256": "134269cc5569e49fb8ee06a8c197714e90eb474b82e7db2bdf06cbd2ede80bd6",
+  "human_url": "https://osf.io/download/9b4m6/",
+  "human_sha256": "cb5518264110e555340a6540041f612c20f1007bd5edbef8317a676316b1e21b",
+  "trials_sha256": "5cf8780563e552f6807ab0bf76ec6595ec2fbbc524ef1c066bdbace4d0de80eb",
+  "test_index": 0,
+  "total_test_pairs": 419,
+  "criterion": "Strictly positive first-attempt gap against the observed human task mean.",
+  "interpretation": "Rates are proportions. Gap is machine minus equally weighted human task means. The three-guess solver has no feedback. This public sample does not establish general superiority.",
+  "tasks": 400,
+  "participants": 946,
+  "complete_participants": 704,
+  "incomplete_participants": 242,
+  "observed_pairs": 4101,
+  "complete_pairs": 3520,
+  "incomplete_pairs": 581,
+  "missing_pairs": 629,
+  "attempts": 7820,
+  "min_participants_per_task": 5,
+  "max_participants_per_task": 19,
+  "solved_flag_disagreements": 26,
+  "posthoc_flags": {
+    "tasks_with_disagreements": 6,
+    "grid_only": 17,
+    "flag_only": 9,
+    "first": {
+      "human_rate": 0.47755491094732583,
+      "human_any_solved": 383
+    },
+    "three": {
+      "human_rate": 0.6420351367973272,
+      "human_any_solved": 395
+    }
+  },
+  "first": {
+    "machine_solved": 24,
+    "machine_rate": 0.06,
+    "human_rate": 0.47851324428065917,
+    "human_rate_exact": "11139432313/23279256000",
+    "human_complete_rate": 0.48798794033623755,
+    "human_complete_rate_exact": "946666349/1939938000",
+    "human_any_solved": 384,
+    "human_any_rate": 0.96,
+    "gap": -0.41851324428065917,
+    "gap_exact": "-9742676953/23279256000"
+  },
+  "three": {
+    "machine_solved": 24,
+    "machine_rate": 0.06,
+    "human_rate": 0.6418625177497082,
+    "human_rate_exact": "5976832747/9311702400",
+    "human_complete_rate": 0.6519742218136181,
+    "human_complete_rate_exact": "3035494963/4655851200",
+    "human_any_solved": 395,
+    "human_any_rate": 0.9875,
+    "gap": -0.5818625177497081,
+    "gap_exact": "-5418130603/9311702400"
+  },
+  "criterion_met": false
+}

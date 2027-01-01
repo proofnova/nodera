@@ -225,12 +225,15 @@ def _published(b, raw, data):
     (study,) = [
         item["id"]
         for item in academy.findings()["items"]
-        if item["id"] in {"relay", "confirmation", "transfer"} and item["evidence_sha256"] == digest
+        if item["id"] in {"relay", "confirmation", "transfer", "induction", "panel", "alphabet", "refinement"}
+        and item["evidence_sha256"] == digest
     ]
     scope = b(
         "공개 요약 파일의 일치 여부만 확인했습니다. 원자료와 개별 기록은 확인하지 않았습니다.",
         "Only the published summary was matched. Raw data and individual records were not checked.",
     )
+    if study in {"induction", "panel", "alphabet", "refinement"}:
+        return _human_comparison(b, study, data, scope)
     if study == "transfer":
         return _transfer_brief(b, data, scope)
 
@@ -292,6 +295,105 @@ def _published(b, raw, data):
         )
         + scope,
         b("집단별 동점과 패배도 살펴보세요.", "Check the ties and losses in each group."),
+    )
+
+
+def _human_comparison(b, study, data, scope):
+    if study == "induction":
+        first = data["first"]
+        title = b("그림에서 규칙 찾기", "Inferring a rule from grids")
+        summary = b(
+            f"400문제의 첫 답 정답률은 프로그램 {first['machine_rate']:.2%}, 사람 평균 {first['human_rate']:.2%}였습니다.",
+            f"First-answer accuracy on 400 tasks was {first['machine_rate']:.2%} for the solver and {first['human_rate']:.2%} for people.",
+        )
+        evidence = [
+            b("답을 내지 못한 374문제도 오답으로 셌습니다.", "All 374 abstentions counted as misses."),
+            b(
+                "세 번 이내에 사람만 맞힌 문제는 372개, 프로그램만 맞힌 문제는 1개였습니다.",
+                "Within three attempts, only people solved 372 tasks and only the solver solved one.",
+            ),
+        ]
+        impact = b(
+            "사람은 과제마다 한 명이라도 맞히면 해결한 것으로 셌습니다. 주 지표는 과제별 정답률의 평균입니다.",
+            "For coverage, one correct person suffices. The primary comparison averages the human hit rate on each task.",
+        )
+        caution = b(
+            "각 과제의 첫 시험 입력만 비교했습니다.", "Only the first test input per task was evaluated."
+        )
+    elif study == "alphabet":
+        view = data["views"]["all"]
+        title = b("알파벳 계산의 정확도", "Accuracy on alphabet arithmetic")
+        summary = b(
+            f"28,210번의 판단에서 프로그램은 모두 맞혔고 참가자 평균은 {view['human_mean_pct']:.2f}%였습니다.",
+            f"The rule was correct on all 28,210 judgments. People averaged {view['human_mean_pct']:.2f}%.",
+        )
+        evidence = [
+            b("91명의 최고 기록은 99.68%였습니다.", "The best of 91 completers scored 99.68%."),
+            b(
+                "처음 본 식만 비교하면 세 사람도 만점이었습니다.",
+                "Three people also scored 100% on first presentations.",
+            ),
+        ]
+        impact = b(
+            "사람이 미리 작성한 규칙으로 계산했습니다.",
+            "The program followed an explicit, hand-written rule.",
+        )
+        caution = b(
+            "규칙을 알아내는 능력과 속도는 평가하지 않았습니다.", "This did not test rule discovery or speed."
+        )
+    else:
+        followup = study == "refinement"
+        result = data["vs_human"]["overall"] if followup else data["overall"]
+        title = (
+            b("경로 개선 후속 시험", "Route search follow-up")
+            if followup
+            else b("가장 짧은 경로 기록과 비교", "Comparing the shortest recorded routes")
+        )
+        summary = b(
+            f"같은 배치의 최단 기록보다 {result['shorter']}개에서 짧고 {result['tied']}개에서 같고 {result['longer']}개에서 길었습니다.",
+            f"Against the best recorded orders, {result['shorter']} routes were shorter, {result['tied']} tied and {result['longer']} were longer.",
+        )
+        evidence = [
+            b(
+                "여러 식별자가 시도한 배치는 6개였습니다.",
+                "Only six layouts had more than one participant identifier.",
+            ),
+            b(
+                "기존 경로 도구는 여섯 배치 중 두 곳에서 앞섰습니다.",
+                "The original planner won on two of six layouts.",
+            )
+            if followup
+            else b(
+                "각각 세 개로 나눈 두 묶음 모두 과반을 넘지 못했습니다.",
+                "Neither three-layout half cleared the majority threshold.",
+            ),
+        ]
+        impact = (
+            b(
+                "같은 배치를 다시 쓴 탐색적 후속 시험입니다.",
+                "This exploratory follow-up reused the same layouts.",
+            )
+            if followup
+            else b(
+                "기존 자료를 더 엄격한 기준으로 다시 비교했습니다.",
+                "The same archive was evaluated with a stricter reference.",
+            )
+        )
+        caution = b(
+            "이동 거리만 비교했습니다. 실제 게임에는 시간도 중요했습니다.",
+            "This measures distance. The game also rewarded speed.",
+        )
+    return b.finish(
+        "research",
+        title,
+        summary,
+        evidence,
+        impact,
+        caution + " " + scope,
+        b(
+            "세 전용 도구의 결과로 일반 지능의 우위를 판단할 수 없습니다.",
+            "These specialist results cannot establish superiority in general intelligence.",
+        ),
     )
 
 

@@ -1,0 +1,78 @@
+{
+  "archive_sha256": "dcde3b8280634aabdb190db9f50bb387b4e2e2136cbaa2088071af6d5b593d1e",
+  "criterion_met": true,
+  "distinct_equations": 120,
+  "participants": 91,
+  "protocol_commit": "746d93b5df5cdd8642ff63af9df188f146ca4338",
+  "schema_version": 1,
+  "source": "https://doi.org/10.5281/zenodo.3935999",
+  "task_sha256": "acb883e3ee2a87e88f5838e92f9440cc69d4c58223fb662cf90a5c1a35b1f74a",
+  "timing_and_keys": {
+    "excluded_from_valid": 21,
+    "invalid_key": 3,
+    "negative_ms": 13,
+    "under_200ms_nonnegative": 5
+  },
+  "views": {
+    "all": {
+      "best_human_pct": 99.677419,
+      "gap_pp": 4.356611,
+      "human_correct": 26981,
+      "human_mean_pct": 95.643389,
+      "humans_at_ceiling": 0,
+      "losses": 0,
+      "machine_correct": 28210,
+      "machine_mean_pct": 100.0,
+      "rows": 28210,
+      "ties": 0,
+      "vs_best": "higher",
+      "vs_mean": "higher",
+      "wins": 91
+    },
+    "first": {
+      "best_human_pct": 100.0,
+      "gap_pp": 5.494505,
+      "human_correct": 10320,
+      "human_mean_pct": 94.505495,
+      "humans_at_ceiling": 3,
+      "losses": 0,
+      "machine_correct": 10920,
+      "machine_mean_pct": 100.0,
+      "rows": 10920,
+      "ties": 3,
+      "vs_best": "tied",
+      "vs_mean": "higher",
+      "wins": 88
+    },
+    "later": {
+      "best_human_pct": 100.0,
+      "gap_pp": 3.637941,
+      "human_correct": 16661,
+      "human_mean_pct": 96.362059,
+      "humans_at_ceiling": 3,
+      "losses": 0,
+      "machine_correct": 17290,
+      "machine_mean_pct": 100.0,
+      "rows": 17290,
+      "ties": 3,
+      "vs_best": "tied",
+      "vs_mean": "higher",
+      "wins": 88
+    },
+    "valid": {
+      "best_human_pct": 99.677419,
+      "gap_pp": 4.326147,
+      "human_correct": 26970,
+      "human_mean_pct": 95.673853,
+      "humans_at_ceiling": 0,
+      "losses": 0,
+      "machine_correct": 28189,
+      "machine_mean_pct": 100.0,
+      "rows": 28189,
+      "ties": 0,
+      "vs_best": "higher",
+      "vs_mean": "higher",
+      "wins": 91
+    }
+  }
+}

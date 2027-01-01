@@ -2,6 +2,25 @@
 
 # NODERA 검증 기록
 
+## 0.11.0에서 새로 확인한 것
+
+[사람과 프로그램 비교](human.md) · [평가 계획](human-comparison-plan.md) · [공개 연구 목록](../nodera/findings.json)
+
+| 검증 대상 | 확인 방법과 결과 |
+| --- | --- |
+| [격자 추론](induction.md) | 평가 과제 400개와 H-ARC 제출 7,820건을 다시 읽어 후보, 정답과 집계 파일을 대조했습니다. 사람의 정답 표시와 직접 비교가 다른 26건은 두 채점법으로 확인했습니다. |
+| [알파벳 계산](alphabet.md) | 원자료 28,210행의 참·거짓과 정확도를 재계산했습니다. 처음 본 식, 반복된 식, 시간 및 키 조건을 제한한 결과까지 대조했습니다. |
+| [경로 두 방식](refinement.md) | 16,103행에서 사전에 정한 여섯 배치를 다시 골랐습니다. 기존 도구와 후보 24개를 쓰는 탐색을 모두 재실행했습니다. 두 집계가 각각 공개 파일과 일치했습니다. |
+| [비교 탐색기](../tests/test_comparison.py) | 오프라인 Chrome에서 너비 320·390·580·768·1,024·1,440px를 확인했습니다. 두 시도 조건의 800칸을 CSV와 대조하고, 키보드 이동과 결과 필터를 시험했습니다. 외부 요청은 없었습니다. |
+| 설치 및 한영 공유 | 저장소 밖에 설치한 프로그램에서 비교 검산, 새 격자 풀이와 마을 경로 개선을 실행했습니다. 제한된 역할로 PostgreSQL 18.7에 연구 네 건의 한영 소식 여덟 개를 저장하고 읽었습니다. 외부 메시지를 보내지 않았습니다. |
+
+기본 테스트는 인터넷에서 참가자 기록을 내려받지 않습니다. 원본을 로컬에서 확인하려면 [알파벳 원본 준비](alphabet.md) 후 `NODERA_ALPHABET_ARCHIVE`에 해당 ZIP 경로를 지정하세요. 이 파일이 없으면 전체 알파벳 기록을 재실행하는 선택 검사 한 건을 건너뜁니다. [격자](induction.md)와 [경로](panel.md)의 원자료 재실행 명령은 각 안내에 있습니다. 아래 `nodera_test`는 별도로 준비한 [PostgreSQL 테스트 서비스](postgres.md)입니다.
+
+```bash
+NODERA_TEST_DATABASE_URL='service=nodera_test' NODERA_ALPHABET_ARCHIVE=runs/alphabet.zip python3 -m unittest discover -v
+python3 -m nodera research compare --check reports
+```
+
 ## 0.10.0에서 새로 확인한 것
 
 [릴레이 실험 해설](relay.md) · [예측법을 다른 자료에 적용한 결과](transfer.md) · [메신저 모의 시험](consent-study.md)

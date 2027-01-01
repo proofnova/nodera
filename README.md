@@ -7,6 +7,7 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/human.md">사람의 기록과 비교</a> ·
   <a href="docs/relay.md">발명 속도 검증</a> ·
   <a href="docs/research.md">연구 도서관</a> ·
   <a href="docs/history.md">기온 자료로 실습하기</a> ·
@@ -25,6 +26,29 @@
 **NODERA is an experiment in building a peaceful civilization together with AI.** What can six villages invent together that none would discover alone? When they share what they have built, who benefits, and who ends up with less?
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
+
+## Where do people and NODERA solve different problems?
+
+One grid puzzle shows why it helps to look at both successes and failures. On [task 31d5ba1a](https://github.com/fchollet/ARC-AGI/blob/399030444e0ab0cc8b4e199870fb20b863846f34/data/evaluation/31d5ba1a.json), the solver learned how to combine two layers from five examples. It got the first answer right. None of the nine people who attempted it solved it within three tries. Across all **400 tasks**, at least one person solved **372** that the solver missed. Only that one task went the other way.
+
+**NODERA has not demonstrated general intelligence beyond humans.** We compared three different specialist programs with public human records. Only the explicit calculation rule passed its primary comparison. We [froze the questions and the grid solver](https://github.com/proofnova/nodera/blob/7dad8df77a6d541f361df01dc25db2a0e12cf238/docs/human-comparison-plan.md) and kept the decisions separate.
+
+| Task | Observed result | What to take away |
+| --- | --- | --- |
+| [Infer a visual rule from examples](docs/induction.md) | First attempt on the first test input of each task, **6.00%** for NODERA versus **47.85%** for people, averaging each task equally. | Our solver gave no answer on 374 tasks, all scored as misses. The [H-ARC study](https://doi.org/10.1038/s41597-025-05687-1) gave each participant a subset of tasks. This differs from standard ARC scoring on all test inputs. |
+| [Apply a given alphabet rule](docs/alphabet.md) | **100%** on 28,210 judgments. The 91 participants averaged **95.64%** and the best scored **99.68%**. | The program received clean symbols and a hand-written rule. Three people also got every first presentation right. |
+| [Plan the shortest inspection route](docs/panel.md) | The original planner beat the best recorded distance on **2 of 6** layouts with multiple participant identifiers. | A [follow-up search](docs/refinement.md) improved five of the six original routes and tied one. It still beat the best recorded orders on only two. The game also rewarded speed. |
+
+[Download the offline comparison](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/comparison/explorer.html) and open `explorer.html`. Switch between the first attempt and up to three attempts. Choose any cell to compare outcomes and open the original puzzle. The [walkthrough](docs/human.md) explains why pooling correct answers after grading cannot measure the benefit of live collaboration.
+
+From a checkout with Python 3.11 or newer, recheck the summaries and all [400 task aggregates](reports/induction/trials.csv), try a new unlabeled puzzle, or ask four search strategies to improve the route through a village’s 24 collectors.
+
+```bash
+python3 -m nodera research compare --check reports
+python3 -m nodera research induce examples/grid-question.json
+python3 -m nodera inspect-route reports/evidence/example --village 1 --generation 6 --refine
+python3 -m nodera brief reports/induction --lang en
+```
 
 ## Can the next generation discover more with the same effort?
 
@@ -61,7 +85,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [seven published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [eleven published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

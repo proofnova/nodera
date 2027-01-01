@@ -145,6 +145,9 @@ def main():
     maintenance.add_argument("directory", type=Path)
     maintenance.add_argument("--village", type=int, required=True)
     maintenance.add_argument("--generation", type=int)
+    maintenance.add_argument(
+        "--refine", action="store_true", help="share the best route across 24 search candidates"
+    )
     research_cli.arguments(commands)
     sharing.arguments(commands)
     for key in (
@@ -171,7 +174,16 @@ def main():
         from .inspection import inspection
 
         try:
-            print(json.dumps(inspection(args.directory, args.village, args.generation)))
+            result = inspection(args.directory, args.village, args.generation)
+            if args.refine:
+                from . import refinement
+
+                original = result["route"]
+                refined = refinement.plan(original[0], original[1:-1])
+                if refined["baseline"] != result["length"]:
+                    raise ValueError("inconsistent starting route")
+                result.update(refined)
+            print(json.dumps(result))
             return 0
         except (OSError, ValueError) as exc:
             parser.error(str(exc))

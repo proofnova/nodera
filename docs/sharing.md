@@ -67,6 +67,13 @@ python3 -m nodera brief reports/transfer --lang ko
 python3 -m nodera share reports/confirmation --lang ko --inbox runs/inbox
 ```
 
+[사람의 공개 기록과 비교한 연구](human.md)도 한영 해설로 볼 수 있습니다. 아래 첫 명령은 화면에만 표시하고 두 번째는 네 해설을 내 받은편지함에 저장합니다. 개인별 응답을 내려받지 않아도 됩니다.
+
+```bash
+python3 -m nodera brief reports/induction --lang ko
+python3 -m nodera share reports/alphabet reports/panel reports/induction reports/refinement --lang ko --inbox runs/inbox
+```
+
 [전송 조건 모의 시험](consent-study.md)에서는 승인된 요청과 미리보기, 잘못된 설정, 동의 정보가 빠진 경우 등을 비교했습니다. 실제 계정이나 외부 수신처를 쓰지 않고 직접 재현할 수 있습니다.
 
 ### 예제 받은편지함에 들어 있는 보고서 여덟 가지

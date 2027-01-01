@@ -15,6 +15,8 @@ def arguments(commands):
     )
     actions = parser.add_subparsers(dest="action", required=True)
     for key, help_text in [
+        ("induce", "propose transformations for an unlabeled grid from example pairs"),
+        ("compare", "verify the three published comparisons with archived human answers"),
         ("findings", "read the published outcomes, limits and open questions offline"),
         ("search", "find sources by title, topic or method"),
         ("connect", "find methods in other disciplines with matching tags"),
@@ -63,6 +65,10 @@ def arguments(commands):
             cmd.add_argument("plan", type=Path)
         if key == "record":
             cmd.add_argument("csv", type=Path)
+        if key == "induce":
+            cmd.add_argument("puzzle", type=Path, help="JSON containing train pairs and a query grid")
+        if key == "compare":
+            cmd.add_argument("--check", type=Path, required=True, help="root of the published reports")
         if key == "invent":
             cmd.add_argument("--seed", type=int, default=42)
             cmd.add_argument("--out", type=Path, required=True)
@@ -75,6 +81,27 @@ def arguments(commands):
 
 def execute(args):
     key = args.action
+    if key == "induce":
+        from . import induction
+
+        task = academy.read(args.puzzle)
+        academy.require(
+            type(task) is dict and task.keys() == {"train", "query"}, "expected train and query only"
+        )
+        train = task["train"]
+        academy.require(
+            type(train) is list
+            and 1 <= len(train) <= 10
+            and all(type(p) is dict and p.keys() == {"input", "output"} for p in train),
+            "expected 1..10 demonstration pairs",
+        )
+        demos = [(p["input"], p["output"]) for p in train]
+        items = induction.proposals(demos, task["query"])
+        return dict(status="proposed" if items else "abstained", proposals=items)
+    if key == "compare":
+        from .comparison import verify
+
+        return verify(args.check)
     if key == "confirm":
         from . import confirmation
 
