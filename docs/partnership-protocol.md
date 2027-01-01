@@ -1,0 +1,39 @@
+# Does a fixed program improve on an observed person's first answer?
+
+This is a **prospectively specified retrospective replay**. Freeze this plan and the routing function in the same public commit before computing the training-split scores. The primary sample is the public ARC-AGI-1 **training** split, previously unscored in this project. A separate exploratory replay uses the **evaluation** split, whose [standalone results](induction.md) were already known when designing the rule. Neither split is a secret test. Before freezing, the new split was checked for file identities, structure, counts, coverage and attempt numbering only. There was no tuning on its answers or performance.
+
+## Inputs and integrity
+
+Use François Chollet's [ARC-AGI-1](https://github.com/fchollet/ARC-AGI/tree/399030444e0ab0cc8b4e199870fb20b863846f34/data) at commit `399030444e0ab0cc8b4e199870fb20b863846f34` ([Apache 2.0](https://github.com/fchollet/ARC-AGI/blob/399030444e0ab0cc8b4e199870fb20b863846f34/LICENSE)) and LeGris et al.'s [H-ARC](https://doi.org/10.1038/s41597-025-05687-1) [OSF attempt file](https://osf.io/download/9b4m6/) ([CC0 1.0](https://github.com/Le-Gris/h-arc#license)). Use the original bytes of `summary_data.csv` version 1, SHA-256 `cb5518264110e555340a6540041f612c20f1007bd5edbef8317a676316b1e21b`. Each ARC digest below hashes the ASCII manifest of all 400 JSON files in one directory. Each line is the lowercase file SHA-256, two spaces, base filename and LF, sorted by ascending ASCII filename.
+
+| Split | Manifest SHA-256 | Test inputs | People | Attempts | Observed person-task pairs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Training, primary | `a8753effe78e38dc833535c1c6baee8dd5008613de5757d51804046aa246a143` | 416 | 783 | 7,916 | 4,736 |
+| Evaluation, exploratory | `134269cc5569e49fb8ee06a8c197714e90eb474b82e7db2bdf06cbd2ede80bd6` | 419 | 946 | 7,820 | 4,101 |
+
+Require all 400 filenames in each split to match the human data, no shared task filename or hashed participant ID across splits, and contiguous unique attempt numbers starting at 1 for each pair. Stop on a hash, coverage or structural mismatch. Disjoint identifiers alone cannot establish independent people or tasks.
+
+## Freeze the answers before scoring
+
+- Use the [original solver](https://github.com/proofnova/nodera/blob/7dad8df77a6d541f361df01dc25db2a0e12cf238/nodera/induction.py) unchanged, SHA-256 `dce418726f01ecde88b663c97240bbf3c10cad013d1b1df1c00feefa507e06a6` with LF endings. In each split run `induction.predict(demos, query)` once per filename in ascending ASCII order. Pass only that task's ordered demonstration pairs and `test[0].input`. The [human experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC12332131/) also used only the first test input, including for the 14 training and 19 evaluation tasks with more inputs. This differs from standard full-task ARC scoring.
+- Freeze all ranked predictions before scoring. Keep only the **first** for the comparison. An empty list means abstention, which scores zero for the stand-alone program. Reject malformed predictions. The solver receives no task identifier, human answer, label, feedback or other test input. No adaptations between tasks.
+- For each observed person-task pair, take only `attempt_number=1`. The frozen `nodera/partnership.py` has SHA-256 `38004ceb75b7cdff19c957cf7c1730b16e70917fcab9a87bbef61ef7499244a6` with LF endings. Before scoring, `partnership.choose(machine, human)` returns the program's first grid whenever one exists and the person's grid otherwise. This is a mechanical override with no access to either answer's correctness. Do not choose whichever answer happens to match the target. Do not use other participants, later attempts, written descriptions, completion status or task difficulty to route a person's answer.
+- Separately find each task's most frequent exact human first grid. Break a tie by the lexicographically smallest tuple of row tuples of integers. Compare that human plurality with the same rule applied to the program and the plurality answer. Each person votes once. This is a secondary, multi-person baseline.
+- Use equality with the official first target in height, width and every cell. Report any disagreements with the first-attempt `solved` flags. Follow the direct grid comparison throughout, without exclusions or partial credit.
+
+## Primary decision
+
+Sort the 400 training filenames in ascending ASCII order. The first 200 and last 200 form fixed, disjoint task halves. In each half, average each method's exact hit indicators **within each task**, then take the unweighted mean of the 200 task rates. Let H, M and P denote the resulting human, program and partnership rates. Program accuracy simply counts tasks solved divided by 200.
+
+The sole primary criterion requires **P > H, P > M and P − H ≥ 1/100 in each half**. Calculate with exact fractions before rounding. Equivalently, the net of task-weighted corrections minus regressions must reach at least one percentage point over the human baseline in each half, and the partnership must beat the program alone. Report each half and the full training split even on failure. Do not let the full split, any sensitivity analysis or the exploratory evaluation split substitute for either half. No pooled 800-task claim.
+
+## Checks fixed in advance
+
+Report these checks for each training half, the full training split and the full exploratory split. They cannot change the primary decision.
+
+- Count program answers and abstentions, program and partnership misses, observed pairs corrected (human wrong, partnership right) and regressed (human right, partnership wrong). Separate raw pair counts from the equal-task rates. For both covered and abstained tasks report the task count, observed pairs, human, program and partnership accuracy. Also report plurality accuracy with and without the override and how many tasks it corrects or harms.
+- Retain all observed first submissions including partial participants. Exclude slots with no submission from both numerator and denominator. Under the paper's assignment schedule, 241 × 10 + 542 × 5 training slots imply 384 missing. The evaluation split has 629 missing of 946 × 5. Do not infer which task a missing slot would have contained.
+- Recompute equal-task rates using only the published `complete=true` flag, even where observed task counts differ from the nominal schedule. This includes 689 people and 4,350 training pairs, and 704 people and 3,520 evaluation pairs. Separately give each person in the reporting block equal weight after averaging that person's observed pairs within the block.
+- As a conditional skill check, keep a pair if the person has at least three **other** observed tasks in that split and at least 75% first-attempt accuracy on those other tasks. Exclude the current task from both counts. This retrospective subgroup may use other tasks in either half. Use it for description only, never for routing. Average over tasks with qualifying observations and report the denominator. Show unavailable rates as null for empty groups.
+
+Publish `summary.json` with the plan commit, decision, input and implementation digests, and `trials.csv` with per-task aggregate counts and outcomes. Do not publish participant IDs, individual rows, response grids, free text or demographics. Record no individual-level files. Participants can contribute to both halves, and public problems may have influenced development. Missingness, unequal sample sizes, repeated observations and task similarities limit interpretation. Do not run independent-trial significance tests. The comparison describes a fixed fallback rule using archived responses. It provides no direct measurement of live collaboration, general intelligence, or superiority to all people or to fresh-task baselines.
