@@ -12,7 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from nodera import briefs, messenger, sharing
+from nodera import briefs, channels, messenger, sharing
 from nodera.__main__ import main
 from nodera.inbox import Inbox, digest
 
@@ -84,7 +84,9 @@ class SharingTests(unittest.TestCase):
         template = (ROOT / "examples/channels.toml").read_text()
         self.assertEqual(sharing.settings(ROOT / "examples/channels.toml")["channels"], {})
         self.config.write_text(template.replace("enabled = false", "enabled = true"))
-        self.assertEqual(len(sharing.settings(self.config)["channels"]), 8)
+        targets = sharing.settings(self.config)["channels"]
+        self.assertEqual({c["kind"] for c in targets.values()}, set(channels._FIELDS))
+        self.assertEqual(len(targets), len(channels._FIELDS))
         for text in (
             BRIDGE + BRIDGE,
             'automatic = "true"',
@@ -101,6 +103,66 @@ class SharingTests(unittest.TestCase):
             with self.assertRaises(ValueError) as info:
                 sharing.settings(self.config)
             self.assertNotIn("secret-key", str(info.exception))
+
+    def test_catalog_is_public_schema_and_never_opens_a_database(self):
+        listing = json.loads(self.run_cli("channels", "--format", "json"))
+        self.assertEqual(set(listing), set(channels._FIELDS))
+        self.assertIn("recipient_env", listing["line"]["required"])
+        self.assertIn("secret_env", listing["lark"]["optional"])
+        self.assertIn("whatsapp", self.run_cli("channels"))
+        self.send.assert_not_called()
+
+    def test_check_neither_writes_nor_sends_and_reports_each_local_error(self):
+        self.configure(
+            'store="postgres"\n'
+            + BRIDGE
+            + BRIDGE.replace('"bridge"', '"other"').replace("TEST_BRIDGE", "TEST_MISSING")
+        )
+        with patch.dict(os.environ, TEST_MISSING="", NODERA_DATABASE_URL=""):
+            result = self.share("--check", expected=3)
+            self.assertIn("bridge  webhook  valid_locally", result)
+            self.assertIn("other  webhook  missing_or_invalid_env", result)
+            self.assertFalse(self.dest.exists())
+            selected = self.share("--check", "--channel", "bridge")
+            self.assertNotIn("other", selected)
+            self.share("--send", "--check", expected=2)
+            self.share("--queue", "--check", expected=2)
+        self.send.assert_not_called()
+
+    def test_only_named_destinations_are_selected_and_unknown_names_fail_closed(self):
+        self.configure(BRIDGE + BRIDGE.replace('"bridge"', '"other"') + BRIDGE.replace('"bridge"', '"third"'))
+        only = ("--channel", "other")
+        self.share("--send", *only, "--channel", "missing", expected=2)
+        self.send.assert_not_called()
+        self.assertIn("preview  other", self.share(*only))
+        self.share("--send", *only, *only)
+        self.send.assert_called_once()
+        self.assertEqual(self.send.call_args.args[0]["name"], "other")
+        self.share("--queue", *only, "--channel", "third")
+        self.dispatch()
+        self.assertEqual(self.send.call_count, 2)
+        self.assertEqual(self.send.call_args.args[0]["name"], "third")
+        with Inbox(self.dest) as box:
+            self.assertEqual({r["channel"] for r in box.receipts()}, {"other", "third"})
+
+    def test_new_kinds_use_the_existing_queue_and_do_not_follow_changed_recipients(self):
+        self.configure('[[channels]]\nname="classroom"\nkind="google_chat"\nurl_env="TEST_ROOM"')
+        with patch.dict(
+            os.environ, TEST_ROOM="https://chat.googleapis.com/v1/spaces/AAA/messages?key=x&token=secret-key"
+        ):
+            self.assertIn("valid_locally", self.share("--check"))
+            self.share("--queue")
+            original = os.environ["TEST_ROOM"]
+            os.environ["TEST_ROOM"] = original.replace("/AAA/", "/BBB/")
+            self.assertIn("destination_changed", self.dispatch(expected=3))
+            self.send.assert_not_called()
+            os.environ["TEST_ROOM"] = original
+            self.dispatch()
+            self.send.assert_called_once()
+            self.assertNotIn("secret-key", (self.dest / "index.html").read_text())
+            self.assertNotIn(
+                "secret-key", self.run_cli("inbox", "--config", self.config, "--format", "receipts")
+            )
 
     def test_direct_share_is_a_preview_even_for_automatic_configs(self):
         self.assertIn("preview  bridge", self.share("--lang", "en", "--url", "https://example.org/report"))

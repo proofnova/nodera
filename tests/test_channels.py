@@ -66,7 +66,8 @@ class ChannelTests(unittest.TestCase):
         return path, body, headers
 
     def test_config_is_structural_and_examples_validate_without_secrets(self):
-        document = (Path(__file__).resolve().parents[1] / "docs/channels.md").read_text(encoding="utf-8")
+        folder = Path(__file__).resolve().parents[1] / "docs"
+        document = "\n".join(path.read_text(encoding="utf-8") for path in sorted(folder.glob("*channels.md")))
         kinds = set()
         with patch.dict(os.environ, {}, clear=True):
             for block in re.findall(r"```toml\n(.*?)\n```", document, flags=re.DOTALL):

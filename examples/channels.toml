@@ -65,3 +65,188 @@ kind = "webhook"
 enabled = false
 url_env = "NODERA_ARCHIVE_ENDPOINT"
 # token_env = "NODERA_ARCHIVE_BEARER"
+
+# See docs/social-channels.md for eligibility, setup and examples.
+
+[[channels]]
+name = "whatsapp-reply"
+kind = "whatsapp"
+enabled = false
+version = "v27.0"
+token_env = "NODERA_WA_TOKEN"
+account_id_env = "NODERA_WA_PHONE_NUMBER_ID"
+conversation_env = "NODERA_WA_REQUEST"
+
+[[channels]]
+name = "messenger-reply"
+kind = "messenger"
+enabled = false
+version = "v27.0"
+token_env = "NODERA_FB_PAGE_TOKEN"
+account_id_env = "NODERA_FB_PAGE_ID"
+conversation_env = "NODERA_FB_REQUEST"
+
+[[channels]]
+name = "line-notices"
+kind = "line"
+enabled = false
+token_env = "NODERA_LINE_TOKEN"
+recipient_env = "NODERA_LINE_TARGET"
+
+[[channels]]
+name = "viber-subscribers"
+kind = "viber"
+enabled = false
+token_env = "NODERA_VIBER_TOKEN"
+recipient_env = "NODERA_VIBER_TARGET"
+
+# See docs/work-channels.md for eligibility, setup and examples.
+
+[[channels]]
+name = "google-chat-research"
+kind = "google_chat"
+enabled = false
+url_env = "NODERA_GOOGLE_CHAT_WEBHOOK"
+
+[[channels]]
+name = "mattermost-research"
+kind = "mattermost"
+enabled = false
+url_env = "NODERA_MATTERMOST_WEBHOOK"
+
+[[channels]]
+name = "rocket-chat-research"
+kind = "rocket_chat"
+enabled = false
+url_env = "NODERA_ROCKET_CHAT_WEBHOOK"
+
+[[channels]]
+name = "webex-research"
+kind = "webex"
+enabled = false
+token_env = "NODERA_WEBEX_TOKEN"
+room_id_env = "NODERA_WEBEX_ROOM_ID"
+
+[[channels]]
+name = "zoom-team-research"
+kind = "zoom"
+enabled = false
+token_env = "NODERA_ZOOM_TOKEN"
+channel_id_env = "NODERA_ZOOM_CHANNEL_ID"
+
+[[channels]]
+name = "zulip-research"
+kind = "zulip"
+enabled = false
+server_env = "NODERA_ZULIP_SERVER"
+email_env = "NODERA_ZULIP_EMAIL"
+token_env = "NODERA_ZULIP_API_KEY"
+channel_id_env = "NODERA_ZULIP_CHANNEL_ID"
+topic_env = "NODERA_ZULIP_TOPIC"
+
+[[channels]]
+name = "matrix-research"
+kind = "matrix"
+enabled = false
+server_env = "NODERA_MATRIX_SERVER"
+token_env = "NODERA_MATRIX_TOKEN"
+room_id_env = "NODERA_MATRIX_ROOM_ID"
+plain_room_env = "NODERA_MATRIX_CONFIRMED_PLAIN_ROOM"
+
+# See docs/asia-channels.md for eligibility, setup and examples.
+
+[[channels]]
+name = "wecom-lab"
+kind = "wecom"
+enabled = false
+url_env = "NODERA_WECOM_WEBHOOK"
+
+[[channels]]
+name = "lark-lab"
+kind = "lark"
+enabled = false
+url_env = "NODERA_LARK_WEBHOOK"
+secret_env = "NODERA_LARK_SECRET"
+
+[[channels]]
+name = "feishu-lab"
+kind = "feishu"
+enabled = false
+url_env = "NODERA_FEISHU_WEBHOOK"
+secret_env = "NODERA_FEISHU_SECRET"
+
+[[channels]]
+name = "dingtalk-lab"
+kind = "dingtalk"
+enabled = false
+url_env = "NODERA_DINGTALK_WEBHOOK"
+secret_env = "NODERA_DINGTALK_SECRET"
+
+[[channels]]
+name = "naver-works-lab"
+kind = "naver_works"
+enabled = false
+token_env = "NODERA_WORKS_ACCESS_TOKEN"
+bot_id_env = "NODERA_WORKS_BOT_ID"
+channel_id_env = "NODERA_WORKS_CHANNEL_ID"
+
+[[channels]]
+name = "jandi-lab"
+kind = "jandi"
+enabled = false
+url_env = "NODERA_JANDI_WEBHOOK"
+
+[[channels]]
+name = "chatwork-lab"
+kind = "chatwork"
+enabled = false
+token_env = "NODERA_CHATWORK_API_TOKEN"
+room_id_env = "NODERA_CHATWORK_ROOM_ID"
+
+[[channels]]
+name = "kakao-work-lab"
+kind = "kakao_work"
+enabled = false
+token_env = "NODERA_KAKAO_WORK_APP_KEY"
+conversation_id_env = "NODERA_KAKAO_WORK_CONVERSATION_ID"
+
+# See docs/push-channels.md for eligibility, setup and examples.
+
+[[channels]]
+name = "talk-room"
+kind = "nextcloud_talk"
+enabled = false
+server_env = "NODERA_NEXTCLOUD_SERVER"
+user_env = "NODERA_NEXTCLOUD_USER"
+token_env = "NODERA_NEXTCLOUD_APP_PASSWORD"
+room_id_env = "NODERA_NEXTCLOUD_ROOM"
+
+[[channels]]
+name = "private-topic"
+kind = "ntfy"
+enabled = false
+server_env = "NODERA_NTFY_SERVER"
+topic_env = "NODERA_NTFY_TOPIC"
+token_env = "NODERA_NTFY_TOKEN"
+
+[[channels]]
+name = "gotify-phone"
+kind = "gotify"
+enabled = false
+server_env = "NODERA_GOTIFY_SERVER"
+token_env = "NODERA_GOTIFY_APP_TOKEN"
+
+[[channels]]
+name = "pushover-phone"
+kind = "pushover"
+enabled = false
+token_env = "NODERA_PUSHOVER_APP_TOKEN"
+user_key_env = "NODERA_PUSHOVER_USER_KEY"
+# device_env = "NODERA_PUSHOVER_DEVICE"
+
+[[channels]]
+name = "bullet-phone"
+kind = "pushbullet"
+enabled = false
+token_env = "NODERA_PUSHBULLET_TOKEN"
+device_env = "NODERA_PUSHBULLET_DEVICE"

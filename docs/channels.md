@@ -2,6 +2,18 @@
 
 NODERA는 실험의 결론과 근거, 해석할 때 주의할 점을 짧게 정리합니다. 먼저 로컬에서 내용을 읽고, 보낼 곳을 정한 뒤 전송하세요. 채널 설정이 없어도 로컬 받은편지함을 쓸 수 있습니다.
 
+## 어떤 메신저를 쓰시나요?
+
+| 사용 환경 | 설정 안내 |
+| --- | --- |
+| 개인 대화와 구독 알림 | [WhatsApp Business · Facebook Messenger · LINE · Viber](social-channels.md) |
+| 국내외 협업 서비스 | [네이버웍스 · 카카오워크 · 잔디 · Chatwork · WeCom · DingTalk · Lark · Feishu](asia-channels.md) |
+| 업무와 커뮤니티 | [Google Chat · Webex · Zoom Team Chat · Mattermost · Rocket.Chat · Zulip · Matrix](work-channels.md) |
+| 자체 서버와 휴대폰 알림 | [Nextcloud Talk · ntfy · Gotify · Pushover · Pushbullet](push-channels.md) |
+| 기존 연결 | 아래에서 [Slack](#slack), [Teams](#microsoft-teams), [카카오톡](#카카오톡-나와의-채팅), [Instagram](#instagram-대화에-답장), [Discord와 Telegram](#discord와-telegram), [자체 웹훅](#자체-https-수신-서버)을 확인하세요. |
+
+한 건만 보낼 때는 별도 계정 연결 없이 [받은편지함에서 공유](sharing.md)할 수 있습니다. 기기에서 지원하는 메신저를 선택하거나 요약을 복사하세요. 개인용 WeChat과 업무용 WeCom, 카카오톡과 카카오워크의 연결 방식은 서로 다릅니다.
+
 ## 처음 한 번 보내기
 
 1. 아래에서 사용할 채널의 TOML 예제만 골라 `my-channels.toml`로 저장합니다. 예제마다 다른 채널 이름을 사용하므로 필요한 블록만 합칠 수 있습니다.
@@ -12,6 +24,15 @@ NODERA는 실험의 결론과 근거, 해석할 때 주의할 점을 짧게 정�
 python3 -m nodera brief reports/frontier/example
 python3 -m nodera share reports/frontier/example --config my-channels.toml
 ```
+
+[설정 예제](../examples/channels.toml)에서 Slack 블록의 이름은 `engineering`입니다. 이곳만 검사하려면 아래 명령을 씁니다. `--check`는 브리핑 ID와 설정별 검사 결과를 출력하며 외부 요청과 DB 기록을 만들지 않습니다. `valid_locally`는 입력과 요청 형식이 맞다는 뜻입니다. 실제 계정 권한과 수신 여부는 전송 후 확인해야 합니다.
+
+```bash
+python3 -m nodera channels
+python3 -m nodera share reports/frontier/example --config my-channels.toml --channel engineering --check
+```
+
+`--channel` 뒤에는 서비스 종류인 `kind` 대신 설정의 `name`을 넣습니다. 한 곳만 보낼 때는 `--check`를 `--send`로 바꾸세요. 여러 곳을 고르려면 `--channel`을 반복합니다. 비활성 이름이나 오타가 하나라도 있으면 발송을 시작하지 않습니다.
 
 선택한 채널이 모두 맞으면 아래 명령을 실행합니다. **활성화된 모든 대상**에 전송을 시도합니다. 아래의 `name`은 전송 기록에서 대상을 구분하는 별칭입니다. 서로 다른 방이나 사람은 별개의 이름으로 관리하세요.
 

@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from . import briefs, channels, messenger
 from .inbox import ID, NAME, Inbox, digest, envelope
 
-COMMANDS = ("brief", "share", "inbox", "dispatch", "mcp", "serve")
+COMMANDS = ("channels", "brief", "share", "inbox", "dispatch", "mcp", "serve")
 ALLOWED = {"automatic", "language", "channels", "inbox", "namespace", "store", "url"}
 DEFAULT_INBOX = Path("runs/inbox")
 
@@ -88,11 +88,12 @@ def settings(path=None):
 
 
 def _binding(channel):
-    # The Kakao memo token itself selects an account. A new token requires review.
-    fields = {"url_env", "chat_id_env", "selection_env", "account_id_env", "conversation_env", "link_env"}
-    if channel["kind"] == "kakao_memo":
-        fields.add("token_env")
-    values = {k: os.environ.get(v) for k, v in channel.items() if k in fields}
+    # Bind every destination field, including new provider-specific IDs. Ordinary
+    # signing keys and bearer tokens may rotate unless they also select an account.
+    ignored = {"secret_env"}
+    if channel["kind"] not in {"kakao_memo", "zoom", "gotify", "pushbullet"}:
+        ignored.add("token_env")
+    values = {k: os.environ.get(v) for k, v in channel.items() if k.endswith("_env") and k not in ignored}
     return digest([channel, values])
 
 
@@ -241,6 +242,8 @@ def completed(directory, config_path=None):
 
 
 def arguments(commands):
+    catalog = commands.add_parser("channels", help="list built-in channel types and their settings")
+    catalog.add_argument("--format", choices=("text", "json"), default="text")
     brief = commands.add_parser("brief", help="explain an aggregate locally without sending")
     brief.add_argument("source", type=Path)
     brief.add_argument("--lang", choices=("ko", "en"), default="ko")
@@ -251,7 +254,18 @@ def arguments(commands):
     share.add_argument(
         "--url", type=_public_url, help="public HTTPS link without credentials or query parameters"
     )
+    share.add_argument(
+        "--channel",
+        metavar="NAME",
+        action="append",
+        help="only include this enabled destination (repeatable)",
+    )
     group = share.add_mutually_exclusive_group()
+    group.add_argument(
+        "--check",
+        action="store_true",
+        help="validate each payload locally without saving or contacting a service",
+    )
     group.add_argument("--send", action="store_true", help="send to the named, configured destinations now")
     group.add_argument("--queue", action="store_true", help="queue external deliveries for dispatch")
     dispatch = commands.add_parser(
@@ -302,7 +316,31 @@ def _dispatch(box, config, args):
         time.sleep(5)
 
 
+def _check_reports(reports, config):
+    if not config["channels"]:
+        raise ValueError("enable at least one channel to check")
+    rc = 0
+    for report in reports:
+        event = envelope(dict(report, url=config["url"]) if config.get("url") else report)
+        print(f"{event['id']}  {report['title']}")
+        for name, channel in config["channels"].items():
+            problem = channels.preflight(channel, event)
+            if problem:
+                rc = 3
+            print(f"{name}  {channel['kind']}  {problem or 'valid_locally'}")
+    return rc
+
+
 def main(args):
+    if args.command == "channels":
+        catalog = channels.catalog()
+        if args.format == "json":
+            print(json.dumps(catalog))
+        else:
+            print("TYPE  REQUIRED  [OPTIONAL]")
+            for kind, fields in catalog.items():
+                print(kind, *fields["required"], *(f"[{k}]" for k in fields["optional"]))
+        return 0
     if args.command == "brief":
         data = briefs.explain(args.source, args.lang)
         if args.format == "json":
@@ -313,6 +351,19 @@ def main(args):
             print(data["text"])
         return 0
     config = settings(args.config)
+    if args.command == "share":
+        if args.channel:
+            plan = config["channels"]
+            if set(args.channel) - plan.keys():
+                raise ValueError("choose enabled channel names from your configuration")
+            config["channels"] = {name: plan[name] for name in args.channel}
+        if args.url:
+            config["url"] = args.url
+        language = args.lang or config.get("language", "ko")
+        # Validate the complete batch before delivery. --check never opens an inbox.
+        reports = [briefs.explain(source, language) for source in args.sources]
+        if args.check:
+            return _check_reports(reports, config)
     with _open(config, args) as box:
         if args.command == "inbox":
             if not 1 <= args.limit <= 100:
@@ -333,13 +384,8 @@ def main(args):
         if args.command == "dispatch":
             return _dispatch(box, config, args)
         if args.command == "share":
-            if args.url:
-                config["url"] = args.url
             mode = "send" if args.send else "queue" if args.queue else "preview"
             rc = 0
-            language = args.lang or config.get("language", "ko")
-            # Reject a malformed batch before the first external request.
-            reports = [briefs.explain(source, language) for source in args.sources]
             for data in reports:
                 rc = max(rc, publish(box, data, config, mode=mode))
             _page(box)

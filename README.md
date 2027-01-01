@@ -10,6 +10,7 @@
   <a href="docs/sharing.md">한국어로 소식 읽고 공유하기</a> ·
   <a href="docs/frontier.md">실험 시작하기</a> ·
   <a href="#read-a-discovery-in-two-minutes">Offline inbox</a> ·
+  <a href="#share-with-a-team-or-another-app">Messengers</a> ·
   <a href="#explore-the-invention-observatory">Quick start</a> ·
   <a href="reports/civilization/example/chronicle.md">Chronicle</a> ·
   <a href="docs/postgres.md">PostgreSQL</a> ·
@@ -30,7 +31,7 @@ The name means **지능들이 만드는 새로운 시대**, a new era shaped by 
 2. **Question the result.** Sharing solved 59 tasks out of 64. Keeping tools inside each society solved 38. Select **Limits**. One run leaves open the possibility that these societies simply got lucky.
 3. **Look for exceptions.** Open **Tool sharing across starting conditions**. Across 32 paired runs, sharing won 28 times and lost 4. Which conditions made reuse less helpful? Choose **What next?** for a way to investigate.
 
-The inbox looks up answers in each brief using keywords, generation numbers and named records. Try `evidence`, `generation 3`, `한계` or `3세대`. Questions stay in this tab. You can search, bookmark a brief and copy its summary. The downloaded file contains the latest 50 entries at export time. Share the whole file only when every entry is suitable for the recipient.
+The inbox looks up answers in each brief using keywords, generation numbers and named records. Try `evidence`, `generation 3`, `한계` or `3세대`. Questions stay in this tab. You can search and bookmark a brief. Choose **Share** to review exactly what will leave your device. The downloaded file contains the latest 50 entries at export time. Share the whole file only when every entry is suitable for the recipient.
 
 ### How people can use the results
 
@@ -60,29 +61,42 @@ The interpreter reads six kinds of aggregate report covering single worlds, comm
 
 ### Share with a team or another app
 
-The [example settings](examples/channels.toml) start with every destination disabled. Copy them to `my-channels.toml`, enable the blocks you want and provide each secret through the named environment variable. For example, enable `engineering` and set `NODERA_SLACK_WEBHOOK` in your secret manager for a Slack channel. Keep webhook URLs and access tokens out of Git.
+**Sharing one discovery with a friend?** Open the [offline inbox](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/human/index.html) and choose **Share → Share to an app**. Pick a messenger and a recipient in the device menu. Only the displayed summary and any public link are passed to that app. Questions and other briefs stay out. The menu depends on your browser, operating system and installed apps. For Signal, personal WeChat, Messages (iMessage or SMS) or another app, use **Copy** or **Save TXT** if that app is missing. This is a manual handoff.
 
-```bash
-cp -n examples/channels.toml my-channels.toml
-# Edit your copy, then preview the brief and enabled destinations locally.
-python3 -m nodera share reports/frontier/study --lang en --config my-channels.toml
-```
-
-**External delivery is opt-in.** The next command attempts a real delivery to every enabled destination. Inspect each receipt afterwards. A service can acknowledge a request before a person has read it.
-
-```bash
-python3 -m nodera share reports/frontier/study --lang en --config my-channels.toml --send
-python3 -m nodera inbox --config my-channels.toml --format receipts
-```
+**Connecting a team?** Choose from 32 configuration types below, including two KakaoTalk modes, device notifications and the general webhook. The [example settings](examples/channels.toml) keep every destination disabled. Each linked guide includes the exact settings, prerequisites and provider documentation.
 
 | Destination or client | Connection and scope |
 | --- | --- |
-| Slack, Microsoft Teams, Discord, Telegram | Incoming webhook, Teams Workflows Adaptive Card, Discord webhook or Telegram bot. [Channel setup](docs/channels.md) |
-| KakaoTalk | Send to your own chat with consent and a registered link. A friend must be chosen explicitly for that brief by your connected app. Friend messages are manual only. |
-| Instagram DM | Reply to a requested conversation for a professional account. Supply a verified inbound event from your app. NODERA checks the recipient and a 24-hour reply window. |
+| [WhatsApp Business, Facebook Messenger](docs/social-channels.md), [Instagram DM](docs/channels.md) | Reply to a recent, verified inbound request through your connected app. WhatsApp and Messenger also check consent and the requested brief ID. No unsolicited DM lists. |
+| [LINE, Viber](docs/social-channels.md) | LINE Messaging API push to an eligible target or Viber chatbot notifications to a subscriber. Both require consent. |
+| [KakaoTalk](docs/channels.md) | Send to your own chat with consent and a registered link. A friend must be chosen explicitly for that brief by your connected app. Friend messages are manual only. |
+| [Slack, Microsoft Teams, Discord, Telegram](docs/channels.md) | Incoming webhooks, Teams Workflows Adaptive Cards and Telegram bot messages. |
+| [Google Chat, Webex, Zoom Team Chat, Mattermost, Rocket.Chat, Zulip, Matrix](docs/work-channels.md) | Use an authorized room, channel, topic or webhook. For Matrix, explicitly confirm an unencrypted room. |
+| [NAVER WORKS, Kakao Work, JANDI, Chatwork, WeCom, DingTalk, Lark, Feishu](docs/asia-channels.md) | Organization bots and group webhooks. WeCom is the workplace product, separate from personal WeChat. |
+| [Nextcloud Talk, ntfy, Gotify, Pushover, Pushbullet](docs/push-channels.md) | Send a team update to a conversation or a notification to a private topic, application, user or device. |
 | Another messenger or internal service | Receive a [structured CloudEvents 1.0 payload](reports/human/example.json) over HTTPS and map it to your service’s API, authentication and permissions. A custom bridge is needed for other protocols. |
 | AI assistants | Run `python3 -m nodera mcp` over stdio. Read `list_briefs`, `get_brief` or `nodera://briefs/{id}`. The tools cannot send messages. [MCP configuration](docs/gateway.md) |
 | Dashboards and data pipelines | Use `inbox --format jsonl` or a [token-protected local HTTP server](docs/gateway.md) with JSON, OpenAPI 3.1, Atom and one-page SSE replay. |
+
+#### Test a single destination
+
+For example, copy the template, enable only `google-chat-research` and supply `NODERA_GOOGLE_CHAT_WEBHOOK` through your secret manager. Keep tokens and webhook URLs outside Git.
+
+```bash
+python3 -m nodera channels
+cp -n examples/channels.toml my-channels.toml
+# Edit your copy and set the named environment variable before checking.
+python3 -m nodera share reports/frontier/study --lang en --config my-channels.toml --channel google-chat-research --check
+```
+
+`--check` builds the request locally without opening the inbox or contacting the provider. `valid_locally` confirms the request format. Only a live request can test account permissions. Remove `--check` for a saved local preview. The next command **sends a real message** to the named destination.
+
+```bash
+python3 -m nodera share reports/frontier/study --lang en --config my-channels.toml --channel google-chat-research --send
+python3 -m nodera inbox --config my-channels.toml --format receipts
+```
+
+Repeat `--channel NAME` to select multiple destinations. Without it, `--send` tries every enabled destination. An acknowledgment means the provider accepted the request. It cannot tell you whether anyone read it.
 
 For **automatic updates**, set `automatic = true` and pass `--share-config my-channels.toml` to a simulation, or set `NODERA_SHARE_CONFIG` in its environment. Multi-seed study scripts publish one combined result. A direct `share` still defaults to preview. The configured language defaults to Korean.
 

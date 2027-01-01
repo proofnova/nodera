@@ -100,6 +100,19 @@ form button:hover{color:white;background:#0c564e}
 .empty{color:var(--muted);font-size:14px;padding:20px}
 .source{width:fit-content;margin-top:12px}
 #back,#peek,#close{display:none}
+#shareBrief{display:flex;gap:7px;align-items:center;justify-content:center;background:#096e61;color:white;width:auto;padding:0 13px;border-color:#096e61;font-size:14px;font-weight:600}
+#shareBrief:hover,#deviceShare:hover{background:#08574f}
+#shareBrief svg{width:17px}
+dialog{background:white;color:inherit;width:min(520px,92vw);max-height:92dvh;overflow:auto;border:1px solid var(--line);border-radius:19px;padding:clamp(16px,3vw,26px);box-shadow:0 12px 70px #101b2930}
+dialog::backdrop{background:#091a2c80}
+dialog p{font-size:13px;color:var(--muted);margin:10px 0 15px}
+dialog textarea{display:block;font-family:inherit;font-size:14px;line-height:1.65;width:100%;height:clamp(140px,32dvh,300px);padding:14px;color:var(--ink);background:#f5f9f9;border:1px solid var(--line);border-radius:12px;resize:vertical}
+.share-actions{display:flex;gap:8px;align-items:center;margin:18px 0 10px;flex-wrap:wrap}
+.share-actions>*{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:var(--ink);padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px}
+#deviceShare{background:#096e61;color:white;border-color:transparent;flex:1}
+#deviceShare:disabled{opacity:.5}
+#shareHelp{display:block;line-height:1.6}
+@media(max-width:720px){#shareBrief{padding:0;width:32px}#shareLabel,#copyBrief{display:none}.share-actions>*{flex:1}#deviceShare{flex:1 0 100%}}
 @media(max-width:1030px){main{grid-template-columns:290px minmax(0,1fr)}.evidence{display:none}.evidence.open{display:flex;position:fixed;right:0;top:68px;bottom:0;width:min(363px,95vw);box-shadow:-12px 0 72px #132c4140;z-index:2}#close,#peek{display:grid}.bubble{margin-right:4px}}
 @media(max-width:720px){nav{height:57px;padding:0 14px}.brand{font-size:15px;gap:6px}.brand svg{width:27px}.brand span{font-size:12px;margin-left:4px;padding-left:10px}nav .notice{display:none}main{display:flex;height:calc(100dvh - 57px)}.side,article{width:100%}.side{display:none}main.listing .side{display:flex}main.listing article{display:none}.evidence.open{top:57px}#back{display:grid}header{padding:14px}header .heading{align-items:flex-start;gap:6px}h1{font-size:17px}.actions{gap:4px}.actions button,.square{width:31px;height:32px}.actions svg{width:17px}.thread{padding:16px}.bubble{padding:14px 15px;margin-right:0}.headline{font-size:15px}.composer{padding:11px 14px}.composer small{font-size:11px;line-height:1.4}.tools{gap:4px}.tools button{font-size:12px;padding:4px 8px}form{margin-top:9px}form input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.thread{scroll-behavior:auto}}
@@ -111,6 +124,7 @@ form button:hover{color:white;background:#0c564e}
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></symbol>
 </defs></svg>
 <nav><div class="brand"><svg><use href="#logo"/></svg>NODERA<span id="brand"></span></div>
@@ -124,7 +138,7 @@ form button:hover{color:white;background:#0c564e}
 <header><div class="heading">
 <button id="back" class="square"><svg viewBox="0 0 24 24"><path d="M5 6H19M5 12H19M5 18H19"/></svg></button>
 <div><div class="meta" id="kind"></div><h1 id="title"></h1></div>
-<div class="actions"><button id="save"><svg><use href="#book"/></svg></button><button id="copyBrief"><svg><use href="#copy"/></svg></button><button id="peek"><svg viewBox="0 0 24 24"><path d="M5 5H19V19H5ZM8 9H16M8 12H16M8 15H13"/></svg></button></div>
+<div class="actions"><button id="save"><svg><use href="#book"/></svg></button><button id="copyBrief"><svg><use href="#copy"/></svg></button><button id="shareBrief" aria-haspopup="dialog"><svg><use href="#send"/></svg><span id="shareLabel"></span></button><button id="peek"><svg viewBox="0 0 24 24"><path d="M5 5H19V19H5ZM8 9H16M8 12H16M8 15H13"/></svg></button></div>
 </div></header>
 <section class="thread" id="thread" role="log" aria-live="polite"></section>
 <div class="composer" id="composer">
@@ -139,6 +153,17 @@ form button:hover{color:white;background:#0c564e}
 <label class="search"><svg><use href="#search"/></svg><input id="find" type="search" maxlength="70"></label>
 </div><div id="records"></div></aside>
 </main>
+<dialog id="shareDialog" aria-labelledby="shareTitle" aria-describedby="shareNote">
+<div class="heading"><h2 id="shareTitle"></h2><button id="dismiss" class="square" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<p id="shareNote"></p>
+<textarea id="shareText" readonly></textarea>
+<div class="share-actions">
+<button id="deviceShare"><svg><use href="#send"/></svg><span id="deviceLabel"></span></button>
+<button id="copyText"><svg><use href="#copy"/></svg><span id="copyLabel"></span></button>
+<a id="saveText" download></a>
+</div>
+<small id="shareHelp" role="status"></small>
+</dialog>
 <div id="status" role="status"></div>
 <script id="events" type="application/json">__EVENTS__</script>
 <script>
@@ -158,6 +183,8 @@ function title(id,t){$(id).title=t;$(id).setAttribute("aria-label",t)}
 function hint(id,t){$(id).placeholder=t;$(id).setAttribute("aria-label",t)}
 function notify(text){$("status").textContent=text;clearTimeout(timer);timer=setTimeout(()=>$("status").textContent="",2500)}
 function labels(){
+ for(const [id,ko,en] of [["shareLabel","공유","Share"],["shareTitle","소식 한 건 공유하기","Share this brief"],["shareNote","아래 요약과 포함된 공개 링크만 전달됩니다. 개인 질문과 다른 소식은 포함되지 않습니다.","Only the text below and any included public link will be shared. Your questions and other briefs stay here."],["deviceLabel","앱으로 공유","Share to an app"],["copyLabel","복사","Copy"],["saveText","TXT 저장","Save TXT"]])$(id).textContent=tr(ko,en);
+ title("shareBrief",tr("소식 공유","Share this brief"));title("dismiss",tr("닫기","Close"));title("shareText",tr("전달할 요약","Summary to share"));
  document.documentElement.lang=lang;document.title="NODERA · "+tr("함께 읽는 AI 소식","AI inbox");
  for(const [id,ko,en] of [["brand","발견 소식","Discoveries"],["privacy","오프라인 사본","Offline snapshot"],["inbox","받은 소식","Inbox"],["all","전체","All"],["saved","저장한 소식","Saved"],["snapshot","최근 소식 최대 50개를 담은 사본입니다.","This snapshot holds up to 50 recent briefs."],["recordTitle","세부 기록","Details"],["guide","항목을 누르면 대화에서 설명합니다.","Choose an entry to read it in the thread."],["footnote","선택한 기록에서 답을 찾습니다. 질문은 이 기기의 현재 탭에만 남습니다.","Answers come from this brief. Questions stay in this tab." ]])$(id).textContent=tr(ko,en);
  for(const [id,ko,en] of [["save","나중에 읽기","Save for later"],["copyBrief","요약 복사","Copy summary"],["back","소식 목록","Inbox"],["peek","세부 기록","Details"],["close","닫기","Close"],["submit","질문하기","Ask"]])title(id,tr(ko,en));
@@ -218,6 +245,7 @@ function details(){
 }
 function openBrief(e){
  current=e;$("layout").classList.remove("listing");$("evidence").classList.remove("open");$("find").value="";$("query").value="";
+ for(const id of ["shareBrief","copyBrief","save"])$(id).disabled=!e;
  showList();details();thread.replaceChildren();$("composer").hidden=!e;
  if(!e){$("title").textContent=tr("아직 도착한 소식이 없습니다.","No briefs yet.");$("kind").textContent="";return}
  const d=e.data;$("title").textContent=d.title;$("kind").textContent=label(e);$("save").setAttribute("aria-pressed",saved.has(e.id));
@@ -245,7 +273,37 @@ $("close").onclick=()=>{$("evidence").classList.remove("open");$("peek").focus()
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("evidence").classList.remove("open")});
 $("save").onclick=()=>{if(!current)return;const id=current.id;saved.has(id)?saved.delete(id):saved.add(id);$("save").setAttribute("aria-pressed",saved.has(id));showList();
  try{localStorage.setItem("nodera.readLater",JSON.stringify([...saved]))}catch{notify(tr("이 탭에만 저장했습니다.","Saved in this tab only."))}};
-$("copyBrief").onclick=async()=>{if(!current)return;const value=current.data.text+(current.data.url?"\n"+current.data.url:"");
+function summaryText(){return current.data.text+(current.data.url?"\n"+current.data.url:"")}
+const dialog=$("shareDialog");
+let attachment=null;
+$("shareBrief").onclick=()=>{
+ if(!current)return;
+ const text=summaryText();
+ $("shareText").value=text;
+ attachment=URL.createObjectURL(new Blob([text+"\n"],{type:"text/plain;charset=utf-8"}));
+ $("saveText").href=attachment;$("saveText").download="nodera-"+current.id.slice(0,12)+".txt";
+ let supported=typeof navigator.share==="function";
+ try{if(supported&&navigator.canShare)supported=navigator.canShare({text})}catch{supported=false}
+ $("deviceShare").hidden=!supported;
+ $("shareHelp").textContent=supported?tr("기기의 공유 메뉴에서 메신저와 받는 사람을 선택하세요.","Choose an app and a recipient in your device’s share menu."):tr("이 브라우저에서는 공유 메뉴를 열 수 없습니다. 요약을 복사해 메신저에 붙여넣거나 TXT 파일을 보내세요.","Device sharing is unavailable here. Paste the copied summary into a message or attach the TXT file.");
+ dialog.showModal();
+};
+$("dismiss").onclick=()=>dialog.close();
+dialog.onclose=()=>{if(attachment)URL.revokeObjectURL(attachment);attachment=null;$("saveText").removeAttribute("href");$("shareText").value=""};
+$("deviceShare").onclick=async()=>{
+ const button=$("deviceShare");button.disabled=true;
+ try{
+  await navigator.share({text:$("shareText").value});
+  $("shareHelp").textContent=tr("공유 메뉴가 닫혔습니다. 도착 여부는 선택한 앱에서 확인하세요.","Check the selected app for delivery.");
+ }catch(error){
+  $("shareHelp").textContent=error.name==="AbortError"?tr("공유를 취소했습니다.","Sharing cancelled."):tr("공유 메뉴를 열 수 없습니다. 복사하거나 TXT로 저장하세요.","Could not open the share menu. Copy the text or save it as a TXT file.");
+ }finally{button.disabled=false}
+};
+$("copyText").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("shareText").value);$("shareHelp").textContent=tr("요약을 복사했습니다. 메신저에 붙여넣으세요.","Copied. Paste the summary into your messenger.")}
+ catch{$("shareText").select();$("shareHelp").textContent=tr("선택된 요약을 직접 복사하세요.","Copy the selected text manually.")}
+};
+$("copyBrief").onclick=async()=>{if(!current)return;const value=summaryText();
  try{await navigator.clipboard.writeText(value);notify(tr("요약을 복사했습니다.","Summary copied."))}catch{window.prompt(tr("요약을 복사하세요.","Copy this summary."),value)}};
 $("form").onsubmit=e=>{e.preventDefault();const q=$("query").value.trim();if(q&&current)ask(q,query(q));$("query").value=""};
 labels();openBrief(events.find(e=>e.data.language===lang));
