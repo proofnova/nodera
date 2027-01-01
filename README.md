@@ -7,6 +7,9 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/tours.md">최단 거리 증명</a> ·
+  <a href="docs/remaining.md">남은 54문제와 재검토</a> ·
+  <a href="docs/claims.md">기준에 미달한 연구</a> ·
   <a href="docs/paired.md">같은 24문제와 사람의 기록 비교</a> ·
   <a href="docs/apprentice.md">AI가 AI에게 가르친 30가지 규칙</a> ·
   <a href="docs/revision.md">실패를 고친 다음 AI</a> ·
@@ -33,6 +36,34 @@
 **NODERA is an experiment in building a peaceful civilization together with AI.** What can six villages invent together that none would discover alone? When they share what they have built, who benefits, and who ends up with less?
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
+
+## What can we prove together?
+
+**People had already found the shortest possible route on four of six maps.** NODERA found shorter trips on the other two and matched those four records. Our original goal of beating people on a majority of these maps is mathematically impossible under the specified distance metric. The useful result is knowing when to stop searching and keep a person's route.
+
+[Download the interactive route proof in Korean](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/tours/explorer.html), open the saved file and switch between **다섯 구역** and **방문 경로**. Drag the slider to follow a trip. Every route visits all destinations and returns to the center in exactly 6,060 distance units. The [registered calculation](reports/tours/summary.json) certified five optima. A [separate geometric proof](docs/tours.md) established the sixth. The comparison covers travel distance on these layouts. Real-world travel time and safety require separate measurements.
+
+[![Interactive route proof with the five regions, visit order and a matching lower bound](assets/tours.jpg)](docs/tours.md)
+
+### Can the next AI learn from earlier attempts?
+
+| Question | What we observed | What remains open |
+| --- | --- | --- |
+| Can a fixed program reuse another agent's code? | [79/314 complete solutions](docs/inheritance.md), up from 38. All 41 gains were on tasks agents had already worked on. | Zero additional solutions across the 242 other tasks. |
+| Do known skills work on fresh examples? | On [128 independently generated tasks](docs/skills.md) from four specified families, full solutions rose from 35 to 128. | Whether the program can discover a new family of rules. |
+| What if AI authors can write new code? | On [all 54 remaining evaluation tasks](docs/remaining.md), they solved **50/54** on the first pass. Their mean was 95.00% across the 50 tasks with complete [archived human data](https://huggingface.co/datasets/arcprize/arc_agi_2_human_testing/tree/83ef59f157465abdc6f858233ec796bdc485f676). The human upper bound was 76.52% after excluding visits with no submissions. | The authors saw the questions. Time, tools and prior training exposure were uncontrolled. These scores apply only to this comparison. |
+| Can another AI fix a known failure? | [New authors reviewed the four misses](docs/reconsider.md) with the old predictions and correctness flags. The second pass reached **54/54**, retaining every correct input. | This was a targeted repair with feedback. The first-pass score remains 50/54. |
+| Can we use past observations to improve forecasts? | A [fixed blend of recent observations and trend](docs/ensemble.md) beat both reference methods in 7/8 primary periods. | The last hurricane period failed. The adoption rule required all eight. Future skill is unknown. |
+
+The [study register](nodera/findings.json) preserves **17 studies meeting their criteria and 14 missing them**. The studies overlap and answer different questions. The [evidence guide](docs/claims.md) explains why some decisions remain negative. The [64-person pilot](docs/live.md) still needs real volunteer observations. None of these studies establishes general superiority over people.
+
+From a source checkout, try an inherited rule, check all 31 protocol and report pairs and recount the six latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
+
+```bash
+python3 -m nodera research induce examples/hinge.json --inherit
+python3 -m nodera research audit --progress --check reports
+python3 -m nodera brief reports/reconsider --lang en
+```
 
 ## What changes when an AI can see the question?
 
@@ -208,7 +239,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [twenty-five published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [31 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

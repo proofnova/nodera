@@ -81,6 +81,11 @@ def arguments(commands):
         if key == "induce":
             mode = cmd.add_mutually_exclusive_group()
             mode.add_argument(
+                "--inherit",
+                action="store_true",
+                help="reuse other agents' rules when all demonstrations agree",
+            )
+            mode.add_argument(
                 "--learn",
                 action="store_true",
                 help="fit panel, motif, object and cell rules when classroom rules abstain",
@@ -96,6 +101,11 @@ def arguments(commands):
             )
         if key == "audit":
             audit = cmd.add_mutually_exclusive_group()
+            audit.add_argument(
+                "--progress",
+                action="store_true",
+                help="verify the study index, then recheck six follow-up decisions",
+            )
             audit.add_argument(
                 "--learning",
                 action="store_true",
@@ -160,7 +170,11 @@ def execute(args):
                 keep_individual_answers=selection.action != "override",
                 graded=False,
             )
-        if args.learn:
+        if args.inherit:
+            from . import inheritance
+
+            items = inheritance.proposals(demos, task["query"])
+        elif args.learn:
             from . import generalization
 
             items = generalization.proposals(demos, task["query"])
@@ -196,6 +210,10 @@ def execute(args):
             )
         return dict(status="proposed" if items else "abstained", proposals=items)
     if key == "audit":
+        if args.progress:
+            from . import study_progress
+
+            return study_progress.verify(args.check)
         if args.learning:
             from . import learning_audit
 

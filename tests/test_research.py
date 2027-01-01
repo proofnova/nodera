@@ -165,6 +165,13 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(report), 5)
         self.call("audit", "--learning", "--teaching", "--check", ROOT / "reports", code=2)
 
+    def test_complete_progress_audit_and_inherited_example(self):
+        data = self.call("audit", "--progress", "--check", ROOT / "reports")
+        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (31, 17))
+        self.assertTrue(data["reconsider"]["all_repaired"])
+        proposal = self.call("induce", ROOT / "examples/hinge.json", "--inherit")
+        self.assertEqual(proposal["proposals"][0]["rule"], "repair/hinge")
+
     def test_bundled_study_index_preserves_protocols_evidence_and_failures(self):
         result = self.call("findings")
         rpc = gateway._MCP(None)
@@ -178,7 +185,7 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rpc.request("tools/call", dict(name="list_studies", arguments={"path": "file"}))
         data = {r["id"]: r for r in result["items"]}
-        self.assertEqual(len(result["items"]), 25)
+        self.assertEqual(len(result["items"]), 31)
         self.assertEqual(
             set(data),
             {
@@ -207,6 +214,12 @@ class ResearchTests(unittest.TestCase):
                 "bounds",
                 "blindfold",
                 "paired",
+                "inheritance",
+                "skills",
+                "ensemble",
+                "tours",
+                "remaining",
+                "reconsider",
             },
         )
         self.assertEqual(data["ledger"]["follows"], "learning")
@@ -226,6 +239,10 @@ class ResearchTests(unittest.TestCase):
                 "revision",
                 "workshop",
                 "paired",
+                "inheritance",
+                "skills",
+                "remaining",
+                "reconsider",
             ],
         )
         self.assertEqual(data["relay"]["follows"], "ledger")
@@ -246,6 +263,12 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(data["bounds"]["follows"], "generalization")
         self.assertEqual(data["blindfold"]["follows"], "workshop")
         self.assertEqual(data["paired"]["follows"], "blindfold")
+        self.assertEqual(data["inheritance"]["follows"], "paired")
+        self.assertEqual(data["skills"]["follows"], "inheritance")
+        self.assertEqual(data["ensemble"]["follows"], "transfer")
+        self.assertEqual(data["tours"]["follows"], "refinement")
+        self.assertEqual(data["remaining"]["follows"], "inheritance")
+        self.assertEqual(data["reconsider"]["follows"], "remaining")
         base = "https://github.com/proofnova/nodera/blob/"
         for name, entry in data.items():
             self.assertTrue(entry["limits"] and entry["next_question"])

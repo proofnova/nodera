@@ -50,11 +50,13 @@ def _matches(value, ref):
     return abs(value - Decimal(f.numerator) / f.denominator) < Decimal("1e-14")
 
 
-def verify(db, path, root, matched=False):
+def verify(db, path, root, matched=False, remaining=False):
     raw = _read(path, 1 << 20)
     _require(hashlib.sha256(raw).hexdigest() == study.SHA, "invalid archive")
     summary = _published(root, "bounds")
     extra = {name: _published(root, name) for name in ("blindfold", "paired")} if matched else {}
+    if remaining:
+        extra["remaining"] = _published(root, "remaining")
     methods = {"fixed": ("generalization", "ranks"), "adaptive": ("workshop", "hits")}
     methods.update({name: (name, "hits") for name in extra})
     db.execute("CREATE TEMP TABLE attempts(split text,name text,idx int,n int,c int) ON COMMIT DROP")
@@ -113,6 +115,7 @@ def main():
     p.add_argument("--attempts", type=Path, required=True)
     p.add_argument("--check", type=Path, required=True, help="root of reports")
     p.add_argument("--matched", action="store_true", help="also check both 24-task conditions")
+    p.add_argument("--remaining", action="store_true", help="also check the complete 54-task remainder")
     args = p.parse_args()
     dsn = os.environ.get("NODERA_TEST_DATABASE_URL", "")
     if not dsn.strip():
@@ -123,7 +126,7 @@ def main():
         p.error("psycopg is required")
     try:
         with psycopg.connect(dsn, connect_timeout=5) as db:
-            n = verify(db, args.attempts, args.check, args.matched)
+            n = verify(db, args.attempts, args.check, args.matched, args.remaining)
             db.rollback()
     except (OSError, ValueError, TypeError, KeyError, csv.Error, psycopg.Error):
         p.error("could not confirm PostgreSQL comparison")

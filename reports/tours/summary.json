@@ -1,0 +1,116 @@
+{
+  "archive_sha256": "90157e563115965647c0c2a83ef781c06c8ad17b635eae88eab34fdcc196e1e5",
+  "by_identifiers": {
+    "2": {
+      "attempts": 8,
+      "layouts": 4,
+      "longer": 0,
+      "shorter": 1,
+      "tied": 3
+    },
+    "3-4": {
+      "attempts": 3,
+      "layouts": 1,
+      "longer": 0,
+      "shorter": 1,
+      "tied": 0
+    },
+    "5+": {
+      "attempts": 2815,
+      "layouts": 1,
+      "longer": 0,
+      "shorter": 0,
+      "tied": 1
+    }
+  },
+  "by_size": {
+    "1-49": {
+      "attempts": 0,
+      "layouts": 0,
+      "longer": 0,
+      "shorter": 0,
+      "tied": 0
+    },
+    "100-149": {
+      "attempts": 0,
+      "layouts": 0,
+      "longer": 0,
+      "shorter": 0,
+      "tied": 0
+    },
+    "150+": {
+      "attempts": 2826,
+      "layouts": 6,
+      "longer": 0,
+      "shorter": 2,
+      "tied": 4
+    },
+    "50-99": {
+      "attempts": 0,
+      "layouts": 0,
+      "longer": 0,
+      "shorter": 0,
+      "tied": 0
+    }
+  },
+  "criterion_met": false,
+  "halves": {
+    "A": {
+      "attempts": 7,
+      "certified_optimal": 2,
+      "criterion_met": false,
+      "human_distance": 19680,
+      "layouts": 3,
+      "longer": 0,
+      "lower_bound": 18120,
+      "mean_reduction_exact": "25/378",
+      "mean_reduction_pct": 6.613757,
+      "refined_distance": 18600,
+      "shorter": 1,
+      "tied": 2,
+      "tour_distance": 18180
+    },
+    "B": {
+      "attempts": 2819,
+      "certified_optimal": 3,
+      "criterion_met": false,
+      "human_distance": 18960,
+      "layouts": 3,
+      "longer": 0,
+      "lower_bound": 18180,
+      "mean_reduction_exact": "13/342",
+      "mean_reduction_pct": 3.80117,
+      "refined_distance": 18600,
+      "shorter": 1,
+      "tied": 2,
+      "tour_distance": 18180
+    }
+  },
+  "overall": {
+    "attempts": 2826,
+    "certified_optimal": 5,
+    "criterion_met": false,
+    "human_distance": 38640,
+    "layouts": 6,
+    "longer": 0,
+    "lower_bound": 36300,
+    "mean_reduction_exact": "187/3591",
+    "mean_reduction_pct": 5.207463,
+    "refined_distance": 37200,
+    "shorter": 2,
+    "tied": 4,
+    "tour_distance": 36360
+  },
+  "panel_sha256": "f4155220ce0c0d8f54a282c510d7f1d091e6375999752a5ed3ba32288247a698",
+  "programs_commit": "c1fbdc30acf4c4c0d29699efba1c9713af6c4fe2",
+  "protocol_commit": "ec5d8bc848e92ba2e75a63405c36ce49f7ab6877",
+  "refinement_sha256": "b74255e390721f3f23f37a0dd96063b917766072074b874e08922e3965287ee3",
+  "retrospective": true,
+  "routes_sha256": "4ad81421cb8efe52d48efb086c3ad1345c45115d3c2d01b8952984449a10344d",
+  "schema_version": 1,
+  "solver_versions": {
+    "numpy": "2.4.2",
+    "ortools": "9.15.6755",
+    "scipy": "1.17.1"
+  }
+}

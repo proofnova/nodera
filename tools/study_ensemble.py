@@ -13,7 +13,7 @@ from nodera import ensemble
 
 REPORTS = Path(__file__).resolve().parents[1] / "reports"
 PROTOCOL = "7d0cdea845e0fdcfc478b440f417c124fe08f57f"
-PROGRAMS = "pending"
+PROGRAMS = "bf8a9754b6b627e460c26b739d1a68c5ccabdf8f"
 
 
 def generate():

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@style@'; script-src 'sha256-@script@'; base-uri 'none'; form-action 'none'">
+<title>더 짧게 갈 수 있을까? · NODERA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f7;color:#12293a;font:16px/1.65 system-ui,"Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(1130px,93%);margin:auto}
+header{background:#0d1c2b;color:#fcffff}
+header .wrap{min-height:66px;display:flex;align-items:center;gap:12px}
+header strong{letter-spacing:.19em}
+header span{color:#a0f8df;margin-left:auto;font-size:.9rem}
+main{padding:31px 0 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.7rem,3.6vw,2.55rem);line-height:1.23;letter-spacing:-.055em}
+h2{font-size:1.2rem}
+h3{font-size:1rem;margin-bottom:5px}
+small,.quiet{color:#496076;font-size:.9rem}
+.intro{margin:12px 0 23px;color:#43586c}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:19px;align-items:start}
+.panel{background:white;border:1px solid #d8e2e6;border-radius:17px;padding:24px;box-shadow:0 3px 8px #182d3d04;min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.controls{display:flex;gap:4px;flex-wrap:wrap}
+button{appearance:none;background:#eef3f5;font:inherit;font-weight:700;border:1px solid transparent;color:#325065;border-radius:9px;padding:6px 13px;cursor:pointer;font-size:.91rem}
+button:hover{background:#d7eee9}
+button[aria-pressed=true]{color:white;background:#006b60}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #db7d08;outline-offset:3px}
+#map{display:block;width:min(100%,465px);margin:9px auto}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 16px;font-size:.84rem;color:#43586c}
+b.dot{display:inline-block;height:10px;width:10px;border-radius:10px;background:#007468;margin-right:5px}
+b.cross{background:#da6309}
+b.start{background:#132a43}
+#slider{width:100%;accent-color:#007164;cursor:pointer;margin:15px 0 6px}
+#position,#distance{font-variant-numeric:tabular-nums}
+#distance{font-weight:700}
+#layouts{margin:0 0 17px;gap:7px}
+#layouts button{padding:7px 20px}
+.stamp{background:#d8f6e9;border-radius:8px;padding:4px 10px;color:#00604f;font-weight:700;font-size:.88rem}
+.large{font-weight:770;font-size:2.1rem;letter-spacing:-.04em;line-height:1.4}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:19px 0}
+.score{border-radius:11px;background:#eef5f6;padding:12px 16px}
+.score:last-child{background:#e1f7ef;color:#006252}
+.steps{display:grid;gap:19px;counter-reset:step}
+.steps section{position:relative;padding-left:41px;color:#395064;font-size:.94rem}
+.steps h3{color:#132c3f}
+.steps section:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;background:#edf3f5;color:#245270;width:29px;line-height:29px;text-align:center;border-radius:100%;font-weight:750}
+.formula{margin-top:9px;background:#f2f6fa;color:#154363;padding:7px 11px;border-radius:7px;font-weight:700;font-variant-numeric:tabular-nums}
+details{margin-top:18px;padding-top:15px;border-top:1px solid #d9e2e9}
+summary,a{color:#00665d;font-weight:680;cursor:pointer}
+details p{margin-top:9px}
+footer{margin:20px auto 0;padding:0 4px;color:#496076;font-size:.9rem}
+footer p{margin-bottom:9px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}.panel{padding:18px}main{padding-top:22px}#layouts button{flex:1;padding:6px}#map{max-width:405px}}
+@media(max-width:410px){.panel{padding:14px}.scores{gap:7px}.score{padding:10px}.large{font-size:1.65rem}.steps section{padding-left:34px}.controls button{padding:5px 10px}header span{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><svg width="30" height="34" viewBox="0 0 34 38" aria-hidden="true" fill="#92f4dc"><path d="M17 3 31 11V27L17 35 3 27V11Z M3 11 31 27 M3 27 31 11 M17 3V35" stroke="#92f4dc" stroke-width="1.7" fill="none"/><circle cx="17" cy="19" r="4"/><circle cx="17" cy="3" r="2.7"/><circle cx="31" cy="11" r="2.7"/><circle cx="31" cy="27" r="2.7"/><circle cx="17" cy="35" r="2.7"/><circle cx="3" cy="27" r="2.7"/><circle cx="3" cy="11" r="2.7"/></svg><strong>NODERA</strong><span>경로 연구 · 공개 검증</span></div></header>
+<main class="wrap">
+<h1>왜 6,060보다 짧게 갈 수 없을까?</h1>
+<p class="intro">가운데에서 출발해 모든 목적지를 한 번씩 방문하고 돌아옵니다. 사람의 최단 기록과 비교하면 <strong>2승 4무</strong>입니다. 네 곳은 이미 사람이 최단 경로를 찾았습니다.</p>
+<nav id="layouts" class="controls" aria-label="목적지 배치"></nav>
+<div class="grid">
+<section class="panel">
+<div class="row"><h2 id="layout"></h2><div class="controls"><button id="path" aria-pressed="true">방문 경로</button><button id="groups" aria-pressed="false">다섯 구역</button></div></div>
+<svg id="map" role="img" viewBox="0 0 480 480" aria-label="목적지와 출발점이 표시된 격자"></svg>
+<div class="legend"><span><b class="dot start"></b>출발점</span><span><b class="dot"></b>목적지</span><span id="legend"><b class="dot cross"></b>거리 60인 구간</span></div>
+<input id="slider" type="range" min="0" value="0" aria-label="방문 경로를 한 구간씩 따라가기">
+<div class="row"><span id="position" class="quiet"></span><span id="distance"></span></div>
+</section>
+<article class="panel">
+<div class="row"><h2>최단 거리 증명</h2><span class="stamp" id="stamp"></span></div>
+<div class="scores"><div class="score"><small>실제 왕복 거리</small><div class="large" id="length"></div></div><div class="score"><small>가능한 거리의 하한</small><div class="large" id="floor"></div></div></div>
+<div class="steps">
+<section><h3>가장 가까운 점끼리 연결합니다</h3><p id="part"></p></section>
+<section><h3>구역을 오가는 비용을 더합니다</h3><p>다섯 구역을 모두 들렀다가 돌아오려면 구역 사이를 최소 다섯 번 건너야 합니다. 이때 거리는 최소 60이므로 한 번에 30씩 더 필요합니다.</p><div id="calc" class="formula"></div></section>
+<section><h3>왕복 거리는 60의 배수입니다</h3><p id="rounding"></p></section>
+</div>
+<details><summary>처음 계산한 하한과 비교하기</summary><p id="old"></p><p>처음 등록한 방법의 인증 결과는 6곳 중 5곳입니다. 계산 후 발견한 구역별 설명으로 나머지 한 곳도 확인했습니다.</p></details>
+</article></div>
+<footer><p>점 사이의 거리는 가로와 세로 이동량을 더합니다. 선은 방문 순서를 보여 주며, 꺾인 구간에서도 표시된 점의 순서대로 셉니다. 사람의 원래 이동 경로와 개인 정보는 포함하지 않았습니다.</p>
+<p>여섯 배치에서 사람이 남긴 최단 거리의 합은 38,640, 공개 경로의 합은 36,360입니다. 게임의 시간 점수와 다른 배치에서의 결과는 이 비교에 포함되지 않습니다.</p>
+<a href="https://github.com/proofnova/nodera/blob/main/docs/tours.md">실험과 검산 방법</a> · <a href="https://github.com/proofnova/nodera/blob/main/reports/tours/routes.json">좌표와 방문 순서</a></footer>
+</main>
+<template id="payload">@cases@</template>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString("ko-KR");
+const cases=JSON.parse($("payload").content.textContent);
+let current=0,grouped=false;
+const field=$("map"),slider=$("slider");
+function add(shape,attributes){
+ const el=document.createElementNS("http://www.w3.org/2000/svg",shape);
+ for(const [k,v] of Object.entries(attributes))el.setAttribute(k,v);
+ field.append(el);
+}
+function plot(){
+ const d=cases[current],sites=[[300,260],...d.sites].map(([x,y])=>[x-60,y-20]);
+ const step=Number(slider.value);
+ field.replaceChildren();
+ const tones=["#def3ec","#e1ecfb","#e9e6f8","#f8e9d9"];
+ for(let i=0;i<4;i++)add("rect",{x:14+240*(i%2),y:14+240*Math.floor(i/2),width:212,height:212,fill:grouped?tones[i]:"#f0f6f5",rx:11});
+ let length=0;
+ if(grouped){
+  for(let i=1;i<sites.length;i++){
+   const [x,y]=sites[i];
+   for(const [a,b] of sites.slice(i+1)){
+    if(Math.abs(x-a)+Math.abs(y-b)===30)add("line",{x1:x,x2:a,y1:y,y2:b,stroke:"#86aca8","stroke-width":2});
+   }
+  }
+ }
+ for(let i=0;i<step;i++){
+  const [x,y]=sites[d.order[i]],[a,b]=sites[d.order[i+1]],cost=Math.abs(a-x)+Math.abs(b-y);
+  length+=cost;
+  if(!grouped)add("path",{d:"M"+x+" "+y+"H"+a+"V"+b,fill:"none",stroke:cost===30?"#028478":"#db6007","stroke-width":cost===30?3.6:5,"stroke-linejoin":"round"});
+ }
+ for(const [x,y] of sites.slice(1))add("circle",{cx:x,cy:y,r:4.6,fill:"#006b60",stroke:"white","stroke-width":1});
+ add("circle",{cx:240,cy:240,r:9,fill:"#122c47",stroke:"white","stroke-width":2});
+ if(!grouped&&step<d.vertices){
+  const [x,y]=sites[d.order[step]];
+  add("circle",{cx:x,cy:y,r:10,fill:"none",stroke:"#df6200","stroke-width":3});
+ }
+ slider.disabled=grouped;
+ $("legend").hidden=grouped;
+ $("position").textContent=grouped?"거리 30인 이웃만 연결":step+" / "+d.vertices+"구간";
+ $("distance").textContent=grouped?"4개 구역 + 출발점":"누적 거리 "+fmt(length);
+ field.setAttribute("aria-label",$("layout").textContent+" · "+$("position").textContent+" · "+$("distance").textContent);
+ $("path").setAttribute("aria-pressed",String(!grouped));
+ $("groups").setAttribute("aria-pressed",String(grouped));
+}
+function select(i){
+ current=i;
+ const d=cases[i],name=(i<3?"A":"B")+(i%3+1);
+ [...$("layouts").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ $("layout").textContent=name+" · 목적지 "+d.sites.length+"곳";
+ slider.max=d.vertices;
+ slider.value=d.vertices;
+ $("stamp").textContent=d.optimal?"최단 거리 확인":"미확인";
+ $("length").textContent=fmt(d.length);
+ $("floor").textContent=fmt(d.lower_bound);
+ $("part").textContent="출발점을 포함한 "+d.vertices+"개 점 사이의 최소 거리는 30입니다. 거리 30인 이웃만 잇고 나면 네 묶음과 가운데 출발점이 남습니다.";
+ $("calc").textContent=d.vertices+" × 30 + 5 × 30 = "+fmt(d.raw_bound);
+ $("rounding").textContent="오른쪽으로 간 만큼 왼쪽으로, 위로 간 만큼 아래로 돌아옵니다. 한 칸이 30이므로 총거리는 60의 배수입니다. "+(d.raw_bound===d.lower_bound?"앞서 구한 하한이 이미 60의 배수입니다.":"6,030 이상인 첫 번째 60의 배수는 6,060입니다.");
+ $("old").textContent="이 배치에서 최초 하한은 "+fmt(d.bound)+", 구역을 이용해 확인한 하한은 "+fmt(d.lower_bound)+"입니다.";
+ plot();
+}
+cases.forEach((_,i)=>{
+ const b=document.createElement("button");
+ b.textContent=(i<3?"A":"B")+(i%3+1);
+ b.onclick=()=>select(i);
+ $("layouts").append(b);
+});
+slider.oninput=plot;
+$("path").onclick=()=>{grouped=false;plot()};
+$("groups").onclick=()=>{grouped=true;plot()};
+select(0);
+</script>
+</body>
+</html>

@@ -6,6 +6,13 @@
 
 파일을 내려받아 브라우저에서 여세요. 코드가 보이면 파일 이름을 `index.html`로 저장한 뒤 다시 열어 보세요. 예제에는 실험 여덟 가지가 한국어와 영어로 들어 있습니다. 파일 하나만 있으면 설치나 로그인 없이 읽을 수 있습니다.
 
+**후속 연구를 공유할 때** 첫 시도와 피드백을 받은 결과를 함께 보내면 사람들이 두 점수의 차이를 이해할 수 있습니다. 다음 명령은 여섯 건의 연구를 지정한 로컬 받은편지함에 저장합니다. `--lang en`으로 바꾸면 영문 해설이 생성됩니다. 경로 해설은 등록한 계산 결과를 설명하고, 나중에 확인한 [기하학적 증명](tours.md)은 별도로 제공합니다.
+
+```bash
+python3 -m nodera share reports/inheritance reports/skills reports/ensemble reports/tours reports/remaining reports/reconsider --lang ko --inbox runs/progress
+python3 -m nodera inbox --inbox runs/progress
+```
+
 **같은 문제를 두 AI 팀이 어떻게 풀었는지** [비교 화면](paired.md)에서 확인한 뒤 두 결과를 함께 읽어 보세요. 아래 명령은 한국어와 영어 해설을 만들고, 외부 채널을 지정하지 않은 로컬 받은편지함에 두 실험을 저장합니다. 그림과 개별 방문 기록은 브리핑에 넣지 않습니다.
 
 ```bash

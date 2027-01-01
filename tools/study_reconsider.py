@@ -17,8 +17,15 @@ from tools import reconsider_packets as src
 from tools.study_induction import _digest, _read, _require
 from tools.study_synthesis import ROOT
 
-PROGRAMS = "FROZEN_COMMIT"
-PINS = "FROZEN_FILES"
+PROGRAMS = "475f7474fc3f3eea256cde5ed809253c766b5765"
+PINS = {
+    "nodera/reconsider.py": "44e316c49dac818c1bc84079100a08d4f0e854904582493ea07873a8fb39ff14",
+    "nodera/reconsider_a.py": "449c5b01614c986931db94946239052753b455beeeb6497fa246e08191bf925c",
+    "nodera/reconsider_b.py": "ae8596ff385ebcf5acdce1e99f803649d7cc2447c34714e0bc64dc98219f8f4c",
+    "nodera/reconsider_c.py": "f20aae4b6dbbad9faa0ab629fe3ced67c3f42b5fe0de4016b8b250895f9a6bdd",
+    "tools/reconsider_packets.py": "23a8da79b8c44bfc414685c3c2e4525e18efb849597ef948b30d101f0ec6d05f",
+    "tools/study_remaining.py": "1a0ace0123121de257f48621e78250f6cee1ff2344a88cab09446fc90ba6617b",
+}
 PACKETS = {
     "a": "b33ded1063279b9c6a8dafff8b9d2398a6c7f78f1b52147855d2fa40c4c396ad",
     "b": "e6df075fb73810c58ac0cb54c02d7822d42d244354c817066af23f5824d980bb",

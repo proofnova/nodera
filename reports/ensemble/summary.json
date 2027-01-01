@@ -1,0 +1,1014 @@
+{
+  "schema_version": 1,
+  "protocol_commit": "7d0cdea845e0fdcfc478b440f417c124fe08f57f",
+  "programs_commit": "bf8a9754b6b627e460c26b739d1a68c5ccabdf8f",
+  "annual_sha256": {
+    "history": "967742515b257dd96c22c94dc9ae59348347154c9d77884f611c208daec7b261",
+    "transfer": "1176cb79de781099c60cae058cd116ff81f9b2fabeafcdf63f38c61e307d6de9"
+  },
+  "predictions_sha256": "e730ab8cf89c254e8d3857af783ba2b1ec593b59024f4bb0c00048b160854cc0",
+  "input_years": [
+    1880,
+    2020
+  ],
+  "target_years": [
+    1921,
+    2020
+  ],
+  "horizon_years": 1,
+  "period_years": 25,
+  "rows": 400,
+  "forecast": "(L + A + 3*(A-B)/10)/2 with L last year, A last five years' mean, B preceding five years' mean",
+  "arithmetic": "Exact fractions. CSV decimal columns show up to 12 places.",
+  "criterion": "Strictly lower MAE than mean_1 and mean_30 in both periods from 1971 for every series.",
+  "scope": "Retrospective follow-up with earlier results known. Revised observations, related temperature series and dependent periods. No independent replication or prospective or general superiority claim.",
+  "primary_cells": 8,
+  "passed_cells": 7,
+  "criterion_met": false,
+  "series": {
+    "global": {
+      "unit": "degrees Celsius relative to 1951-1980",
+      "blocks": [
+        {
+          "first_year": 1921,
+          "last_year": 1945,
+          "primary": false,
+          "ensemble_mae": 0.075608,
+          "ensemble_mae_exact": "9451/125000",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.0848,
+              "mae_exact": "53/625",
+              "difference": -0.009192,
+              "difference_exact": "-1149/125000",
+              "ensemble_smaller": 17,
+              "equal": 0,
+              "ensemble_larger": 8,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.0788,
+              "mae_exact": "197/2500",
+              "difference": -0.003192,
+              "difference_exact": "-399/125000",
+              "ensemble_smaller": 15,
+              "equal": 0,
+              "ensemble_larger": 10,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.104,
+              "mae_exact": "13/125",
+              "difference": -0.028392,
+              "difference_exact": "-3549/125000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.16186666666666666,
+              "mae_exact": "607/3750",
+              "difference": -0.08625866666666666,
+              "difference_exact": "-32347/375000",
+              "ensemble_smaller": 21,
+              "equal": 0,
+              "ensemble_larger": 4,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.08149333333333333,
+              "mae_exact": "764/9375",
+              "difference": -0.0058853333333333336,
+              "difference_exact": "-2207/375000",
+              "ensemble_smaller": 15,
+              "equal": 0,
+              "ensemble_larger": 10,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        },
+        {
+          "first_year": 1946,
+          "last_year": 1970,
+          "primary": false,
+          "ensemble_mae": 0.08288,
+          "ensemble_mae_exact": "259/3125",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.0792,
+              "mae_exact": "99/1250",
+              "difference": 0.00368,
+              "difference_exact": "23/6250",
+              "ensemble_smaller": 10,
+              "equal": 0,
+              "ensemble_larger": 15,
+              "ensemble_lower_mae": false
+            },
+            "mean_5": {
+              "mae": 0.09576,
+              "mae_exact": "1197/12500",
+              "difference": -0.01288,
+              "difference_exact": "-161/12500",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.09528,
+              "mae_exact": "1191/12500",
+              "difference": -0.0124,
+              "difference_exact": "-31/2500",
+              "ensemble_smaller": 15,
+              "equal": 0,
+              "ensemble_larger": 10,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.07530666666666666,
+              "mae_exact": "706/9375",
+              "difference": 0.007573333333333333,
+              "difference_exact": "71/9375",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": false
+            },
+            "coordinator": {
+              "mae": 0.09148,
+              "mae_exact": "2287/25000",
+              "difference": -0.0086,
+              "difference_exact": "-43/5000",
+              "ensemble_smaller": 14,
+              "equal": 0,
+              "ensemble_larger": 11,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": false
+        },
+        {
+          "first_year": 1971,
+          "last_year": 1995,
+          "primary": true,
+          "ensemble_mae": 0.106752,
+          "ensemble_mae_exact": "1668/15625",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.1172,
+              "mae_exact": "293/2500",
+              "difference": -0.010448,
+              "difference_exact": "-653/62500",
+              "ensemble_smaller": 14,
+              "equal": 0,
+              "ensemble_larger": 11,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.10744,
+              "mae_exact": "1343/12500",
+              "difference": -0.000688,
+              "difference_exact": "-43/62500",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.10528,
+              "mae_exact": "329/3125",
+              "difference": 0.001472,
+              "difference_exact": "23/15625",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": false
+            },
+            "mean_30": {
+              "mae": 0.1782,
+              "mae_exact": "891/5000",
+              "difference": -0.071448,
+              "difference_exact": "-8931/125000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.11068,
+              "mae_exact": "2767/25000",
+              "difference": -0.003928,
+              "difference_exact": "-491/125000",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        },
+        {
+          "first_year": 1996,
+          "last_year": 2020,
+          "primary": true,
+          "ensemble_mae": 0.08238,
+          "ensemble_mae_exact": "4119/50000",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.0936,
+              "mae_exact": "117/1250",
+              "difference": -0.01122,
+              "difference_exact": "-561/50000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.09296,
+              "mae_exact": "581/6250",
+              "difference": -0.01058,
+              "difference_exact": "-529/50000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.12788,
+              "mae_exact": "3197/25000",
+              "difference": -0.0455,
+              "difference_exact": "-91/2000",
+              "ensemble_smaller": 18,
+              "equal": 0,
+              "ensemble_larger": 7,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.30228,
+              "mae_exact": "7557/25000",
+              "difference": -0.2199,
+              "difference_exact": "-2199/10000",
+              "ensemble_smaller": 25,
+              "equal": 0,
+              "ensemble_larger": 0,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.09596,
+              "mae_exact": "2399/25000",
+              "difference": -0.01358,
+              "difference_exact": "-679/50000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        }
+      ],
+      "criterion_met": true
+    },
+    "north": {
+      "unit": "degrees Celsius relative to 1951-1980",
+      "blocks": [
+        {
+          "first_year": 1921,
+          "last_year": 1945,
+          "primary": false,
+          "ensemble_mae": 0.104184,
+          "ensemble_mae_exact": "13023/125000",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.1196,
+              "mae_exact": "299/2500",
+              "difference": -0.015416,
+              "difference_exact": "-1927/125000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.11016,
+              "mae_exact": "1377/12500",
+              "difference": -0.005976,
+              "difference_exact": "-747/125000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.1412,
+              "mae_exact": "353/2500",
+              "difference": -0.037016,
+              "difference_exact": "-4627/125000",
+              "ensemble_smaller": 18,
+              "equal": 0,
+              "ensemble_larger": 7,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.23792,
+              "mae_exact": "1487/6250",
+              "difference": -0.133736,
+              "difference_exact": "-16717/125000",
+              "ensemble_smaller": 22,
+              "equal": 0,
+              "ensemble_larger": 3,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.12906666666666666,
+              "mae_exact": "242/1875",
+              "difference": -0.024882666666666668,
+              "difference_exact": "-9331/375000",
+              "ensemble_smaller": 18,
+              "equal": 0,
+              "ensemble_larger": 7,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        },
+        {
+          "first_year": 1946,
+          "last_year": 1970,
+          "primary": false,
+          "ensemble_mae": 0.099072,
+          "ensemble_mae_exact": "1548/15625",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.0972,
+              "mae_exact": "243/2500",
+              "difference": 0.001872,
+              "difference_exact": "117/62500",
+              "ensemble_smaller": 9,
+              "equal": 0,
+              "ensemble_larger": 16,
+              "ensemble_lower_mae": false
+            },
+            "mean_5": {
+              "mae": 0.10896,
+              "mae_exact": "681/6250",
+              "difference": -0.009888,
+              "difference_exact": "-309/31250",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.10792,
+              "mae_exact": "1349/12500",
+              "difference": -0.008848,
+              "difference_exact": "-553/62500",
+              "ensemble_smaller": 15,
+              "equal": 0,
+              "ensemble_larger": 10,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.10196,
+              "mae_exact": "2549/25000",
+              "difference": -0.002888,
+              "difference_exact": "-361/125000",
+              "ensemble_smaller": 15,
+              "equal": 0,
+              "ensemble_larger": 10,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.10022666666666667,
+              "mae_exact": "7517/75000",
+              "difference": -0.0011546666666666667,
+              "difference_exact": "-433/375000",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": false
+        },
+        {
+          "first_year": 1971,
+          "last_year": 1995,
+          "primary": true,
+          "ensemble_mae": 0.149064,
+          "ensemble_mae_exact": "18633/125000",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.1632,
+              "mae_exact": "102/625",
+              "difference": -0.014136,
+              "difference_exact": "-1767/125000",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.15288,
+              "mae_exact": "1911/12500",
+              "difference": -0.003816,
+              "difference_exact": "-477/125000",
+              "ensemble_smaller": 14,
+              "equal": 0,
+              "ensemble_larger": 11,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.14856,
+              "mae_exact": "1857/12500",
+              "difference": 0.000504,
+              "difference_exact": "63/125000",
+              "ensemble_smaller": 14,
+              "equal": 0,
+              "ensemble_larger": 11,
+              "ensemble_lower_mae": false
+            },
+            "mean_30": {
+              "mae": 0.18922666666666665,
+              "mae_exact": "1774/9375",
+              "difference": -0.040162666666666666,
+              "difference_exact": "-15061/375000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.16438666666666665,
+              "mae_exact": "12329/75000",
+              "difference": -0.015322666666666667,
+              "difference_exact": "-2873/187500",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        },
+        {
+          "first_year": 1996,
+          "last_year": 2020,
+          "primary": true,
+          "ensemble_mae": 0.11444,
+          "ensemble_mae_exact": "2861/25000",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.1328,
+              "mae_exact": "83/625",
+              "difference": -0.01836,
+              "difference_exact": "-459/25000",
+              "ensemble_smaller": 16,
+              "equal": 2,
+              "ensemble_larger": 7,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.1284,
+              "mae_exact": "321/2500",
+              "difference": -0.01396,
+              "difference_exact": "-349/25000",
+              "ensemble_smaller": 15,
+              "equal": 0,
+              "ensemble_larger": 10,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.18096,
+              "mae_exact": "1131/6250",
+              "difference": -0.06652,
+              "difference_exact": "-1663/25000",
+              "ensemble_smaller": 18,
+              "equal": 0,
+              "ensemble_larger": 7,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.42937333333333333,
+              "mae_exact": "32203/75000",
+              "difference": -0.31493333333333334,
+              "difference_exact": "-1181/3750",
+              "ensemble_smaller": 24,
+              "equal": 0,
+              "ensemble_larger": 1,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.15368,
+              "mae_exact": "1921/12500",
+              "difference": -0.03924,
+              "difference_exact": "-981/25000",
+              "ensemble_smaller": 19,
+              "equal": 1,
+              "ensemble_larger": 5,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        }
+      ],
+      "criterion_met": true
+    },
+    "south": {
+      "unit": "degrees Celsius relative to 1951-1980",
+      "blocks": [
+        {
+          "first_year": 1921,
+          "last_year": 1945,
+          "primary": false,
+          "ensemble_mae": 0.064468,
+          "ensemble_mae_exact": "16117/250000",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.0676,
+              "mae_exact": "169/2500",
+              "difference": -0.003132,
+              "difference_exact": "-783/250000",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.06896,
+              "mae_exact": "431/6250",
+              "difference": -0.004492,
+              "difference_exact": "-1123/250000",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.09876,
+              "mae_exact": "2469/25000",
+              "difference": -0.034292,
+              "difference_exact": "-8573/250000",
+              "ensemble_smaller": 17,
+              "equal": 0,
+              "ensemble_larger": 8,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.11822666666666666,
+              "mae_exact": "8867/75000",
+              "difference": -0.05375866666666667,
+              "difference_exact": "-40319/750000",
+              "ensemble_smaller": 19,
+              "equal": 0,
+              "ensemble_larger": 6,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.07556,
+              "mae_exact": "1889/25000",
+              "difference": -0.011092,
+              "difference_exact": "-2773/250000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        },
+        {
+          "first_year": 1946,
+          "last_year": 1970,
+          "primary": false,
+          "ensemble_mae": 0.080964,
+          "ensemble_mae_exact": "20241/250000",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.0864,
+              "mae_exact": "54/625",
+              "difference": -0.005436,
+              "difference_exact": "-1359/250000",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.09312,
+              "mae_exact": "291/3125",
+              "difference": -0.012156,
+              "difference_exact": "-3039/250000",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.09668,
+              "mae_exact": "2417/25000",
+              "difference": -0.015716,
+              "difference_exact": "-3929/250000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.06782666666666666,
+              "mae_exact": "5087/75000",
+              "difference": 0.013137333333333334,
+              "difference_exact": "9853/750000",
+              "ensemble_smaller": 11,
+              "equal": 0,
+              "ensemble_larger": 14,
+              "ensemble_lower_mae": false
+            },
+            "coordinator": {
+              "mae": 0.08052,
+              "mae_exact": "2013/25000",
+              "difference": 0.000444,
+              "difference_exact": "111/250000",
+              "ensemble_smaller": 10,
+              "equal": 0,
+              "ensemble_larger": 15,
+              "ensemble_lower_mae": false
+            }
+          },
+          "beats_both": false
+        },
+        {
+          "first_year": 1971,
+          "last_year": 1995,
+          "primary": true,
+          "ensemble_mae": 0.087636,
+          "ensemble_mae_exact": "21909/250000",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.088,
+              "mae_exact": "11/125",
+              "difference": -0.000364,
+              "difference_exact": "-91/250000",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.08496,
+              "mae_exact": "531/6250",
+              "difference": 0.002676,
+              "difference_exact": "669/250000",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": false
+            },
+            "mean_10": {
+              "mae": 0.09076,
+              "mae_exact": "2269/25000",
+              "difference": -0.003124,
+              "difference_exact": "-781/250000",
+              "ensemble_smaller": 11,
+              "equal": 0,
+              "ensemble_larger": 14,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.20641333333333334,
+              "mae_exact": "15481/75000",
+              "difference": -0.11877733333333333,
+              "difference_exact": "-89083/750000",
+              "ensemble_smaller": 23,
+              "equal": 0,
+              "ensemble_larger": 2,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.09692,
+              "mae_exact": "2423/25000",
+              "difference": -0.009284,
+              "difference_exact": "-2321/250000",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        },
+        {
+          "first_year": 1996,
+          "last_year": 2020,
+          "primary": true,
+          "ensemble_mae": 0.065584,
+          "ensemble_mae_exact": "4099/62500",
+          "comparisons": {
+            "mean_1": {
+              "mae": 0.0736,
+              "mae_exact": "46/625",
+              "difference": -0.008016,
+              "difference_exact": "-501/62500",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 0.07304,
+              "mae_exact": "913/12500",
+              "difference": -0.007456,
+              "difference_exact": "-233/31250",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 0.09072,
+              "mae_exact": "567/6250",
+              "difference": -0.025136,
+              "difference_exact": "-1571/62500",
+              "ensemble_smaller": 17,
+              "equal": 0,
+              "ensemble_larger": 8,
+              "ensemble_lower_mae": true
+            },
+            "mean_30": {
+              "mae": 0.17525333333333334,
+              "mae_exact": "1643/9375",
+              "difference": -0.10966933333333333,
+              "difference_exact": "-20563/187500",
+              "ensemble_smaller": 22,
+              "equal": 0,
+              "ensemble_larger": 3,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 0.07456,
+              "mae_exact": "233/3125",
+              "difference": -0.008976,
+              "difference_exact": "-561/62500",
+              "ensemble_smaller": 14,
+              "equal": 0,
+              "ensemble_larger": 11,
+              "ensemble_lower_mae": true
+            }
+          },
+          "beats_both": true
+        }
+      ],
+      "criterion_met": true
+    },
+    "atlantic": {
+      "unit": "hurricanes per season",
+      "blocks": [
+        {
+          "first_year": 1921,
+          "last_year": 1945,
+          "primary": false,
+          "ensemble_mae": 1.9796,
+          "ensemble_mae_exact": "4949/2500",
+          "comparisons": {
+            "mean_1": {
+              "mae": 2.2,
+              "mae_exact": "11/5",
+              "difference": -0.2204,
+              "difference_exact": "-551/2500",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 1.792,
+              "mae_exact": "224/125",
+              "difference": 0.1876,
+              "difference_exact": "469/2500",
+              "ensemble_smaller": 10,
+              "equal": 0,
+              "ensemble_larger": 15,
+              "ensemble_lower_mae": false
+            },
+            "mean_10": {
+              "mae": 1.628,
+              "mae_exact": "407/250",
+              "difference": 0.3516,
+              "difference_exact": "879/2500",
+              "ensemble_smaller": 9,
+              "equal": 0,
+              "ensemble_larger": 16,
+              "ensemble_lower_mae": false
+            },
+            "mean_30": {
+              "mae": 1.5613333333333332,
+              "mae_exact": "1171/750",
+              "difference": 0.4182666666666667,
+              "difference_exact": "3137/7500",
+              "ensemble_smaller": 9,
+              "equal": 0,
+              "ensemble_larger": 16,
+              "ensemble_lower_mae": false
+            },
+            "coordinator": {
+              "mae": 1.644,
+              "mae_exact": "411/250",
+              "difference": 0.3356,
+              "difference_exact": "839/2500",
+              "ensemble_smaller": 10,
+              "equal": 0,
+              "ensemble_larger": 15,
+              "ensemble_lower_mae": false
+            }
+          },
+          "beats_both": false
+        },
+        {
+          "first_year": 1946,
+          "last_year": 1970,
+          "primary": false,
+          "ensemble_mae": 2.156,
+          "ensemble_mae_exact": "539/250",
+          "comparisons": {
+            "mean_1": {
+              "mae": 2.64,
+              "mae_exact": "66/25",
+              "difference": -0.484,
+              "difference_exact": "-121/250",
+              "ensemble_smaller": 16,
+              "equal": 0,
+              "ensemble_larger": 9,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 1.856,
+              "mae_exact": "232/125",
+              "difference": 0.3,
+              "difference_exact": "3/10",
+              "ensemble_smaller": 10,
+              "equal": 0,
+              "ensemble_larger": 15,
+              "ensemble_lower_mae": false
+            },
+            "mean_10": {
+              "mae": 1.896,
+              "mae_exact": "237/125",
+              "difference": 0.26,
+              "difference_exact": "13/50",
+              "ensemble_smaller": 9,
+              "equal": 0,
+              "ensemble_larger": 16,
+              "ensemble_lower_mae": false
+            },
+            "mean_30": {
+              "mae": 1.98,
+              "mae_exact": "99/50",
+              "difference": 0.176,
+              "difference_exact": "22/125",
+              "ensemble_smaller": 10,
+              "equal": 0,
+              "ensemble_larger": 15,
+              "ensemble_lower_mae": false
+            },
+            "coordinator": {
+              "mae": 1.976,
+              "mae_exact": "247/125",
+              "difference": 0.18,
+              "difference_exact": "9/50",
+              "ensemble_smaller": 10,
+              "equal": 0,
+              "ensemble_larger": 15,
+              "ensemble_lower_mae": false
+            }
+          },
+          "beats_both": false
+        },
+        {
+          "first_year": 1971,
+          "last_year": 1995,
+          "primary": true,
+          "ensemble_mae": 1.8716,
+          "ensemble_mae_exact": "4679/2500",
+          "comparisons": {
+            "mean_1": {
+              "mae": 2.08,
+              "mae_exact": "52/25",
+              "difference": -0.2084,
+              "difference_exact": "-521/2500",
+              "ensemble_smaller": 15,
+              "equal": 0,
+              "ensemble_larger": 10,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 1.928,
+              "mae_exact": "241/125",
+              "difference": -0.0564,
+              "difference_exact": "-141/2500",
+              "ensemble_smaller": 15,
+              "equal": 0,
+              "ensemble_larger": 10,
+              "ensemble_lower_mae": true
+            },
+            "mean_10": {
+              "mae": 1.796,
+              "mae_exact": "449/250",
+              "difference": 0.0756,
+              "difference_exact": "189/2500",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": false
+            },
+            "mean_30": {
+              "mae": 1.8773333333333333,
+              "mae_exact": "704/375",
+              "difference": -0.005733333333333333,
+              "difference_exact": "-43/7500",
+              "ensemble_smaller": 12,
+              "equal": 0,
+              "ensemble_larger": 13,
+              "ensemble_lower_mae": true
+            },
+            "coordinator": {
+              "mae": 1.7866666666666666,
+              "mae_exact": "134/75",
+              "difference": 0.08493333333333333,
+              "difference_exact": "637/7500",
+              "ensemble_smaller": 13,
+              "equal": 0,
+              "ensemble_larger": 12,
+              "ensemble_lower_mae": false
+            }
+          },
+          "beats_both": true
+        },
+        {
+          "first_year": 1996,
+          "last_year": 2020,
+          "primary": true,
+          "ensemble_mae": 3.2188,
+          "ensemble_mae_exact": "8047/2500",
+          "comparisons": {
+            "mean_1": {
+              "mae": 4.04,
+              "mae_exact": "101/25",
+              "difference": -0.8212,
+              "difference_exact": "-2053/2500",
+              "ensemble_smaller": 19,
+              "equal": 0,
+              "ensemble_larger": 6,
+              "ensemble_lower_mae": true
+            },
+            "mean_5": {
+              "mae": 2.896,
+              "mae_exact": "362/125",
+              "difference": 0.3228,
+              "difference_exact": "807/2500",
+              "ensemble_smaller": 8,
+              "equal": 0,
+              "ensemble_larger": 17,
+              "ensemble_lower_mae": false
+            },
+            "mean_10": {
+              "mae": 2.828,
+              "mae_exact": "707/250",
+              "difference": 0.3908,
+              "difference_exact": "977/2500",
+              "ensemble_smaller": 8,
+              "equal": 0,
+              "ensemble_larger": 17,
+              "ensemble_lower_mae": false
+            },
+            "mean_30": {
+              "mae": 2.8373333333333335,
+              "mae_exact": "1064/375",
+              "difference": 0.3814666666666667,
+              "difference_exact": "2861/7500",
+              "ensemble_smaller": 10,
+              "equal": 1,
+              "ensemble_larger": 14,
+              "ensemble_lower_mae": false
+            },
+            "coordinator": {
+              "mae": 3.064,
+              "mae_exact": "383/125",
+              "difference": 0.1548,
+              "difference_exact": "387/2500",
+              "ensemble_smaller": 9,
+              "equal": 1,
+              "ensemble_larger": 15,
+              "ensemble_lower_mae": false
+            }
+          },
+          "beats_both": false
+        }
+      ],
+      "criterion_met": false
+    }
+  }
+}

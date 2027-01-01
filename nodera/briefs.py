@@ -248,6 +248,12 @@ def _published(b, raw, data):
             "bounds",
             "blindfold",
             "paired",
+            "inheritance",
+            "skills",
+            "ensemble",
+            "tours",
+            "remaining",
+            "reconsider",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -255,6 +261,8 @@ def _published(b, raw, data):
         "공개 요약 파일의 일치 여부만 확인했습니다. 원자료와 개별 기록은 확인하지 않았습니다.",
         "Only the published summary was matched. Raw data and individual records were not checked.",
     )
+    if study in {"inheritance", "skills", "ensemble", "tours", "remaining", "reconsider"}:
+        return _progress(b, study, data, scope)
     if study in {"generalization", "workshop", "bounds", "blindfold", "paired"}:
         return _learning(b, study, data, scope)
     if study in {"apprentice", "revision", "teaming"}:
@@ -326,6 +334,125 @@ def _published(b, raw, data):
         )
         + scope,
         b("집단별 동점과 패배도 살펴보세요.", "Check the ties and losses in each group."),
+    )
+
+
+def _progress(b, study, data, scope):
+    from fractions import Fraction
+
+    if study == "inheritance":
+        title = b("AI가 물려받은 풀이", "Inheriting earlier AI programs")
+        summary = b(
+            "314문제 중 79개를 풀었습니다. 41개가 늘고 잃은 정답은 없었습니다.",
+            "The fixed selector solved 79/314 tasks, gaining 41 with no losses.",
+        )
+        evidence = [
+            b(
+                "이전 팀이 풀이를 작성한 42개는 모두 해결했습니다.",
+                "All 42 previously authored tasks were solved.",
+            )
+        ]
+        decision = b(
+            "재사용은 통과했고 나머지 242문제에서는 새로 푼 문제가 없었습니다.",
+            "Reuse passed. There were no additional successes across the other 242 tasks.",
+        )
+        limit = b("05번은 정답을 확인한 뒤 고쳤습니다. ", "Case 05 was repaired after seeing the answer. ")
+    elif study == "skills":
+        title = b("새 그림에서 규칙 다시 쓰기", "Known rules on fresh examples")
+        summary = b(
+            "완전 해결이 35개에서 128개로 늘었습니다.", "Complete solutions increased from 35 to 128."
+        )
+        evidence = [b("시험 그림 256개 모두 정답이었습니다.", "All 256 query grids were correct.")]
+        decision = b(
+            "네 종류 모두 사전 기준을 통과했습니다.", "All four families passed the registered thresholds."
+        )
+        limit = b("생성기가 네 규칙을 알고 있었습니다. ", "The generator knew the four rules. ")
+    elif study == "ensemble":
+        title = b("최근 관측과 추세를 섞은 예측", "Blending persistence and trend")
+        summary = b(
+            "연간 예측 400건을 계산했습니다. 주요 8구간 중 7개에서 두 기준을 모두 앞섰습니다.",
+            "Across 400 annual forecasts, the blend beat both references in 7 of 8 primary periods.",
+        )
+        evidence = [
+            b(
+                "1996~2020년 대서양 허리케인 수는 30년 평균이 더 정확했습니다.",
+                "For 1996–2020 Atlantic hurricanes the trailing 30-year mean did better.",
+            )
+        ]
+        decision = b(
+            "모든 구간에서 앞서야 하는 채택 기준에 미달했습니다.",
+            "The requirement to improve in every period failed.",
+        )
+        limit = b("수정된 과거 기록을 사용했습니다. ", "This replay used revised historical observations. ")
+    elif study == "tours":
+        title = b("여섯 배치의 왕복 경로", "Six closed routes")
+        summary = b(
+            "사람의 최단 기록보다 2곳에서 짧고 4곳에서 같았습니다.",
+            "Two tours beat the best recorded order and four tied.",
+        )
+        evidence = [
+            b(
+                "거리의 합은 38,640에서 36,360으로 줄었습니다.",
+                "Distance totals were 38,640 for people and 36,360 for the tool.",
+            )
+        ]
+        decision = b(
+            "과반 승리 기준에 미달했습니다. 최초 계산은 5곳에서 최단 거리를 인증했습니다.",
+            "The majority criterion failed. The registered method certified 5 optima.",
+        )
+        limit = b("같은 여섯 배치를 다시 사용했습니다. ", "This reuses the same six layouts. ")
+    elif study == "reconsider":
+        gained = len(data["gained"])
+        lost = len(data["lost_inputs"])
+        title = b("놓친 네 문제 다시 검토하기", "Revisiting four misses")
+        summary = b(
+            f"문제별 정오를 확인한 뒤 네 문제 중 {gained}개를 고쳤습니다.",
+            f"After correctness feedback, new programs repaired {gained} of four tasks.",
+        )
+        evidence = [b(f"잃은 기존 정답은 입력 {lost}개입니다.", f"Previously correct inputs lost: {lost}.")]
+        decision = (
+            b("수정 기준을 충족했습니다.", "The repair criterion passed.")
+            if data["criterion_met"]
+            else b("수정 기준에 미달했습니다.", "The repair criterion failed.")
+        )
+        limit = b("첫 시도와 분리한 사후 수정입니다. ", "Targeted repairs are separate from the first pass. ")
+    else:
+        title = b("남은 평가 54문제", "All 54 remaining tasks")
+        n = data["solved"]
+        summary = b(
+            f"새 풀이를 작성해 54개 중 {n}개를 완전히 풀었습니다.",
+            f"New task-specific programs solved {n}/54 completely.",
+        )
+        evidence = []
+        for key, label in (
+            ("all_visits", b("전체", "All visits")),
+            ("submitted", b("제출만", "Submitted only")),
+        ):
+            v = data[key]
+            first, upper = [float(Fraction(v[k])) for k in ("first", "upper")]
+            evidence.append(
+                b(
+                    f"{label} · AI {first:.2%}, 사람 상한 {upper:.2%}.",
+                    f"{label} · AI {first:.2%}, human upper bound {upper:.2%}.",
+                )
+            )
+        decision = (
+            b("세 기준을 통과했습니다.", "All three criteria passed.")
+            if data["criterion_met"]
+            else b("일부 기준에 미달했습니다.", "At least one criterion failed.")
+        )
+        limit = b(
+            "문제별로 작성한 프로그램과 외부 기록을 비교했습니다. ",
+            "This compares per-task programs with archived attempts. ",
+        )
+    return b.finish(
+        "research",
+        title,
+        summary,
+        evidence,
+        decision,
+        limit + scope,
+        b("채점표와 검증 조건을 함께 확인하세요.", "Read the criteria alongside the results."),
     )
 
 

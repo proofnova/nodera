@@ -198,7 +198,7 @@ def crossref(query, limit):
             "GET",
             "/works?" + args,
             headers={
-                "User-Agent": "NODERA/0.15 (https://github.com/proofnova/nodera)",
+                "User-Agent": "NODERA/0.16 (https://github.com/proofnova/nodera)",
                 "Accept": "application/json",
             },
         )
