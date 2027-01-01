@@ -16,6 +16,12 @@ def _require(ok, code="invalid_settings"):
         raise _Invalid(code)
 
 
+def _unique(pairs):
+    data = dict(pairs)
+    _require(len(pairs) == len(data), "ambiguous_context")
+    return data
+
+
 def _env(channel, key):
     value = os.environ.get(channel[key])
     _require(value and len(value) <= 16384, "missing_or_invalid_env")
@@ -51,7 +57,7 @@ def _conversation(channel, event=None):
     """Consume a verified inbound messaging event supplied by the trusted receiving app."""
     account = _env(channel, "account_id_env")
     if event is None:
-        event = json.loads(_env(channel, "conversation_env"))
+        event = json.loads(_env(channel, "conversation_env"), object_pairs_hook=_unique)
     sender = event["sender"]["id"]
     stamp = event["timestamp"]
     message = event["message"]

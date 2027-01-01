@@ -12,7 +12,7 @@ from html import escape
 from urllib.parse import urlencode
 
 from . import asia_channels, push_channels, social_channels, work_channels
-from .channel_common import _conversation, _env, _https, _Invalid, _json, _message, _require, _result
+from .channel_common import _conversation, _env, _https, _Invalid, _json, _message, _require, _result, _unique
 
 _TIMEOUT = 8
 _LIMIT = 64 * 1024
@@ -74,7 +74,7 @@ def _kakao(channel, text, url, event_id):
     endpoint = "https://kapi.kakao.com/v2/api/talk/memo/default/send"
     if channel["kind"] == "kakao_friend":
         # One user-selected recipient per operation. No ambiguous partial success or bulk resend.
-        selection = json.loads(_env(channel, "selection_env"))
+        selection = json.loads(_env(channel, "selection_env"), object_pairs_hook=_unique)
         receiver = selection["uuid"]
         _require(
             selection["event_id"] == event_id and re.fullmatch(r"[A-Za-z0-9_+=/-]{1,512}", receiver),
@@ -188,7 +188,9 @@ def _classify(kind, status, retry_header, raw, receiver):
         # An upstream timeout or gateway error can occur after the service committed the message.
         return _result("unknown", "unconfirmed_http")
     try:
-        answer = json.loads(raw) if len(raw) <= _LIMIT else {}
+        answer = json.loads(raw, object_pairs_hook=_unique) if len(raw) <= _LIMIT else {}
+    except _Invalid:
+        return _result("unknown", "ambiguous_response")
     except (ValueError, RecursionError):
         answer = {}
     if not isinstance(answer, dict):

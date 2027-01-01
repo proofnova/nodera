@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "protocol_commit": "d3936b71b51efa1a061768ccf8e3f557ee44e49a",
+  "protocol_url": "https://github.com/proofnova/nodera/blob/d3936b71b51efa1a061768ccf8e3f557ee44e49a/docs/transfer-protocol.md",
+  "retrieved": "2027-01-01",
+  "annual_sha256": "1176cb79de781099c60cae058cd116ff81f9b2fabeafcdf63f38c61e307d6de9",
+  "forecasts_sha256": "88dd2df0095906689559ff5e0e70eab709028bb3621902a7e553d300761da275",
+  "input_years": [
+    1880,
+    2020
+  ],
+  "observations_per_series": 141,
+  "forecasts_per_series": 100,
+  "windows_years": [
+    1,
+    5,
+    10,
+    30
+  ],
+  "preceding_errors_per_method": 10,
+  "selection": "Lowest mean absolute error, shorter window on exact ties. No reset between blocks.",
+  "arithmetic": "Exact fractions for all comparisons. Forecast decimals show up to 12 places.",
+  "criterion": "Coordinator MAE strictly below both 1- and 30-year MAE in every block of every series.",
+  "criterion_met": false,
+  "series": {
+    "north": {
+      "source": {
+        "file": "north.csv",
+        "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/NH.Ts%2BdSST.csv",
+        "sha256": "3a40a7a9b7088d29cb34363984210eb51a1ded8b8e18b34eb9e4c4e6a5a4f6d6",
+        "unit": "degrees Celsius relative to 1951-1980",
+        "variable": "NASA GISTEMP v4 Northern Hemisphere land-ocean J-D"
+      },
+      "blocks": [
+        {
+          "first_year": 1921,
+          "last_year": 1970,
+          "years": 50,
+          "fixed_windows": {
+            "1": {
+              "years_selected": 19,
+              "coordinator_smaller": 14,
+              "equal": 19,
+              "coordinator_larger": 17,
+              "coordinator_lower_mae": false,
+              "mae": 0.1084,
+              "mae_exact": "271/2500"
+            },
+            "5": {
+              "years_selected": 16,
+              "coordinator_smaller": 20,
+              "equal": 16,
+              "coordinator_larger": 14,
+              "coordinator_lower_mae": false,
+              "mae": 0.10956,
+              "mae_exact": "2739/25000"
+            },
+            "10": {
+              "years_selected": 4,
+              "coordinator_smaller": 31,
+              "equal": 4,
+              "coordinator_larger": 15,
+              "coordinator_lower_mae": true,
+              "mae": 0.12456,
+              "mae_exact": "1557/12500"
+            },
+            "30": {
+              "years_selected": 11,
+              "coordinator_smaller": 28,
+              "equal": 11,
+              "coordinator_larger": 11,
+              "coordinator_lower_mae": true,
+              "mae": 0.16994,
+              "mae_exact": "8497/50000"
+            }
+          },
+          "criterion_met": false,
+          "coordinator_mae": 0.11464666666666666,
+          "coordinator_mae_exact": "17197/150000"
+        },
+        {
+          "first_year": 1971,
+          "last_year": 2020,
+          "years": 50,
+          "fixed_windows": {
+            "1": {
+              "years_selected": 12,
+              "coordinator_smaller": 17,
+              "equal": 12,
+              "coordinator_larger": 21,
+              "coordinator_lower_mae": false,
+              "mae": 0.148,
+              "mae_exact": "37/250"
+            },
+            "5": {
+              "years_selected": 23,
+              "coordinator_smaller": 9,
+              "equal": 23,
+              "coordinator_larger": 18,
+              "coordinator_lower_mae": false,
+              "mae": 0.14064,
+              "mae_exact": "879/6250"
+            },
+            "10": {
+              "years_selected": 10,
+              "coordinator_smaller": 23,
+              "equal": 11,
+              "coordinator_larger": 16,
+              "coordinator_lower_mae": true,
+              "mae": 0.16476,
+              "mae_exact": "4119/25000"
+            },
+            "30": {
+              "years_selected": 5,
+              "coordinator_smaller": 37,
+              "equal": 5,
+              "coordinator_larger": 8,
+              "coordinator_lower_mae": true,
+              "mae": 0.3093,
+              "mae_exact": "3093/10000"
+            }
+          },
+          "criterion_met": false,
+          "coordinator_mae": 0.15903333333333333,
+          "coordinator_mae_exact": "4771/30000"
+        }
+      ],
+      "criterion_met": false
+    },
+    "south": {
+      "source": {
+        "file": "south.csv",
+        "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/SH.Ts%2BdSST.csv",
+        "sha256": "3abc5f5f5626f49a83a31ffd24789cc18648e490c4958be6159d85a5d5476e6f",
+        "unit": "degrees Celsius relative to 1951-1980",
+        "variable": "NASA GISTEMP v4 Southern Hemisphere land-ocean J-D"
+      },
+      "blocks": [
+        {
+          "first_year": 1921,
+          "last_year": 1970,
+          "years": 50,
+          "fixed_windows": {
+            "1": {
+              "years_selected": 16,
+              "coordinator_smaller": 15,
+              "equal": 19,
+              "coordinator_larger": 16,
+              "coordinator_lower_mae": false,
+              "mae": 0.077,
+              "mae_exact": "77/1000"
+            },
+            "5": {
+              "years_selected": 20,
+              "coordinator_smaller": 12,
+              "equal": 20,
+              "coordinator_larger": 18,
+              "coordinator_lower_mae": true,
+              "mae": 0.08104,
+              "mae_exact": "1013/12500"
+            },
+            "10": {
+              "years_selected": 1,
+              "coordinator_smaller": 30,
+              "equal": 3,
+              "coordinator_larger": 17,
+              "coordinator_lower_mae": true,
+              "mae": 0.09772,
+              "mae_exact": "2443/25000"
+            },
+            "30": {
+              "years_selected": 13,
+              "coordinator_smaller": 21,
+              "equal": 13,
+              "coordinator_larger": 16,
+              "coordinator_lower_mae": true,
+              "mae": 0.09302666666666666,
+              "mae_exact": "6977/75000"
+            }
+          },
+          "criterion_met": false,
+          "coordinator_mae": 0.07804,
+          "coordinator_mae_exact": "1951/25000"
+        },
+        {
+          "first_year": 1971,
+          "last_year": 2020,
+          "years": 50,
+          "fixed_windows": {
+            "1": {
+              "years_selected": 16,
+              "coordinator_smaller": 17,
+              "equal": 16,
+              "coordinator_larger": 17,
+              "coordinator_lower_mae": false,
+              "mae": 0.0808,
+              "mae_exact": "101/1250"
+            },
+            "5": {
+              "years_selected": 28,
+              "coordinator_smaller": 12,
+              "equal": 28,
+              "coordinator_larger": 10,
+              "coordinator_lower_mae": false,
+              "mae": 0.079,
+              "mae_exact": "79/1000"
+            },
+            "10": {
+              "years_selected": 6,
+              "coordinator_smaller": 26,
+              "equal": 6,
+              "coordinator_larger": 18,
+              "coordinator_lower_mae": true,
+              "mae": 0.09074,
+              "mae_exact": "4537/50000"
+            },
+            "30": {
+              "years_selected": 0,
+              "coordinator_smaller": 45,
+              "equal": 0,
+              "coordinator_larger": 5,
+              "coordinator_lower_mae": true,
+              "mae": 0.19083333333333333,
+              "mae_exact": "229/1200"
+            }
+          },
+          "criterion_met": false,
+          "coordinator_mae": 0.08574,
+          "coordinator_mae_exact": "4287/50000"
+        }
+      ],
+      "criterion_met": false
+    },
+    "atlantic": {
+      "source": {
+        "file": "atlantic.txt",
+        "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+        "sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4",
+        "unit": "hurricanes per season",
+        "variable": "NOAA NHC Atlantic HURDAT2 distinct cyclone IDs with HU status, grouped by header year"
+      },
+      "blocks": [
+        {
+          "first_year": 1921,
+          "last_year": 1970,
+          "years": 50,
+          "fixed_windows": {
+            "1": {
+              "years_selected": 0,
+              "coordinator_smaller": 33,
+              "equal": 0,
+              "coordinator_larger": 17,
+              "coordinator_lower_mae": true,
+              "mae": 2.42,
+              "mae_exact": "121/50"
+            },
+            "5": {
+              "years_selected": 10,
+              "coordinator_smaller": 20,
+              "equal": 14,
+              "coordinator_larger": 16,
+              "coordinator_lower_mae": true,
+              "mae": 1.824,
+              "mae_exact": "228/125"
+            },
+            "10": {
+              "years_selected": 17,
+              "coordinator_smaller": 11,
+              "equal": 19,
+              "coordinator_larger": 20,
+              "coordinator_lower_mae": false,
+              "mae": 1.762,
+              "mae_exact": "881/500"
+            },
+            "30": {
+              "years_selected": 23,
+              "coordinator_smaller": 13,
+              "equal": 23,
+              "coordinator_larger": 14,
+              "coordinator_lower_mae": false,
+              "mae": 1.7706666666666666,
+              "mae_exact": "664/375"
+            }
+          },
+          "criterion_met": false,
+          "coordinator_mae": 1.81,
+          "coordinator_mae_exact": "181/100"
+        },
+        {
+          "first_year": 1971,
+          "last_year": 2020,
+          "years": 50,
+          "fixed_windows": {
+            "1": {
+              "years_selected": 1,
+              "coordinator_smaller": 29,
+              "equal": 1,
+              "coordinator_larger": 20,
+              "coordinator_lower_mae": true,
+              "mae": 3.06,
+              "mae_exact": "153/50"
+            },
+            "5": {
+              "years_selected": 14,
+              "coordinator_smaller": 19,
+              "equal": 16,
+              "coordinator_larger": 15,
+              "coordinator_lower_mae": false,
+              "mae": 2.412,
+              "mae_exact": "603/250"
+            },
+            "10": {
+              "years_selected": 18,
+              "coordinator_smaller": 11,
+              "equal": 20,
+              "coordinator_larger": 19,
+              "coordinator_lower_mae": false,
+              "mae": 2.312,
+              "mae_exact": "289/125"
+            },
+            "30": {
+              "years_selected": 17,
+              "coordinator_smaller": 19,
+              "equal": 17,
+              "coordinator_larger": 14,
+              "coordinator_lower_mae": false,
+              "mae": 2.3573333333333335,
+              "mae_exact": "884/375"
+            }
+          },
+          "criterion_met": false,
+          "coordinator_mae": 2.425333333333333,
+          "coordinator_mae_exact": "1819/750"
+        }
+      ],
+      "criterion_met": false
+    }
+  },
+  "scope": "Dependent historical series and adjacent blocks. No prospective or independent replication claim."
+}

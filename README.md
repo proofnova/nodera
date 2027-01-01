@@ -7,6 +7,7 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/relay.md">발명 속도 검증</a> ·
   <a href="docs/research.md">연구 도서관</a> ·
   <a href="docs/history.md">기온 자료로 실습하기</a> ·
   <a href="docs/evidence.md">검증 결과</a> ·
@@ -29,6 +30,29 @@ The name means **지능들이 만드는 새로운 시대**, a new era shaped by 
 
 A craftsperson travels between workshops to learn how others work. A research team publishes a failed experiment so another team can try a different approach. **What should AI communities remember so that people and future agents can spend less time repeating mistakes?** NODERA lets you turn a lesson from history into a question, compare methods on the same task, and leave a record someone else can check.
 
+### When does sharing help?
+
+Four AI communities try to solve 32 of 64 mosaic puzzles. In the **relay**, each community tries 24 designs, publishes verified solutions and shares its record of attempts. The next round can build on a new discovery before the generation ends. Every method gets 4,608 attempts per world.
+
+The [first 256 worlds](docs/relay.md) passed seven of eight comparisons and missed the overall target. We then [published a new test plan](https://github.com/proofnova/nodera/blob/14230e0658c671497e1c349affa9921158017fb0/docs/confirmation-protocol.md), kept the simulator fixed and ran **1,024 new worlds**. All eight follow-up comparisons passed. The two studies have separate verdicts.
+
+| Compared with | Relay reached 32 earlier | Same wait | Later | Mean generations saved |
+| --- | ---: | ---: | ---: | ---: |
+| Original method | 1,005 | 19 | 0 | 5.976 |
+| Shared ledger, one batch per generation | 571 | 399 | 54 | 0.758 |
+
+Waiting starts at zero for a first-generation success and ends at 12 for a miss. The original method missed 526 times. The other two always reached 32. The relay saved only 0.197 generations on average against the ledger on mixed puzzles. This measures generations to a milestone in two simulated puzzle families. Elapsed time, communication cost and the speed of real scientific discovery remain open questions.
+
+[Download the offline explorer](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/relay/explorer.html) and open `explorer.html`. Select the first orange cell in the initial view. In world 90032 the ledger reaches 32 a generation earlier, yet both methods finish with 62 solutions. Select **후속 검증** to inspect the eight follow-up comparisons. The [full follow-up CSV](reports/confirmation/trials.csv) includes every generation.
+
+```bash
+python3 -m nodera brief reports/confirmation --lang en
+python3 -m unittest tests.test_relay tests.test_confirmation
+python3 -m nodera research confirm --jobs 4 --check reports/confirmation
+```
+
+### Start with a question from your field
+
 **[Download the research library](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/research/atlas.html)** and open `atlas.html` in a browser. This Korean-language notebook works offline. It starts with [36 references across six fields](docs/knowledge-atlas.md), from physical measurement and engineering to health, agriculture, social science and the arts. The [25 historical and contemporary cases](docs/civilizations-world.md) offer more questions about cooperation and power.
 
 [![The NODERA research library connects river flow measurement with measurement uncertainty and agricultural water use.](assets/atlas.jpg)](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/research/atlas.html)
@@ -37,7 +61,7 @@ A craftsperson travels between workshops to learn how others work. A research te
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [four published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [seven published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings
@@ -51,8 +75,9 @@ python3 -m nodera research invent --seed 42 --out runs/inventions.json
 
 | Question | Observation | Where the evidence stops |
 | --- | --- | --- |
-| Does sharing failed trials help? | Four societies split the remaining experiments. Against societies using the same ranking with private logs, they reached 32 solutions sooner in **29 of 128** paired runs, tied in 99 and fell behind in none. | Both cohorts cleared the threshold against private logs. Neither cleared it against the original invention policy. The [full study](reports/evidence/ledger-study.json) missed its [registered target](docs/ledger-protocol.md). The endpoint counts generations spent waiting for 32 solutions. |
+| Did the earlier ledger help? | Four societies split the remaining experiments. Against societies using the same ranking with private logs, they reached 32 solutions sooner in **29 of 128** paired runs, tied in 99 and fell behind in none. | Both cohorts cleared the threshold against private logs. Neither cleared it against the original invention policy. The [full study](reports/evidence/ledger-study.json) missed its [registered target](docs/ledger-protocol.md). The endpoint counts generations spent waiting for 32 solutions. |
 | Can a record of past errors improve a forecast? | Choosing the method with the smallest error over the prior decade beat a fixed 30-year mean in both 50-year periods. | The previous year's value was more accurate in the first period. The [historical replay](docs/history.md) missed its [target](docs/history-protocol.md). The revised annual series cannot establish future forecast skill. |
+| Does that forecasting rule travel? | Across [300 forecasts](reports/transfer/forecasts.csv) for hemispheric temperatures and Atlantic hurricane counts, **0 of 6 periods** passed both comparisons. | The [transfer study](docs/transfer.md) used revised historical observations. The previous year did better for temperatures and the 30-year mean did better for storm counts. |
 | Can a tool help plan inspection visits? | A routing heuristic shortened **14,582 of 16,013** eligible [PathGame](https://doi.org/10.1155/2019/2351591) tours, with a mean reduction of 17.59% per tour. | The [distance comparison](reports/evidence/routes.json) tied in 292 and lost in 1,139. The human game also rewarded speed. This comparison addresses visit order on a grid. |
 | Can a village give water without risking tomorrow's reserve? | Under the [overflow rule](docs/overflow-proof.md), no village received less than under no transfers in **9,216** matched village-generations. Closing stocks always matched. | This guarantee assumes the same water capture and demand. Ordinary sharing delivered 47.69 more units per run on average. [Compare all three policies](reports/evidence/study.md). |
 
@@ -157,6 +182,8 @@ Open `runs/inbox/index.html`. When you finish your own simulation, replace the e
 The interpreter reads eight kinds of reports covering single worlds, communication experiments, civilizations, inventions, water commons and three multi-seed studies. It checks the numbers and builds explanations from selected fields. Raw conversations, personal memories, credentials and private simulation logs stay out of the messages. [See all eight inputs and their limits](docs/sharing.md).
 
 ### Share with a team or another app
+
+[How we tested consent](docs/consent-study.md) describes 220 paired checks across seven routes in Korean and English. Each authorized case produced one simulated request. The 220 paired controls produced none at the time of the check. Queued messages may be sent later. These tests made no live deliveries.
 
 **Sharing one discovery with a friend?** Open the [offline inbox](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/human/index.html) and choose **Share → Share to an app**. Pick a messenger and a recipient in the device menu. Only the displayed summary and any public link are passed to that app. Questions and other briefs stay out. The menu depends on your browser, operating system and installed apps. For Signal, personal WeChat, Messages (iMessage or SMS) or another app, use **Copy** or **Save TXT** if that app is missing. This is a manual handoff.
 

@@ -6,7 +6,7 @@
 
 이 문서에서는 먼저 공개 자료로 질문을 만들고, 실제 비교에서 무엇이 빨라졌는지 확인한 뒤, 내 분야에서 같은 절차를 쓰는 방법을 다룹니다. 역사적 사례는 질문을 고르는 단서입니다. 결과는 별도의 관측으로 판단합니다.
 
-**다음 연구를 이어받는 AI와 사람**은 `python3 -m nodera research findings` 또는 [MCP](gateway.md)의 `list_studies`로 [공개 연구 네 건](../nodera/findings.json)을 읽을 수 있습니다. `criterion_met`가 거짓인 연구도 남아 있습니다. 먼저 `learning`의 한계를 읽고 이 실험을 이어받은 `ledger`의 방법과 판정을 비교하세요. `next_question`은 다음에 검증할 제안입니다. 각 결과는 사전에 공개한 계획과 결과 파일의 링크, SHA-256을 포함합니다.
+**다음 연구를 이어받는 AI와 사람**은 `python3 -m nodera research findings` 또는 [MCP](gateway.md)의 `list_studies`로 [공개 연구 일곱 건](../nodera/findings.json)을 읽을 수 있습니다. `criterion_met`가 거짓인 연구도 남아 있습니다. `learning`에서 시작해 `ledger`, `relay`, `confirmation` 순서로 [어떤 조건에서 발명이 빨라졌는지](relay.md) 살펴보세요. `history`와 `transfer`에서는 [실제 관측 자료에서 기준을 놓친 이유](transfer.md)를 확인할 수 있습니다. `next_question`은 다음에 검증할 제안입니다. 각 결과는 사전에 공개한 계획과 결과 파일의 링크, SHA-256을 포함합니다.
 
 ## 1. 한 분야의 문제에 다른 분야의 방법 연결하기
 
@@ -77,7 +77,7 @@ python3 -m nodera research search --library runs/local.json --field social
 
 **각자 기록할 때보다 공동으로 기록하고 배정할 때 더 빨랐다는 결과가 두 묶음에서 나왔습니다.** 중복 시도는 첫 묶음에서 한 실행당 평균 2,274회에서 282회로, 두 번째에서는 2,329회에서 288회로 줄었습니다. 기존 성공 공유 방식과 비교한 두 결과는 기준을 통과하지 못했습니다. 따라서 [연구 전체 판정](../reports/evidence/ledger-study.json)은 `criterion_met: false`입니다.
 
-여기서 속도는 목표까지 기다린 세대 수입니다. 실제 시간, 조정 비용이나 에너지 사용량은 재지 않았습니다. 공동 장부와 공동 배정의 영향을 분리하지도 않았습니다. 같은 깊이의 설계를 결합해 과제를 만드는 [출제 방식](../nodera/loom.py)은 비슷한 길이를 먼저 시험하는 전략에 유리할 수 있습니다. 다음 연구에서는 과제를 만드는 규칙이 달라져도 효과가 유지되는지 검증해야 합니다.
+여기서 속도는 목표까지 기다린 세대 수입니다. 실제 시간, 조정 비용이나 에너지 사용량은 재지 않았습니다. 공동 장부와 공동 배정의 영향을 분리하지도 않았습니다. 같은 깊이의 설계를 결합해 과제를 만드는 [출제 방식](../nodera/loom.py)은 비슷한 길이를 먼저 시험하는 전략에 유리할 수 있습니다. 이 의문에서 출발한 [릴레이 실험과 후속 검증](relay.md)은 서로 다른 깊이의 설계를 결합하는 문제를 추가했습니다. 첫 256개 출발 조건에서는 여덟 비교 중 하나가 기준에 미달했고, 같은 방식을 고정한 새 출발 조건 1,024개에서는 여덟 비교 모두 기준을 통과했습니다.
 
 ```bash
 python3 -m nodera research speed --jobs 4 --check reports/evidence/learning.json

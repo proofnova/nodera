@@ -5,7 +5,7 @@ import re
 import time
 from uuid import NAMESPACE_URL, uuid5
 
-from .channel_common import _conversation, _env, _json, _message, _require, _result
+from .channel_common import _conversation, _env, _json, _message, _require, _result, _unique
 
 FIELDS = {
     "whatsapp": ({"token_env", "account_id_env", "conversation_env", "version"}, set()),
@@ -17,12 +17,6 @@ FIELDS = {
 _DAY = 86_400_000
 _ID = r"[1-9][0-9]{0,31}"
 _WAMID = r"wamid\.[A-Za-z0-9_+/=-]{1,512}"
-
-
-def _unique(pairs):
-    data = dict(pairs)
-    _require(len(pairs) == len(data), "ambiguous_context")
-    return data
 
 
 def _window(stamp, days):

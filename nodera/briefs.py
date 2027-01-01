@@ -1,6 +1,7 @@
 """Explain aggregate reports offline. Never quote names, paths, identifiers or supplied prose."""
 
 import csv
+import hashlib
 import json
 import math
 import os
@@ -178,6 +179,8 @@ def _read(path, b):
         parse_float=lambda s: _number(float(s), -_MAX, _MAX),
     )
     _check(isinstance(data, dict))
+    if path.name == "summary.json" and data.keys() & {"protocol_commit", "cohorts", "series"}:
+        return _published(b, raw, data)
     if path.name in ("summary.json", "t18-summary.json"):
         return _world(b, data)
     _check(_int(data["schema_version"]) == 1)
@@ -212,6 +215,138 @@ def explain(path: Path, language="ko") -> dict:
                 "Choose one supported aggregate report and check its format and size.",
             )
         ) from None
+
+
+def _published(b, raw, data):
+    """Only pinned study summaries qualify. Never open a neighbouring trial or source file."""
+    from . import academy
+
+    digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    (study,) = [
+        item["id"]
+        for item in academy.findings()["items"]
+        if item["id"] in {"relay", "confirmation", "transfer"} and item["evidence_sha256"] == digest
+    ]
+    scope = b(
+        "공개 요약 파일의 일치 여부만 확인했습니다. 원자료와 개별 기록은 확인하지 않았습니다.",
+        "Only the published summary was matched. Raw data and individual records were not checked.",
+    )
+    if study == "transfer":
+        return _transfer_brief(b, data, scope)
+
+    followup = study == "confirmation"
+    groups = data["cohorts"]
+    headings = b(
+        ("계층형 A", "계층형 B", "혼합형 A", "혼합형 B"), ("Layered A", "Layered B", "Mixed A", "Mixed B")
+    )
+    size = sum(c["comparisons"]["original"]["pairs"] for c in groups)
+    passed = 0
+    evidence = []
+    for key, method in (
+        ("original", b("기존 방식", "original policy")),
+        ("ledger", b("공동 장부", "shared ledger")),
+    ):
+        comparisons = [c["comparisons"][key] for c in groups]
+        wins, ties, losses = (sum(m[k] for m in comparisons) for k in ("improved", "tied", "worse"))
+        evidence.append(
+            b(
+                f"{method} 대비 {wins:,}승, {ties:,}동점, {losses:,}패입니다.",
+                f"Against the {method}, Relay had {wins:,} wins, {ties:,} ties and {losses:,} losses.",
+            )
+        )
+        for name, m in zip(headings, comparisons, strict=True):
+            ok = m["passes"] if followup else m["result"] == "supports"
+            passed += ok
+            w, t, loss = m["improved"], m["tied"], m["worse"]
+            b.detail(
+                f"{name} · {method}",
+                b(
+                    f"{w}승, {t}동점, {loss}패입니다. 평균 대기는 {m['mean_gain']:.3f}세대 줄었습니다.",
+                    f"{w} wins, {t} ties and {loss} losses. Mean waiting time fell by {m['mean_gain']:.3f} generations.",
+                )
+                + f" p = {m['sign_p']:.5g}. "
+                + (b("기준 충족", "Passed") if ok else b("기준 미충족", "Did not pass")),
+            )
+    return b.finish(
+        "research",
+        b("릴레이 후속 검증", "Relay follow-up study")
+        if followup
+        else b("릴레이 첫 실험", "Initial Relay study"),
+        b(
+            f"모의 세계 {size:,}개에서 검증된 풀이 32개를 모으기까지의 대기를 비교했습니다. 사전 기준 충족 비율은 {passed}/8입니다.",
+            f"Across {size:,} simulated worlds, {passed}/8 comparisons met the planned criteria for reaching 32 verified solutions.",
+        ),
+        evidence,
+        b(
+            "후속 검증은 통과했습니다. 첫 실험은 전체 기준에 미달했습니다(7/8). 두 실험은 별도로 판정했습니다.",
+            "The follow-up passed. The first study fell short at 7/8. The decisions are separate.",
+        )
+        if followup
+        else b(
+            "전체 기준에 미달했습니다. 혼합형 B에서 공동 장부 대비 19승, 39동점, 6패로 p값 0.01463이 기준 0.00625를 넘었습니다.",
+            "The study failed overall. Mixed B versus the ledger had 19 wins, 39 ties and 6 losses. The p-value of 0.01463 exceeded 0.00625.",
+        ),
+        b(
+            "모자이크 과제의 대기 세대를 셌습니다. 실제 소요 시간은 측정하지 않았습니다. ",
+            "The simulation counted generations on mosaic tasks. It did not measure elapsed time. ",
+        )
+        + scope,
+        b("집단별 동점과 패배도 살펴보세요.", "Check the ties and losses in each group."),
+    )
+
+
+def _transfer_brief(b, data, scope):
+    records = data["series"]
+    labels = {
+        "north": b("북반구 기온", "Northern Hemisphere temperature"),
+        "south": b("남반구 기온", "Southern Hemisphere temperature"),
+        "atlantic": b("대서양 허리케인 수", "Atlantic hurricane counts"),
+    }
+    for key, name in labels.items():
+        unit = b("개", " hurricanes") if key == "atlantic" else "°C"
+        for period in records[key]["blocks"]:
+            fixed = period["fixed_windows"]
+            errors = [
+                f"{v:.4f}{unit}" for v in (period["coordinator_mae"], fixed["1"]["mae"], fixed["30"]["mae"])
+            ]
+            b.detail(
+                f"{name} · {period['first_year']}–{period['last_year']}",
+                b(
+                    f"평균 절대 오차는 선택 방식 {errors[0]}, 전년도 값 {errors[1]}, 30년 평균 {errors[2]}입니다.",
+                    f"Mean absolute errors were {errors[0]} for selection, {errors[1]} for last year and {errors[2]} for the 30-year mean.",
+                ),
+            )
+    return b.finish(
+        "research",
+        b("지난 10년의 오차로 예측법을 고른 결과", "Choosing forecasts from ten years of past errors"),
+        b(
+            "세 자료를 두 기간씩 평가했습니다. 여섯 구간 모두 기준에 미달했습니다(0/6).",
+            "Across three historical series and two periods each, 0/6 comparisons passed.",
+        ),
+        [
+            b(
+                "두 반구의 기온은 두 기간 모두 전년도 값을 쓸 때 평균 절대 오차가 더 작았습니다.",
+                "For both hemispheres, last year's temperature had lower mean absolute error in both periods.",
+            ),
+            b(
+                "대서양 허리케인 수는 두 기간 모두 30년 평균이 더 정확했습니다.",
+                "For Atlantic hurricane counts, the 30-year mean was more accurate in both periods.",
+            ),
+        ],
+        b(
+            "각 구간에서 두 기준 방식보다 모두 오차가 작아야 했습니다.",
+            "Selection had to beat both fixed methods in every period.",
+        ),
+        b(
+            "수정된 과거 기록을 사용했습니다. 미래 예측의 정확도를 보장할 수 없습니다. ",
+            "This replay used revised historical records. It cannot establish future accuracy. ",
+        )
+        + scope,
+        b(
+            "자료별로 관측 방법이 바뀐 시기를 확인하세요.",
+            "Check when observation methods changed in each series.",
+        ),
+    )
 
 
 def _research(b, status):

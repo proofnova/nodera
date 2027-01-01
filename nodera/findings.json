@@ -66,6 +66,60 @@
       "protocol_sha256": "559f129f8a2b1f08b7ff81208f492aa45ad61410693ccb0bd67a8387ecc707b2",
       "evidence": "https://github.com/proofnova/nodera/blob/main/reports/evidence/routes.json",
       "evidence_sha256": "d856165434d02d9c210835c692fb09806e0f450eb3ed54bb773bb05f41f9e419"
+    },
+    {
+      "id": "relay",
+      "kind": "simulation",
+      "question": "인증된 설계를 한 세대에 네 번 공유하면 구조가 다른 과제에서도 32개를 더 빨리 풀까?",
+      "criterion_met": false,
+      "observation": "256개 출발 조건에서 비교 8개 중 7개가 통과했다. 혼합형 두 번째 묶음에서 공동 장부 대비 19승 39동점 6패로 전체 기준을 충족하지 못했다.",
+      "limits": "변경한 요소가 여러 개다. 세대 수를 측정했고 실제 소요 시간은 측정하지 않았다.",
+      "next_question": "같은 알고리즘을 고정하고 새 출발 조건 1,024개에서 두 정책과 비교하면 어느 정도 차이가 날까?",
+      "source_ids": [
+        "compagnonnage-training",
+        "unesco-open-science"
+      ],
+      "follows": "ledger",
+      "protocol": "https://github.com/proofnova/nodera/blob/f495b636226b1e8517f739084401d5fb988d54ee/docs/relay-protocol.md",
+      "protocol_sha256": "c9d8b59c00c8972c710ad76ee5d84cedb672a282bb45c2f6bcbee58a5516ae84",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/relay/summary.json",
+      "evidence_sha256": "62e32bddf9bb47444a962b5c5c7302bdddbf9e305eb35df55f39dd8c6ff7645f"
+    },
+    {
+      "id": "confirmation",
+      "kind": "simulation",
+      "question": "고정한 방식이 두 종류의 모자이크에서 기존 두 정책보다 적은 세대를 기다리고 목표에 도달할까?",
+      "criterion_met": true,
+      "observation": "새로운 출발 조건 1,024개에서 사전 비교 8개를 모두 통과했다. 초기 방식보다 1,005회 빨랐고 19회 같았다. 이전 공동 장부보다는 571회 빨랐고 399회 같았으며 54회 늦었다.",
+      "limits": "첫 실험을 본 뒤 설계한 별도 확인 실험이다. 두 인공 과제에서의 목표 대기를 평가했다. 혼합형에서는 공동 장부와의 차이가 작았다.",
+      "next_question": "통신과 계산 비용까지 포함한 실제 경과 시간에서도 이득이 유지될까?",
+      "source_ids": [
+        "compagnonnage-training",
+        "unesco-open-science"
+      ],
+      "follows": "relay",
+      "protocol": "https://github.com/proofnova/nodera/blob/14230e0658c671497e1c349affa9921158017fb0/docs/confirmation-protocol.md",
+      "protocol_sha256": "927db164332e3ad8828798791da8c466b68a09d02849e3aa5ff2892df3c73ffe",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/confirmation/summary.json",
+      "evidence_sha256": "037d0d2cc992f58139d934d68db37dc1939d8f4ddc13cdba879fe30b9a2fcbe2"
+    },
+    {
+      "id": "transfer",
+      "kind": "historical_replay",
+      "question": "지난 10년 오차로 평균 기간을 고르는 규칙이 두 반구의 기온과 대서양 허리케인 수에서도 통할까?",
+      "criterion_met": false,
+      "observation": "세 자료의 여섯 평가 구간 모두 기준에 미달했다. 기온에는 전년도 값이, 허리케인 수에는 30년 평균이 선택 방식보다 두 구간 모두 정확했다.",
+      "limits": "사후 수정된 관측 기록이다. 두 반구는 앞선 전 지구 자료와 겹치고, 폭풍 관측 방법은 시대에 따라 달랐다.",
+      "next_question": "기록의 관측 방식이 바뀌었을 때 과거 오차를 어느 기간까지 이용해야 할까?",
+      "source_ids": [
+        "nasa-gistemp",
+        "nasa-validation"
+      ],
+      "follows": "history",
+      "protocol": "https://github.com/proofnova/nodera/blob/d3936b71b51efa1a061768ccf8e3f557ee44e49a/docs/transfer-protocol.md",
+      "protocol_sha256": "19df461d775f9718c6ed867d9faf79274ac6255738ed0bdd3e81208c94e6c462",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/transfer/summary.json",
+      "evidence_sha256": "d6d151f8dd86c9dfde5c1c8f286a42a8b46fbe56b90d1624d7755c956edfc32e"
     }
   ]
 }

@@ -27,6 +27,7 @@ def arguments(commands):
         ("verify", "recompute the plan ID, comparisons and replication status offline"),
         ("invent", "build a reusable invention library with the set of tried pairs"),
         ("ledger", "evaluate the two registered coordination cohorts"),
+        ("confirm", "repeat the frozen relay study on the separate 1,024-seed holdout"),
         ("relay", "test rapid knowledge sharing against the original and ledger on two task families"),
         ("speed", "run or reproduce both registered invention cohorts"),
     ]:
@@ -65,7 +66,7 @@ def arguments(commands):
         if key == "invent":
             cmd.add_argument("--seed", type=int, default=42)
             cmd.add_argument("--out", type=Path, required=True)
-        if key in ("speed", "ledger", "relay"):
+        if key in ("speed", "ledger", "relay", "confirm"):
             cmd.add_argument("--jobs", type=int, default=4)
             outputs = cmd.add_mutually_exclusive_group(required=True)
             outputs.add_argument("--out", type=Path)
@@ -74,6 +75,10 @@ def arguments(commands):
 
 def execute(args):
     key = args.action
+    if key == "confirm":
+        from . import confirmation
+
+        return confirmation.run(args.jobs, args.out, args.check)
     if key == "relay":
         from . import relay
 

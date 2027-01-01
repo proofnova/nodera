@@ -91,7 +91,7 @@ def validate(records):
 
 
 def findings():
-    """Curated outcomes for the four published protocols. Never scan a local workspace."""
+    """Curated outcomes for the published protocols. Never scan a local workspace."""
     return loads(files("nodera").joinpath("findings.json").read_text(encoding="utf-8"))
 
 
@@ -198,7 +198,7 @@ def crossref(query, limit):
             "GET",
             "/works?" + args,
             headers={
-                "User-Agent": "NODERA/0.9 (https://github.com/proofnova/nodera)",
+                "User-Agent": "NODERA/0.10 (https://github.com/proofnova/nodera)",
                 "Accept": "application/json",
             },
         )

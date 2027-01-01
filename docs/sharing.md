@@ -56,6 +56,19 @@ python3 -m nodera inbox --limit 2
 
 `python3 -m nodera brief reports/research/learning-record.json --lang ko`로 [연구 결과](research.md)를 확인해 보세요. `research-record.json` 또는 `learning-record.json`에 저장된 관측과 판정을 다시 계산해 승·동점·패 수와 묶음별 판정을 요약합니다. 원문, 개별 관측값, ID와 출처는 전송용 요약에 넣지 않습니다. 계획만 있고 관측이 없으면 공유하지 않습니다. `python3 -m nodera share reports/research/learning-record.json --inbox runs/inbox`로 로컬에서 먼저 읽을 수 있습니다.
 
+### 발표된 연구의 결과와 한계를 함께 전하기
+
+[릴레이 첫 실험과 후속 검증](relay.md), [기온과 허리케인 예측](transfer.md)의 발표본은 아래처럼 읽을 수 있습니다. 공개 목록에 등록된 `summary.json`의 내용과 해시가 일치할 때만 해당 해설을 제공합니다. 각 실험의 원자료 대조는 연결된 실험 안내의 `--check` 명령으로 별도 실행합니다.
+
+```bash
+python3 -m nodera brief reports/relay --lang ko
+python3 -m nodera brief reports/confirmation --lang en
+python3 -m nodera brief reports/transfer --lang ko
+python3 -m nodera share reports/confirmation --lang ko --inbox runs/inbox
+```
+
+[전송 조건 모의 시험](consent-study.md)에서는 승인된 요청과 미리보기, 잘못된 설정, 동의 정보가 빠진 경우 등을 비교했습니다. 실제 계정이나 외부 수신처를 쓰지 않고 직접 재현할 수 있습니다.
+
 ### 예제 받은편지함에 들어 있는 보고서 여덟 가지
 
 | 궁금한 점 | 예제 입력 파일 |

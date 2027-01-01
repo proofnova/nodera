@@ -189,6 +189,24 @@ class ChannelTests(unittest.TestCase):
             "instagram", version="v25.0", account_id_env="ID", token_env="TOKEN", conversation_env="INBOUND"
         )
 
+    def test_ambiguous_recipient_fields_fail_before_connecting(self):
+        friend = channel("kakao_friend", token_env="TOKEN", selection_env="CHOICE")
+        instagram = self.instagram()
+        for raw in ('"uuid":"first","uuid":"selected"', '"uuid":"selected","uuid":"selected"'):
+            os.environ["CHOICE"] = "{" + raw + ',"event_id":"' + self.event["id"] + '"}'
+            self.assertEqual(channels.preflight(friend, self.event), "ambiguous_context")
+            self.assertEqual(self.post(friend)["status"], "failed")
+        os.environ["INBOUND"] = json.dumps(INBOUND).replace('"113"', '"112","id":"113"')
+        self.assertEqual(channels.preflight(instagram, self.event), "ambiguous_context")
+        self.assertEqual(self.post(instagram)["status"], "failed")
+        self.https.assert_not_called()
+
+    def test_ambiguous_provider_ack_is_never_treated_as_acceptance_or_a_retry(self):
+        raw = b'{"recipient_id":"114","recipient_id":"113","message_id":"accepted"}'
+        answer = self.post(self.instagram(), raw=raw)
+        self.assertEqual(answer, {"status": "unknown", "code": "ambiguous_response", "retry_after": 0})
+        self.conn.request.assert_called_once()
+
     def test_instagram_reply_only_in_matching_active_inbound_conversation(self):
         dest = self.instagram()
         for changes in (
