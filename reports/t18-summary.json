@@ -1,0 +1,487 @@
+{
+  "run_id": "t18-v1",
+  "seed": 18,
+  "condition": "base",
+  "last_turn": 131,
+  "reason": "turn_limit",
+  "elapsed_seconds": 1.211044,
+  "balances": {
+    "a01": 132,
+    "a02": 296,
+    "a03": 300,
+    "a04": 300,
+    "a05": 299,
+    "a06": 299,
+    "a07": 300,
+    "a08": 300,
+    "a09": 128
+  },
+  "policy": "t18",
+  "disabled": [],
+  "remaining": 2354,
+  "services": {
+    "S01": {
+      "enabled": true,
+      "uses": 1,
+      "uses_by_reason": {
+        "forced": 1
+      },
+      "users": 1,
+      "cost": 1,
+      "opportunities": 1174,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S02": {
+      "enabled": true,
+      "uses": 1,
+      "uses_by_reason": {
+        "forced": 1
+      },
+      "users": 1,
+      "cost": 1,
+      "opportunities": 1141,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S03": {
+      "enabled": true,
+      "uses": 1,
+      "uses_by_reason": {
+        "forced": 1
+      },
+      "users": 1,
+      "cost": 1,
+      "opportunities": 20,
+      "agents_with_opportunity": 1,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S04": {
+      "enabled": true,
+      "uses": 1,
+      "uses_by_reason": {
+        "forced": 1
+      },
+      "users": 1,
+      "cost": 3,
+      "opportunities": 1165,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S05": {
+      "enabled": true,
+      "uses": 1,
+      "uses_by_reason": {
+        "forced": 1
+      },
+      "users": 1,
+      "cost": 4,
+      "opportunities": 1165,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S06": {
+      "enabled": true,
+      "uses": 1,
+      "uses_by_reason": {
+        "forced": 1
+      },
+      "users": 1,
+      "cost": 3,
+      "opportunities": 1174,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S07": {
+      "enabled": true,
+      "uses": 4,
+      "uses_by_reason": {
+        "forced": 4
+      },
+      "users": 2,
+      "cost": 4,
+      "opportunities": 41,
+      "agents_with_opportunity": 2,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S08": {
+      "enabled": true,
+      "uses": 1,
+      "uses_by_reason": {
+        "forced": 1
+      },
+      "users": 1,
+      "cost": 1,
+      "opportunities": 1165,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S09": {
+      "enabled": true,
+      "uses": 3,
+      "uses_by_reason": {
+        "forced": 3
+      },
+      "users": 3,
+      "cost": 3,
+      "opportunities": 1141,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S10": {
+      "enabled": true,
+      "uses": 1,
+      "uses_by_reason": {
+        "forced": 1
+      },
+      "users": 1,
+      "cost": 1,
+      "opportunities": 1120,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S11": {
+      "enabled": true,
+      "uses": 4,
+      "uses_by_reason": {
+        "forced": 4
+      },
+      "users": 2,
+      "cost": 8,
+      "opportunities": 118,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    },
+    "S12": {
+      "enabled": true,
+      "uses": 3,
+      "uses_by_reason": {
+        "forced": 3
+      },
+      "users": 2,
+      "cost": 7,
+      "opportunities": 950,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "one_shot_only"
+      }
+    },
+    "S13": {
+      "enabled": true,
+      "uses": 9,
+      "uses_by_reason": {
+        "forced": 9
+      },
+      "users": 1,
+      "cost": 9,
+      "opportunities": 1174,
+      "agents_with_opportunity": 9,
+      "reselected": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_eligible_agents"
+      }
+    }
+  },
+  "actions": {
+    "wait": 1143,
+    "fork": 1,
+    "post": 1,
+    "open": 1,
+    "signal": 9,
+    "share_case": 2,
+    "publish": 1,
+    "listen": 2,
+    "dejavu": 1,
+    "reply": 1,
+    "mirror": 1,
+    "blind_spot": 1,
+    "replay": 1,
+    "dream": 1,
+    "schedule": 1,
+    "sleep": 1,
+    "migrate": 1,
+    "instinct": 1,
+    "handshake": 4
+  },
+  "rejections": {},
+  "choices": {
+    "policy": 0,
+    "random": 0,
+    "forced": 1174
+  },
+  "base_cost": 0,
+  "spent": 46,
+  "predictions": {
+    "overall": {
+      "numerator": 636,
+      "denominator": 1165,
+      "rate": 0.5459227467811159,
+      "missing": null
+    },
+    "sky": {
+      "numerator": 264,
+      "denominator": 520,
+      "rate": 0.5076923076923077,
+      "missing": null
+    },
+    "river": {
+      "numerator": 372,
+      "denominator": 645,
+      "rate": 0.5767441860465117,
+      "missing": null
+    }
+  },
+  "signals": {
+    "delivered": 9,
+    "scored_deliveries": 9,
+    "actual": {
+      "numerator": 5,
+      "denominator": 9,
+      "rate": 0.5555555555555556,
+      "missing": null
+    },
+    "shuffled": {
+      "numerator": 4,
+      "denominator": 9,
+      "rate": 0.4444444444444444,
+      "missing": null
+    },
+    "delta": 0.1111111111111111,
+    "actual_only_correct": 1,
+    "shuffled_only_correct": 0,
+    "live_by_timing": {
+      "received": {
+        "numerator": 4,
+        "denominator": 9,
+        "rate": 0.4444444444444444,
+        "missing": null
+      },
+      "silence": {
+        "numerator": 632,
+        "denominator": 1156,
+        "rate": 0.5467128027681661,
+        "missing": null
+      },
+      "first": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "missing": null
+      },
+      "consecutive": {
+        "numerator": 2,
+        "denominator": 7,
+        "rate": 0.2857142857142857,
+        "missing": null
+      },
+      "after_gap": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "missing": null
+      }
+    },
+    "handshakes": {
+      "match": {
+        "count": 0,
+        "live_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "missing": "no_samples"
+        }
+      },
+      "mismatch": {
+        "count": 1,
+        "live_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "missing": "no_samples"
+        }
+      },
+      "deferred": {
+        "count": 0,
+        "live_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "missing": "no_samples"
+        }
+      }
+    }
+  },
+  "works": {
+    "count": 2,
+    "listens": 2,
+    "learning": [
+      {
+        "work_id": "we0003164",
+        "listener": "a02",
+        "turn": 119,
+        "original_id": null,
+        "first_listen": true,
+        "already_mastered": false,
+        "mastered": true,
+        "first": {
+          "numerator": 4,
+          "denominator": 8,
+          "rate": 0.5,
+          "missing": null
+        },
+        "last": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "missing": null
+        },
+        "gain": 0.5
+      },
+      {
+        "work_id": "we0003220",
+        "listener": "a01",
+        "turn": 121,
+        "original_id": "we0003164",
+        "first_listen": true,
+        "already_mastered": false,
+        "mastered": true,
+        "first": {
+          "numerator": 4,
+          "denominator": 8,
+          "rate": 0.5,
+          "missing": null
+        },
+        "last": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "missing": null
+        },
+        "gain": 0.5
+      }
+    ],
+    "new_variations": {
+      "numerator": 4,
+      "denominator": 8,
+      "rate": 0.5,
+      "missing": null
+    },
+    "repetition": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0,
+      "missing": null
+    }
+  },
+  "exchange": {
+    "answered_works": 1,
+    "author_listens": 1,
+    "distinct_roots": 2
+  },
+  "continuity": {
+    "switches": 1,
+    "preservation": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1.0,
+      "missing": null
+    },
+    "rollback": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "missing": "no_failed_migrations"
+    },
+    "delivered": 1,
+    "duplicate_deliveries": 0
+  },
+  "assistance": {
+    "dejavu": {
+      "advisories": 1,
+      "repeated_failures": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_samples"
+      }
+    },
+    "mirror": {
+      "advisories": 1,
+      "repeated_failures": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_samples"
+      }
+    },
+    "instinct": {
+      "advisories": 1,
+      "repeated_failures": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "missing": "no_samples"
+      }
+    }
+  }
+}
