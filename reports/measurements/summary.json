@@ -1,0 +1,68 @@
+{
+  "criterion_met": true,
+  "domains": {
+    "diamonds": {
+      "criterion_met": true,
+      "excluded": 20,
+      "groups": 18136,
+      "mae": {
+        "continuous": 0.012360326127540802,
+        "linear": 0.07383037106242582,
+        "local": 0.013437712078579377,
+        "transfer": 0.013515570469195104
+      },
+      "rows": 53920,
+      "transfer_met": true
+    },
+    "trees": {
+      "criterion_met": true,
+      "excluded": 0,
+      "groups": 29,
+      "mae": {
+        "continuous": 2.03608490568129,
+        "linear": 3.403535439467742,
+        "local": 1.946492750546129,
+        "transfer": 2.467547597475161
+      },
+      "rows": 31,
+      "transfer_met": false
+    }
+  },
+  "kepler_met": true,
+  "planets": {
+    "Jupiter": {
+      "distinct_codes": 115,
+      "exponent": 1.5,
+      "fit_mae_days": 0.1078971814,
+      "rows": 115
+    },
+    "Neptune": {
+      "distinct_codes": 16,
+      "exponent": 1.5,
+      "fit_mae_days": 0.9234386514,
+      "rows": 16
+    },
+    "Saturn": {
+      "distinct_codes": 292,
+      "exponent": 1.5,
+      "fit_mae_days": 0.08195273505,
+      "rows": 292
+    },
+    "Uranus": {
+      "distinct_codes": 29,
+      "exponent": 1.5,
+      "fit_mae_days": 0.1103325239,
+      "rows": 30
+    }
+  },
+  "programs_commit": "e69aaf45c244fde192bb9b77ae0f900a0367dc57",
+  "projection_sha256": "70b420d6813889115e600f9d6f7d80eb9d0366b223c1d94aadc7fb885ef11822",
+  "protocol_commit": "17de897e954f59bc26a3311a17425a4fbb059dd8",
+  "sources_sha256": {
+    "diamonds.csv": "974c2ce1c1ce245508bd357ca11a7fba2b37813ecf0f1158808a9249ebff67a1",
+    "satellites.html": "52c7f383c284bc9300fd151758d1df80c43993e3d1b1a1143554430c80032ed5",
+    "trees.csv": "7547a8a919872cf39d2e77db7a2945e1abe258e0c40e3f2482586103fa2f7948"
+  },
+  "transfer_met": false,
+  "trials_sha256": "5c69104e9ed3cfa89fca6bf5bdd2deb1df4d854b80da83aa698ffcd551e8712b"
+}
