@@ -12,10 +12,16 @@ def connect():
     try:
         import psycopg
     except ImportError as exc:
-        raise ValueError("install nodera[postgres] to use PostgreSQL") from exc
-    return psycopg.connect(
-        os.environ["NODERA_DATABASE_URL"], autocommit=True, application_name="nodera", connect_timeout=10
-    )
+        raise ValueError("install the PostgreSQL extra with python3 -m pip install '.[postgres]'") from exc
+    try:
+        return psycopg.connect(
+            os.environ["NODERA_DATABASE_URL"], autocommit=True, application_name="nodera", connect_timeout=10
+        )
+    except psycopg.Error:
+        # A malformed connection string can appear verbatim in a driver exception.
+        raise ValueError(
+            "PostgreSQL connection failed. Check NODERA_DATABASE_URL and server access"
+        ) from None
 
 
 def initialize():
@@ -109,10 +115,14 @@ class PostgresStore:
         self.revision += 1
 
     def _fetch(self, ids):
-        for row in self.db.execute(
-            "SELECT body FROM nodera.events WHERE run_id=%s AND event_id=ANY(%s)", (self.run_id, ids)
-        ):
-            yield row[0]
+        # A large population can reference hundreds of thousands of observations.
+        # Bound the array parameter and libpq result buffer during recovery.
+        for start in range(0, len(ids), 4096):
+            chunk = ids[start : start + 4096]
+            for row in self.db.execute(
+                "SELECT body FROM nodera.events WHERE run_id=%s AND event_id=ANY(%s)", (self.run_id, chunk)
+            ):
+                yield row[0]
 
     def load(self):
         self.revision, snapshot = self.db.execute(

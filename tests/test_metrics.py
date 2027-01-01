@@ -66,6 +66,14 @@ def report(events, condition="base", seed=42):
     return summarize(run, iter(events))
 
 
+def synthetic_runs(seeds):
+    """Generate a reverse-ordered stream of small, non-private summaries."""
+    template = report([action(1, "wait"), score(1, 0)])
+    for seed in range(seeds, 0, -1):
+        for condition in ("solo", "shuffle", "base"):
+            yield {**template, "seed": seed, "run_id": f"{seed}-{condition}", "condition": condition}
+
+
 class EvaluationTests(unittest.TestCase):
     def test_zero_is_distinct_from_missing_and_single_use(self):
         events = [
@@ -148,6 +156,70 @@ class EvaluationTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError, "at least one"):
                 compare(iter(()), Path(tmp))
+
+    def test_large_unsorted_stream_exports_ordered_pairs(self):
+        seeds = 4_000
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp) / "aggregate"
+            compare(synthetic_runs(seeds), target)
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["aggregate"])
+            for name, conditions, column in (
+                ("comparison.csv", ("base", "shuffle", "solo"), "condition"),
+                ("deltas.csv", ("shuffle", "solo"), "control"),
+            ):
+                with (target / name).open(encoding="utf-8") as file:
+                    reader = csv.DictReader(file)
+                    for seed in range(1, seeds + 1):
+                        for condition in conditions:
+                            row = next(reader)
+                            self.assertEqual((int(row["seed"]), row[column]), (seed, condition))
+                            if column == "control":
+                                self.assertEqual(row["base_run_id"], f"{seed}-base")
+                                self.assertEqual(row["control_run_id"], f"{seed}-{condition}")
+                    self.assertIsNone(next(reader, None))
+            report_md = (target / "report.md").read_text(encoding="utf-8")
+            self.assertIn("시드 4,000개로 12,000회 실행했습니다", report_md)
+            self.assertIn("기호 대조 | +0.00%p (4,000)", report_md)
+
+    def test_comparison_isolated_by_policy_and_stable_for_large_integer_seeds(self):
+        template = report([])
+        large = 2**100
+        rows = [
+            dict(template, seed=large, run_id="last"),
+            dict(template, seed=10, run_id="alternative", condition="solo"),
+            dict(template, seed=10, run_id="base-z", spent=9),
+            dict(template, seed=10, run_id="base-a", spent=2),
+            dict(template, seed=10, run_id="different-policy", policy="idle", condition="solo"),
+            dict(template, seed=10, run_id="base-zz", disabled=["S09"]),
+            dict(template, seed=2, run_id="middle"),
+            dict(template, seed=-large, run_id="first"),
+        ]
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            compare(iter(rows), target)
+            with (target / "comparison.csv").open(encoding="utf-8") as file:
+                self.assertEqual(
+                    [int(r["seed"]) for r in csv.DictReader(file)], sorted(r["seed"] for r in rows)
+                )
+            with (target / "deltas.csv").open(encoding="utf-8") as file:
+                deltas = list(csv.DictReader(file))
+            self.assertEqual([r["control_run_id"] for r in deltas], ["base-a", "base-zz", "alternative"])
+            self.assertTrue(all(r["base_run_id"] == "base-z" for r in deltas))
+            self.assertEqual(deltas[0]["spent"], "7")
+
+    def test_late_input_failure_cleans_spool_and_preserves_existing_output(self):
+        def interrupted():
+            yield from synthetic_runs(2)
+            raise ValueError("late validation failure")
+
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp) / "aggregate"
+            compare(synthetic_runs(1), target)
+            expected = {p.name: p.read_bytes() for p in target.iterdir()}
+            with self.assertRaisesRegex(ValueError, "late validation failure"):
+                compare(interrupted(), target)
+            self.assertEqual({p.name: p.read_bytes() for p in target.iterdir()}, expected)
+            self.assertEqual(list(Path(tmp).iterdir()), [target])
 
     def test_real_engine_replay_matches_live_predictions(self):
         with Engine(Config(agents=2, turns=22, policy="idle")) as engine:
@@ -239,7 +311,7 @@ class EvaluationTests(unittest.TestCase):
             directory = Path(tmp)
             compare(iter(runs), directory)
             output = (directory / "report.md").read_text(encoding="utf-8")
-            self.assertIn("시드 2개로 4회 실행했다", output)
+            self.assertIn("시드 2개로 4회 실행했습니다", output)
             self.assertIn("단독 탐색 | +100.00%p (1)", output)
             self.assertIn("기본 대비 차이](deltas.csv)", output)
             with (directory / "comparison.csv").open() as file:

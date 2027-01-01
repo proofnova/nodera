@@ -1,5 +1,6 @@
 """Run each world in a supervised process. Evaluate only durable, finished turns."""
 
+import fcntl
 import json
 import os
 import resource
@@ -7,15 +8,29 @@ import signal
 import subprocess
 import sys
 import time
-import uuid
-from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
-from threading import Event
 
-from .batch import CONDITIONS, partition
-from .core import Config
 from .engine import Engine
-from .metrics import compare, summarize
+from .metrics import summarize
+
+
+class BusyError(ValueError):
+    """Another coordinator or supervisor holds the directory."""
+
+
+@contextmanager
+def exclusive(directory):
+    """Lock the inode, so replacing a progress or metadata file never drops the lock."""
+    fd = os.open(directory, os.O_DIRECTORY | os.O_RDONLY)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise BusyError(f"another worker is running in {directory}") from exc
+        yield fd
+    finally:
+        os.close(fd)
 
 
 def _worker(directory, memory):
@@ -51,24 +66,45 @@ def export(engine, peak=0):
     directory = engine.store.directory
     run = engine.metadata()
     run["peak_rss_bytes"] = peak
-    _save(directory, "run.json", run)
     temp = directory / "events.jsonl.tmp"
-    with temp.open("w", encoding="utf-8") as file:
+
+    def events(file):
+        count = 0
         for line in engine.store.lines():
             file.write(line + "\n")
-    temp.replace(directory / "events.jsonl")
-    summary = summarize(run, engine.events())
+            count += 1
+            event = json.loads(line)
+            if event["run_id"] != run["run_id"] or event["event_id"] != f"e{count:07}":
+                raise RuntimeError("out-of-order or foreign event")
+            yield event
+        if count != engine.state["serial"]:
+            raise RuntimeError("incomplete ledger")
+        run["event_count"] = count
+
+    with temp.open("w", encoding="utf-8") as file:
+        summary = summarize(run, events(file))
     if summary["spent"] + summary["remaining"] != engine.config.agents * engine.config.budget:
         raise RuntimeError("ledger and checkpoint disagree")
+    temp.replace(directory / "events.jsonl")
+    _save(directory, "run.json", run)
     _save(directory, "summary.json", summary)
     return summary
 
 
-def supervise(directory, cancel=None):
+def supervise(directory, cancel=None, *, pause_on_cancel=False):
     """The supervisor owns the deadline and can always reopen the last committed turn."""
     directory = Path(directory).resolve()
+    with exclusive(directory) as lock:
+        return _supervise(directory, cancel, pause_on_cancel, lock)
+
+
+def _supervise(directory, cancel, pause_on_cancel, lock):
     with Engine.resume(directory) as engine:
         if not engine.active:
+            # The supervisor may have died after the worker committed its final turn.
+            # Rebuild an unfinished export without executing another action.
+            if not (directory / "summary.json").exists():
+                return export(engine)
             raise ValueError("run is already closed")
         limit = engine.config.memory_mib * 1024**2
         deadline = time.monotonic() + engine.config.seconds - engine.state["elapsed"]
@@ -78,6 +114,8 @@ def supervise(directory, cancel=None):
         [sys.executable, "-m", "nodera.runner", str(directory), str(limit)],
         start_new_session=True,
         stdin=subprocess.DEVNULL,
+        # If the supervisor is killed, the worker keeps the lease until it exits.
+        pass_fds=(lock,),
     )
     try:
         while process.poll() is None:
@@ -104,43 +142,29 @@ def supervise(directory, cancel=None):
         if process.returncode == 75:
             reason = "memory_limit"
         else:
-            raise RuntimeError(f"interrupted worker, resume with python -m nodera resume {directory}")
+            target = f"resume-batch {directory.parent}" if pause_on_cancel else f"resume {directory}"
+            raise RuntimeError(f"interrupted worker, resume with python -m nodera {target}")
     with Engine.resume(directory) as engine:
+        if reason == "safety_stop" and pause_on_cancel and engine.active:
+            _save(directory, "run.json", engine.metadata())
+            return None
         if reason and engine.active:
             engine.stop(reason)
         return export(engine, peak)
 
 
-def execute(config, directory, cancel=None, *, backend="sqlite"):
+def execute(config, directory, cancel=None, *, backend="sqlite", pause_on_cancel=False):
     directory = Path(directory)
     with Engine(config, directory, run_id=directory.name, backend=backend) as engine:
         _save(directory, "run.json", engine.metadata())
-    return supervise(directory, cancel)
+    return supervise(directory, cancel, pause_on_cancel=pause_on_cancel)
 
 
-def experiment(directory, seeds=20, jobs=1, turns=500, cancel=None, *, backend="sqlite", shard=0, shards=1):
-    directory = Path(directory)
-    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
-    if seeds < 1 or jobs < 1:
-        raise ValueError("provide a positive seed count and worker count")
-    tasks = [
-        Config(seed=i, condition=k, turns=turns) for i in partition(seeds, shard, shards) for k in CONDITIONS
-    ]
-    cancel = cancel or Event()
+def experiment(*args, **kwargs):
+    """Compatibility entry point. Results can be iterated directly from disk."""
+    from .experiments import experiment as start
 
-    def one(config):
-        if cancel.is_set():
-            return None
-        name = f"{config.seed:02}-{config.condition}-{uuid.uuid4().hex[:12]}"
-        result = execute(config, directory / name, cancel, backend=backend)
-        print(f"{name}  {result['last_turn']} turns  {result['reason']}", flush=True)
-        return result
-
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        results = [s for s in pool.map(one, tasks) if s is not None]
-    if results:
-        compare(results, directory)
-    return results
+    return start(*args, **kwargs)
 
 
 if __name__ == "__main__":

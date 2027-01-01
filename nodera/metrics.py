@@ -1,11 +1,14 @@
 """Read-only evaluation of completed NODERA runs. No feedback enters the world."""
 
 import csv
+import json
 import random
+import sqlite3
 from collections import Counter, defaultdict
+from contextlib import closing
 from copy import deepcopy
 from pathlib import Path
-from statistics import fmean
+from tempfile import TemporaryDirectory
 from typing import Iterable, NamedTuple
 
 from .core import SERVICE, SOLO_OFF
@@ -461,59 +464,37 @@ def _row(summary):
     return row
 
 
-def _write(path, header, rows):
-    with path.open("w", newline="", encoding="utf-8") as out:
-        writer = csv.DictWriter(out, fieldnames=header, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def compare(summaries: Iterable[dict], directory: Path) -> None:
-    """Export individual runs and base minus each paired control. Missing stays blank."""
-    rows = sorted(map(_row, summaries), key=lambda r: (r["seed"], r["condition"], r["run_id"]))
-    if not rows:
-        raise ValueError("comparison needs at least one completed run")
-    directory = Path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
-    _write(directory / "comparison.csv", rows[0].keys(), rows)
-    base = {(r["seed"], r["policy"]): r for r in rows if r["condition"] == "base" and not r["disabled"]}
-    numeric = [k for k in rows[0] if k not in {"seed", "condition", "run_id", "policy", "disabled", "reason"}]
-    columns = ["seed", "policy", "base_run_id", "control_run_id", "control", "disabled"]
-    deltas = []
-    for row in rows:
-        reference = base.get((row["seed"], row["policy"]))
-        if not reference or row is reference:
-            continue
-        pair = dict(
-            seed=row["seed"],
-            policy=row["policy"],
-            base_run_id=reference["run_id"],
-            control_run_id=row["run_id"],
-            control=row["condition"],
-            disabled=row["disabled"],
-        )
-        for key in numeric:
-            left, right = reference[key], row[key]
-            pair[key] = None if left is None or right is None else left - right
-        deltas.append(pair)
-    _write(directory / "deltas.csv", columns + numeric, deltas)
-    (directory / "report.md").write_text(_report(rows, deltas), encoding="utf-8")
-
-
+_AREAS = ("overall", "sky", "river")
+_COUNTS = ("delivered", "works", "listens", "answered_works", "author_listens")
+_TOTALS = (
+    "runs",
+    "spent",
+    "remaining",
+    "distinct_roots",
+    "paired_turns",
+    "actual_hits",
+    "shuffled_hits",
+    *_COUNTS,
+    *(f"{area}_{field}" for area in _AREAS for field in ("hits", "scored")),
+    *(f"{sid}_{field}" for sid in SERVICES for field in ("eligible", "reselected")),
+)
+_GAPS = tuple(f"{area}_{field}" for area in _AREAS for field in ("sum", "pairs"))
+_PAIR_HEADER = ("seed", "policy", "base_run_id", "control_run_id", "control", "disabled")
+_TEXT_COLUMNS = {"seed", "condition", "run_id", "policy", "disabled", "reason"}
 _NAMES = (
-    "AI Sleep",
-    "AI Dejavu",
-    "AI Mirror",
-    "AI Time Machine",
-    "AI DNA",
-    "AI Dream",
-    "AI Handshake",
-    "AI Blind Spot",
-    "AI Instinct",
-    "AI Future Mail",
-    "한 번만 들리는 곡",
-    "갈림길 우체국",
-    "한 글자 세계",
+    "기억 정리",
+    "반복 실패 경고",
+    "가설의 반례 찾기",
+    "과거 선택 다시 시험하기",
+    "예측 모델 바꾸기",
+    "가상 상황 연습",
+    "기호 해석 대조",
+    "빠진 조건 찾기",
+    "다른 AI의 경험 공유·조회",
+    "미래의 나에게 메모 보내기",
+    "기호로 작품 만들고 듣기",
+    "분기와 편지 교환",
+    "기호 보내기",
 )
 
 
@@ -527,127 +508,309 @@ def _label(row):
     return name
 
 
-def _pooled(rows, numerator, denominator):
-    n = sum(row[numerator] for row in rows)
-    d = sum(row[denominator] for row in rows)
+def _spool(db, summaries):
+    """Keep just the CSV fields. Index order matches Python's stable numeric sort."""
+
+    # Config accepts arbitrary Python integer seeds, including values beyond int64.
+    def numeric(left, right):
+        a, b = int(left), int(right)
+        return (a > b) - (a < b)
+
+    db.create_collation("numeric_seed", numeric)
+    db.executescript("""
+        PRAGMA cache_size = -2048;
+        PRAGMA temp_store = FILE;
+        CREATE TABLE runs (
+            seq INTEGER PRIMARY KEY, seed TEXT COLLATE numeric_seed,
+            condition TEXT, run_id TEXT, policy TEXT, is_base INTEGER, payload TEXT
+        );
+        CREATE INDEX ordered ON runs(seed, condition, run_id, seq);
+        CREATE INDEX baselines ON runs(seed, policy, run_id DESC, seq DESC) WHERE is_base;
+    """)
+
+    def records():
+        for row in map(_row, summaries):
+            baseline = row["condition"] == "base" and not row["disabled"]
+            yield (
+                str(row["seed"]),
+                row["condition"],
+                row["run_id"],
+                row["policy"],
+                baseline,
+                json.dumps(row, separators=(",", ":"), allow_nan=False),
+            )
+
+    with db:
+        db.executemany("INSERT INTO runs VALUES (NULL, ?, ?, ?, ?, ?, ?)", records())
+    if not db.execute("SELECT 1 FROM runs LIMIT 1").fetchone():
+        raise ValueError("comparison needs at least one completed run")
+
+
+# Joining by sequence distinguishes two equal run IDs. As before, the last base
+# in sorted order wins if a caller supplies multiple baselines for one seed.
+_ORDERED_PAIRS = """
+    SELECT r.payload, CASE WHEN r.seq != b.seq THEN b.payload END
+    FROM runs AS r
+    LEFT JOIN runs AS b ON b.seq = (
+        SELECT seq FROM runs WHERE is_base AND seed = r.seed AND policy = r.policy
+        ORDER BY run_id DESC, seq DESC LIMIT 1
+    )
+    ORDER BY r.seed, r.condition, r.run_id, r.seq
+"""
+
+
+def _accumulator(db, table, fields):
+    """Create an on-disk running total for each distinct display group.
+
+    Table and column names are private module constants. Values are bound.
+    """
+    db.execute(f"CREATE TABLE {table} (label TEXT UNIQUE, {', '.join(fields)})")
+    placeholders = ", ".join("?" for _ in range(1 + len(fields)))
+    changes = ", ".join(f"{k} = {k} + excluded.{k}" for k in fields)
+    return f"INSERT INTO {table} VALUES ({placeholders}) ON CONFLICT(label) DO UPDATE SET {changes}"
+
+
+def _difference(row, reference, numeric):
+    pair = dict(
+        seed=row["seed"],
+        policy=row["policy"],
+        base_run_id=reference["run_id"],
+        control_run_id=row["run_id"],
+        control=row["condition"],
+        disabled=row["disabled"],
+    )
+    for key in numeric:
+        left, right = reference[key], row[key]
+        pair[key] = None if left is None or right is None else left - right
+    return pair
+
+
+def _csvs(db, comparison, deltas):
+    add_run = _accumulator(db, "totals", _TOTALS)
+    add_pair = _accumulator(db, "gaps", _GAPS)
+    rows = seeds = exhausted = 0
+    previous = None
+    for payload, baseline in db.execute(_ORDERED_PAIRS):
+        row = json.loads(payload)
+        if not rows:
+            numeric = [k for k in row if k not in _TEXT_COLUMNS]
+            actual = csv.DictWriter(comparison, fieldnames=tuple(row), lineterminator="\n")
+            paired = csv.DictWriter(deltas, fieldnames=(*_PAIR_HEADER, *numeric), lineterminator="\n")
+            actual.writeheader()
+            paired.writeheader()
+            earliest = latest = row["last_turn"]
+        actual.writerow(row)
+        rows += 1
+        seeds += row["seed"] != previous
+        previous = row["seed"]
+        exhausted += row["reason"] == "budget_exhausted"
+        earliest = min(earliest, row["last_turn"])
+        latest = max(latest, row["last_turn"])
+        db.execute(add_run, (_label(row), 1, *(row[k] for k in _TOTALS[1:])))
+        if baseline is None:
+            continue
+        pair = _difference(row, json.loads(baseline), numeric)
+        paired.writerow(pair)
+        values = [_label(pair)]
+        for area in _AREAS:
+            gap = pair[f"{area}_accuracy"]
+            values.extend((gap if gap is not None else 0, int(gap is not None)))
+        db.execute(add_pair, values)
+    return rows, seeds, exhausted, earliest, latest
+
+
+def compare(summaries: Iterable[dict], directory: Path) -> None:
+    """Consume even a one-shot iterable. Keep sorted rows and aggregates on disk."""
+    directory = Path(directory)
+    directory.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=directory.parent, prefix=".nodera-compare-") as temp:
+        stage = Path(temp)
+        with closing(sqlite3.connect(stage / "rows.sqlite")) as db:
+            _spool(db, summaries)
+            with (
+                (stage / "comparison.csv").open("w", newline="", encoding="utf-8") as runs,
+                (stage / "deltas.csv").open("w", newline="", encoding="utf-8") as pairs,
+                db,
+            ):
+                counts = _csvs(db, runs, pairs)
+            db.row_factory = sqlite3.Row
+            with (stage / "report.md").open("w", encoding="utf-8") as report:
+                _report(db, report, *counts)
+        directory.mkdir(exist_ok=True)
+        for filename in ("comparison.csv", "deltas.csv", "report.md"):
+            (stage / filename).replace(directory / filename)
+
+
+def _pooled(group, numerator, denominator):
+    n, d = group[numerator], group[denominator]
     return f"{n / d:.2%} ({n:,}/{d:,})" if d else "—"
 
 
-def _report(rows, deltas):
-    """Render the same CSV counts for readers who do not run the evaluator."""
-    groups = defaultdict(list)
-    for row in rows:
-        groups[_label(row)].append(row)
-    seeds = {r["seed"] for r in rows}
-    lines = [
-        "# NODERA · 실험 결과",
-        "",
-        f"시드 {len(seeds)}개로 {len(rows)}회 실행했다. 표에서 ‘—’는 계산할 표본이 없다는 뜻이다.",
-        "기본 조건에서는 13개 서비스를 모두 켜고, 기호 대조에서는 전달할 값을 무작위로 바꾼다. "
-        "단독 탐색에서는 다른 개체와 교류하는 다섯 서비스를 끈다.",
-        "",
-        "## 다음 턴의 지역 상태를 얼마나 잘 맞혔나",
-        "",
-        "한 번의 예측은 다음 관측이 있을 때만 채점한다. 아래 적중률은 조건별 전체 적중 건수를 "
-        "전체 채점 건수로 나눈 값이다. 비용과 잔액은 실행당 평균이다.",
-        "",
-        "| 조건 | 실행 수 | 적중률 (적중/채점) | 하늘 | 강 | 비용 | 잔액 |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ]
-    for label, group in groups.items():
-        rates = [_pooled(group, area + "_hits", area + "_scored") for area in ("overall", "sky", "river")]
-        spent = fmean(r["spent"] for r in group)
-        left = fmean(r["remaining"] for r in group)
-        lines.append(f"| {label} | {len(group)} | {' | '.join(rates)} | {spent:,.1f} | {left:,.1f} |")
-    if deltas:
-        paired = defaultdict(list)
-        for pair in deltas:
-            paired[_label(pair)].append(pair)
-        lines.extend(
-            [
-                "",
-                "### 같은 시드끼리 비교한 차이",
-                "",
-                "시드마다 기본 적중률에서 대조 조건의 적중률을 뺀 뒤 평균했다. 양수는 기본에서 더 잘 맞혔다는 뜻이다. "
-                "괄호는 양쪽 모두 채점이 가능한 쌍의 수다. 이 표에서는 각 시드의 비중이 같다.",
-                "",
-                "| 대조 조건 | 전체 | 하늘 | 강 |",
-                "| --- | ---: | ---: | ---: |",
-            ]
+def _report(db, out, runs, seeds, exhausted, earliest, latest):
+    """Write each section from its small indexed aggregate rows."""
+
+    def line(text=""):
+        out.write(text + "\n")
+
+    def groups():
+        return db.execute("SELECT * FROM totals ORDER BY rowid")
+
+    base = db.execute("SELECT * FROM totals WHERE label = '기본'").fetchone()
+    line("# NODERA 실험 결과")
+    line()
+    if base and base["paired_turns"]:
+        n, actual, shuffled = base["paired_turns"], base["actual_hits"], base["shuffled_hits"]
+        gain = (actual - shuffled) / n
+        if actual == shuffled:
+            difference = "두 경우의 적중 건수가 같았습니다."
+        else:
+            direction = "더" if actual > shuffled else "덜"
+            difference = f"원래 기호를 썼을 때 {abs(actual - shuffled):,}건 {direction} 맞혔습니다."
+        line(
+            f"**기호를 받은 뒤의 예측 {n:,}건 중 원래 기호로는 {actual:,}건, "
+            f"기호 값을 섞었을 때는 {shuffled:,}건을 맞혔습니다.** "
+            f"{difference} 적중률 차이는 {100 * gain:+.2f}%p입니다."
         )
-        for label, pairs in paired.items():
+        line()
+    line(
+        f"시드 {seeds:,}개로 {runs:,}회 실행했습니다. 시드는 하늘과 강이 어떻게 변할지 정하는 시작 번호입니다. "
+        "같은 시드끼리 비교하면 같은 환경에서 AI의 선택이 어떻게 달라지는지 볼 수 있습니다."
+    )
+    if exhausted:
+        frequency = "모든 실행이" if exhausted == runs else f"전체 {runs:,}회 중 {exhausted:,}회가"
+        duration = f"{earliest:,}~{latest:,}" if earliest != latest else f"{earliest:,}"
+        line(f"{frequency} 행동 예산을 다 써서 끝났습니다. 실행 길이는 {duration}턴이었습니다.")
+    line()
+    line("## AI는 무엇을 예측했나요?")
+    line()
+    line(
+        "하늘에 있는 AI는 다음 턴의 빛을, 강에 있는 AI는 다음 턴의 수위를 예측합니다. "
+        "다음 관측이 있어야 정답을 알 수 있으므로 마지막 예측은 채점하지 않습니다."
+    )
+    line()
+    line("- **기본**에서는 13개 서비스를 모두 쓸 수 있습니다.")
+    line("- **기호 대조**에서는 보낸 기호를 배달하기 전에 무작위 값으로 바꿉니다.")
+    line("- **단독 탐색**에서는 다른 AI와 교류하는 다섯 서비스를 끕니다.")
+    line()
+    line(
+        "아래 적중률은 조건별로 모든 예측을 모아 계산했습니다. 괄호는 맞힌 건수와 채점한 건수입니다. "
+        "‘—’는 계산할 수 있는 사례가 없다는 뜻입니다."
+    )
+    line()
+    line("| 조건 | 실행 수 | 전체 적중률 | 하늘 | 강 |")
+    line("| --- | ---: | ---: | ---: | ---: |")
+    for group in groups():
+        rates = [_pooled(group, area + "_hits", area + "_scored") for area in _AREAS]
+        line(f"| {group['label']} | {group['runs']:,} | {' | '.join(rates)} |")
+    if db.execute("SELECT 1 FROM gaps LIMIT 1").fetchone():
+        line()
+        line("### 같은 환경에서 비교하면 얼마나 차이 날까요?")
+        line()
+        line(
+            "시드마다 기본 적중률에서 대조 조건의 적중률을 뺀 뒤 평균했습니다. "
+            "양수면 기본 조건에서 더 잘 맞혔다는 뜻입니다. 괄호는 양쪽 모두 채점할 수 있었던 실행 쌍의 수입니다."
+        )
+        line()
+        line("| 대조 조건 | 전체 차이 | 하늘 | 강 |")
+        line("| --- | ---: | ---: | ---: |")
+        for group in db.execute("SELECT * FROM gaps ORDER BY rowid"):
             estimates = []
-            for key in ("overall_accuracy", "sky_accuracy", "river_accuracy"):
-                values = [p[key] for p in pairs if p[key] is not None]
-                estimates.append(f"{100 * fmean(values):+.2f}%p ({len(values)})" if values else "—")
-            lines.append(f"| {label} | {' | '.join(estimates)} |")
-    if "기본" in groups:
-        base = groups["기본"]
-        n = sum(r["paired_turns"] for r in base)
-        lines.extend(["", "## 기호 값만 섞으면 적중률이 달라지나", ""])
-        if n:
-            gain = sum(r["actual_hits"] - r["shuffled_hits"] for r in base) / n
-            lines.extend(
-                [
-                    "기본 실행의 발신자와 수신 시점을 유지하고, 수신자별로 기호 값만 섞었다. "
-                    "두 예측기는 같은 지역 기록으로 각 시점까지의 관측만 학습했다. "
-                    "여러 기호를 함께 받은 턴에도 지역 예측은 한 건이다.",
-                    "",
-                    "| 원래 순서의 적중률 | 값을 섞은 뒤의 적중률 | 차이 |",
-                    "| ---: | ---: | ---: |",
-                    f"| {_pooled(base, 'actual_hits', 'paired_turns')} | "
-                    f"{_pooled(base, 'shuffled_hits', 'paired_turns')} | **{100 * gain:+.2f}%p** |",
-                ]
+            for area in _AREAS:
+                count = group[area + "_pairs"]
+                value = group[area + "_sum"]
+                estimates.append(f"{100 * value / count:+.2f}%p ({count:,})" if count else "—")
+            line(f"| {group['label']} | {' | '.join(estimates)} |")
+        line()
+        line(
+            "위의 전체 적중률은 예측이 많은 실행에 더 큰 비중을 줍니다. 여기서는 시드마다 비중이 같아 "
+            "두 표의 차이가 다를 수 있습니다. 적중률이 49%에서 50%로 오르면 1%p 차이입니다."
+        )
+    if base:
+        line()
+        line("## 기호 값을 섞으면 적중률이 달라지나요?")
+        line()
+        if base["paired_turns"]:
+            line(
+                "실행 도중 기호를 바꾸면 이후 대화 상대나 발송 시점도 바뀔 수 있습니다. "
+                "그래서 기본 실행의 기록에서 보낸 AI와 받은 시점은 그대로 두고 기호 값만 섞어 다시 예측했습니다."
+            )
+            line()
+            line("| 원래 기호 | 값을 섞은 기호 | 원래 기호의 적중률 차이 |")
+            line("| ---: | ---: | ---: |")
+            line(
+                f"| {_pooled(base, 'actual_hits', 'paired_turns')} | "
+                f"{_pooled(base, 'shuffled_hits', 'paired_turns')} | **{100 * gain:+.2f}%p** |"
+            )
+            line()
+            line(
+                "한 AI가 같은 턴에 기호를 여러 개 받아도 예측은 한 건입니다. "
+                "마지막 턴에 도착한 기호는 다음 관측이 없어 제외했습니다. "
+                "그래서 채점한 예측 수와 아래의 기호 배달 수가 다를 수 있습니다."
             )
         else:
-            lines.append("다음 지역 관측과 짝지을 수 있는 기호 수신 기록이 없어 차이를 계산할 수 없다.")
-    lines.extend(
-        [
-            "",
-            "## 교류가 얼마나 이어졌나",
-            "",
-            "기호 배달부터 원작자의 답가 감상까지는 조건별 합계다. "
-            "참여 계보는 한 실행에서 교류한 서로 다른 뿌리 수의 평균이다.",
-            "",
-            "| 조건 | 배달한 기호 | 작품 | 감상 | 답가를 받은 원작 | 원작자의 답가 감상 | 참여 계보 |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-        ]
+            line("기호 수신과 다음 관측이 모두 기록된 사례가 없어 적중률 차이를 계산할 수 없습니다.")
+    line()
+    line("## AI는 무엇을 주고받았나요?")
+    line()
+    line(
+        "AI는 실제로 보낸 기호 여덟 개로 작품을 만들 수 있습니다. 다른 AI가 그 순서를 바꿔 만든 작품이 답가입니다. "
+        "아래 다섯 열은 각 조건의 모든 실행을 합친 횟수입니다."
     )
-    for label, group in groups.items():
-        counts = [
-            f"{sum(r[k] for r in group):,}"
-            for k in ("delivered", "works", "listens", "answered_works", "author_listens")
-        ]
-        lines.append(f"| {label} | {' | '.join(counts)} | {fmean(r['distinct_roots'] for r in group):.1f} |")
-    lines.extend(
-        [
-            "",
-            "## 비용을 내고 다시 선택했나",
-            "",
-            "첫 유료 사용 10턴 뒤부터 해당 서비스와 다른 행동을 모두 선택할 수 있던 개체 중 "
-            "정책이 해당 서비스를 다시 고른 비율이다. 개체는 실행별로 한 번씩 센다. "
-            "지정 행동과 무작위 재호출은 재선택 건수에서 제외한다. S12는 각 행동이 한 번만 가능하다.",
-            "",
-            "| 서비스 | " + " | ".join(groups) + " |",
-            "| --- |" + " ---: |" * len(groups),
-        ]
+    line()
+    line("| 조건 | 기호 배달 | 작품 | 감상 | 답가를 받은 원작 | 원작자가 답가를 들은 횟수 |")
+    line("| --- | ---: | ---: | ---: | ---: | ---: |")
+    for group in groups():
+        line(f"| {group['label']} | " + " | ".join(f"{group[k]:,}" for k in _COUNTS) + " |")
+    line()
+    line(
+        "한 AI에서 갈라져 나온 개체들은 한 계보로 셉니다. 다음 표는 한 번 실행할 때 교류에 참여한 계보 수와 "
+        "행동에 쓴 점수, 남은 점수의 평균입니다."
     )
+    line()
+    line("| 조건 | 참여 계보 | 쓴 점수 | 남은 점수 |")
+    line("| --- | ---: | ---: | ---: |")
+    for group in groups():
+        averages = [f"{group[k] / group['runs']:,.1f}" for k in ("distinct_roots", "spent", "remaining")]
+        line(f"| {group['label']} | {' | '.join(averages)} |")
+    line()
+    line("## 어떤 기능을 다시 선택했나요?")
+    line()
+    line(
+        "처음 비용을 낸 뒤 10턴 이상 지나 같은 기능과 다른 행동 중 하나를 고를 수 있었던 AI를 셌습니다. "
+        "그중 스스로 같은 기능에 다시 비용을 낸 비율입니다. 시험에서 정한 행동과 무작위 재호출은 제외했습니다."
+    )
+    line()
+    line(
+        "괄호는 다시 선택한 AI 수와 기회가 있던 AI 수입니다. 한 AI는 실행별로 한 번씩 셉니다. "
+        "S12의 각 행동은 한 번만 가능하므로 재선택률이 없습니다."
+    )
+    line()
+    out.write("| 서비스 |")
+    for group in groups():
+        out.write(f" {group['label']} |")
+    line()
+    out.write("| --- |")
+    for _ in groups():
+        out.write(" ---: |")
+    line()
     for sid, name in zip(SERVICES, _NAMES):
-        values = [_pooled(group, sid + "_reselected", sid + "_eligible") for group in groups.values()]
-        lines.append(f"| {sid} · {name} | {' | '.join(values)} |")
-    lines.extend(
-        [
-            "",
-            "## 해석할 때의 한계",
-            "",
-            "기호 대조에서는 바뀐 값에 반응해 이후의 행동과 수신 시점도 달라질 수 있다. "
-            "같은 수신 이력을 쓴 비교도 시드마다 한 번 섞은 결과라서 우연한 차이가 생길 수 있다. "
-            "개체가 같은 환경에서 관측을 공유하므로 개별 예측을 모두 독립 표본으로 볼 수 없다.",
-            "",
-            "재선택률에는 당시의 잔액, 상대의 존재, 후보 목록이 영향을 준다. "
-            "이 결과만으로 특정 기호의 의미가 정착했다거나 개별 서비스가 예측력을 높였다고 결론 내릴 수 없다.",
-            "",
-            "시드별 [실행 집계](comparison.csv)와 [기본 대비 차이](deltas.csv)에서 각 수치를 확인할 수 있다.",
-        ]
+        out.write(f"| {sid} · {name} |")
+        for group in groups():
+            out.write(f" {_pooled(group, sid + '_reselected', sid + '_eligible')} |")
+        line()
+    line()
+    line("## 어디까지 해석할 수 있나요?")
+    line()
+    line(
+        "각 실행에서 기호를 한 번만 섞었기 때문에 우연한 차이가 생길 수 있습니다. "
+        "같은 섬의 AI들은 환경도 공유합니다. 적중률 차이만으로 특정 기호의 뜻이 정착했다고 단정하기 어렵습니다."
     )
-    return "\n".join(lines) + "\n"
+    line()
+    line(
+        "재선택률은 잔액과 상대의 존재, 그때 쓸 수 있던 기능에도 영향을 받습니다. "
+        "많이 다시 선택한 기능이 예측 실력을 높였는지는 별도로 시험해야 합니다."
+    )
+    line()
+    line(
+        "시드별 [실행 집계](comparison.csv)와 [기본 대비 차이](deltas.csv)에서 세부 수치를 확인할 수 있습니다."
+    )

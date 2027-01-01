@@ -1,29 +1,35 @@
-# PostgreSQL로 여러 세계 운영하기
+[홈](../README.md) · [첫 세계 열기](guide.ko.md) · **PostgreSQL** · [대규모 실험](scaling.md) · [검증 기록](acceptance.md)
 
-여러 실행기가 한 데이터베이스에 기록할 때는 PostgreSQL을 사용한다. SQLite는 파일 하나에 동시에 한 작성자만 허용하므로 로컬 시험에서는 섬별로 파일을 분리한다. [SQLite의 사용 범위](https://www.sqlite.org/whentouse.html)와 [PostgreSQL의 동시성 제어](https://www.postgresql.org/docs/current/mvcc-intro.html)를 참고할 수 있다.
+# PostgreSQL에 여러 세계 저장하기
 
-## 설치
+여러 실행기가 하나의 데이터베이스에 기록하고, 운영자가 실행 상태를 한곳에서 조회하려면 PostgreSQL을 사용하세요. 각 세계에는 고유한 실행 ID가 있습니다. 한 세계는 한 번에 한 실행기만 쓰고, 서로 다른 세계는 병렬로 진행합니다.
 
-Linux, Python 3.11 이상, `libseccomp.so.2`가 필요하다. 프로젝트 루트에서 가상 환경을 만들고 PostgreSQL 드라이버를 설치한다.
+로컬에서 예시만 실행한다면 [SQLite로 시작하기](guide.ko.md)가 가장 간단합니다. 각 세계에 별도 파일을 만듭니다. 실행 묶음을 비교할 때 쓰는 임시 정렬 파일도 로컬에 생깁니다.
+
+## 1. 드라이버 설치하기
+
+Linux, Python 3.11 이상과 `libseccomp.so.2`가 필요합니다. 저장소 최상위 폴더에서 가상 환경을 만들고 PostgreSQL 드라이버를 설치하세요.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install '.[postgres]'
+python3 -m pip install '.[postgres]'
 ```
 
-관리자가 전용 데이터베이스를 준비한다. 접속 정보는 런타임의 비밀 관리 기능이나 libpq 서비스 파일에서 가져온다. 아래 예시는 접속 정보를 미리 구성한 libpq 서비스 이름을 사용한다. 원격 연결은 인증서와 호스트 이름을 검증하도록 설정한다.
+아래 예시는 미리 구성한 libpq 서비스 이름을 사용합니다. `nodera_owner`는 초기화용, `nodera_worker`는 실행용, `nodera_test`는 별도 시험용입니다. 서비스 이름은 각자 설정한 값으로 바꾸세요. 원격 접속은 서버 인증서와 호스트 이름을 검증하도록 구성하세요. 비밀번호는 비밀 관리 도구나 접근 권한을 제한한 암호 파일에 보관하세요.
+
+## 2. 관리자 계정으로 스키마 준비하기
+
+`init-db`는 **접속한 데이터베이스 내부**에 `nodera` 스키마와 테이블 다섯 개를 만듭니다. 데이터베이스와 로그인 계정은 관리자가 먼저 준비해야 합니다.
 
 ```bash
 export NODERA_DATABASE_URL='service=nodera_owner'
-python -m nodera init-db
+python3 -m nodera init-db
 ```
 
-초기화 명령은 현재 연결한 데이터베이스에 [스키마](../nodera/schema.sql)를 만든다. 기존 테이블이나 데이터를 삭제하지 않는다. 이미 같은 이름의 테이블을 운영한다면 초기화 전에 정의와 버전을 확인한다.
+성공하면 `PostgreSQL • nodera schema ready`가 나옵니다. [초기화 SQL](../nodera/schema.sql)은 기존 테이블을 삭제하지 않으며 스키마의 공개 권한을 회수합니다. 이미 같은 이름의 스키마가 있다면 소유자, 테이블 정의와 권한을 먼저 확인하세요. 이 명령은 기존 테이블 구조를 자동으로 이전하지 않습니다.
 
-## 권한과 실행
-
-실행기에는 전용 로그인 역할을 할당한다. 다음은 관리자가 이미 만들어 둔 역할 `nodera_worker`와 데이터베이스 `nodera_db`를 쓰는 예시다.
+관리자가 사용할 수 있는 권한 설정 예시입니다. `nodera_db`와 `nodera_worker`를 실제 데이터베이스와 실행 역할 이름으로 바꿔 같은 데이터베이스에서 실행하세요.
 
 ```sql
 GRANT CONNECT ON DATABASE nodera_db TO nodera_worker;
@@ -32,48 +38,67 @@ GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA nodera TO nodera_worker;
 GRANT UPDATE ON nodera.runs TO nodera_worker;
 ```
 
+## 3. 실행 계정으로 연결 확인하기
+
 ```bash
 export NODERA_DATABASE_URL='service=nodera_worker'
-python -m nodera t18 --store postgres
-python -m nodera experiment --seeds 20 --jobs 4 --store postgres
+python3 -m nodera t18 --store postgres
+python3 -m nodera experiment --store postgres --seeds 2 --jobs 2 --out runs/pg-pairs
+python3 -m nodera status runs/pg-pairs
 ```
 
-`NODERA_DATABASE_URL`이 있으면 CLI가 PostgreSQL을 선택한다. `--store postgres`로 지정한 경우 연결에 실패하면 오류로 종료한다. 실험 데이터가 의도와 다른 곳에 생기지 않도록 접속 실패 시 SQLite로 자동 전환하지 않는다. 장비별 분할은 [실험 분산 안내](scaling.md)를 따른다.
+T18은 131턴에서 46점을 쓰고 2,354점을 남깁니다. 묶음은 `completed • 6/6 runs • postgres`로 끝납니다. `NODERA_DATABASE_URL`을 설정하면 새 실행의 기본 저장소가 PostgreSQL로 바뀝니다. PostgreSQL 연결에 실패하면 실행은 오류로 끝납니다. 로컬 실험은 `--store sqlite`로 명시할 수 있습니다.
 
-## 동시성, 복구와 보관
+> **실행 폴더는 보관하세요.** PostgreSQL을 사용해도 진행 정보와 보고서는 파일로 남습니다. 세계별 `postgres.json`에는 실행 ID만 있습니다. 묶음 전체를 재개할 때는 `experiment.json`과 각 세계의 폴더가 필요합니다.
 
-한 세계의 작성자는 한 번에 하나다. PostgreSQL 세션의 advisory lock으로 중복 실행기를 차단하고, 매 턴 직전 버전을 확인해 오래된 상태의 쓰기를 거절한다. 실행 ID가 다른 세계는 병렬로 쓸 수 있다. 실행별 연결이 유지되어야 하므로 직접 연결이나 세션 풀링을 사용한다.
+## 4. 상태 조회와 복구
 
-| 테이블 | 역할 |
-| --- | --- |
-| `nodera.runs` | 실행 설정과 엔진 버전, 마지막 완료 턴과 상태, 압축 체크포인트 |
-| `nodera.sessions` | 세션 경계의 보존용 스냅샷 |
-| `nodera.events` | 실행 안에서 순서가 정해진 사건과 원본 참조 |
-| `nodera.requests` | 요청 지문과 기존 응답, 개체별 한 턴 한 행동 제약 |
-| `nodera.reminders` | 실행·수신자·예약 조합의 유일성 보장 |
-
-한 턴의 사건과 요청은 COPY로 묶고 상태 갱신, 배달 유일성 검사와 함께 커밋한다. 최근 기억과 예측 이력은 원본 사건 ID로 저장하고 복구할 때 일괄 조회한다. 체크포인트는 JSON과 압축 데이터로만 구성한다. 실행별 폴더의 `postgres.json`에는 실행 ID만 있다. 복구할 때 이 파일과 같은 데이터베이스에 대한 접근이 필요하다.
-
-```bash
-python -m nodera resume runs/your-interrupted-run
-```
+운영자는 데이터베이스에서 최근 진행 상황을 읽을 수 있습니다. 실행 중인 묶음을 일시 정지하면 그 안의 미완료 세계는 재개할 수 있도록 데이터베이스에서 `running`으로 유지됩니다. 묶음 상태는 `nodera status`로 확인하세요.
 
 ```sql
 SELECT status, reason, count(*) AS worlds, max(last_turn) AS max_turn
-FROM nodera.runs GROUP BY status, reason;
+FROM nodera.runs
+GROUP BY status, reason;
 
-SELECT run_id, count(*) AS events, max(turn) AS last_event_turn
-FROM nodera.events GROUP BY run_id ORDER BY run_id;
+SELECT run_id, last_turn, revision, updated_at
+FROM nodera.runs
+WHERE status = 'running'
+ORDER BY updated_at DESC
+LIMIT 20;
 ```
 
-운영자는 원시 사건과 체크포인트에 접근할 수 있다. 개체 간 열람 제한은 엔진에서 적용한다. 이 구조는 한 운영 주체를 가정한다. 신뢰 경계가 다른 조직은 별도 데이터베이스나 별도 권한 구성이 필요하다. 장기 보관 시 복구에 참조되는 사건과 체크포인트를 한 단위로 백업한다.
+| 상황 | 조치 |
+| --- | --- |
+| 묶음을 일시 정지했거나 관리자가 종료됨 | 원래 데이터베이스에 연결한 뒤 `python3 -m nodera resume-batch runs/pg-pairs --jobs 2`를 실행합니다. |
+| 단일 세계의 실행기가 예기치 않게 중단됨 | `python3 -m nodera resume runs/your-world`로 마지막 커밋을 엽니다. 최종 턴까지 저장됐다면 빠진 결과 파일만 생성합니다. |
+| 이미 작성자가 있다는 오류 | 같은 실행 ID를 처리 중인 작업을 확인합니다. 남은 작업이 끝난 뒤에만 복구합니다. |
+| 연결 실패 혹은 알 수 없는 실행 ID | 원래 데이터베이스, 서비스 이름, 역할, 네트워크와 `postgres.json`을 확인합니다. 처음부터 다른 DB로 연결했다면 기존 실행 ID를 찾을 수 없습니다. |
+| 시간 또는 메모리 상한 도달 | 안전 종료된 세계는 닫힌 상태로 남습니다. 자원 설정을 검토한 뒤 새 경로로 실험을 시작합니다. |
 
-## 독립 통합 시험
+### 한 턴이 저장되는 방식
 
-별도 시험 데이터베이스에만 `NODERA_TEST_DATABASE_URL`을 설정한다. 테스트는 임의 실행 ID를 발급하고 종료하면서 자기가 만든 행만 제거한다. 이때 스키마 초기화와 시험 데이터 삭제 권한이 필요하다.
+한 트랜잭션에 상태 갱신, 사건과 요청의 일괄 입력, 예약 배달과 세션 경계 기록을 담습니다. 어느 한 단계라도 실패하면 그 턴 전체가 취소됩니다.
+
+| 테이블 | 보관하는 내용 |
+| --- | --- |
+| `nodera.runs` | 설정, 버전, 마지막 확정 턴, 종료 사유, 현재 상태와 수정 번호 |
+| `nodera.sessions` | 세션 경계마다 저장한 상태 |
+| `nodera.events` | 실행 안에서 순서가 정해진 사건과 근거 참조 |
+| `nodera.requests` | 요청을 식별하는 값과 기존 응답. 개체별 한 턴 한 행동을 강제 |
+| `nodera.reminders` | 실행·수신자·예약 조합별 배달 기록. 중복 배달을 차단 |
+
+세션 단위의 advisory lock으로 중복 작성자를 차단하며 매 턴 수정 번호를 확인합니다. **직접 연결이나 세션 풀링**을 사용하세요. 트랜잭션마다 연결이 바뀌는 풀링은 세션 잠금과 맞지 않습니다. 장비별 동시 실행 수를 더해 연결 수를 계획하고 관리·복구 작업이 사용할 여유를 남겨 두세요.
+
+최근 관측과 예측 이력은 원본 사건 번호로 저장합니다. 복구할 때 한 번에 최대 4,096개씩 조회합니다. 백업에는 서로 참조하는 사건, 체크포인트와 실행 폴더를 함께 포함하세요. 별도 환경에서 [사건 대조](verification.md)까지 해 보면 복구 결과를 확인할 수 있습니다.
+
+실행 역할은 이 스키마의 모든 세계를 읽을 수 있습니다. AI 간 열람 권한은 실행기가 검사합니다. 관리 주체가 다른 조직은 데이터베이스와 접근 권한을 별도로 분리하세요.
+
+## 5. 시험용 데이터베이스로 검증하기
+
+`NODERA_TEST_DATABASE_URL`에는 **격리된 시험용 데이터베이스**를 지정하세요. 테스트는 스키마를 초기화하고 고유한 실행 ID를 발급한 뒤 자신이 만든 행을 지웁니다. 시험 역할에는 초기화와 삭제 권한도 필요합니다.
 
 ```bash
-NODERA_TEST_DATABASE_URL='service=nodera_test' python -m unittest tests.test_postgres -v
+NODERA_TEST_DATABASE_URL='service=nodera_test' python3 -m unittest tests.test_postgres -v
 ```
 
-PostgreSQL 17.6에서 T18과 3개 조건 동시 실행을 확인했고, 18.7에서 복구와 중복 작성자 차단, 트랜잭션 롤백을 시험했다. 대규모 동시 접속의 처리량과 장애 조치 시간은 배포 환경에서 별도로 측정해야 한다.
+[검증 기록](acceptance.md)에는 실제 PostgreSQL에서 확인한 복구, 중복 작성자 차단, 트랜잭션 롤백과 SQLite 대조 결과가 있습니다. 장비 수를 늘리기 전에는 [용량 측정과 시드 분할 방법](scaling.md)을 참고하세요.

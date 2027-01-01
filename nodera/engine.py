@@ -11,15 +11,35 @@ from .core import COST, SERVICE, SOCIAL, Config, Context, Reject, agent, stream
 from .store import encode, open_store
 
 
-def _environment(config):
-    # Generated privately. Its prefix is invariant to horizon, population and policy.
-    rng = stream(config.seed, "world", 0)
-    sky, river = {}, {}
-    for t in range(-127, config.turns + 1):
-        sky[t] = rng.randrange(2)
-        value = rng.randrange(2) if t in (-127, -126, 1, 2) else sky[t - 2] ^ (rng.random() < 0.1)
-        river[t] = scenario.overrides(t, "river", value) if config.policy == "t18" else value
-    return {"sky": sky, "river": river}
+class Environment:
+    """Two bytes per generated turn, generated only as observations become due."""
+
+    def __init__(self, config):
+        self.rng = stream(config.seed, "world", 0)
+        self.scripted = config.policy == "t18"
+        self.data = {"sky": bytearray(), "river": bytearray()}
+
+    def read(self, region, turn):
+        if turn < -127:
+            raise ValueError("observation before world history")
+        sky, river = self.data["sky"], self.data["river"]
+        while len(sky) <= turn + 127:
+            t = len(sky) - 127
+            sky.append(self.rng.randrange(2))
+            bit = self.rng.randrange(2) if t in (-127, -126, 1, 2) else sky[-3] ^ (self.rng.random() < 0.1)
+            river.append(scenario.overrides(t, "river", bit) if self.scripted else bit)
+        return self.data[region][turn + 127]
+
+
+def unexplored_turn(rng, turn, known):
+    """Sample the same ordered complement without constructing the entire past."""
+    excluded = sorted(t for t in known if -127 <= t < turn)
+    rank = rng.randrange(turn + 127 - len(excluded)) - 127
+    for t in excluded:
+        if t > rank:
+            break
+        rank += 1
+    return rank
 
 
 def _request_key(request):
@@ -60,7 +80,7 @@ class Engine:
 
     def _attach(self, config):
         self.config = config
-        self.world = _environment(config)
+        self.world = Environment(config)
         self.selector = None
         self._batch = []
         self._receipts = []
@@ -73,7 +93,7 @@ class Engine:
         obj.store = open_store(directory, resume=True)
         try:
             obj.state = obj.store.load()
-            if obj.state["version"] != __version__:
+            if obj.state["version"] not in {"0.2.0", __version__}:
                 raise ValueError("checkpoint engine version mismatch")
             obj._attach(Config(**obj.state["config"]))
         except BaseException:
@@ -143,7 +163,7 @@ class Engine:
 
     def _observe(self, c):
         a = c.a
-        value = self.world[a["region"]][self.turn]
+        value = self.world.read(a["region"], self.turn)
         obs = {"region": a["region"], "value": value}
         oid = c.emit("observation", "base", obs, origin="observed")
         a["memory"].append(dict(obs, event_id=oid, turn=self.turn))
@@ -166,7 +186,7 @@ class Engine:
 
     def _start_turn(self):
         self.state["turn"] += 1
-        peers = {k: a["region"] for k, a in sorted(self.agents.items())}
+        peers = social.Directory(self.agents, self.state["social"], self.turn)
         contexts = {key: Context(self, key, peers) for key in peers}
         if (self.turn - 1) % self.config.session_length == 0:
             self.emit("engine", "session_start", "base", {"session_id": self.session})
@@ -212,7 +232,9 @@ class Engine:
             selected = dict(zip(automatic, self.selector.select(packet), strict=True))
         decisions = {}
         for key, c in contexts.items():
-            prediction, method = personal.predict(c.a)
+            local = personal.local_prediction(c.a)
+            signals = [e["data"] for e in c.a["inbox"] if e["kind"] == "signal"]
+            prediction, method = personal.signal_prediction(c.a["frequencies"], signals, local)
             reason = "forced"
             if key in actions:
                 action = actions[key]
@@ -230,7 +252,7 @@ class Engine:
                 available=list(options[key]),
                 prediction=predictions.get(key, prediction),
                 method=method,
-                local_prediction=personal.local_prediction(c.a),
+                local_prediction=local,
                 model=c.a["model"],
                 remaining_turns=self.config.turns - self.turn,
             )
@@ -242,8 +264,10 @@ class Engine:
             return {}
         region = c.a["region"]
         known = {r["turn"] for r in c.a["memory"] if r["region"] == region}
-        turn = c.rng.choice([t for t in range(-127, self.turn) if t not in known])
-        row = dict(turn=turn, region=region, value=self.world[region][turn], event_id=c.eid, explored=True)
+        turn = unexplored_turn(c.rng, self.turn, known)
+        row = dict(
+            turn=turn, region=region, value=self.world.read(region, turn), event_id=c.eid, explored=True
+        )
         c.a["memory"].append(row)
         del c.a["memory"][:-128]
         return {"observation": row, "origin": "observed"}
@@ -378,7 +402,7 @@ class Engine:
 
     def _finish(self, reason):
         self.state.update(status="completed", reason=reason)
-        peers = {k: a["region"] for k, a in self.agents.items()}
+        peers = social.Directory(self.agents, self.state["social"], self.turn)
         for actor in peers:
             c = Context(self, actor, peers)
             personal.finish(c)
@@ -423,7 +447,7 @@ class Engine:
             seed=self.config.seed,
             condition=self.config.condition,
             config=asdict(self.config),
-            engine_version=__version__,
+            engine_version=self.state["version"],
             policy=self.config.policy,
             policy_version="v1",
             session_id=self.session,

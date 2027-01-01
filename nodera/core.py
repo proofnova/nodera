@@ -51,7 +51,7 @@ class Config:
             raise ValueError("unknown experiment condition")
         if self.policy not in ("adaptive", "idle", "t18"):
             raise ValueError("unreviewed policy")
-        if not 0 <= self.epsilon <= 1 or not 1 <= self.agents <= 8:
+        if not 0 <= self.epsilon <= 1 or not 1 <= self.agents <= 1024:
             raise ValueError("invalid exploration rate or population")
         if not all(
             type(n) is int

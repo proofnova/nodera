@@ -48,6 +48,34 @@ def _pair(left, right):
     return "/".join(sorted((left, right)))
 
 
+class Directory(dict):
+    """Turn-local indexes shared by trusted handlers. They are never policy input."""
+
+    def __init__(self, agents, shared, turn):
+        super().__init__((k, a["region"]) for k, a in sorted(agents.items()))
+        self.ids = tuple(self)
+        self.position = {k: i for i, k in enumerate(self.ids)}
+        self.contacts = {}
+        self.pending = {}
+        for pair in shared.get("contacts", {}):
+            self.link(*pair.split("/"))
+        for pair, check in shared.get("checks", {}).items():
+            for actor in (check["from"], check["to"]):
+                self.pending.setdefault(actor, []).append(pair)
+        works = shared.get("works", {})
+        self.visible = [w for w in works.values() if w["public_turn"] <= turn]
+        self.works_by_symbols = {tuple(w["symbols"]): wid for wid, w in works.items()}
+        self.case_stats = None
+
+    def link(self, first, second):
+        self.contacts.setdefault(first, set()).add(second)
+        self.contacts.setdefault(second, set()).add(first)
+
+    def choose_other(self, actor, rng):
+        index = rng.randrange(len(self.ids) - 1)
+        return self.ids[index + (index >= self.position[actor])]
+
+
 def _peer(c, peer):
     c.require(isinstance(peer, str) and peer in c.peers and peer != c.id)
 
@@ -68,7 +96,7 @@ def _signal(c, action):
 
 def _fork(c, action):
     c.fields(action)
-    c.require(c.a["sibling"] is None and len(c.agents) < 16)
+    c.require(c.a["sibling"] is None and len(c.agents) < c.config.agents * 2)
     c.require(c.a["balance"] >= 2, "NO_BUDGET")  # engine has reserved 5
     child = c.fork()
     return {"child_id": child["agent_id"], "child_balance": child["balance"]}
@@ -174,9 +202,10 @@ def _publish(c, action):
     works = c.state["social"].setdefault("works", {})
     # Call order is the engine's stable agent-ID order. Do not modify existing
     # lineage when a transformation collides with any previous work.
-    duplicate = next((k for k, w in works.items() if w["symbols"] == symbols), None)
+    duplicate = c.peers.works_by_symbols.get(tuple(symbols))
     work_id = duplicate or "w" + c.eid
     if not duplicate:
+        c.peers.works_by_symbols[tuple(symbols)] = work_id
         works[work_id] = {
             "event_id": c.eid,
             "work_id": work_id,
@@ -297,9 +326,8 @@ def _handshake(c, action):
 
 def _expire(c, *, closing=False):
     checks = c.state["social"].get("checks", {})
-    for pair, check in list(checks.items()):
-        if c.id not in (check["from"], check["to"]):
-            continue
+    for pair in c.peers.pending.get(c.id, ()):
+        check = checks[pair]
         if closing or c.turn >= check["expires"]:
             notified = check.setdefault("notified", [])
             if c.id not in notified:
@@ -328,6 +356,7 @@ def begin(c):
             c.a["social"].setdefault("unopened", []).append(data["letter_id"])
         elif event["kind"] == "signal":
             pair = _pair(c.id, data["sender"])
+            c.peers.link(c.id, data["sender"])
             c.state["social"].setdefault("contacts", {})[pair] = {
                 "symbol": data["symbol"],
                 "event_id": event["event_id"],
@@ -384,7 +413,7 @@ def _work_candidates(c):
     sent = own.get("sent", [])
     if len(sent) >= 8 and sent[-1]["event_id"] != own.get("last_publication"):
         yield {"type": "publish", "source_event_ids": [s["event_id"] for s in sent[-8:]]}
-    visible = [w for w in c.state["social"].get("works", {}).values() if w["public_turn"] <= c.turn]
+    visible = c.peers.visible
     unseen = [w for w in visible if not listens.get(w["work_id"], {}).get("mastered")]
     if visible:
         # Equal priors. Only per-author, per-cost listening gains influence the tie.
@@ -410,17 +439,16 @@ def candidates(c):
     """At most one valid candidate of each type. Selection belongs to the policy."""
     own = c.a["social"]
     actions = []
-    peers = [peer for peer in c.peers if peer != c.id]
-    if peers:
-        to = c.rng.choice(peers)
+    if len(c.peers) > 1:
+        to = c.peers.choose_other(c.id, c.rng)
         current = str(c.a["memory"][-1]["value"])
         counts = own.get("usage", {}).get(to, {}).get(current, [0] * 4)
         symbol = c.rng.choices(range(4), weights=[n + 1 for n in counts])[0]
         actions.append({"type": "signal", "to": to, "symbol": symbol})
-        check = _check_candidate(c, peers)
+        check = _check_candidate(c, sorted(c.peers.contacts.get(c.id, ())))
         if check:
             actions.append(check)
-    if c.a["sibling"] is None and len(c.peers) < 16 and c.a["balance"] >= 7:
+    if c.a["sibling"] is None and len(c.peers) < c.config.agents * 2 and c.a["balance"] >= 7:
         actions.append({"type": "fork"})
     postable = _postable(c.a, c.turn)
     if postable:

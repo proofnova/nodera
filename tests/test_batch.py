@@ -3,12 +3,16 @@
 import csv
 import json
 import shutil
+import sqlite3
 import unittest
+from contextlib import closing
+from itertools import islice
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from nodera import metrics
-from nodera.batch import CONDITIONS, merge, partition
+from nodera import batch, metrics
+from nodera.batch import CONDITIONS, merge, partition, seed_range, validate_summary
 from nodera.core import Config
 from nodera.engine import Engine
 
@@ -21,6 +25,26 @@ class PartitionTests(unittest.TestCase):
             parts = [partition(seeds, i, shards) for i in range(shards)]
             self.assertEqual(sorted(i for part in parts for i in part), partition(seeds))
             self.assertLessEqual(max(map(len, parts)) - min(map(len, parts)), 1)
+
+    def test_seed_stream_does_not_materialize_jobs(self):
+        huge = seed_range(10**12, 41, 113)
+        self.assertIsInstance(huge, range)
+        self.assertEqual(list(huge[:4]), [42, 155, 268, 381])
+        self.assertEqual(huge[-1], 10**12 - (10**12 - 42) % 113)
+
+    def test_disk_index_detects_gaps_without_enumerating_absent_jobs(self):
+        with TemporaryDirectory() as temp, closing(sqlite3.connect(Path(temp) / "index")) as db:
+            db.execute(
+                "CREATE TABLE seen(seed INTEGER, slot INTEGER, run_id TEXT UNIQUE, "
+                "PRIMARY KEY(seed,slot)) WITHOUT ROWID"
+            )
+            for i in range(10_000, 0, -1):
+                for condition in CONDITIONS:
+                    if (i, condition) != (9999, "shuffle"):
+                        batch._index(db, {"seed": i, "condition": condition, "run_id": f"{i}-{condition}"})
+            self.assertEqual(list(islice(batch._missing(db, 10**12), 3)), [29995, 30000, 30001])
+            with self.assertRaisesRegex(ValueError, "duplicate run ID"):
+                batch._index(db, {"seed": 9999, "condition": "shuffle", "run_id": "1-solo"})
 
     def test_rejects_empty_shards_and_bad_indices(self):
         for args in ((0,), (5, 0, 0), (3, -1, 2), (2, 0, 3), (5, 2, 2), (1.0,), (True,)):
@@ -141,3 +165,125 @@ class MergeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "summary.json"):
             merge(self.parts, self.output, 3)
         self.assertFalse(self.output.exists())
+
+    def prepare_manifests(self):
+        for shard, part in enumerate(self.parts):
+            experiment_id = f"{shard + 30:032x}"
+            total = len(seed_range(3, shard, 2)) * len(CONDITIONS)
+            for folder in list(part.iterdir()):
+                for name in ("run.json", "summary.json"):
+                    current = folder / name
+                    record = json.loads(current.read_text(encoding="utf-8"))
+                    if name == "run.json":
+                        version = record["engine_version"]
+                    ident = f"{record['seed']:02}-{record['condition']}-{experiment_id}"
+                    record["run_id"] = ident
+                    self.write(current, record)
+                folder.rename(part / ident)
+            self.write(
+                part / "experiment.json",
+                dict(
+                    format=1,
+                    experiment_id=experiment_id,
+                    engine_version=version,
+                    seeds=3,
+                    shard=shard,
+                    shards=2,
+                    backend="sqlite",
+                    turns=2,
+                    agents=2,
+                    status="completed",
+                    total=total,
+                    completed=total,
+                ),
+            )
+
+    def test_manifest_tracks_latest_results_and_ignores_archived_attempts(self):
+        self.prepare_manifests()
+        old = self.parts[0] / ".attempts" / "failed"
+        old.mkdir(parents=True)
+        self.write(old / "run.json", {"status": "stopped"})
+        self.write(old / "summary.json", {})
+        merge(self.parts, self.output, 3)
+        with (self.output / "comparison.csv").open(encoding="utf-8") as file:
+            self.assertEqual(len(list(csv.DictReader(file))), 9)
+
+    def test_manifests_must_match_run_records(self):
+        self.prepare_manifests()
+        path = self.parts[0] / "experiment.json"
+        original = json.loads(path.read_text(encoding="utf-8"))
+        for change in (
+            {"format": 2},
+            {"status": "running"},
+            {"completed": 5},
+            {"total": 7},
+            {"shard": 1},
+            {"backend": "unknown"},
+            {"backend": "postgres"},
+            {"seconds": 33},
+            {"memory_mib": 333},
+            {"shards": 0},
+            {"seeds": True},
+            {"turns": 3},
+            {"agents": 5},
+            {"engine_version": "other"},
+            {"experiment_id": "a" * 32},
+            {"experiment_id": "not a UUID"},
+        ):
+            self.write(path, {**original, **change})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                merge(self.parts, self.output, 3)
+            self.assertFalse(self.output.exists())
+        self.write(path, original)
+        folder = next(p for p in self.parts[0].iterdir() if p.is_dir())
+        folder.rename(self.parts[0] / "renamed")
+        with self.assertRaisesRegex(ValueError, "run ID"):
+            merge(self.parts, self.output, 3)
+
+    def test_output_cannot_replace_even_an_empty_directory_created_while_merging(self):
+        compare = metrics.compare
+        before = []
+
+        def competing_writer(rows, directory):
+            compare(rows, directory)
+            self.output.mkdir()
+            before.append(self.output.stat().st_ino)
+
+        with patch.object(metrics, "compare", competing_writer), self.assertRaises(FileExistsError):
+            merge(self.parts, self.output, 3)
+        self.assertEqual(self.output.stat().st_ino, before[0])
+        self.assertEqual(list(self.output.iterdir()), [])
+        self.assertFalse(any(self.root.glob(".nodera-merge-*")))
+
+    def test_reject_invalid_ids_and_ambiguous_or_nonfinite_json(self):
+        run_path = self.first / "run.json"
+        run = json.loads(run_path.read_text(encoding="utf-8"))
+        summary = json.loads((self.first / "summary.json").read_text(encoding="utf-8"))
+        for ident in ("", "../run", "name\n", "+1", "=10+1", "@bad", "  ", None):
+            with self.subTest(ident=ident), self.assertRaisesRegex(ValueError, "run ID"):
+                validate_summary({**run, "run_id": ident}, {**summary, "run_id": ident}, 3)
+        for bad in ('"extra":NaN', '"extra":1e999', '"extra":Infinity', '"status":"running"'):
+            run_path.write_text("{" + bad + "," + json.dumps(run)[1:], encoding="utf-8")
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                merge(self.parts, self.output, 3)
+            self.assertFalse(self.output.exists())
+
+    def test_reject_forged_metric_fields_without_publishing_partial_rows(self):
+        path = self.first / "summary.json"
+        original = json.loads(path.read_text(encoding="utf-8"))
+        for section, change in (
+            ("signals", {"delivered": True}),
+            ("signals", {"delta": 0}),
+            ("exchange", {"seed": 33}),
+            ("choices", {"forced": -1}),
+            ("works", {"listens": 1}),
+            ("continuity", {"rollback": None}),
+            ("services", {"S01": None}),
+            ("actions", {"wait": "four"}),
+            ("assistance", {"mirror": {}}),
+            ("predictions", {"sky": []}),
+        ):
+            self.write(path, {**original, section: {**original[section], **change}})
+            with self.subTest(section=section, change=change), self.assertRaises(ValueError):
+                merge(self.parts, self.output, 3)
+            self.assertFalse(self.output.exists())

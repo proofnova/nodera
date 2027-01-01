@@ -329,17 +329,30 @@ def _instinct(c, action):
     c.fields(action, "region", "prediction", "response")
     c.require(action["region"] in ("sky", "river") and action["response"] in ("local", "signal"))
     _number(c, action["prediction"], 0, 1)
-    cases = [
-        record
-        for record in c.state["personal"].get("cases", {}).values()
-        if record["root"] != c.a["root_id"]
-        and record["published"] < c.turn
-        and all(record[k] == action[k] for k in ("region", "prediction", "response"))
-    ]
-    roots = len({r["root"] for r in cases})
+    # One lazily built index per decision barrier, never updated by same-turn shares.
+    stats = getattr(c.peers, "case_stats", None)
+    if stats is None:
+        stats = {}
+        for record in c.state["personal"].get("cases", {}).values():
+            if record["published"] >= c.turn:
+                continue
+            key = (record["region"], record["prediction"], record["response"])
+            by_root, totals = stats.setdefault(key, ({}, [0, 0]))
+            own = by_root.setdefault(record["root"], [0, 0])
+            index = int(record["success"])
+            own[index] += 1
+            totals[index] += 1
+        if hasattr(c.peers, "case_stats"):
+            c.peers.case_stats = stats
+    group = (action["region"], action["prediction"], action["response"])
+    by_root, totals = stats.get(group, ({}, (0, 0)))
+    root = c.a["root_id"]
+    roots = len(by_root) - (root in by_root)
     if roots < 2:
         return {"insufficient": True}
-    successes = sum(r["success"] for r in cases)
+    excluded = by_root.get(root, (0, 0))
+    successes = totals[1] - excluded[1]
+    failures = totals[0] - excluded[0]
     return {
         "region": action["region"],
         "prediction": action["prediction"],
@@ -347,7 +360,7 @@ def _instinct(c, action):
         "roots": roots,
         "insufficient": False,
         "successes": successes,
-        "failures": len(cases) - successes,
+        "failures": failures,
     }
 
 

@@ -1,15 +1,18 @@
 """Opt-in integration tests. Point NODERA_TEST_DATABASE_URL at a test database."""
 
+import json
 import os
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 from unittest.mock import patch
 from uuid import uuid4
 
 from nodera import postgres, scenario
 from nodera.core import Config
 from nodera.engine import Engine
+from nodera.experiments import experiment, resume_batch, status
 
 URL = os.getenv("NODERA_TEST_DATABASE_URL")
 
@@ -25,12 +28,13 @@ class PostgresTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.rid = "test-" + uuid4().hex
+        self.run_ids = [self.rid]
         self.addCleanup(self.remove_fixture)
 
     def remove_fixture(self):
         with postgres.connect() as db, db.transaction():
             for table in ("reminders", "requests", "events", "sessions", "runs"):
-                db.execute(f"DELETE FROM nodera.{table} WHERE run_id=%s", (self.rid,))
+                db.execute(f"DELETE FROM nodera.{table} WHERE run_id=ANY(%s)", (self.run_ids,))
 
     def test_recovery_and_parity(self):
         config = scenario.configuration()
@@ -71,3 +75,33 @@ class PostgresTests(unittest.TestCase):
             self.assertEqual(sum(ev["kind"] == "signal" for ev in e.events()), 1)
         with self.assertRaises(FileExistsError):
             Engine(config, self.root / "duplicate", run_id=self.rid, backend="postgres")
+
+    def test_batch_restores_partial_and_closed_worlds_and_keeps_dsn_private(self):
+        cancel = Event()
+        cancel.set()
+        path = self.root / "batch"
+        results = experiment(path, seeds=1, turns=10, agents=5, backend="postgres", cancel=cancel)
+        tasks = list(results.tasks())
+        self.run_ids.extend(p.name for p, _ in tasks)
+        for (directory, config), turn in zip(tasks[:2], (4, 10), strict=True):
+            with Engine(config, directory, run_id=directory.name, backend="postgres") as engine:
+                engine.run(until=turn)
+        restored = resume_batch(path, jobs=2)
+        self.assertEqual(status(path)["status"], "completed")
+        self.assertEqual(len(restored), 3)
+        for directory, config in tasks:
+            with Engine(config, run_id=directory.name) as control:
+                control.run()
+                self.assertEqual(
+                    (directory / "events.jsonl").read_text().splitlines(), list(control.store.lines())
+                )
+                self.assertEqual(
+                    json.loads((directory / "postgres.json").read_text()), {"run_id": directory.name}
+                )
+        self.assertTrue(all(URL not in f.read_text() for f in path.rglob("*.json")))
+
+    def test_invalid_dsn_is_not_echoed(self):
+        with patch.dict(os.environ, NODERA_DATABASE_URL="invalid_option_private_value=redacted"):
+            with self.assertRaisesRegex(ValueError, "connection failed") as error:
+                postgres.connect()
+        self.assertNotIn("private_value", str(error.exception))
