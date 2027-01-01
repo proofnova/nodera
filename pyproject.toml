@@ -24,7 +24,7 @@ Repository = "https://github.com/proofnova/nodera"
 packages = ["nodera"]
 
 [tool.setuptools.package-data]
-nodera = ["schema.sql", "observatory.html", "messenger.html", "commons.html", "atlas.html", "live.html", "research_seeds.json", "findings.json"]
+nodera = ["schema.sql", "observatory.html", "messenger.html", "commons.html", "atlas.html", "live.html", "research_seeds.json", "findings.json", "lessons/*.json"]
 
 [tool.ruff]
 line-length = 110
