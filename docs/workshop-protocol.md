@@ -1,0 +1,13 @@
+# Can an agent devise a new rule for a randomly assigned task?
+
+This secondary experiment measures **task-specific adaptation** with access to examples and unlabeled test inputs. It is separate from the [fixed library](generalization-protocol.md), which must be published before the first packet is prepared. We know the prior [classroom outcomes](revision.md). These are public puzzles. We cannot rule out exposure during model training.
+
+## Sample without looking at the pictures
+
+Take the same 197 training and 87 evaluation tasks from the [pinned revision table](../reports/revision/trials.csv). Within each split, sort by the raw SHA-256 digest of the ASCII string `commit/split/filename`. Use the 40 lowercase digits of the public commit first containing this plan as `commit`, the exact split name and the filename including `.json`, with single slash separators and no trailing newline. Break ties by filename. Take the first nine from each, regardless of sizes, difficulty or new library outcomes. Alternate training, evaluation starting at 01 through 18. Assign labels round-robin to three fresh AI contexts, six each. No substitutions.
+
+Each context may see only its own demonstration pairs and query inputs, with no filenames, previous solution, other author's work or test outputs. Each may inspect these grids, implement and test its own hypotheses, or explicitly decline. A program should implement a reusable rule on one new grid. No stored examples, output templates, per-input lookup, filenames, feedback during grading, network, external state, dynamic code execution or reading files at inference time. Review only for contract, deterministic bounded execution and safety. The workspace is shared and the information boundary is procedural.
+
+Publish all eighteen functions before scoring. Do not supply authors with the fixed library's grades, or show anyone the sampled test answers while writing these rules. Give the assigned function each demonstration input and require reproduction of **every** example. If it passes, run it once per query. Missing, invalid, failed or incorrect output counts as a miss. Materialize predictions before comparing with targets. Count only exact full-task success across all test inputs. Leave every selected task in the denominator.
+
+**Primary decision.** Require at least three complete successes of nine in each split. Also report the fixed library's first answers on precisely these 18 tasks, including ties and losses. This descriptive comparison involves different resources, including model calls and coding time. Do not infer a causal advantage or extrapolate the count to 284. The published programs are replayable. Newly sampling model responses need not reproduce them.
