@@ -1,0 +1,121 @@
+{
+  "criterion_met": false,
+  "deadline_ns": 250000000,
+  "environment": {
+    "coordinators": 1,
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+    "machine": "x86_64",
+    "os": "Linux",
+    "python": "CPython 3.14.4",
+    "resolution_ns": 1,
+    "timer": "clock_gettime(CLOCK_MONOTONIC)",
+    "workers": 4
+  },
+  "families": {
+    "layered": {
+      "arms": {
+        "frontier": {
+          "by_position_ms": [
+            14.40197584375,
+            14.3513265
+          ],
+          "mean_ms": 14.376651171875,
+          "mean_proposals": 893.625,
+          "mean_wait": 1.59375,
+          "misses": 0,
+          "over_deadline": 0,
+          "raw_mean_ms": 14.376651171875,
+          "runs": 64,
+          "scored_ns": 920105675,
+          "total_reply_bytes": 24460,
+          "total_request_bytes": 3489980,
+          "total_requests": 1360,
+          "unreached": 0
+        },
+        "ledger": {
+          "by_position_ms": [
+            16.9125401875,
+            15.45490584375
+          ],
+          "mean_ms": 16.183723015625,
+          "mean_proposals": 1440.0,
+          "mean_wait": 2.75,
+          "misses": 0,
+          "over_deadline": 0,
+          "raw_mean_ms": 16.183723015625,
+          "runs": 64,
+          "scored_ns": 1035758273,
+          "total_reply_bytes": 40294,
+          "total_request_bytes": 3846848,
+          "total_requests": 704,
+          "unreached": 0
+        }
+      },
+      "criterion_met": true,
+      "losses": 8,
+      "mean_saved_ms": 1.80707184375,
+      "misses_not_increased": true,
+      "seeds": 32,
+      "ties": 0,
+      "wins": 24
+    },
+    "mixed": {
+      "arms": {
+        "frontier": {
+          "by_position_ms": [
+            19.6308611875,
+            20.635664
+          ],
+          "mean_ms": 20.13326259375,
+          "mean_proposals": 1224.0,
+          "mean_wait": 2.59375,
+          "misses": 0,
+          "over_deadline": 0,
+          "raw_mean_ms": 20.13326259375,
+          "runs": 64,
+          "scored_ns": 1288528806,
+          "total_reply_bytes": 30812,
+          "total_request_bytes": 3879382,
+          "total_requests": 2240,
+          "unreached": 0
+        },
+        "ledger": {
+          "by_position_ms": [
+            19.5854920625,
+            18.42523859375
+          ],
+          "mean_ms": 19.005365328125,
+          "mean_proposals": 1512.0,
+          "mean_wait": 2.9375,
+          "misses": 0,
+          "over_deadline": 0,
+          "raw_mean_ms": 19.005365328125,
+          "runs": 64,
+          "scored_ns": 1216343381,
+          "total_reply_bytes": 40904,
+          "total_request_bytes": 3969338,
+          "total_requests": 752,
+          "unreached": 0
+        }
+      },
+      "criterion_met": false,
+      "losses": 20,
+      "mean_saved_ms": -1.127897265625,
+      "misses_not_increased": true,
+      "seeds": 32,
+      "ties": 0,
+      "wins": 12
+    }
+  },
+  "protocol_commit": "78429184114295f543ed56eece8087f04d058348",
+  "runs": 256,
+  "sources_sha256": {
+    "core.py": "fbf981756d4e51f7892c170fa570972603b15f85281a9b8f5eb95a1476a09b8c",
+    "ledger.py": "f6e4fdcfbfe5c1534239d31723b0d9561540593731944248c3746a9889fc3953",
+    "loom.py": "0fe0983c199f3aad025fb13a2289392662f6397c7c8d2d3c37c1b67f53557fe7",
+    "quick_relay.py": "9c6ab51864298740b6835e1f18136803ea9deea5d613ba190b3608623a85e6c5",
+    "relay.py": "47fdee278d11d60a8dc542e385849cb56c4fbc0de42cf5fd896abdec615bd877",
+    "worker_pool.py": "19cc692600ae253521ddc491794e521a56595e69bd0e4461f967c300af54a232"
+  },
+  "trials_sha256": "6c4a119ae4fd6d809af85a5815c1135067e6b9b077d7217f0dc5a2997654cfb9"
+}
