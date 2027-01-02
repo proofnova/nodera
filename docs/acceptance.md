@@ -2,6 +2,27 @@
 
 # NODERA 검증 기록
 
+## 0.20.0에서 새로 확인한 것
+
+[연구 48건](../nodera/findings.json) 중 27건이 주 기준을 충족했고 [21건은 미달](claims.md)했습니다. 첫 명령은 48건의 계획과 결과 파일이 등록본과 일치하는지 확인하고 최근 23건의 공개 집계를 다시 계산합니다. 다음 명령은 기록에 남긴 시간을 그대로 두고 탐색 경로와 전송량, 판정, 화면을 재현합니다.
+
+```bash
+python3 -m nodera research audit --progress --check reports
+python3 tools/study_workers.py --check reports/workers
+python3 tools/study_batches.py --check reports/batches
+python3 tools/build_workers_view.py --check reports/batches/explorer.html
+python3 -m unittest tests.test_workers tests.test_batches tests.test_sprint_batch tests.test_workers_view tests.test_circuits tests.test_circuit_bounds tests.test_replication tests.test_capacity_release tests.test_checkpoint
+```
+
+| 검증 | 확인한 범위 |
+| --- | --- |
+| [네 작업자](workers.md) · [세대별 전송](batches.md) | 서로 다른 128문제, 512회 측정입니다. 기존 장부와 새 방법의 목표 도달, 실패, 전송량을 대조했습니다. 원래 그림 계산법으로 모든 풀이 목록의 해시를 재현했습니다. |
+| [실험 탐색기](../reports/batches/explorer.html) | Chrome을 오프라인으로 두고 320·390·580·768·1,024·1,440px 너비에서 각각 512행을 열었습니다. 두 실험·두 유형, 산점도, 문제 선택과 처음·끝 이동을 확인했습니다. |
+| [경로 비교](circuits.md) | 원본 2,820개 경로와 15개 배치로 7승 7무 1패를 재현했습니다. 사후 검산에서 일곱 무승부의 승리 불가능성을 확인했습니다. 마지막 배치의 [추가 검산](../reports/circuits/completion.json)까지 포함해 정수화한 구간 거리 기준 15개 최솟값을 확인했습니다. |
+| [제조업 가동률](replication.md) | 은행의 두 원본 파일로 41개 발표 시점과 1,229개 입력값, 39건의 예측과 오차를 대조했습니다. 2027년 1월 관측값은 두 파일 모두 아직 없어 별도 채점을 보류합니다. |
+| [비공개 실험](checkpoint.md) | 실제 등록부는 0/64명입니다. 별도 임시 공간에서 합성 응답 0·1·63·64건, 판정 경계, 손실 증가, 파일 변경과 두 계산 불일치에 대한 처리를 확인했습니다. |
+| 배포와 공유 | 소스 트리 밖에서 설치본으로 새 문제를 풀고 한 프로세스로 재검산했습니다. 제한된 PostgreSQL 역할로 네 연구의 한국어·영어 소식 8건을 저장하고 조회했습니다. 외부 발송은 하지 않았습니다. |
+
 ## 0.19.0에서 새로 확인한 것
 
 [공개한 연구 44건](../nodera/findings.json) 중 25건이 주 기준을 충족했고 [19건이 미달](claims.md)했습니다. 아래 첫 명령은 계획서·보고서 44쌍의 해시, 선행 연구와 판정을 대조하고 최근 19건의 공개 집계를 검산합니다. 재현에 필요한 원자료 경로와 출처는 각 연구에 있습니다.

@@ -167,7 +167,7 @@ class ResearchTests(unittest.TestCase):
 
     def test_complete_progress_audit_and_inherited_example(self):
         data = self.call("audit", "--progress", "--check", ROOT / "reports")
-        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (44, 25))
+        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (48, 27))
         self.assertTrue(data["reconsider"]["all_repaired"])
         proposal = self.call("induce", ROOT / "examples/hinge.json", "--inherit")
         self.assertEqual(proposal["proposals"][0]["rule"], "repair/hinge")
@@ -205,7 +205,7 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rpc.request("tools/call", dict(name="list_studies", arguments={"path": "file"}))
         data = {r["id"]: r for r in result["items"]}
-        self.assertEqual(len(result["items"]), 44)
+        self.assertEqual(len(result["items"]), 48)
         self.assertEqual(
             set(data),
             {
@@ -253,6 +253,10 @@ class ResearchTests(unittest.TestCase):
                 "scalinglaw",
                 "frontierclock",
                 "outlook",
+                "workers",
+                "replication",
+                "batches",
+                "circuits",
             },
         )
         self.assertEqual(data["ledger"]["follows"], "learning")
@@ -284,6 +288,8 @@ class ResearchTests(unittest.TestCase):
                 "measurements",
                 "scalinglaw",
                 "frontierclock",
+                "replication",
+                "batches",
             ],
         )
         self.assertEqual(data["relay"]["follows"], "ledger")
@@ -310,6 +316,10 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(data["tours"]["follows"], "refinement")
         self.assertEqual(data["remaining"]["follows"], "inheritance")
         self.assertEqual(data["reconsider"]["follows"], "remaining")
+        self.assertEqual(data["workers"]["follows"], "frontierclock")
+        self.assertEqual(data["batches"]["follows"], "workers")
+        self.assertEqual(data["replication"]["follows"], "vintages")
+        self.assertEqual(data["circuits"]["follows"], "tours")
         base = "https://github.com/proofnova/nodera/blob/"
         for name, entry in data.items():
             self.assertTrue(entry["limits"] and entry["next_question"])

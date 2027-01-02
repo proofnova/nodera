@@ -7,6 +7,9 @@ from . import (
     academy,
     adaptation,
     advice,
+    batches,
+    circuit_bounds,
+    circuits,
     concepts_audit,
     deliberate_audit,
     elapsed,
@@ -18,6 +21,7 @@ from . import (
     outlook,
     reconsider,
     remaining,
+    replication,
     scalinglaw,
     strings_audit,
     tours,
@@ -25,6 +29,7 @@ from . import (
     tutoring,
     vintage_bounds,
     vintages,
+    workers,
 )
 from .academy import require
 from .comparison import _read
@@ -89,4 +94,9 @@ def verify(root):
     result["scalinglaw"] = scalinglaw.verify(root)
     result["frontierclock"] = frontierclock.verify(root)
     result["outlook"] = outlook.verify(root)
+    result["workers"] = workers.verify(root)
+    result["replication"] = replication.verify(root)
+    result["batches"] = batches.verify(root)
+    result["circuits"] = circuits.verify(root)
+    result["circuit_bounds"] = circuit_bounds.verify(root)
     return result

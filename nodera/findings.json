@@ -675,6 +675,66 @@
       "protocol_sha256": "059119c4003b45aa3574364caee6c1d78e3d39848d52bdb021d5f08f77b18fd5",
       "evidence": "https://github.com/proofnova/nodera/blob/main/reports/outlook/summary.json",
       "evidence_sha256": "c7d9b80a6012514c90da5cf3f16dd4415b03b00ecceca2f2a32cf122166fbb3d"
+    },
+    {
+      "id": "workers",
+      "kind": "simulation",
+      "question": "네 프로세스가 계산과 통신을 나눠 맡아도 더 빨리 해결할까?",
+      "criterion_met": false,
+      "observation": "256회 모두 목표와 시간 제한을 지켰습니다. 새 조합을 먼저 살피자 평균 시간이 계층형에서 16.18→14.38ms로 줄었지만 혼합형에서 19.01→20.13ms로 늘었습니다.",
+      "limits": "한 기기에서 측정했습니다. 혼합형의 작업 요청은 752건에서 2,240건으로 늘었지만 지연의 원인을 한 가지로 단정할 수 없습니다.",
+      "next_question": "한 번에 더 많은 후보를 보내면 두 유형에서 모두 빨라질까요?",
+      "source_ids": [],
+      "follows": "frontierclock",
+      "protocol": "https://github.com/proofnova/nodera/blob/78429184114295f543ed56eece8087f04d058348/docs/workers-protocol.md",
+      "protocol_sha256": "fc4f6f0193092780c72dbadb43008bd1ba5f19d66535873345a5b384d8be2757",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/workers/summary.json",
+      "evidence_sha256": "d10f54330d10d009abe67567c2dd32d89b439b1b83cd84903f71fa0aeb9e1f46"
+    },
+    {
+      "id": "replication",
+      "kind": "archive_comparison",
+      "question": "실업률에서 찾은 장기 평균 비중 5%를 다른 경제 지표에 써도 처음 발표된 값을 더 잘 예측할까?",
+      "criterion_met": true,
+      "observation": "미국 제조업 가동률 39건에서 전년 1월 값에 그 시점의 30년 평균을 5% 섞었습니다. 전년 값만 쓴 경우 대비 두 기간의 평균절대오차가 각각 2.379→2.296%p, 1.845→1.779%p로 줄었고 30년 평균만 쓸 때보다도 작았습니다.",
+      "limits": "이미 공개된 과거 자료입니다. 두 기간 모두 비교용 25%의 오차가 더 작았습니다. 1997년 당시 기록이 짧아 1998년 예측은 사전에 제외했습니다.",
+      "next_question": "앞으로 처음 발표될 값에 대해서도 미리 선택한 비중이 도움이 될까요?",
+      "source_ids": [],
+      "follows": "vintages",
+      "protocol": "https://github.com/proofnova/nodera/blob/45f6f33740d7b1ab0696f800700fb39f59f9ff72/docs/replication-protocol.md",
+      "protocol_sha256": "5313f98fc3c385eb64c537f701b1b7153434382a21f3c79eb1732c19aa46d7f2",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/replication/summary.json",
+      "evidence_sha256": "d95261ea41a102d39c569b9ee18df5baac554e2bcec217d02481a87f8b512312"
+    },
+    {
+      "id": "batches",
+      "kind": "simulation",
+      "question": "네 작업자에게 새 조합을 한 세대에 한 번만 모아서 보내면 두 유형 모두 빨라질까?",
+      "criterion_met": true,
+      "observation": "새로운 64문제를 256회 실행해 모두 기한 안에 풀었습니다. 장부 방식 대비 계층형은 평균 18.37→16.70ms, 혼합형은 24.03→20.89ms로 줄었고 문제별 비교에서는 각각 32개 중 23개와 22개에서 빨랐습니다.",
+      "limits": "한 컴퓨터의 네 프로세스에서 얻은 결과입니다. 새 조합 선택과 목표 확인 시점도 달라져 전송 횟수만의 효과를 분리할 수 없습니다.",
+      "next_question": "별도 장비를 연결하고 지연이나 작업자 중단이 생겨도 이득이 남을까요?",
+      "source_ids": [],
+      "follows": "workers",
+      "protocol": "https://github.com/proofnova/nodera/blob/abc23b89455695fcc9a0caf514227df055294a13/docs/batches-protocol.md",
+      "protocol_sha256": "4c679f609b34dc87361aee6857e32a5c2d48358695febad9f5a660088184ea43",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/batches/summary.json",
+      "evidence_sha256": "21f327c8592b72a1ea0030ce22ef9fcfabef7f6614740d65db2739e51f09310b"
+    },
+    {
+      "id": "circuits",
+      "kind": "archive_comparison",
+      "question": "새로운 평면 배치 15개에서 프로그램이 사람이 남긴 최단 순환 경로보다 더 짧은 경로를 찾을까?",
+      "criterion_met": false,
+      "observation": "188개 식별자의 2,820개 경로를 재계산했습니다. 10~31개 도시에서 2승 7무, 40~51개 도시에서 5승 1패였습니다. 평균 0.706% 짧았지만 전체 7승으로 과반에 미달했습니다.",
+      "limits": "과거 기록의 경로 길이를 비교했습니다. 개인의 신원, 풀이 시간이나 실제 이동 비용은 확인할 수 없습니다. 한 좌표에 도시가 두 개인 배치도 모두 포함했습니다.",
+      "next_question": "시간과 장비를 맞추고 각 배치에 남은 개선 여지를 먼저 확인하면 결과는 어떻게 달라질까요?",
+      "source_ids": [],
+      "follows": "tours",
+      "protocol": "https://github.com/proofnova/nodera/blob/0a873193de7760cdf390ef67b5e51c3a08f98afe/docs/circuits-protocol.md",
+      "protocol_sha256": "3ada494ef5bb117cef6a92e899af493a3b63bb88659a7ed0875bc0470327dc21",
+      "evidence": "https://github.com/proofnova/nodera/blob/main/reports/circuits/summary.json",
+      "evidence_sha256": "03ac2085798eff9eb38ff972c73ec47fb71ff1b9d8f007b9b800f848ada64938"
     }
   ]
 }

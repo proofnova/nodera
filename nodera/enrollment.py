@@ -190,6 +190,17 @@ def _import(root, roster, args, design):
     return target
 
 
+def _load(root, design):
+    require(
+        {p.name for p in root.iterdir()} == {"roster.json", "sessions"},
+        "unexpected private folder contents",
+    )
+    _private(root / "sessions")
+    roster = academy.loads(_read(root / "roster.json", 1 << 20))
+    records, counts, duplicates = _validate(root, roster, design)
+    return roster, records, counts, duplicates
+
+
 def _run(args):
     root = _path(args.init or args.invite or args.record or args.check)
     require(
@@ -208,13 +219,7 @@ def _run(args):
         if args.init:
             (root / "sessions").mkdir(mode=0o700)
             _save(root, dict(version=1, bank=BANK, invitations=[]))
-        require(
-            {p.name for p in root.iterdir()} == {"roster.json", "sessions"},
-            "unexpected private folder contents",
-        )
-        _private(root / "sessions")
-        roster = academy.loads(_read(root / "roster.json", 1 << 20))
-        records, counts, duplicates = _validate(root, roster, design)
+        roster, records, counts, duplicates = _load(root, design)
         if args.invite or args.record:
             copied = _import(root, roster, args, design)
             try:

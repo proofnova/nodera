@@ -23,6 +23,7 @@ def arguments(commands):
         ("sprint", "run four communities with incremental sharing or verify a saved catalogue"),
         ("guard", "bound cumulative extra absolute error when considering a peer prediction"),
         ("discover", "learn and validate a quantitative rule or test a lesson from another dataset"),
+        ("checkpoint", "cross-check a private pilot roster with two exact analyses at 64 sessions"),
         ("enrollment", "manage an offline consent and participation roster"),
         ("live", "export the offline review pilot, check the page or summarize local sessions"),
         ("council", "protect a strict human majority on an unlabeled grid"),
@@ -81,6 +82,11 @@ def arguments(commands):
             cmd.add_argument("csv", type=Path)
         if key == "sprint":
             cmd.add_argument("--family", choices=("layered", "mixed"))
+            cmd.add_argument(
+                "--batched",
+                action="store_true",
+                help="run four local worker processes and exchange discoveries once per generation",
+            )
             cmd.add_argument("--seed", type=int)
             mode = cmd.add_mutually_exclusive_group()
             mode.add_argument("--out", type=Path)
@@ -100,6 +106,8 @@ def arguments(commands):
             )
         if key == "discover":
             cmd.add_argument("--tolerance", type=float, default=1e-6, help="maximum absolute log error")
+        if key == "checkpoint":
+            cmd.add_argument("directory", type=Path, metavar="DIR")
         if key == "enrollment":
             from . import enrollment
 
@@ -175,6 +183,10 @@ def arguments(commands):
 
 def execute(args):
     key = args.action
+    if key == "checkpoint":
+        from . import checkpoint
+
+        return checkpoint.check(args.directory)
     if key == "enrollment":
         from . import enrollment
 

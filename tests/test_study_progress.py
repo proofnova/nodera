@@ -32,6 +32,10 @@ FOLLOWUPS = (
     "scalinglaw",
     "frontierclock",
     "outlook",
+    "workers",
+    "replication",
+    "batches",
+    "circuits",
 )
 
 
@@ -43,7 +47,17 @@ def table(name):
 class ProgressTests(unittest.TestCase):
     def test_verified_files_and_separate_decisions(self):
         results = study_progress.verify(REPORTS)
-        self.assertEqual(results["index"]["studies"], 44)
+        self.assertEqual(results["index"]["studies"], 48)
+        self.assertEqual(len(results["index"]["missed"]), 21)
+        self.assertFalse(results["workers"]["criterion_met"])
+        self.assertTrue(results["batches"]["criterion_met"])
+        self.assertTrue(results["replication"]["criterion_met"])
+        self.assertEqual(results["replication"]["targets"], 39)
+        self.assertFalse(results["circuits"]["criterion_met"])
+        self.assertEqual(results["circuit_bounds"]["integer_minima"], 15)
+        self.assertTrue(results["circuit_bounds"]["majority_impossible"])
+        self.assertEqual(results["circuit_bounds"]["groups"]["A"]["max_possible_wins"], 2)
+        self.assertEqual(results["circuits"]["groups"]["all"]["observations"], 2820)
         self.assertTrue(results["inheritance"]["criterion_met"])
         self.assertFalse(results["inheritance"]["transfer_met"])
         self.assertEqual(results["inheritance"]["total"]["solved"], 79)

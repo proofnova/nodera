@@ -16,6 +16,8 @@ python3 -m nodera research enrollment --init "$PILOT"
 python3 -m nodera research enrollment --check "$PILOT"
 ```
 
+등록부를 만든 후에는 [두 계산으로 판정 확인하기](checkpoint.md)를 따라 `python3 -B -m nodera research checkpoint "$PILOT"`로 진척을 확인할 수 있습니다. 64명 전에는 점수를 계산하지 않습니다.
+
 ## 2. 실제로 초대할 때 한 자리씩 등록
 
 ```sh

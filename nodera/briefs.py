@@ -267,6 +267,10 @@ def _published(b, raw, data):
             "scalinglaw",
             "frontierclock",
             "outlook",
+            "workers",
+            "replication",
+            "batches",
+            "circuits",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -294,6 +298,10 @@ def _published(b, raw, data):
         "scalinglaw",
         "frontierclock",
         "outlook",
+        "workers",
+        "replication",
+        "batches",
+        "circuits",
     }:
         return _progress(b, study, data, scope)
     if study in {"generalization", "workshop", "bounds", "blindfold", "paired"}:
@@ -373,7 +381,88 @@ def _published(b, raw, data):
 def _progress(b, study, data, scope):
     from fractions import Fraction
 
-    if study in ("elapsed", "frontierclock"):
+    if study in ("workers", "batches"):
+        batched = study == "batches"
+        title = (
+            b("네 작업자가 후보를 모아서 검토한 결과", "Four workers checking larger batches")
+            if batched
+            else b("네 작업자가 자주 정보를 교환한 결과", "Frequent exchanges between four workers")
+        )
+        summary = (
+            b(
+                "한 세대에 한 번 공유하자 두 유형의 평균 시간이 줄었습니다.",
+                "Sharing once a generation reduced mean time in both families.",
+            )
+            if batched
+            else b(
+                "새 조합부터 살피면 계층형은 더 빨랐지만 혼합형은 더 느렸습니다.",
+                "Checking new pairs first saved time on layered tasks and took longer on mixed tasks.",
+            )
+        )
+        evidence = []
+        for family, label in (("layered", b("계층형", "Layered")), ("mixed", b("혼합형", "Mixed"))):
+            group = data["families"][family]
+            arms = group["arms"]
+            alternative = arms["batched" if batched else "frontier"]["mean_ms"]
+            wins = group["wins"]
+            line = f"{label} · {arms['ledger']['mean_ms']:.2f} → {alternative:.2f} ms"
+            evidence.append(line + b(f" · {wins}/32개에서 단축", f" · faster on {wins}/32 seeds"))
+        decision = (
+            b(
+                "256회 모두 기한을 지켰고 두 유형 모두 통과했습니다.",
+                "All 256 runs met the deadline. Both comparisons passed.",
+            )
+            if batched
+            else b(
+                "256회 모두 기한을 지켰지만 혼합형의 단축 기준에 미달했습니다.",
+                "All 256 runs met the deadline. Mixed tasks missed the time reduction criterion.",
+            )
+        )
+        limit = b(
+            "한 장비에서 전송 시간을 포함해 측정했습니다. ",
+            "Measured on one machine including local communication. ",
+        )
+    elif study == "replication":
+        title = b("제조업 가동률을 예측하는 두 가지 단서", "Two clues for manufacturing capacity forecasts")
+        summary = b(
+            "전년 1월 값에 30년 평균을 5% 섞었을 때의 평균절대오차입니다.",
+            "Mean absolute error before and after giving the 30-year mean a 5% weight.",
+        )
+        evidence = []
+        for period in ("1987-2006", "2007-2026"):
+            rates = data["periods"][period]["mae"]
+            evidence.append(f"{period} · {rates['prior']:.4f} → {rates['blend5']:.4f}" + b(" %p", " pp"))
+        decision = b(
+            "두 기간 모두 전년 값이나 평균을 단독으로 쓸 때보다 정확했습니다.",
+            "In both periods the blend beat either input used alone.",
+        )
+        limit = b(
+            "과거 39건의 재현이며 비교용 25%가 더 정확했습니다. ",
+            "In this 39-year replay a 25% weight did even better. ",
+        )
+    elif study == "circuits":
+        title = b("도시를 한 바퀴 도는 짧은 길 찾기", "Finding a shorter closed tour")
+        summary = b(
+            "기록 2,820개에서 배치마다 사람이 남긴 최단 거리와 비교했습니다.",
+            "Each route was compared with the best recorded human route for its layout across 2,820 tours.",
+        )
+        evidence = []
+        for key, size in (("A", "10–31"), ("B", "40–51")):
+            g = data["groups"][key]
+            wins, ties, losses = g["wins"], g["ties"], g["losses"]
+            evidence.append(
+                b(
+                    f"도시 {size}개 · {wins}승 {ties}무 {losses}패",
+                    f"{size} cities · {wins} wins, {ties} ties, {losses} "
+                    + ("loss" if losses == 1 else "losses"),
+                )
+            )
+        decision = b(
+            "평균 경로는 짧아졌지만 15개 중 7승으로 과반에 미달했습니다.",
+            "Mean savings were positive. Seven wins on 15 layouts missed the majority threshold.",
+        )
+        limit = b("풀이 시간은 기록에 없습니다. ", "The archive lacks solving times. ")
+    elif study in ("elapsed", "frontierclock"):
         faster = study == "frontierclock"
         title = (
             b("새 조합만 배정하는 탐색", "Scheduling only newly available pairs")

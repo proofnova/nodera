@@ -54,3 +54,22 @@ python3 tools/study_replication.py --archive runs/cumMvMd.xlsx \
 ```
 
 은행에서 파일을 갱신했다면 `--allow-updated`를 추가할 수 있습니다. 이때도 1,229개 관측값의 해시, 41개 시점의 발표 순서와 첫 발표값이 일치해야 합니다. `--check reports/replication`을 `--out runs/replication`으로 바꾸면 새 폴더에 집계 결과를 생성합니다.
+
+## 2027년 1월 첫 발표값 확인하기
+
+[2027년 1월 2일에 공개한 예측 기록](https://github.com/proofnova/nodera/blob/d7b6d9f2bc8e65f425f30a43565953589d9daec3/docs/replication.md)을 확인하려면 위의 두 파일을 필라델피아 연방준비은행에서 새로 받아 다음 명령을 실행하세요.
+
+```sh
+python3 tools/check_capacity_release.py --archive runs/cumMvMd.xlsx \
+  --releases runs/cum_first_second_third.xlsx
+```
+
+이 명령은 파일을 읽고 결과만 화면에 표시합니다. 2026년 2월 당시의 1월 값 30개와 2026년 1월 첫 발표값을 검산한 뒤, 다음과 같이 처리합니다.
+
+| 결과 | 의미 |
+| --- | --- |
+| `pending` | 두 파일 모두 2027년 1월 첫 발표값이 없습니다. 예측값만 표시합니다. |
+| `scored` | 2027년 1월 자료에 없던 값이 2월 자료에 나타나고, 별도 이력표의 `First` 값과 일치했습니다. 첫 발표값과 네 방식의 절대오차를 정확한 분수로 표시합니다. |
+| 오류로 종료 | 한쪽에만 값이 있거나 두 값이 다릅니다. 파일 누락, 예측 당시의 값 변경, 잘못된 발표 순서도 오류로 처리하며 채점하지 않습니다. |
+
+`blend5`가 기록한 주 예측이며 `prior`는 전년 값, `mean30`은 30년 평균, `blend25`는 참고용 예측입니다. 나중에 수정된 수치는 채점에 사용하지 않습니다. 두 파일은 같은 기관이 제공하므로 공식 출처에서 직접 받아야 합니다. 이 한 건은 위 39건의 평가와 별도로 남습니다.
