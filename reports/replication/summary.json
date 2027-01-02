@@ -1,0 +1,94 @@
+{
+  "credit": "Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists, CUM. Federal Reserve Board. Reaggregated by NODERA.",
+  "criterion_met": true,
+  "panel_sha256": "acb9cc923ee38b4e78aff18b097a9dddc3ecdfadc21d1567e5ec382af453649d",
+  "periods": {
+    "1987-2006": {
+      "comparisons": {
+        "blend25": {
+          "difference": 0.17887719298245613,
+          "difference_exact": "2549/14250",
+          "losses": 13,
+          "ties": 0,
+          "wins": 6
+        },
+        "mean30": {
+          "difference": -0.1508157894736842,
+          "difference_exact": "-5731/38000",
+          "losses": 11,
+          "ties": 0,
+          "wins": 8
+        },
+        "prior": {
+          "difference": -0.08292105263157895,
+          "difference_exact": "-3151/38000",
+          "losses": 5,
+          "ties": 0,
+          "wins": 14
+        }
+      },
+      "criterion_met": true,
+      "mae": {
+        "blend25": 2.1171491228070174,
+        "blend5": 2.2960263157894736,
+        "mean30": 2.446842105263158,
+        "prior": 2.3789473684210525
+      },
+      "mae_exact": {
+        "blend25": "48271/22800",
+        "blend5": "87249/38000",
+        "mean30": "4649/1900",
+        "prior": "226/95"
+      },
+      "targets": 19
+    },
+    "2007-2026": {
+      "comparisons": {
+        "blend25": {
+          "difference": 0.11658333333333333,
+          "difference_exact": "1399/12000",
+          "losses": 10,
+          "ties": 0,
+          "wins": 10
+        },
+        "mean30": {
+          "difference": -0.4674583333333333,
+          "difference_exact": "-11219/24000",
+          "losses": 7,
+          "ties": 0,
+          "wins": 13
+        },
+        "prior": {
+          "difference": -0.06595833333333333,
+          "difference_exact": "-1583/24000",
+          "losses": 9,
+          "ties": 0,
+          "wins": 11
+        }
+      },
+      "criterion_met": true,
+      "mae": {
+        "blend25": 1.6624583333333334,
+        "blend5": 1.7790416666666666,
+        "mean30": 2.2465,
+        "prior": 1.845
+      },
+      "mae_exact": {
+        "blend25": "39899/24000",
+        "blend5": "42697/24000",
+        "mean30": "4493/2000",
+        "prior": "369/200"
+      },
+      "targets": 20
+    }
+  },
+  "protocol_commit": "45f6f33740d7b1ab0696f800700fb39f59f9ff72",
+  "releases_sha256": "45c2eaa2a14f5f140da5b5c6010506884314e5845ce1b08a126e328a96c3d20b",
+  "schema_version": 1,
+  "scope": "Retrospective. February 1997 lacks January 1968, so there is no 1998 forecast. The primary 5% rule was chosen after examining unemployment. Shared macroeconomic shocks are possible.",
+  "source": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/cum",
+  "source_sha256": "517b5ee9b55f9475ca82a51ad27663d284f2339c48cc5fe423b3cd221e09edc7",
+  "targets": 39,
+  "trials_sha256": "374fce9e28ca47d2c555724bd2c5c4849c797c9ae6a89760eb155c2111d47106",
+  "units": "Percentage points. Columns ending in _tenths contain integer tenths of a point."
+}
