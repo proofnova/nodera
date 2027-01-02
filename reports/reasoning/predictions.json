@@ -1,0 +1,152 @@
+[
+  {
+    "item": 1,
+    "agent": "B",
+    "program": "B",
+    "pattern": "repeated single central spade"
+  },
+  {
+    "item": 2,
+    "agent": "C",
+    "program": "C",
+    "pattern": "identical tiles across each row"
+  },
+  {
+    "item": 3,
+    "agent": "G",
+    "program": "H",
+    "pattern": "mirrored corner with club at the outside and diamond inside"
+  },
+  {
+    "item": 4,
+    "agent": "G",
+    "program": "C",
+    "pattern": "middle tile indicates the suit of the surrounding sloped triple"
+  },
+  {
+    "item": 5,
+    "agent": "A",
+    "program": "A",
+    "pattern": "successive side branches cycle from absent to lower to upper"
+  },
+  {
+    "item": 6,
+    "agent": "E",
+    "program": "G",
+    "pattern": "clockwise quarter-turn of the three-club cluster"
+  },
+  {
+    "item": 7,
+    "agent": "F",
+    "program": "F",
+    "pattern": "clockwise club pair with a mirrored corner diamond"
+  },
+  {
+    "item": 8,
+    "agent": "D",
+    "program": "A",
+    "pattern": "cyclic permutation of three triangular arrangements"
+  },
+  {
+    "item": 9,
+    "agent": "B",
+    "program": "A",
+    "pattern": "lines rotate one eighth-turn between adjacent cells"
+  },
+  {
+    "item": 10,
+    "agent": "A",
+    "program": "G",
+    "pattern": "slide the diamonds around the perimeter onto the spades"
+  },
+  {
+    "item": 11,
+    "agent": "E",
+    "program": "E",
+    "pattern": "first and third columns are identical"
+  },
+  {
+    "item": 12,
+    "agent": "H",
+    "program": "F",
+    "pattern": "diagonal clubs finish the corner and diamond border"
+  },
+  {
+    "item": 13,
+    "agent": "G",
+    "program": "H",
+    "pattern": "partial diagonals follow the center suits, uncertain satellite symbols"
+  },
+  {
+    "item": 14,
+    "agent": "H",
+    "program": "D",
+    "pattern": "alternating spade backgrounds with a rotating heart"
+  },
+  {
+    "item": 15,
+    "agent": "G",
+    "program": "H",
+    "pattern": "wrap the vertical shape left by one column"
+  },
+  {
+    "item": 16,
+    "agent": "E",
+    "program": "C",
+    "pattern": "cyclic assignment of three shapes to rows and columns"
+  },
+  {
+    "item": 17,
+    "agent": "B",
+    "program": "D",
+    "pattern": "repeat the same permutation of eight symbols in each row"
+  },
+  {
+    "item": 18,
+    "agent": "C",
+    "program": "C",
+    "pattern": "middle tile combines the two sides"
+  },
+  {
+    "item": 19,
+    "agent": "E",
+    "program": "G",
+    "pattern": "horizontal sequences shift one suit at a time"
+  },
+  {
+    "item": 20,
+    "agent": "D",
+    "program": "C",
+    "pattern": "inner four symbols reverse between first and third rows"
+  },
+  {
+    "item": 21,
+    "agent": "B",
+    "program": "H",
+    "pattern": "the same permutation advances all nine positions"
+  },
+  {
+    "item": 22,
+    "agent": "E",
+    "program": "H",
+    "pattern": "overlap of the other two shapes"
+  },
+  {
+    "item": 23,
+    "agent": "C",
+    "program": "G",
+    "pattern": "mirror the opposite corner around the center"
+  },
+  {
+    "item": 24,
+    "agent": "G",
+    "program": "G",
+    "pattern": "the two gaps advance around a perimeter, with a club in column three"
+  },
+  {
+    "item": 25,
+    "agent": "E",
+    "program": "D",
+    "pattern": "rows rotate lines by different multiples of 45 degrees"
+  }
+]
