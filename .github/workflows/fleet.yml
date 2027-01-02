@@ -1,0 +1,33 @@
+name: NODERA distributed workshops
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fleet.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  workshop:
+    name: Workshop ${{ matrix.role }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      max-parallel: 9
+      fail-fast: false
+      matrix:
+        role: [0, 1, 2, 3, 4, 5, 6, 7, -1]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - name: Solve the registered partitions
+        env:
+          ROLE: ${{ matrix.role }}
+        run: python -m nodera.fleet --role "$ROLE"
