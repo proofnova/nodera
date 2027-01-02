@@ -9,9 +9,11 @@ from . import research, sprint
 from .academy import require
 
 PLAN = "4a5d8cc7718abf908cc4bd7cf80a052ae8c8077f"
+SUSTAINED_PLAN = "b326b0ec034f3d92094cb752eb7a0e6ae7958076"
 HOSTS = 8
 PASSES = 3
 WIDTH = 256
+LONG_WIDTH = 3072
 FIELDS = ("family", "seed", "attempts", "solved", "cross_society", "catalogue_sha256")
 LABEL = "NODERA_RECEIPT "
 
@@ -24,16 +26,19 @@ def schedule(role):
             yield repeat, shard
 
 
-def task(i):
-    require(type(i) is int and 0 <= i < WIDTH * HOSTS)
-    return ("mixed", 520001 + i // 2) if i % 2 else ("layered", 510001 + i // 2)
+def task(i, sustained=False):
+    width = LONG_WIDTH if sustained else WIDTH
+    require(type(i) is int and 0 <= i < width * HOSTS)
+    layered, mixed = (610001, 630001) if sustained else (510001, 520001)
+    return ("mixed", mixed + i // 2) if i % 2 else ("layered", layered + i // 2)
 
 
-def solve(shard, *, reference=False):
+def solve(shard, *, reference=False, sustained=False):
     require(type(shard) is int and 0 <= shard < HOSTS)
     rows = []
-    for i in range(shard * WIDTH, (shard + 1) * WIDTH):
-        record = sprint.build(*task(i), reference=reference)
+    width = LONG_WIDTH if sustained else WIDTH
+    for i in range(shard * width, (shard + 1) * width):
+        record = sprint.build(*task(i, sustained), reference=reference)
         rows.append({key: record[key] for key in FIELDS})
     return dict(
         shard=shard,
@@ -46,14 +51,14 @@ def solve(shard, *, reference=False):
     )
 
 
-def run(role):
+def run(role, sustained=False):
     assignments = list(schedule(role))
     for family, seed in (("layered", 110001), ("mixed", 130001)):
         sprint.build(family, seed)
     for repeat, shard in assignments:
         start = time_ns()
         before = perf_counter_ns()
-        result = solve(shard)
+        result = solve(shard, sustained=sustained)
         elapsed = perf_counter_ns() - before
         finish = time_ns()
         receipt = dict(
@@ -71,4 +76,6 @@ def run(role):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--role", type=int, choices=range(-1, HOSTS), required=True)
-    run(parser.parse_args().role)
+    parser.add_argument("--sustained", action="store_true")
+    args = parser.parse_args()
+    run(args.role, args.sustained)
