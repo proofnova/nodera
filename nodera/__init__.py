@@ -1,6 +1,6 @@
 """NODERA · AI가 살아가는 세상."""
 
-__version__ = "0.20.0"
+__version__ = "0.21.0"
 COMMONS_VERSION = "0.8.0"
 FRONTIER_VERSION = "0.5.0"
 

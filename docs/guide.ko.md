@@ -2,7 +2,9 @@
 
 # 노데라에서 첫 세계 열기
 
-**지금 확인할 수 있는 것** · [협력 실험 화면 내려받기](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/batches/explorer.html)에서 첫 실험과 후속 실험의 **혼합형**을 비교해 보세요. 네 작업자가 함께 풀 때 제안 수가 줄어도 시간이 더 걸린 사례가 보입니다. [사람의 경로 2,820개](circuits.md)와 [제조업 예측 39건](replication.md)의 판정도 확인할 수 있습니다.
+**가상 머신 여덟 대의 기록**을 보려면 [분산 실험 화면](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/sustained/explorer.html)을 저장해 브라우저에서 여세요. 전체와 3회차를 번갈아 누르면 왜 동시 실행 수가 달라지는지 확인할 수 있습니다. [사람과 같은 문제를 푼 결과](benchmarks.md)는 평균과 95백분위, 최고점을 따로 보여 줍니다.
+
+**한 컴퓨터의 협력 실험** · [협력 실험 화면 내려받기](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/batches/explorer.html)에서 첫 실험과 후속 실험의 **혼합형**을 비교해 보세요. 네 작업자가 함께 풀 때 제안 수가 줄어도 시간이 더 걸린 사례가 보입니다. [사람의 경로 2,820개](circuits.md)와 [제조업 예측 39건](replication.md)의 판정도 확인할 수 있습니다.
 
 **이전 결과부터 보려면** [실제로 더 빨라진 공동 탐색](frontierclock.md)과 [여덟 개의 예시로 몸무게를 예측한 실험](scalinglaw.md)을 열어 보세요. [40년 예측 탐색기](vintages.md)는 비중을 바꿀 때 계산이 어떻게 달라지는지 보여 줍니다. [전문가와 비교한 결과](outlook.md)에서는 규칙을 섞는 게 오히려 불리했던 이유를 다룹니다.
 

@@ -2,6 +2,27 @@
 
 # NODERA 검증 기록
 
+## 0.21.0에서 새로 확인한 것
+
+등록된 연구 53건 중 30건이 주 기준을 충족했고 [23건이 미달](claims.md)했습니다. 아래 첫 명령은 53쌍의 계획서와 결과, 선행 연구와 판정을 대조하고 최근 28건의 집계를 검산합니다.
+
+```bash
+python3 -m nodera research audit --progress --check reports
+python3 -m nodera research audit --benchmarks --check reports
+python3 tools/study_fleet.py --check reports/fleet
+python3 tools/study_fleet.py --check reports/sustained
+python3 tools/build_fleet_view.py --check reports/sustained/explorer.html
+python3 -m unittest tests.test_fleet tests.test_fleet_view tests.test_socketpool tests.test_decisions tests.test_reasoning
+```
+
+| 검증 | 재현 범위 |
+| --- | --- |
+| [분산 처리](fleet.md) | [첫 실행](https://github.com/proofnova/nodera/actions/runs/53233399815)과 [후속 실행](https://github.com/proofnova/nodera/actions/runs/53233708212)은 각각 독립 작업자 8대와 순차 대조 1대입니다. 두 실행의 96개 묶음 기록을 작업 정보와 대조하고 원래 그림 계산법으로 서로 다른 세계 26,624개를 전부 재계산했습니다. |
+| [분산 실험 탐색기](../reports/sustained/explorer.html) | 오프라인 Chrome에서 320·390·580·768·1,024·1,440px 너비를 확인했습니다. 두 실험과 전체·회차별 시간, 여덟 행의 묶음별 세부 기록을 대조했습니다. |
+| [TCP 연결 복구](socketpool.md) | 한 장비에서 다섯 조건을 각각 3회 실행했습니다. 유실 24건 중 작업자 교체 6건, 중복 응답 24건을 포함해 1,968회 계산한 결과가 논리적 작업 1,920개의 대조값과 일치했습니다. |
+| [물품 선택](decisions.md) | 56개 문제와 140개 응답 자료 파일로 1,120건을 검산했습니다. 문제별로 64개 후보를 전부 검사해 정답과 프로그램을 대조했습니다. |
+| [그림 추론](reasoning.md) | 25문제의 보기 순서, 픽셀, 사전에 제출한 답안과 400개 응답 기록을 대조했습니다. 고정 프로그램은 원본으로 재실행합니다. 에이전트의 경우 공개한 답을 채점하며 새로 생성하지 않습니다. |
+
 ## 0.20.0에서 새로 확인한 것
 
 [연구 48건](../nodera/findings.json) 중 27건이 주 기준을 충족했고 [21건은 미달](claims.md)했습니다. 첫 명령은 48건의 계획과 결과 파일이 등록본과 일치하는지 확인하고 최근 23건의 공개 집계를 다시 계산합니다. 다음 명령은 기록에 남긴 시간을 그대로 두고 탐색 경로와 전송량, 판정, 화면을 재현합니다.

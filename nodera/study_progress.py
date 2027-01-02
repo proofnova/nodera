@@ -11,18 +11,22 @@ from . import (
     circuit_bounds,
     circuits,
     concepts_audit,
+    decisions,
     deliberate_audit,
     elapsed,
     ensemble,
+    fleet_audit,
     frontierclock,
     inheritance_audit,
     measurements,
     optimality,
     outlook,
+    reasoning,
     reconsider,
     remaining,
     replication,
     scalinglaw,
+    socketstudy,
     strings_audit,
     tours,
     transmission,
@@ -99,4 +103,9 @@ def verify(root):
     result["batches"] = batches.verify(root)
     result["circuits"] = circuits.verify(root)
     result["circuit_bounds"] = circuit_bounds.verify(root)
+    result["socketpool"] = socketstudy.verify(root)
+    result["decisions"] = decisions.verify(root)
+    result["reasoning"] = reasoning.verify(root)
+    result["fleet"] = fleet_audit.verify(root, "fleet")
+    result["sustained"] = fleet_audit.verify(root, "sustained")
     return result

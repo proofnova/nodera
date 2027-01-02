@@ -1,0 +1,52 @@
+{
+  "all_workers_ns": 0,
+  "criterion_met": false,
+  "distinct": {
+    "attempts": 2069052,
+    "cross_society": 31101,
+    "reached": 2048,
+    "solved": 67811,
+    "worlds": 2048
+  },
+  "execution_commit": "3c4d754c7b48badcb38c123995a586665e5a706e",
+  "executions": 12288,
+  "parallel_job_span_s": 17,
+  "parallel_span_ns": 9580403612,
+  "passes": [
+    {
+      "parallel_span_ns": 7784015098,
+      "repeat": 0,
+      "serial_work_ns": 8484935403,
+      "speedup": 1.0900461132430348
+    },
+    {
+      "parallel_span_ns": 7951845362,
+      "repeat": 1,
+      "serial_work_ns": 8479966095,
+      "speedup": 1.0664148645953007
+    },
+    {
+      "parallel_span_ns": 8133158404,
+      "repeat": 2,
+      "serial_work_ns": 8461167374,
+      "speedup": 1.0403298391235907
+    }
+  ],
+  "peak_workers": 6,
+  "protocol_commit": "4a5d8cc7718abf908cc4bd7cf80a052ae8c8077f",
+  "python": "3.14.10",
+  "receipts": 48,
+  "roles": 8,
+  "serial_job_s": 34,
+  "serial_work_ns": 25426068872,
+  "sha256": {
+    "jobs": "b5f0150483ac738edbf56e68e1b8f8964537441f7a7ab030afd38f5bfb7d6ebb",
+    "receipts": "d44b0aed893cce97b5708152569e3390af148b2f9bad3d6865ff59cfafdd121d",
+    "reference": "29800ca24290fb471fdc5bf1c0e4151675780e9da09a845261c733a82d9441e9"
+  },
+  "shard_digest": "130c022340ab1827a763c8534831494c30405d5417e3b769c92bff34d63dc124",
+  "slowest_worker_ns": 4132402859,
+  "speedup": 2.6539663569238776,
+  "start_skew_ns": 6885665127,
+  "workflow": 53233399815
+}

@@ -1,0 +1,102 @@
+{
+  "conditions": {
+    "1": {
+      "faster_rounds": 0,
+      "faults": false,
+      "jobs_per_second": 82.27008523194756,
+      "logical_jobs": 384,
+      "speedup": 1.0,
+      "times_ns": [
+        1649389022,
+        1481842030,
+        1536322153
+      ],
+      "workers": 1
+    },
+    "2": {
+      "faster_rounds": 3,
+      "faults": false,
+      "jobs_per_second": 146.8147688838257,
+      "logical_jobs": 384,
+      "speedup": 1.7845462110547785,
+      "times_ns": [
+        1084604897,
+        763061136,
+        767874644
+      ],
+      "workers": 2
+    },
+    "4": {
+      "faster_rounds": 3,
+      "faults": false,
+      "jobs_per_second": 214.07446471991582,
+      "logical_jobs": 384,
+      "speedup": 2.6020936299794335,
+      "times_ns": [
+        580364537,
+        577451129,
+        635952687
+      ],
+      "workers": 4
+    },
+    "8": {
+      "faster_rounds": 3,
+      "faults": false,
+      "jobs_per_second": 264.2899138947246,
+      "logical_jobs": 384,
+      "speedup": 3.2124667568971246,
+      "times_ns": [
+        485959263,
+        508797313,
+        458193309
+      ],
+      "workers": 8
+    },
+    "F": {
+      "faster_rounds": 3,
+      "faults": true,
+      "jobs_per_second": 148.3903361761194,
+      "logical_jobs": 384,
+      "speedup": 1.8036973677340455,
+      "times_ns": [
+        802529218,
+        1130599276,
+        654641100
+      ],
+      "workers": 8
+    }
+  },
+  "criterion_met": true,
+  "distinct_jobs": 128,
+  "duplicate_replies": 24,
+  "environment": {
+    "coordinator_processes": 1,
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+    "hosts": 1,
+    "machine": "x86_64",
+    "os": "Linux",
+    "python": "CPython 3.14.4",
+    "resolution_ns": 1,
+    "timer": "clock_gettime(CLOCK_MONOTONIC)",
+    "transport": "IPv4 TCP loopback"
+  },
+  "executions": 1968,
+  "logical_jobs": 1920,
+  "lost_replies": 24,
+  "protocol_commit": "4a5d8cc7718abf908cc4bd7cf80a052ae8c8077f",
+  "reference_sha256": "3d583593c7455c9d3c515381d992a19f07de0fb4fd644bc761845ae1237521cd",
+  "replacements": 6,
+  "result_sha256": "f26734a7c3dc1df286429441332d230ea07a9cf657f509c6801afc84cc11cc37",
+  "runs": 15,
+  "sources_sha256": {
+    "core.py": "fbf981756d4e51f7892c170fa570972603b15f85281a9b8f5eb95a1476a09b8c",
+    "ledger.py": "f6e4fdcfbfe5c1534239d31723b0d9561540593731944248c3746a9889fc3953",
+    "loom.py": "0fe0983c199f3aad025fb13a2289392662f6397c7c8d2d3c37c1b67f53557fe7",
+    "quick_relay.py": "9c6ab51864298740b6835e1f18136803ea9deea5d613ba190b3608623a85e6c5",
+    "relay.py": "47fdee278d11d60a8dc542e385849cb56c4fbc0de42cf5fd896abdec615bd877",
+    "research.py": "cfd951483446fbabf6b50666e1cccec98a798cf3536a1f59491a53f86998dc78",
+    "socketpool.py": "47d1a8e2b3c62493621e2b68bff8bf2fafcefa3c59f4334ed2b2ee9e2e7c770c",
+    "sprint.py": "202316d81e9cc5aa5acb93c2d9df17a59e2aca7ff01cc2e7343429c7aaa6f3ed"
+  },
+  "trials_sha256": "78558477420cbdedef5227d4372637e5ca7258e9e0a8593daae4ca1a175ae06a"
+}

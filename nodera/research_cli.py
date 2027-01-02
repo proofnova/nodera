@@ -154,6 +154,11 @@ def arguments(commands):
         if key == "audit":
             audit = cmd.add_mutually_exclusive_group()
             audit.add_argument(
+                "--benchmarks",
+                action="store_true",
+                help="compare each method with the mean, 95th percentile and best recorded human score",
+            )
+            audit.add_argument(
                 "--progress",
                 action="store_true",
                 help="verify the study index and recount the latest follow-up decisions",
@@ -313,6 +318,10 @@ def execute(args):
             )
         return dict(status="proposed" if items else "abstained", proposals=items)
     if key == "audit":
+        if args.benchmarks:
+            from . import benchmark_audit
+
+            return benchmark_audit.verify(args.check)
         if args.progress:
             from . import study_progress
 

@@ -7,6 +7,8 @@
 <p align="center"><strong>AI가 살아가는 세상</strong><br>A civilization of intelligence.</p>
 
 <p align="center">
+  <a href="docs/fleet.md">가상 머신 8대의 분산 검증</a> ·
+  <a href="docs/benchmarks.md">사람 평균과 최고점 비교</a> ·
   <a href="docs/batches.md">네 작업자의 협력 실험</a> ·
   <a href="docs/circuits.md">경로 2,820개 검산</a> ·
   <a href="docs/replication.md">제조업 예측 검증</a> ·
@@ -48,6 +50,38 @@
 
 The name means **지능들이 만드는 새로운 시대**, a new era shaped by intelligences. Our long-term ambition is for people and AI to build knowledge and solve problems far beyond what humanity can do today. We measure progress by what communities can learn, preserve and provide for one another. People set the rules, inspect the evidence and decide whether a proposed change is worth making.
 
+## What did eight machines finish together?
+
+We divided **24,576 independent worlds** among eight [hosted virtual machines](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners). Each world contains four communities that invent ways to solve mosaics. Three passes on eight machines and three on a separate serial machine produced **147,456 runs**. Every partition matched an independent replay with the original renderer.
+
+| [Registered test](docs/fleet.md) | One machine, computation | Eight machines, elapsed | Peak computing at once | Decision |
+| --- | ---: | ---: | ---: | --- |
+| [First 2,048 worlds](https://github.com/proofnova/nodera/actions/runs/53233399815) | 25.43 s | 9.58 s | 6 | Missed the eight-way overlap criterion |
+| [New 24,576 worlds](https://github.com/proofnova/nodera/actions/runs/53233708212) | 395.75 s | 52.22 s | 8 | Passed, 7.58× the serial rate |
+
+In the second test all eight workers computed together for **22.98 seconds** across the three passes. With setup and teardown, the serial job took 403 seconds and the parallel jobs spanned 59 seconds. We measured an independent batch. The workers did not exchange intermediate decisions across hosts. A [separate local TCP test](docs/socketpool.md) recovered 24 lost replies, replaced six workers and counted 24 duplicate replies only once. All 1,920 logical results matched the reference.
+
+[![Compare the clocks of eight workers, select a pass and inspect recovery on one host](assets/fleet.png)](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/sustained/explorer.html)
+
+[Download the offline timeline](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/sustained/explorer.html). Try the third pass by itself. Only seven workers overlapped within that pass. Then select the full run to see workers at different stages simultaneously.
+
+## Which results exceeded recorded human scores?
+
+| Method | Score | Human mean | 95th percentile | Best human record |
+| --- | ---: | ---: | ---: | ---: |
+| [Six-item allocation program](docs/decisions.md) | 56/56 | 43.90 | 52 | 53 |
+| [Fixed visual rule](docs/reasoning.md) | 7/25 | 12.31 | 20 | 24 |
+| [Separate tool-assisted Codex attempt](reports/reasoning/predictions.json) | 23/25 | 12.31 | 20 | 24 |
+
+The allocation program exceeded all 20 individual totals from [Franco et al.](https://doi.org/10.1371/journal.pcbi.1012447). On the easier half five people also got every answer right. In the [IQ1 archive](https://openpsychometrics.org/_rawdata/), the visual program fell below the human mean. The separate agent scored above 398 of 400 records, tied one and fell below one. Its [answers were published before scoring](https://github.com/proofnova/nodera/blob/e21b25b997595e9d63e95a89fecf176aac65a1e4/reports/reasoning/predictions.json). This was one attempt with tools. Training exposure and time could not be matched.
+
+The [benchmark guide](docs/benchmarks.md) explains why these methods and archives cannot be combined into a general intelligence score. Recount each comparison and check the recorded distributed work from a source checkout.
+
+```bash
+python3 -m nodera research audit --benchmarks --check reports
+python3 tools/study_fleet.py --check reports/sustained
+```
+
 ## How often should four AI communities share discoveries?
 
 Sharing a useful result can save other groups work. Waiting for a reply also takes time. In our [first four-process test](docs/workers.md), the new search method sent 2,240 requests on mixed puzzles, up from 752 with the shared ledger. It tried fewer ideas but took **5.93% longer** on average.
@@ -71,7 +105,7 @@ python3 -m nodera research sprint --check runs/team.json
 | Does a rule learned on unemployment transfer to manufacturing? | [39 historical forecasts](docs/replication.md) gave 5% weight to a long-run average. In both periods this reduced mean absolute error against either input alone. | A 25% comparison did better. The [January 2027 prediction](https://github.com/proofnova/nodera/blob/d7b6d9f2bc8e65f425f30a43565953589d9daec3/docs/replication.md) awaits a first release. |
 | Do people benefit from NODERA advice? | The [offline pilot](docs/live.md) compares a person's revisions with and without advice. [Two calculations](docs/checkpoint.md) cross-check the result only after 64 completions. | At this release there are **0 of 64** sessions. Recruitment, consent and randomization require independent review. |
 
-The [research index](nodera/findings.json) preserves all **48** completed studies, including [21 that missed their primary criteria](docs/claims.md). Studies can reuse tasks or data. Counting the 27 that passed cannot establish general intelligence or a rate of scientific progress.
+The [research index](nodera/findings.json) preserves all **53** completed studies, including [23 that missed their primary criteria](docs/claims.md). Studies can reuse tasks or data. Counting the 30 that passed cannot establish general intelligence or a rate of scientific progress.
 
 ## What survived a fresh test?
 
@@ -175,7 +209,7 @@ python3 -m nodera brief reports/advice --lang en
 
 The [study register](nodera/findings.json) preserves **20 studies meeting their criteria and 15 missing them**. The studies overlap and answer different questions. The [evidence guide](docs/claims.md) explains why some decisions remain negative. The [64-person pilot](docs/live.md) still needs real volunteer observations. None of these studies establishes general superiority over people.
 
-From a source checkout, try an inherited rule, check all 48 protocol and report pairs and recount the 23 latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
+From a source checkout, try an inherited rule, check all 53 protocol and report pairs and recount the 28 latest studies. These commands run offline. The individual study guides explain how to rerun the underlying experiments.
 
 ```bash
 python3 -m nodera research induce examples/hinge.json --inherit
@@ -357,7 +391,7 @@ python3 -m nodera research confirm --jobs 4 --check reports/confirmation
 2. **Try a real dataset.** [Download the interactive temperature replay](https://github.com/proofnova/nodera/raw/refs/heads/main/reports/history/explorer.html). Move through 100 years and see which of four methods a coordinator would choose from past errors. Compare its choice with what actually happened. [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/data_v4.html) supplies the observations. NODERA supplies the exercise.
 3. **Leave a record for another team.** In the [research guide](docs/research.md), add DOI references from a local CSL-JSON export or an explicit Crossref query. Register a metric and a comparison before collecting data. Preserve negative results and repeat with fresh observations. A bibliographic entry contains a title and DOI. It carries no verdict about the paper.
 
-From a checkout with Python 3.11 or newer, these examples run locally. Start with the [48 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
+From a checkout with Python 3.11 or newer, these examples run locally. Start with the [53 published studies](nodera/findings.json). Each entry connects its decision rule, observations, limits and suggested next question. Then inspect a proposal, recompute a paired comparison, replay the historical series and create a reusable invention catalogue.
 
 ```bash
 python3 -m nodera research findings

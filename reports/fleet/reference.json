@@ -1,0 +1,74 @@
+[
+  {
+    "shard": 0,
+    "worlds": 256,
+    "attempts": 259860,
+    "solved": 8453,
+    "cross_society": 3842,
+    "reached": 256,
+    "digest": "b2c3d2d608d330755361cb5fdbeacd23db7abd6f0a6e2ec22d3423945da821ec"
+  },
+  {
+    "shard": 1,
+    "worlds": 256,
+    "attempts": 255161,
+    "solved": 8496,
+    "cross_society": 3901,
+    "reached": 256,
+    "digest": "d050a8e41866fb86a566bdce493b4a50e5f94b5f3685b35223c23b348f25f0a9"
+  },
+  {
+    "shard": 2,
+    "worlds": 256,
+    "attempts": 256128,
+    "solved": 8491,
+    "cross_society": 3863,
+    "reached": 256,
+    "digest": "548554065860e2712cc6c3e7f941bf46b0425156f24b5edd80f7629e5e52e00d"
+  },
+  {
+    "shard": 3,
+    "worlds": 256,
+    "attempts": 258816,
+    "solved": 8455,
+    "cross_society": 3881,
+    "reached": 256,
+    "digest": "d5102fed139cb01651b9a87a51f5742b5ea05511b36f27ca68538de22ed56dac"
+  },
+  {
+    "shard": 4,
+    "worlds": 256,
+    "attempts": 260352,
+    "solved": 8489,
+    "cross_society": 3877,
+    "reached": 256,
+    "digest": "30ab51eb7812d3d46e42dcc3b853d3b1d88c3f53626b6d71745afe5a6343619b"
+  },
+  {
+    "shard": 5,
+    "worlds": 256,
+    "attempts": 260640,
+    "solved": 8478,
+    "cross_society": 3951,
+    "reached": 256,
+    "digest": "51a8853b9671a9a2cc5c52b5008781b2186e6b50cd8ff2489cf7176e6d532501"
+  },
+  {
+    "shard": 6,
+    "worlds": 256,
+    "attempts": 256687,
+    "solved": 8482,
+    "cross_society": 3877,
+    "reached": 256,
+    "digest": "f4f5da5ef86d1ad8dfcbe45a77f0c578d01b900b65294965847fa8c3df19b09f"
+  },
+  {
+    "shard": 7,
+    "worlds": 256,
+    "attempts": 261408,
+    "solved": 8467,
+    "cross_society": 3909,
+    "reached": 256,
+    "digest": "904bd6520d39b589ba6c7c4d38124ddf97027b0cf5c240286f16ebb159d33346"
+  }
+]

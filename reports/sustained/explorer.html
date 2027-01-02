@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-YZJhKoK5EZ6Ufv2E69aOT7RZiA9PqNlZRYNgP4cQ0UA='; script-src 'sha256-Zn7g+hoiu6p7wZL3XOgsxZTDEF0+hLntW4pnrZk9X/0='; base-uri 'none'; form-action 'none'">
+<title>여덟 대가 함께 일한 시간 · NODERA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13283a;--muted:#496377;--green:#006b60;--line:#d6e1e9;--one:#08796c;--two:#3672a3;--three:#73559d}
+body{margin:0;background:#f3f6f8;color:var(--ink);font:16px/1.56 system-ui,"Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#0b1425;color:#fff}
+.wrap{width:min(1140px,93%);margin:auto}
+.row,.brand,.tabs,.axis,.lane,.fact,.barlabel,.legend{display:flex;align-items:center}
+.row,.axis,.fact,.barlabel{justify-content:space-between;gap:8px 12px}
+.row,.legend{flex-wrap:wrap}
+header .wrap{padding:14px 0}
+.brand{gap:12px;letter-spacing:.2em}
+header span{font-size:.88rem;color:#aef1e6}
+main{padding:30px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.63rem,3.2vw,2.48rem);line-height:1.28;letter-spacing:-.042em}
+h2{font-size:1.21rem;letter-spacing:-.03em}
+h3{font-size:1rem;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:860px;margin:8px 0 22px}
+.tabs{padding:4px;gap:3px;border-radius:12px;background:#e3ebf0}
+button{appearance:none;background:transparent;color:#254453;border:1px solid transparent;border-radius:9px;min-height:42px;cursor:pointer;font:650 .92rem/1.38 system-ui,sans-serif;word-break:keep-all}
+.tabs button{padding:7px 16px}
+button:hover{background:#d6e4ec}
+.tabs [aria-pressed=true]{background:#124956;color:#fff;box-shadow:0 2px 5px #10374729}
+button:focus-visible,summary:focus-visible{outline:3px solid #ae4d0f;outline-offset:3px}
+#outcome{margin-top:16px;border-radius:15px;display:flex;align-items:center;gap:13px;padding:17px 21px;background:#d7f3eb;color:#07574e}
+#outcome strong{font-size:1.16rem;white-space:nowrap}
+#outcome.miss{background:#ffecd9;color:#843806}
+#outcome p{font-weight:580}
+.layout,.local{display:grid;gap:16px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);margin-top:16px;align-items:stretch}
+.card{min-width:0;background:white;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.subtle,.legend,.axis,details,footer,.small{font-size:.87rem;color:var(--muted)}
+.subtle{margin-top:6px}
+.legend{gap:15px}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--one);margin-right:5px}
+.legend span:nth-child(2):before{background:var(--two)}
+.legend span:nth-child(3):before{background:var(--three)}
+.legend .inactive{display:none}
+#lanes{margin:7px 0}
+.lane{width:100%;padding:3px 7px;gap:8px;align-items:center}
+.lane .who{flex:0 0 37px;text-align:left}
+.lane svg{display:block;min-width:0;flex:1;height:22px}
+.lane b{width:65px;font-size:.85rem;text-align:right}
+.lane[aria-pressed=true]{background:#ebf6f4;border-color:#a5d3ca;color:#005f56}
+.axis{margin:18px 82px 1px 53px;gap:0;font-size:.78rem}
+#detail{padding-top:14px;margin-top:9px;border-top:1px solid var(--line)}
+#detail h3{margin-bottom:5px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;text-align:right}
+th,td{padding:6px 0 6px 4px;border-bottom:1px solid #e5edf1;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{color:#466275;font-weight:550}
+tbody tr:last-child td{border-bottom:none}
+#speed{font-weight:780;font-size:2.3rem;line-height:1.22;color:var(--green);letter-spacing:-.04em;margin:9px 0 0}
+#times{margin:18px 0 14px}
+.barlabel{font-size:.92rem;margin-top:12px}
+.barlabel b,.fact b{white-space:nowrap}
+.bar svg{width:100%;display:block;height:11px;margin-top:6px}
+.fact{font-size:.93rem;padding:10px 0;border-top:1px solid #e5edf1}
+.fact b{font-size:1.1rem}
+#note{border-radius:10px;background:#edf4f7;padding:12px 15px;color:#29475a;font-size:.91rem;margin-top:8px}
+details{margin:14px 0 0}
+summary{cursor:pointer;font-weight:690;color:var(--green)}
+details p{margin-top:8px}
+.local{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px}
+.local p{margin-top:12px}
+.local .tag{color:var(--green);font-size:.85rem;font-weight:740;margin-bottom:6px}
+#recovery{margin-top:16px;padding:14px 15px;background:#eef4f7;border-radius:12px}
+#rates .barlabel{margin-top:8px}
+footer{padding:18px 2px 6px}
+@media(max-width:880px){.layout,.local{grid-template-columns:1fr}.card{padding:20px}.local{gap:17px}#outcome{display:block}#outcome p{margin-top:5px}}
+@media(max-width:600px){body{font-size:15px}main{padding-top:22px}.wrap{width:92%}.tabs{width:100%}.tabs button{padding:7px 3px;flex:1;font-size:.88rem}.card{padding:16px 13px}.lane{padding:3px;gap:5px}.lane .who{flex-basis:30px;font-size:.82rem}.lane b{width:52px;font-size:.77rem}.axis{margin:17px 60px 1px 39px;font-size:.7rem}table{font-size:.8rem}header span{font-size:.77rem}#outcome{padding:13px 15px}.legend{gap:11px}#speed{font-size:2rem}.barlabel{font-size:.88rem}}
+@media(max-width:365px){table{font-size:.74rem}.tabs button{font-size:.82rem}.brand{gap:6px;letter-spacing:.12em}.axis span:nth-child(2),.axis span:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg width="29" height="33" viewBox="0 0 36 40" fill="#b7fff3" aria-hidden="true">
+<path d="M18 3 33 11v18L18 37 3 29V11ZM18 3v34M3 11l30 18M33 11 3 29" fill="none" stroke="#b7fff3" stroke-width="1.7"/>
+<circle cx="18" cy="20" r="3.3"/><circle cx="18" cy="3" r="2.6"/><circle cx="3" cy="11" r="2.6"/><circle cx="33" cy="11" r="2.6"/><circle cx="3" cy="29" r="2.6"/><circle cx="33" cy="29" r="2.6"/><circle cx="18" cy="37" r="2.6"/>
+</svg><b>NODERA</b></div><span>분산 처리 실험</span>
+</div></header>
+<main class="wrap">
+<h1>여덟 대가 동시에 일한 시간은?</h1>
+<p class="lead">독립된 모자이크 세계를 여덟 묶음으로 나눠 가상 머신 여덟 대에 맡겼습니다. 같은 작업을 한 대가 순서대로 처리한 시간과 비교해 보세요.</p>
+<noscript>기록은 이 파일 안에 있습니다. 실험과 회차를 선택하려면 자바스크립트를 켜세요.</noscript>
+<div class="row">
+<div class="tabs" role="group" aria-label="실험 선택">
+<button data-study="fleet" aria-pressed="false">첫 실험 · 2,048개</button>
+<button data-study="sustained" aria-pressed="true">후속 · 24,576개</button>
+</div>
+<div class="tabs" role="group" aria-label="계산 회차">
+<button data-pass="0" aria-pressed="true">전체</button>
+<button data-pass="1" aria-pressed="false">1회차</button>
+<button data-pass="2" aria-pressed="false">2회차</button>
+<button data-pass="3" aria-pressed="false">3회차</button>
+</div>
+</div>
+<div id="outcome" role="status"><strong id="result"></strong><p id="explanation"></p></div>
+<div class="layout">
+<section class="card">
+<div class="row"><h2>가상 머신별 작업 구간</h2><div class="legend"><span>1회차</span><span>2회차</span><span>3회차</span></div></div>
+<p class="subtle">왼쪽부터 시간 순서입니다. 각 행의 오른쪽은 계산 시간의 합입니다. 원하는 행을 선택해 세부 기록을 확인하세요.</p>
+<div id="axis" class="axis" aria-hidden="true"></div>
+<div id="lanes" role="group" aria-label="가상 머신별 계산 구간"></div>
+<div id="detail" aria-live="polite"><h3 id="who"></h3>
+<table><thead><tr><th scope="col">회차</th><th scope="col">묶음</th><th scope="col">시작(초)</th><th scope="col">끝(초)</th><th scope="col">계산(초)</th></tr></thead><tbody id="entries"></tbody></table>
+</div>
+</section>
+<section class="card" aria-live="polite">
+<h2 id="timeTitle">걸린 시간 비교</h2>
+<div id="speed"></div><p class="subtle">한 대의 계산 시간 합계 ÷ 여덟 대의 경과 시간</p>
+<div id="times"></div>
+<div class="fact">첫 시작과 마지막 시작의 차이<b id="skew"></b></div>
+<div class="fact">동시에 일한 최대 대수<b id="peak"></b></div>
+<div class="fact">여덟 대가 함께 일한 시간<b id="together"></b></div>
+<p id="note"></p>
+<details><summary>어떻게 측정했나요?</summary>
+<p>첫 작업 시작부터 마지막 작업 종료까지가 경과 시간입니다. 컴퓨터마다 시작과 종료 시각이 달라 여덟 대 중 가장 긴 계산 시간과 다를 수 있습니다.</p>
+<p>같은 문제를 세 번씩 풀되 회차마다 묶음을 옆 작업자에게 넘겼습니다. 한 회차가 모두 끝나기 전에 다른 작업자가 다음 회차에 들어갈 수 있어 회차별 경과 시간의 합과 전체 경과 시간은 다릅니다.</p>
+<p id="jobSpan"></p>
+</details>
+</section>
+</div>
+<section class="card local">
+<div>
+<div class="tag">별도 실험 · 한 컴퓨터의 TCP 연결</div>
+<h2>응답이 끊겨도 같은 결과를 얻을까?</h2>
+<p>프로세스마다 독립된 세계 하나씩을 맡겼습니다. 결과를 보내기 전에 연결을 끊거나 이미 답한 문제를 다시 보낸 뒤, 같은 작업을 한 번만 집계했습니다.</p>
+<p id="recovery"></p>
+<p class="subtle">이 실험은 처음에 작업자를 띄우는 시간을 빼고, 중간에 교체할 때 든 시간은 포함합니다. 위의 가상 머신 실험과 장비 및 작업량이 다릅니다.</p>
+</div>
+<div><h3>초당 끝낸 작업 수</h3><div id="rates"></div></div>
+</section>
+<footer>시간은 기록된 가상 머신 시계를 기준으로 계산했습니다. 서로 다른 가상 머신의 시계 오차와 물리적 위치는 확인할 수 없습니다. 이 수치로 실시간 통신 속도나 서비스가 수용할 수 있는 동시 사용자 수를 알 수 없습니다.</footer>
+</main>
+<div hidden id="data">{"fleet":{"worlds":2048,"lanes":[[{"start":6885665127,"end":7784015098,"duration":898345683,"shard":0,"reached":256},{"start":7784267434,"end":8679921728,"duration":895652204,"shard":1,"reached":256},{"start":8679957517,"end":9580403612,"duration":900444157,"shard":2,"reached":256}],[{"start":1225879064,"end":2604658559,"duration":1378775607,"shard":1,"reached":256},{"start":2605031224,"end":3984062859,"duration":1379029191,"shard":2,"reached":256},{"start":3984114094,"end":5358714078,"duration":1374598061,"shard":3,"reached":256}],[{"start":0,"end":727842037,"duration":727838030,"shard":2,"reached":256},{"start":728076366,"end":1447219851,"duration":719142413,"shard":3,"reached":256},{"start":1447245208,"end":2183172579,"duration":735926630,"shard":4,"reached":256}],[{"start":461288375,"end":1836468364,"duration":1375175982,"shard":3,"reached":256},{"start":1836819652,"end":3213261833,"duration":1376439706,"shard":4,"reached":256},{"start":3213310144,"end":4590266840,"duration":1376954842,"shard":5,"reached":256}],[{"start":465636495,"end":1679181611,"duration":1213540939,"shard":4,"reached":256},{"start":1679528554,"end":2887261739,"duration":1207730431,"shard":5,"reached":256},{"start":2887318156,"end":4094123911,"duration":1206803606,"shard":6,"reached":256}],[{"start":4597456742,"end":5500131796,"duration":902670284,"shard":5,"reached":256},{"start":5500419086,"end":6402325352,"duration":901903586,"shard":6,"reached":256},{"start":6402364795,"end":7302229337,"duration":899862233,"shard":7,"reached":256}],[{"start":195381990,"end":962476916,"duration":767089969,"shard":6,"reached":256},{"start":962778284,"end":1727003131,"duration":764222373,"shard":7,"reached":256},{"start":1727049830,"end":2510413566,"duration":783361753,"shard":0,"reached":256}],[{"start":1471082811,"end":2835052945,"duration":1363966848,"shard":7,"reached":256},{"start":2835423178,"end":4201666703,"duration":1366240370,"shard":0,"reached":256},{"start":4201712589,"end":5569791868,"duration":1368077345,"shard":1,"reached":256}]],"views":[{"start":0,"span":9580403612,"serial":25426068872,"slowest":4132402859,"skew":6885665127,"peak":6,"overlap":0},{"start":0,"span":7784015098,"serial":8484935403,"slowest":1378775607,"skew":6885665127,"peak":4,"overlap":0},{"start":728076366,"span":7951845362,"serial":8479966095,"slowest":1379029191,"skew":7056191068,"peak":4,"overlap":0},{"start":1447245208,"span":8133158404,"serial":8461167374,"slowest":1376954842,"skew":7232712309,"peak":3,"overlap":0}],"passed":false,"job_span":17},"sustained":{"worlds":24576,"lanes":[[{"start":1772649022,"end":18504923681,"duration":16732269790,"shard":0,"reached":3072},{"start":18505307228,"end":35304946600,"duration":16799636246,"shard":1,"reached":3072},{"start":35305013545,"end":52224273655,"duration":16919257725,"shard":2,"reached":3072}],[{"start":7391951997,"end":18161228547,"duration":10769271716,"shard":1,"reached":3072},{"start":18161516769,"end":28933580726,"duration":10772061061,"shard":2,"reached":3072},{"start":28933625964,"end":39708550531,"duration":10774922407,"shard":3,"reached":3072}],[{"start":5229373354,"end":16009261734,"duration":10779883869,"shard":2,"reached":3072},{"start":16009530123,"end":26786789268,"duration":10777255889,"shard":3,"reached":3072},{"start":26786859925,"end":37565451138,"duration":10778588417,"shard":4,"reached":3072}],[{"start":682097044,"end":13107668179,"duration":12425566596,"shard":3,"reached":3072},{"start":13107988959,"end":25395572434,"duration":12287580773,"shard":4,"reached":3072},{"start":25395634208,"end":37632617843,"duration":12236981276,"shard":5,"reached":3072}],[{"start":2471292133,"end":19084837581,"duration":16613541451,"shard":4,"reached":3072},{"start":19085229846,"end":35588412644,"duration":16503180353,"shard":5,"reached":3072},{"start":35588465162,"end":52047257256,"duration":16458790261,"shard":6,"reached":3072}],[{"start":1839380862,"end":18434502645,"duration":16595117644,"shard":5,"reached":3072},{"start":18434870273,"end":35042204068,"duration":16607331421,"shard":6,"reached":3072},{"start":35042268658,"end":51624914928,"duration":16582644506,"shard":7,"reached":3072}],[{"start":0,"end":10128042620,"duration":10128037371,"shard":6,"reached":3072},{"start":10128348795,"end":20252038308,"duration":10123685851,"shard":7,"reached":3072},{"start":20252103056,"end":30379567359,"duration":10127457097,"shard":0,"reached":3072}],[{"start":1811523924,"end":18412961072,"duration":16601432980,"shard":7,"reached":3072},{"start":18413434911,"end":34984545061,"duration":16571107766,"shard":0,"reached":3072},{"start":34984594513,"end":51550542265,"duration":16565945809,"shard":1,"reached":3072}]],"views":[{"start":0,"span":52224273655,"serial":395749049902,"slowest":50451163761,"skew":7391951997,"peak":8,"overlap":22984572100},{"start":0,"span":19084837581,"serial":132022013650,"slowest":16732269790,"skew":7391951997,"peak":8,"overlap":2736090623},{"start":10128348795,"span":25460063849,"serial":131887446923,"slowest":16799636246,"skew":8956881051,"peak":8,"overlap":1166808462},{"start":20252103056,"span":31972170599,"serial":131839589329,"slowest":16919257725,"skew":15336362106,"peak":7,"overlap":0}],"passed":true,"job_span":59},"tcp":{"logical_jobs":1920,"executions":1968,"lost_replies":24,"replacements":6,"duplicate_replies":24,"rates":[82.27008523194756,146.8147688838257,214.07446471991582,264.2899138947246,148.3903361761194]}}</div>
+<script>
+"use strict";
+const all=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id);
+const fixed=(value,n=2)=>new Intl.NumberFormat("ko-KR",{minimumFractionDigits:n,maximumFractionDigits:n}).format(value);
+const sec=(t,n=2)=>fixed(t/1e9,n);
+const colors=["#08796c","#3672a3","#73559d"];
+let study="sustained",pass=0,selected=0;
+const chosen=i=>pass===0||i+1===pass;
+const slice=()=>all[study].views[pass];
+const bar=(title,value,max,unit,color)=>'<div class="bar"><div class="barlabel"><span>'+title+'</span><b>'+fixed(value)+unit+'</b></div><svg aria-hidden="true"><rect width="100%" height="11" fill="#eaf0f4" rx="4"/><rect width="'+(100*value/max)+'%" height="11" fill="'+color+'" rx="4"/></svg></div>';
+function pick(value){
+ selected=value;
+ const m=slice(),data=all[study],lane=data.lanes[selected];
+ document.querySelectorAll("#lanes button").forEach((button,i)=>button.setAttribute("aria-pressed",i===selected));
+ el("who").textContent="가상 머신 "+(selected+1)+" · 묶음당 세계 "+fixed(data.worlds/8,0)+"개";
+ el("entries").innerHTML=lane.map((r,i)=>chosen(i)?'<tr><th scope="row">'+(i+1)+'회차</th><td>'+(r.shard+1)+'</td><td>'+sec(r.start-m.start,3)+'</td><td>'+sec(r.end-m.start,3)+'</td><td>'+sec(r.duration,3)+'</td></tr>':"").join("");
+}
+function timeline(){
+ const m=slice();
+ el("axis").innerHTML=[0,1,2,3,4].map(t=>'<span>'+sec(m.span*t/4,1)+(t===4?"초":"")+'</span>').join("");
+ el("lanes").replaceChildren();
+ all[study].lanes.forEach((lane,i)=>{
+  const active=lane.filter((_,k)=>chosen(k));
+  const total=active.reduce((sum,r)=>sum+r.duration,0);
+  const marks=lane.map((r,k)=>chosen(k)?'<rect x="'+(100*(r.start-m.start)/m.span)+'%" y="2" width="'+(100*(r.end-r.start)/m.span)+'%" height="18" rx="3" fill="'+colors[k]+'"/>':"").join("");
+  const label="가상 머신 "+(i+1)+", 시작 "+sec(active[0].start-m.start)+"초, 계산 "+sec(total)+"초";
+  const button=document.createElement("button");
+  button.className="lane";
+  button.setAttribute("aria-label",label);
+  button.innerHTML='<span class="who">'+(i+1)+'번</span><svg aria-hidden="true"><rect y="2" width="100%" height="18" fill="#eaf0f4" rx="3"/>'+marks+'</svg><b>'+sec(total)+'초</b>';
+  button.addEventListener("click",()=>pick(i));
+  el("lanes").append(button);
+ });
+ pick(selected);
+}
+function refresh(){
+ const d=all[study],m=slice(),ok=d.passed;
+ const whole=d.views[0],scope=pass?pass+"회차":"전체";
+ document.querySelectorAll("[data-study]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.study===study));
+ document.querySelectorAll("[data-pass]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.pass)===pass));
+ document.querySelectorAll(".legend span").forEach((node,i)=>node.classList.toggle("inactive",!chosen(i)));
+ el("result").textContent=ok?"전체 기준 통과":"전체 기준 미달";
+ el("outcome").classList.toggle("miss",!ok);
+ el("explanation").textContent="세 회차를 합쳐 한 대 대비 "+fixed(whole.serial/whole.span)+"배의 속도를 기록했습니다. "+
+ (whole.overlap>0?"여덟 대가 동시에 계산한 시간은 "+sec(whole.overlap)+"초입니다.":"동시에 일한 가상 머신이 최대 "+whole.peak+"대로, 여덟 대가 함께 계산한 순간이 없었습니다.");
+ el("timeTitle").textContent=scope+" · 걸린 시간 비교";
+ el("speed").textContent=fixed(m.serial/m.span)+"배";
+ const max=Math.max(m.serial,m.span,m.slowest)/1e9;
+ el("times").innerHTML=bar("한 대의 순차 계산",m.serial/1e9,max,"초","#395a7c")+bar("여덟 대의 경과 시간",m.span/1e9,max,"초",colors[0])+bar("가장 오래 계산한 한 대",m.slowest/1e9,max,"초",colors[2]);
+ el("skew").textContent=sec(m.skew)+"초";
+ el("peak").textContent=m.peak+"대";
+ el("together").textContent=sec(m.overlap)+"초";
+ el("note").textContent=pass?"회차별 수치는 참고용입니다. 전체 판정에는 세 회차의 작업 구간을 모두 사용합니다.":"겹치는 시간은 여덟 대가 실제로 계산한 구간만 합산했습니다. 회차 사이의 틈은 제외했습니다.";
+ el("jobSpan").textContent="준비와 종료를 포함한 여덟 작업의 전체 실행 구간은 "+fixed(d.job_span,0)+"초입니다. 위 판정에는 작업 배정 전 대기나 설치 시간을 포함하지 않습니다.";
+ timeline();
+}
+document.querySelectorAll("[data-study]").forEach(b=>b.addEventListener("click",()=>{study=b.dataset.study;refresh()}));
+document.querySelectorAll("[data-pass]").forEach(b=>b.addEventListener("click",()=>{pass=Number(b.dataset.pass);refresh()}));
+const tcp=all.tcp;
+const labels=["1개","2개","4개","8개","8개 · 장애 주입"];
+el("rates").innerHTML=tcp.rates.map((v,i)=>bar(labels[i],v,Math.max(...tcp.rates),"건",i===4?"#aa5617":colors[0])).join("");
+el("recovery").textContent="응답 유실 "+tcp.lost_replies+"건 중 작업자 교체 "+tcp.replacements+"건, 중복 응답 "+tcp.duplicate_replies+"건이 있었습니다. 총 "+fixed(tcp.executions,0)+"번 계산해 "+fixed(tcp.logical_jobs,0)+"건을 집계했고 모든 결과가 기준과 일치했습니다.";
+refresh();
+</script>
+</body>
+</html>

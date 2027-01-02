@@ -271,6 +271,11 @@ def _published(b, raw, data):
             "replication",
             "batches",
             "circuits",
+            "socketpool",
+            "decisions",
+            "reasoning",
+            "fleet",
+            "sustained",
         }
         and item["evidence_sha256"] == digest
     ]
@@ -302,6 +307,11 @@ def _published(b, raw, data):
         "replication",
         "batches",
         "circuits",
+        "socketpool",
+        "decisions",
+        "reasoning",
+        "fleet",
+        "sustained",
     }:
         return _progress(b, study, data, scope)
     if study in {"generalization", "workshop", "bounds", "blindfold", "paired"}:
@@ -381,7 +391,95 @@ def _published(b, raw, data):
 def _progress(b, study, data, scope):
     from fractions import Fraction
 
-    if study in ("workers", "batches"):
+    if study in ("fleet", "sustained"):
+        title = b("가상 머신 여덟 대에서 나눠 푼 결과", "Splitting a batch across eight virtual machines")
+        n = data["distinct"]["worlds"]
+        speed = data["speedup"]
+        peak = data["peak_workers"]
+        summary = b(
+            f"서로 다른 세계 {n:,}개를 세 번씩 풀고 한 대에서 계산한 결과와 대조했습니다.",
+            f"Across three runs of {n:,} distinct worlds, the partitioned outputs matched a serial run.",
+        )
+        evidence = [
+            b("한 대의 계산 합계 → 여덟 대의 경과 시간", "Serial work → parallel wall span"),
+            f"{data['serial_work_ns'] / 1e9:.2f} → {data['parallel_span_ns'] / 1e9:.2f} s · {speed:.2f}×",
+            b(f"동시 계산 최대 {peak}대", f"Peak concurrency of {peak} workers"),
+        ]
+        decision = (
+            b(
+                "동시 실행과 시간 단축 기준을 모두 충족했습니다.",
+                "Both concurrency and speed criteria passed.",
+            )
+            if data["criterion_met"]
+            else b(
+                "여덟 대의 계산이 한꺼번에 겹치지 않아 미달했습니다.",
+                "The eight workers never computed simultaneously. The study fell short.",
+            )
+        )
+        limit = b(
+            "준비 시간은 제외했습니다. 세계별로 독립된 일괄 처리입니다. ",
+            "Independent batch jobs. Setup time is excluded. ",
+        )
+    elif study == "socketpool":
+        title = b("작업자 연결이 끊긴 뒤의 복구", "Recovery after worker disconnects")
+        summary = b(
+            "작업자 6회 교체와 응답 유실 24건을 겪고도 1,920건 모두 원래 계산과 일치했습니다.",
+            "All 1,920 results matched the reference despite 24 missing replies and six worker replacements.",
+        )
+        rates = data["conditions"]
+        evidence = [
+            b("작업자 1개 · 8개 · 장애가 있는 8개", "One worker · eight · eight with faults"),
+            " · ".join(f"{rates[k]['jobs_per_second']:.2f}" for k in ("1", "8", "F"))
+            + b(" 건/초", " jobs/s"),
+        ]
+        decision = b(
+            "두 여덟 작업자 조건 모두 처리량이 늘었습니다.",
+            "Throughput improved in both eight-worker conditions.",
+        )
+        limit = b(
+            "한 장비의 TCP 실험입니다. 조정자 중단은 시험하지 않았습니다. ",
+            "Local TCP only. The coordinator remained online. ",
+        )
+    elif study == "decisions":
+        title = b("무게와 목표값을 함께 지키는 선택", "Meeting a target within a weight limit")
+        summary = b(
+            "여섯 물품 중 무엇을 담을 수 있는지 판정하는 56문제를 비교했습니다.",
+            "We compared 56 decisions about feasible selections from six items.",
+        )
+        evidence = [
+            b(
+                "프로그램 56개 · 개인 최고 53개 · 다수결 54개",
+                "Program 56 · best individual 53 · majority 54",
+            ),
+            b("참여자 20명 평균 정답률 78.39%", "Mean participant accuracy 78.39% across 20 people"),
+        ]
+        decision = b(
+            "두 난이도에서 개인 평균을 넘었습니다. 쉬운 문제에서는 최고점과 동점입니다.",
+            "The program beat the mean in both groups and tied the top score on easier items.",
+        )
+        limit = b(
+            "사람이 풀이법을 정해 준 전용 프로그램입니다. ",
+            "The program used a supplied task-specific method. ",
+        )
+    elif study == "reasoning":
+        title = b("그림의 빈칸을 채운 두 답안", "Two attempts at visual matrix reasoning")
+        summary = b(
+            "25문제에서 고정 프로그램은 7개를 맞혀 사람 평균에 미달했습니다.",
+            "The fixed program answered 7 of 25 correctly, below the human mean.",
+        )
+        evidence = [
+            b("사람 400건 · 평균 12.31개 · 최고 24개", "400 records · mean 12.31 · best 24"),
+            b("별도의 도구 사용 Codex 에이전트 23개", "Separate tool-assisted Codex agent 23"),
+        ]
+        decision = b(
+            "주 기준은 미달했습니다. 에이전트는 두 구간 모두 평균을 넘었습니다.",
+            "The primary criterion failed. The agent beat the mean in both blocks.",
+        )
+        limit = b(
+            "에이전트는 한 번만 시험했고 시간과 사전 노출을 통제하지 못했습니다. ",
+            "One agent run. Time and prior exposure were uncontrolled. ",
+        )
+    elif study in ("workers", "batches"):
         batched = study == "batches"
         title = (
             b("네 작업자가 후보를 모아서 검토한 결과", "Four workers checking larger batches")

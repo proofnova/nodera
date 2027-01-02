@@ -36,6 +36,11 @@ FOLLOWUPS = (
     "replication",
     "batches",
     "circuits",
+    "socketpool",
+    "decisions",
+    "reasoning",
+    "fleet",
+    "sustained",
 )
 
 
@@ -47,10 +52,16 @@ def table(name):
 class ProgressTests(unittest.TestCase):
     def test_verified_files_and_separate_decisions(self):
         results = study_progress.verify(REPORTS)
-        self.assertEqual(results["index"]["studies"], 48)
-        self.assertEqual(len(results["index"]["missed"]), 21)
+        self.assertEqual(results["index"]["studies"], 53)
+        self.assertEqual(len(results["index"]["missed"]), 23)
         self.assertFalse(results["workers"]["criterion_met"])
         self.assertTrue(results["batches"]["criterion_met"])
+        self.assertFalse(results["fleet"]["criterion_met"])
+        self.assertTrue(results["sustained"]["criterion_met"])
+        self.assertEqual(results["socketpool"]["logical_jobs"], 1920)
+        self.assertEqual(results["decisions"]["groups"]["all"]["program_hits"], 56)
+        self.assertFalse(results["reasoning"]["criterion_met"])
+        self.assertTrue(results["reasoning"]["agent_above_mean_all_blocks"])
         self.assertTrue(results["replication"]["criterion_met"])
         self.assertEqual(results["replication"]["targets"], 39)
         self.assertFalse(results["circuits"]["criterion_met"])

@@ -165,9 +165,22 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(report), 5)
         self.call("audit", "--learning", "--teaching", "--check", ROOT / "reports", code=2)
 
+    def test_descriptive_ranks_do_not_substitute_the_agent_for_the_program(self):
+        data = self.call("audit", "--benchmarks", "--check", ROOT / "reports")
+        self.assertEqual(data["registered"], {"decisions": True, "reasoning": False})
+        methods = data["comparisons"]
+        self.assertEqual(methods["allocation_program"]["all"]["lower"], 20)
+        self.assertEqual(methods["allocation_program"]["low"]["tied"], 5)
+        self.assertFalse(methods["matrix_program"]["all"]["above_mean"])
+        totals = methods["matrix_agent"]["all"]
+        self.assertEqual((totals["lower"], totals["tied"], totals["higher"]), (398, 1, 1))
+        self.assertTrue(totals["above_p95"])
+        self.assertFalse(totals["above_max"])
+        self.call("audit", "--benchmarks", "--progress", "--check", ROOT / "reports", code=2)
+
     def test_complete_progress_audit_and_inherited_example(self):
         data = self.call("audit", "--progress", "--check", ROOT / "reports")
-        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (48, 27))
+        self.assertEqual((data["index"]["studies"], data["index"]["passed"]), (53, 30))
         self.assertTrue(data["reconsider"]["all_repaired"])
         proposal = self.call("induce", ROOT / "examples/hinge.json", "--inherit")
         self.assertEqual(proposal["proposals"][0]["rule"], "repair/hinge")
@@ -205,7 +218,7 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rpc.request("tools/call", dict(name="list_studies", arguments={"path": "file"}))
         data = {r["id"]: r for r in result["items"]}
-        self.assertEqual(len(result["items"]), 48)
+        self.assertEqual(len(result["items"]), 53)
         self.assertEqual(
             set(data),
             {
@@ -257,6 +270,11 @@ class ResearchTests(unittest.TestCase):
                 "replication",
                 "batches",
                 "circuits",
+                "socketpool",
+                "decisions",
+                "reasoning",
+                "fleet",
+                "sustained",
             },
         )
         self.assertEqual(data["ledger"]["follows"], "learning")
@@ -290,6 +308,9 @@ class ResearchTests(unittest.TestCase):
                 "frontierclock",
                 "replication",
                 "batches",
+                "socketpool",
+                "decisions",
+                "sustained",
             ],
         )
         self.assertEqual(data["relay"]["follows"], "ledger")
@@ -320,6 +341,10 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(data["batches"]["follows"], "workers")
         self.assertEqual(data["replication"]["follows"], "vintages")
         self.assertEqual(data["circuits"]["follows"], "tours")
+        self.assertEqual(data["fleet"]["follows"], "socketpool")
+        self.assertEqual(data["sustained"]["follows"], "fleet")
+        self.assertEqual(data["decisions"]["follows"], "circuits")
+        self.assertEqual(data["reasoning"]["follows"], "induction")
         base = "https://github.com/proofnova/nodera/blob/"
         for name, entry in data.items():
             self.assertTrue(entry["limits"] and entry["next_question"])
